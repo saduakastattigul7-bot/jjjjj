@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Еңлік-Кебек: жұмыс парақтары</title>
+<link rel="stylesheet" href="../vendor/fonts.css">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 Nunito,sans-serif;color:#2d1b2e;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:210mm;height:297mm;position:relative;overflow:hidden;padding:13mm 13mm 11mm;page-break-after:always;background:var(--bg)}
+.pg:last-child{page-break-after:auto}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55}
+.ball{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 8%,var(--c) 45%,var(--d));box-shadow:0 8px 14px #0002}
+.ban{position:relative;z-index:2;display:flex;align-items:center;gap:14px;border-radius:26px;padding:12px 18px;background:linear-gradient(160deg,var(--c1),var(--c2));color:#fff;box-shadow:inset 0 3px 0 #fff5,inset 0 -6px 0 #0002,0 8px 0 var(--c3),0 16px 24px #0003}
+.ban .ic{width:84px;height:84px;flex:none;border-radius:50%;background:#fff;box-shadow:0 5px 0 #0002;overflow:hidden}
+.ban .ic svg{width:100%;height:100%}
+.ban small{font-weight:900;font-size:12px;letter-spacing:.02em;opacity:.95}
+.ban h1{font:700 27px/1.1 Lora,serif;margin:2px 0 4px;text-shadow:0 2px 0 var(--c3),0 4px 0 #0002,0 6px 10px #0003}
+.ban p{margin:0;font-size:13px;font-weight:700}
+.who{position:relative;z-index:2;display:flex;gap:10px;margin:14px 0 10px}
+.who div{flex:1;background:#fff;border-radius:14px;padding:6px 12px;font-weight:900;font-size:13px;box-shadow:0 4px 0 #0001;border:2px solid #f0e2c8}
+.who span{display:inline-block;border-bottom:2px dotted #bfa781;width:60%;margin-left:4px}
+.card{position:relative;z-index:2;background:#fff;border-radius:20px;padding:10px 14px;margin-top:10px;box-shadow:0 5px 0 var(--sh,#ead6b2),0 10px 18px #8a5a2a22;border:2px solid var(--bd,#f3e3c6)}
+.card h3{margin:0 0 4px;font:700 17px Lora,serif;color:var(--hc,#7b2a24)}
+.task{font-size:13.5px;font-weight:700}
+.ln{background:repeating-linear-gradient(transparent 0 25px,#d8c29c 25px 26px);min-height:26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lab{display:inline-block;color:#fff;font-weight:900;font-size:12px;border-radius:99px;padding:2px 10px;margin-bottom:4px;box-shadow:0 2px 0 #0002}
+table.d{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;border-radius:12px;overflow:hidden;border:2px solid var(--bd,#f3e3c6)}
+table.d th{background:var(--hc,#7b2a24);color:#fff;padding:5px 8px;text-align:left}
+table.d td{border-top:1px solid #f0e2c8;padding:5px 8px;background:#fff}
+table.d td.b{width:58px;text-align:center}
+.box{display:inline-block;width:18px;height:18px;border:2px solid #b9a184;border-radius:5px;vertical-align:middle;background:#fff}
+.foot{position:absolute;left:13mm;right:13mm;bottom:6mm;display:flex;justify-content:space-between;font-size:10px;color:#8a7258;z-index:2}
+.fish{display:grid;grid-template-columns:1fr 1fr 34mm;grid-template-rows:auto 14px auto;gap:8px;align-items:center}
+.bone{background:#fff7f5;border-radius:14px;padding:6px 10px;border:2px solid #f3c9c2}
+.bone b{color:#a92a24;font-size:12.5px}
+.spine{grid-column:1/3;height:12px;border-radius:6px;background:linear-gradient(90deg,#f0c0b8,#c2362f)}
+.head{grid-row:1/4;grid-column:3;height:100%;border-radius:18px 60px 60px 18px;background:linear-gradient(140deg,#e8665a,#a92a24);color:#fff;display:grid;place-items:center;text-align:center;font:700 14px Lora,serif;padding:8px;box-shadow:inset 0 3px 0 #fff4,0 6px 0 #7e1d18}
+.venn{position:relative;height:50mm;margin-top:4px}
+.vc{position:absolute;top:0;width:60%;height:100%;border-radius:50%;display:flex;flex-direction:column;align-items:center;padding-top:5mm}
+.vc.a{left:0;background:#f5c84a33;border:3px solid #e0a526}
+.vc.b{right:0;background:#d2443b1f;border:3px solid #d2443b}
+.vc h4{margin:0;font:700 14px Lora,serif}
+.vm{position:absolute;left:50%;top:6mm;transform:translateX(-50%);font-weight:900;font-size:11px;color:#3f6a39;z-index:2}
+.vc .ln{width:52%;min-height:96px}.vc.a .ln{margin-right:24%}.vc.b .ln{margin-left:24%}
+.vmid{position:absolute;left:41%;width:18%;top:12mm;z-index:2}
+.vmid .ln{min-height:96px}
+.chr{display:grid;grid-template-columns:28mm 1fr 1fr 1fr 1fr;border-radius:14px;overflow:hidden;border:2px solid #dcbfe0;font-size:11.5px}
+.chr>div{background:#fff;border-top:1px solid #eadcef;border-left:1px solid #eadcef;padding:4px 6px;min-height:27mm}
+.chr>.h{background:#8a4d8f;color:#fff;font-weight:900;min-height:0;padding:5px 6px}
+.chr .who2{text-align:center;font-weight:900;font-size:12px}
+.chr .who2 svg{width:19mm;height:19mm;display:block;margin:0 auto 2px}
+.chr .ln{min-height:23mm}
+.pops{display:grid;gap:8px}
+.pp{display:grid;grid-template-columns:16mm 1fr;gap:8px}
+.pp i{font:700 26px Lora,serif;font-style:normal;color:#fff;border-radius:14px;display:grid;place-items:center;box-shadow:inset 0 3px 0 #fff4,0 5px 0 #0003}
+.pp>div{background:#fff;border-radius:14px;padding:5px 10px;border:2px solid #f0e2c8}
+.pp b{font-size:12.5px}
+.letter{background:#fffdf6;border-radius:22px;padding:14px 18px;border:2px dashed #e0b56a;position:relative}
+.stamp{position:absolute;right:14px;top:12px;width:24mm;height:28mm;border:3px dotted #c2362f;border-radius:8px;background:#fff6ec;display:grid;place-items:center}
+.stamp svg{width:20mm;height:20mm}
+.scale svg{width:100%;height:40mm;display:block}
+.tip{font-size:11.5px;color:#6b5560;font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- 1. ӘДІЛЕТ -->
+<section class="pg" style="--bg:linear-gradient(170deg,#fff4ee,#ffe1d6);--c1:#f07a6c;--c2:#c2362f;--c3:#8f221d;--hc:#a92a24;--bd:#f6cfc8;--sh:#f0c0b8">
+  <div class="blob" style="width:90mm;height:90mm;background:#ffcf9e;right:-30mm;top:-25mm"></div>
+  <div class="ball" style="--c:#ffd166;--d:#e0a526;width:16mm;height:16mm;right:16mm;top:44mm"></div>
+  <div class="ban"><div class="ic" data-face="2"></div><div><small>2-ТАПСЫРМА · ТОПТЫҚ ЖҰМЫС · «ӘДІЛЕТ» ТОБЫ</small><h1>«Балық сүйегі»: трагедияның себептері</h1><p>Оқулық, 104-бет, «Баға беру», 1-сұрақ</p></div></div>
+  <div class="who"><div>Топ мүшелері:<span style="width:68%"></span></div><div style="flex:.45">Күні:<span></span></div></div>
+  <div class="card"><div class="task">Еңлік пен Кебектің өліміне себеп болған жайттарды анықтаңдар. Әр себептің салдарын жазыңдар. Дастан неліктен трагедиямен аяқталады?</div></div>
+  <div class="card"><div class="fish">
+    <div class="bone"><b>Тарихи жағдай</b><div class="ln" style="min-height:104px"></div></div>
+    <div class="bone"><b>Рулық тартыс</b><div class="ln" style="min-height:104px"></div></div>
+    <div class="head">Еңлік пен Кебек трагедиясы</div>
+    <div class="spine"></div>
+    <div class="bone"><b>Ескі әдет-ғұрып</b><div class="ln" style="min-height:104px"></div></div>
+    <div class="bone"><b>Билік шешімі</b><div class="ln" style="min-height:104px"></div></div>
+  </div></div>
+  <div class="card"><h3>Қорытынды: дастанның идеясы (ұлттық мүдде тұрғысынан)</h3><div class="ln" style="min-height:130px"></div></div>
+  <div class="card"><table class="d"><tr><th>Дескриптор (өзін-өзі тексеру)</th><th style="width:58px">Белгі</th></tr>
+    <tr><td>Трагедияның кемінде 3 себебін мәтінге сүйеніп анықтайды</td><td class="b"><span class="box"></span></td></tr>
+    <tr><td>Әр себептің салдарын көрсетеді</td><td class="b"><span class="box"></span></td></tr>
+    <tr><td>Дастанның трагедиялық пафосын дәлелдейді</td><td class="b"><span class="box"></span></td></tr>
+    <tr><td>Қорытындыда идеяны ұлттық мүдде тұрғысынан тұжырымдайды</td><td class="b"><span class="box"></span></td></tr></table></div>
+  <div class="foot"><span>«Еңлік-Кебек» дастанының идеясы · 8 «А»</span><span>Әділ сөз — ел ұйытқысы</span></div>
+</section>
+
+<!-- 2. БІРЛІК -->
+<section class="pg" style="--bg:linear-gradient(170deg,#fffaf0,#ffeec2);--c1:#f4c24a;--c2:#d9961a;--c3:#a86f10;--hc:#9a6410;--bd:#f6dca0;--sh:#efd08a">
+  <div class="blob" style="width:80mm;height:80mm;background:#ffd8b0;left:-30mm;bottom:20mm"></div>
+  <div class="ball" style="--c:#86b977;--d:#4f8a45;width:14mm;height:14mm;right:20mm;top:46mm"></div>
+  <div class="ban"><div class="ic" data-face="0"></div><div><small>2-ТАПСЫРМА · ТОПТЫҚ ЖҰМЫС · «БІРЛІК» ТОБЫ</small><h1>Венн диаграммасы: екі жыр, бір ой</h1><p>Оқулық, 102–103-бет, «Талдау», 2-тапсырма</p></div></div>
+  <div class="who"><div>Топ мүшелері:<span style="width:68%"></span></div><div style="flex:.45">Күні:<span></span></div></div>
+  <div class="card"><div class="task">Қыз Жібек пен Еңлік, Төлеген мен Кебек образдарын салыстырыңдар. Ортақ белгісін ортаға, ерекшелігін шетке жазыңдар.</div></div>
+  <div class="card"><div class="venn"><div class="vc a"><h4>Қыз Жібек</h4><div class="ln"></div></div><div class="vmid"><div class="vm" style="position:static;transform:none;text-align:center">Ортақ</div><div class="ln"></div></div><div class="vc b"><h4>Еңлік</h4><div class="ln"></div></div></div></div>
+  <div class="card"><div class="venn"><div class="vc a"><h4>Төлеген</h4><div class="ln"></div></div><div class="vmid"><div class="vm" style="position:static;transform:none;text-align:center">Ортақ</div><div class="ln"></div></div><div class="vc b"><h4>Кебек</h4><div class="ln"></div></div></div></div>
+  <div class="card"><h3>Екі жырдың идеясындағы ортақ ой</h3><div class="ln" style="min-height:78px"></div></div>
+  <div class="card"><table class="d"><tr><th>Дескриптор (өзін-өзі тексеру)</th><th style="width:58px">Белгі</th></tr>
+    <tr><td>Қыз Жібек пен Еңлік бейнесінің ерекшелігін көрсетеді</td><td class="b"><span class="box"></span></td></tr>
+    <tr><td>Екі қыз бейнесінің ортақ белгілерін анықтайды</td><td class="b"><span class="box"></span></td></tr>
+    <tr><td>Кебек пен Төлеген бейнесін салыстырады</td><td class="b"><span class="box"></span></td></tr>
+    <tr><td>Екі шығарма идеясындағы ортақ ойды тұжырымдайды</td><td class="b"><span class="box"></span></td></tr></table></div>
+  <div class="foot"><span>«Еңлік-Кебек» дастанының идеясы · 8 «А»</span><span>Бірлік бар жерде — тірлік бар</span></div>
+</section>
+
+<!-- 3. АДАЛДЫҚ -->
+<section class="pg" style="--bg:linear-gradient(170deg,#f5fbef,#dcefcf);--c1:#8cc47c;--c2:#4f8a45;--c3:#33602c;--hc:#3f6a39;--bd:#cfe4c2;--sh:#bcd8b2">
+  <div class="blob" style="width:90mm;height:90mm;background:#fff0b8;right:-35mm;bottom:-20mm"></div>
+  <div class="ball" style="--c:#f07a6c;--d:#c2362f;width:15mm;height:15mm;right:18mm;top:45mm"></div>
+  <div class="ban"><div class="ic" data-face="3"></div><div><small>2-ТАПСЫРМА · ТОПТЫҚ ЖҰМЫС · «АДАЛДЫҚ» ТОБЫ</small><h1>«Ұлттық мүдде таразысы»</h1><p>Оқулық, 104-бет, «Баға беру», 3-сұрақ</p></div></div>
+  <div class="who"><div>Топ мүшелері:<span style="width:68%"></span></div><div style="flex:.45">Күні:<span></span></div></div>
+  <div class="card"><div class="task">Кеңгірбай бидің шешімін таразыға салыңдар. Сол жаққа шешімнің дәлелін, оң жаққа қарсы дәлелді жазыңдар. Кеңгірбайдың орнында қандай шешім қабылдар едіңдер?</div></div>
+  <div class="card scale"><svg viewBox="0 0 520 150"><path d="M260 40 L244 140 L276 140Z" fill="#b77a12"/><rect x="200" y="138" width="120" height="10" rx="5" fill="#8a5a10"/><rect x="40" y="34" width="440" height="11" rx="5" fill="#e3a531"/><circle cx="260" cy="40" r="11" fill="#c2362f"/><path d="M70 45 L42 110 M70 45 L98 110 M450 45 L422 110 M450 45 L478 110" stroke="#8a5a10" stroke-width="2"/><path d="M30 110 Q70 136 110 110Z" fill="#d2443b"/><path d="M410 110 Q450 136 490 110Z" fill="#5e9e5a"/></svg></div>
+  <div class="grid2">
+    <div class="card" style="--hc:#a92a24"><span class="lab" style="background:#d2443b">Шешімнің дәлелі</span><div class="tip">ру бітімі, ел тыныштығы</div><div class="ln" style="min-height:156px"></div></div>
+    <div class="card"><span class="lab" style="background:#5e9e5a">Қарсы дәлел</span><div class="tip">адам өмірі, махаббат еркіндігі, ұлт болашағы</div><div class="ln" style="min-height:156px"></div></div>
+  </div>
+  <div class="card"><h3>Біздің әділ шешіміміз</h3><div class="ln" style="min-height:104px"></div></div>
+  <div class="card"><table class="d"><tr><th>Дескриптор (өзін-өзі тексеру)</th><th style="width:58px">Белгі</th></tr>
+    <tr><td>Кеңгірбай шешімінің себебін анықтайды</td><td class="b"><span class="box"></span></td></tr>
+    <tr><td>Шешімнің салдарын бағалайды</td><td class="b"><span class="box"></span></td></tr>
+    <tr><td>Рулық мүдде мен ұлттық мүддені ажыратады</td><td class="b"><span class="box"></span></td></tr>
+    <tr><td>Балама әділ шешім ұсынып, дәлелдейді</td><td class="b"><span class="box"></span></td></tr></table></div>
+  <div class="foot"><span>«Еңлік-Кебек» дастанының идеясы · 8 «А»</span><span>Адал жүрек — ақ жол</span></div>
+</section>
+
+<!-- 4. ЖҰПТЫҚ -->
+<section class="pg" style="--bg:linear-gradient(170deg,#fdf3fb,#f1dcf0);--c1:#c08ac6;--c2:#8a4d8f;--c3:#5f2f64;--hc:#6e3873;--bd:#e3cbe6;--sh:#d6b6da">
+  <div class="blob" style="width:80mm;height:80mm;background:#ffd8c9;left:-30mm;top:-20mm"></div>
+  <div class="ball" style="--c:#ffd166;--d:#e0a526;width:14mm;height:14mm;right:16mm;top:46mm"></div>
+  <div class="ban"><div class="ic" data-face="1"></div><div><small>3-ТАПСЫРМА · ЖҰПТЫҚ ЖҰМЫС · 4 ҰПАЙ</small><h1>«Кейіпкерлер галереясы»</h1><p>Оқулық, 103-бет, «Қолдану», 4-тапсырма негізінде</p></div></div>
+  <div class="who"><div>Жұп:<span style="width:82%"></span></div><div style="flex:.45">Күні:<span></span></div></div>
+  <div class="card"><div class="task">Кестені толтырыңдар. Соңғы бағанға кейіпкердің дастан идеясын ашудағы рөлін жазыңдар.</div></div>
+  <div class="card" style="padding:8px"><div class="chr">
+    <div class="h">Кейіпкер</div><div class="h">Портреті</div><div class="h">Мінезі</div><div class="h">Іс-әрекеті</div><div class="h">Идеяны ашудағы рөлі</div>
+    <div class="who2"><span data-face="0" data-inl></span>Еңлік</div><div><div class="ln"></div></div><div><div class="ln"></div></div><div><div class="ln"></div></div><div><div class="ln"></div></div>
+    <div class="who2"><span data-face="1" data-inl></span>Кебек</div><div><div class="ln"></div></div><div><div class="ln"></div></div><div><div class="ln"></div></div><div><div class="ln"></div></div>
+    <div class="who2"><span data-face="2" data-inl></span>Кеңгірбай би</div><div><div class="ln"></div></div><div><div class="ln"></div></div><div><div class="ln"></div></div><div><div class="ln"></div></div>
+    <div class="who2"><span data-face="3" data-inl></span>Нысан абыз</div><div><div class="ln"></div></div><div><div class="ln"></div></div><div><div class="ln"></div></div><div><div class="ln"></div></div>
+  </div></div>
+  <div class="card"><h3>Дастан идеясы бір сөйлеммен</h3><div class="ln" style="min-height:52px"></div></div>
+  <div class="card"><table class="d"><tr><th>Дескриптор</th><th style="width:58px">Ұпай</th></tr>
+    <tr><td>Еңлік бейнесінің портретін, мінезін, іс-әрекетін мәтінге сүйеніп сипаттайды</td><td class="b">1 <span class="box"></span></td></tr>
+    <tr><td>Кебек бейнесін мәтінге сүйеніп сипаттайды</td><td class="b">1 <span class="box"></span></td></tr>
+    <tr><td>Кеңгірбай мен Нысан абыздың іс-әрекетін ұлттық мүдде тұрғысынан бағалайды</td><td class="b">1 <span class="box"></span></td></tr>
+    <tr><td>Кейіпкерлер арқылы дастан идеясын бір сөйлеммен тұжырымдайды</td><td class="b">1 <span class="box"></span></td></tr>
+    <tr><td style="font-weight:900;background:#f7edf8">Барлығы</td><td class="b" style="font-weight:900;background:#f7edf8">___ / 4</td></tr></table></div>
+  <div class="foot"><span>«Еңлік-Кебек» дастанының идеясы · 8 «А»</span><span>Мұғалім бағалайды</span></div>
+</section>
+
+<!-- 5. ЖЕКЕ -->
+<section class="pg" style="--bg:linear-gradient(170deg,#fff7ea,#ffe2c4);--c1:#f2a35e;--c2:#c2622f;--c3:#8f4520;--hc:#8f4520;--bd:#f4d2b0;--sh:#efc49c">
+  <div class="blob" style="width:90mm;height:90mm;background:#f6c9de;right:-35mm;top:-30mm"></div>
+  <div class="ball" style="--c:#c08ac6;--d:#8a4d8f;width:15mm;height:15mm;right:18mm;top:46mm"></div>
+  <div class="ban"><div class="ic" data-swan></div><div><small>4-ТАПСЫРМА · ЖЕКЕ ЖҰМЫС · 5 ҰПАЙ</small><h1>ПОПС: Шәкәрім не айтпақ болды?</h1><p>Оқулық, 104-бет, «Баға беру», 5-сұрақ</p></div></div>
+  <div class="who"><div>Аты:<span style="width:82%"></span></div><div style="flex:.45">Күні:<span></span></div></div>
+  <div class="card"><div class="task">Шәкәрім «Еңлік-Кебек» дастаны арқылы ұрпаққа не айтпақ болды? Ойыңды ПОПС формуласымен дәлелде.</div></div>
+  <div class="pops" style="margin-top:10px;position:relative;z-index:2">
+    <div class="pp"><i style="background:linear-gradient(#e8665a,#c2362f)">П</i><div><b>Позиция:</b> Менің ойымша, Шәкәрім бұл дастан арқылы ...<div class="ln" style="min-height:78px"></div></div></div>
+    <div class="pp"><i style="background:linear-gradient(#f2c35a,#d9961a)">О</i><div><b>Негіздеме:</b> Себебі, дастанның идеясы — ..., ал пафосы — ..., өйткені ...<div class="ln" style="min-height:104px"></div></div></div>
+    <div class="pp"><i style="background:linear-gradient(#86b977,#4f8a45)">М</i><div><b>Мысал:</b> Мысалы, дастанда ... (оқиға, кейіпкер сөзі, әрекеті)<div class="ln" style="min-height:104px"></div></div></div>
+    <div class="pp"><i style="background:linear-gradient(#b27ab6,#7e4583)">С</i><div><b>Салдар:</b> Сондықтан ұлттық мүдде тұрғысынан ... деп ойлаймын.<div class="ln" style="min-height:78px"></div></div></div>
+  </div>
+  <div class="card"><table class="d"><tr><th>Дескриптор</th><th style="width:58px">Ұпай</th></tr>
+    <tr><td>Өз позициясын нақты білдіреді</td><td class="b">1 <span class="box"></span></td></tr>
+    <tr><td>Дастанның идеясын анықтап, негіздейді</td><td class="b">1 <span class="box"></span></td></tr>
+    <tr><td>Пафосын (трагедиялық) анықтап, себебін түсіндіреді</td><td class="b">1 <span class="box"></span></td></tr>
+    <tr><td>Мәтіннен нақты мысал келтіреді</td><td class="b">1 <span class="box"></span></td></tr>
+    <tr><td>Ұлттық мүдде тұрғысынан қорытынды жасайды</td><td class="b">1 <span class="box"></span></td></tr>
+    <tr><td style="font-weight:900;background:#fff3e4">Барлығы</td><td class="b" style="font-weight:900;background:#fff3e4">___ / 5</td></tr></table></div>
+  <div class="foot"><span>«Еңлік-Кебек» дастанының идеясы · 8 «А»</span><span>Мұғалім бағалайды</span></div>
+</section>
+
+<!-- 6. ҮЙ ЖҰМЫСЫ -->
+<section class="pg" style="--bg:linear-gradient(170deg,#fff9ee,#fde6cf);--c1:#e8665a;--c2:#a92a24;--c3:#7e1d18;--hc:#7b2a24">
+  <div class="blob" style="width:90mm;height:90mm;background:#ffe39a;left:-35mm;bottom:-25mm"></div>
+  <div class="ball" style="--c:#86b977;--d:#4f8a45;width:14mm;height:14mm;right:18mm;top:46mm"></div>
+  <div class="ban"><div class="ic" data-face="0"></div><div><small>ҮЙГЕ ТАПСЫРМА</small><h1>«Саған айтар сырым бар»</h1><p>Оқулық, 104-бет, 11-тапсырма негізінде</p></div></div>
+  <div class="who"><div>Аты:<span style="width:82%"></span></div><div style="flex:.45">Күні:<span></span></div></div>
+  <div class="card"><div class="task">Еңліктің немесе Кебектің атынан бүгінгі жастарға хат жаз (8–10 сөйлем). Хатта: дастанның идеясы, ел бірлігі мен адалдық туралы ой, бүгінгі жастарға тілек болсын.</div></div>
+  <div class="card letter"><div class="stamp"><span data-swan data-inl></span></div>
+    <div style="font:700 18px Lora,serif;color:#7b2a24;margin-bottom:6px">Қымбатты болашақ ұрпақ!</div>
+    <div class="ln" style="min-height:572px;margin-right:0"></div>
+    <div style="text-align:right;font-weight:900;margin-top:6px">Сені сағынған: _______________________</div></div>
+  <div class="foot"><span>«Еңлік-Кебек» дастанының идеясы · 8 «А»</span><span>«Ақтығыма, қазағыма адалдығыма... сеніңдер, халқым» — Шәкәрім</span></div>
+</section>
+
+<script>
+/*FACE*/
+const SWAN='<svg viewBox="0 0 120 120"><defs><radialGradient id="swb" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e9e2d8"/></radialGradient></defs><rect width="120" height="120" fill="#fff4d6"/><ellipse cx="62" cy="108" rx="44" ry="7" fill="#7fb6a6" opacity=".45"/><ellipse cx="64" cy="86" rx="40" ry="22" fill="url(#swb)"/><path d="M44 80 C60 60 94 64 102 84 C86 82 66 90 44 80Z" fill="#f3eee6" stroke="#e2d8ca"/><path d="M38 84 C20 62 28 36 46 30" stroke="#fbf8f2" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="50" cy="28" r="14" fill="#fff"/><path d="M41 15 L44 6 L48 13 L52 4 L56 13 L60 7 L60 17 Z" fill="#f5c242" stroke="#d99a1a"/><ellipse cx="54" cy="26" rx="5" ry="6" fill="#2a1a22"/><circle cx="56" cy="23.5" r="2" fill="#fff"/><ellipse cx="46" cy="34" rx="4" ry="2.4" fill="#ff9a8a" opacity=".6"/><path d="M61 27 L78 31 L61 33Z" fill="#f29a38"/><path d="M61 33 L74 33 L61 37Z" fill="#d9731f"/></svg>';
+document.querySelectorAll('[data-face]').forEach(e=>e.innerHTML=face(CHAR[+e.dataset.face]));
+document.querySelectorAll('[data-swan]').forEach(e=>e.innerHTML=SWAN);
+</script>
+</body>
+</html>
