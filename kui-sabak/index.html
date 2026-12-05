@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Күй және қалау рай</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* VOICE  occasion for 13-year-olds: bright, warm, playful but tidy enough for a teacher to run a 45-minute lesson
+   IDEA   a lesson laid out like a dombyra's neck: tabs are frets, each fret one stage; the steppe at morning behind it
+   PICTURE a real-time 3D dombyra (Three.js) on the first tab and a full 3D steppe film with a plucked-string soundtrack
+   COLOUR morning sky azure #1b8fd6, steppe gold #e9a917, walnut #9a5426 for wood; white cards; green only for the growing tree
+   TYPE   Rubik 800 for titles, Nunito for text, both carrying Kazakh letters
+   LAYOUT sticky header with fret-tabs; each pane one card stack up to 1240px; two columns that stack under 760px */
+:root{color-scheme:light;--sky:#1b8fd6;--sky-d:#0f6aa3;--sky-l:#e3f3fe;--gold:#e9a917;--gold-d:#a97904;--gold-l:#fff4d4;--wood:#9a5426;--wood-d:#6b3412;--leaf:#3c9447;--ink:#1c2a3a;--mut:#4f5f70;--line:#d6e5ef;--red:#cf4636;--card:rgba(255,255,255,.93)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:#d8eefb;color:var(--ink);font:17px/1.55 Nunito,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Nunito,Arial,sans-serif;letter-spacing:-.01em;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,52px);line-height:1.05;font-weight:800}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;font-weight:800}
+h3{font-size:20px;line-height:1.2;font-weight:600}
+p{margin:0 0 .8em}
+b,strong{font-weight:800}
+button{font:inherit}
+.bg{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.bg svg{width:100%;height:100%;display:block}
+.notes{position:fixed;inset:0;z-index:-1;pointer-events:none;perspective:700px;overflow:hidden}
+.notes i{position:absolute;bottom:-80px;width:34px;height:50px;color:var(--gold);opacity:.55;animation:fly 18s linear infinite;transform-style:preserve-3d}
+.notes i svg{width:100%;height:100%}
+@keyframes fly{0%{transform:translateY(0) rotateY(0) translateZ(0)}100%{transform:translateY(-120vh) rotateY(720deg) translateZ(120px)}}
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding:8px max(3vw,16px);max-width:1400px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-family:Rubik,Nunito,sans-serif;font-weight:800;font-size:17px;line-height:1.15;flex:1}
+.brand svg{width:30px;height:44px;flex:none}
+.brand small{display:block;font:600 13px Nunito,sans-serif;color:var(--mut)}
+.jbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:14px;border:2px solid var(--gold);background:var(--gold-l);color:var(--ink);font-weight:800;cursor:pointer;white-space:nowrap}
+.jbtn span{background:var(--gold);color:#2a1c00;border-radius:9px;padding:0 8px;font-variant-numeric:tabular-nums}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px max(3vw,16px) 10px;max-width:1400px;margin:0 auto;scrollbar-width:thin}
+.tab{flex:none;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;cursor:pointer;display:flex;align-items:center;gap:7px;box-shadow:0 3px 0 #c8dbe8;transition:transform .15s}
+.tab:hover{transform:translateY(-2px)}
+.tab[aria-selected=true]{background:var(--sky);color:#fff;border-color:var(--sky);box-shadow:0 3px 0 var(--sky-d)}
+.tab em{font-style:normal;font-size:13px;background:var(--gold-l);color:#6a4a00;border-radius:7px;padding:0 6px}
+.tab[aria-selected=true] em{background:rgba(255,255,255,.25);color:#fff}
+.tab:focus-visible,.btn:focus-visible,.opt:focus-visible,.sc:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:22px max(3vw,16px) 40px}
+.pane{display:none}
+.pane.on{display:block;animation:rise .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:perspective(1000px) rotateX(7deg) translateY(22px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid #fff;border-radius:22px;padding:clamp(16px,2.6vw,30px);box-shadow:0 1px 0 #fff inset,0 14px 34px -20px rgba(16,58,96,.5);margin-bottom:18px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;align-items:stretch}
+.g2>.card,.g3>.card{margin-bottom:0}
+.stack{display:grid;gap:18px}
+.lead{font-size:18px;color:var(--mut);max-width:68ch}
+.mut{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:14px;border:0;background:var(--sky);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 4px 0 var(--sky-d);transition:transform .08s,box-shadow .08s;text-decoration:none}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sky-d)}
+.btn.gold{background:var(--gold);color:#2a1c00;box-shadow:0 4px 0 var(--gold-d)}
+.btn.gold:active{box-shadow:0 1px 0 var(--gold-d)}
+.btn.ghost{background:#fff;color:var(--sky-d);box-shadow:0 4px 0 #c5dceb;border:1px solid var(--line)}
+.btn.red{background:#fff;color:var(--red);box-shadow:0 4px 0 #efc9c3;border:1px solid #f0d3ce}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pts{display:inline-block;background:var(--gold);color:#2a1c00;font-weight:900;border-radius:10px;padding:1px 10px;white-space:nowrap;font-size:15px}
+.tag{display:inline-block;background:var(--sky-l);color:var(--sky-d);font-weight:800;border-radius:9px;padding:2px 10px;font-size:14px;margin:0 6px 6px 0}
+.book{display:inline-flex;align-items:center;gap:6px;background:#fff6e9;color:var(--wood-d);border:1px solid #f0d8b8;border-radius:10px;padding:3px 10px;font-weight:800;font-size:14px}
+.book svg{width:18px;height:18px}
+ol,ul{padding-left:1.3em;margin:0 0 .8em}
+li{margin-bottom:.3em}
+.desc{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.desc li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:0}
+.desc li .pts{flex:none;margin-top:2px}
+.adal{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(135deg,#fff8e4,#e9f6ff);border:1px solid #f1dfa6;border-radius:18px;padding:14px 16px;margin:14px 0}
+.adal svg{width:46px;height:46px;flex:none}
+.adal b{color:var(--wood-d)}
+.quote{font-size:clamp(18px,2vw,21px);font-weight:700;color:var(--wood-d);margin:0 0 4px}
+.who{color:var(--mut);font-style:italic}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:10px;align-items:stretch;padding:0;overflow:hidden}
+.hero .txt{padding:clamp(18px,3vw,36px)}
+.hero h1{font-size:clamp(30px,3.7vw,46px)}
+.h3d{position:relative;min-height:440px;background:radial-gradient(circle at 50% 45%,#fff7dc 0,#e6f4ff 55%,#cfe8fa 100%)}
+.h3d canvas,.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none;cursor:grab}
+.h3d .hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mut);background:rgba(255,255,255,.8);border-radius:8px;padding:2px 8px}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mut)}
+.goal{display:grid;gap:10px;margin-top:10px}
+.goal div{display:grid;grid-template-columns:auto 1fr;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.goal code{font:800 14px Nunito,sans-serif;background:var(--sky);color:#fff;border-radius:8px;padding:2px 8px;height:max-content}
+.plan{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+.plan button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:8px;min-height:44px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;font-weight:700;color:var(--ink)}
+.plan button:hover{border-color:var(--sky)}
+.plan span{color:var(--sky-d);white-space:nowrap;font-variant-numeric:tabular-nums}
+.lvl{display:grid;gap:8px}
+.lvl p{margin:0;background:#fff;border-radius:12px;padding:8px 12px;border:1px solid var(--line)}
+/* wishes */
+.wish{font-family:Rubik,Nunito,sans-serif;font-weight:600;font-size:clamp(22px,3vw,32px);line-height:1.2;min-height:3.2em;display:grid;place-items:center;text-align:center;padding:18px;border-radius:20px;background:linear-gradient(160deg,#fff,#fff4d4);border:2px dashed var(--gold);transition:transform .4s}
+.wish b{color:var(--sky-d)}
+.wish.flip{transform:perspective(700px) rotateX(360deg)}
+.moods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.mood{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px;cursor:pointer;text-align:left;min-height:44px;color:var(--ink)}
+.mood strong{display:block;font-size:18px}
+.mood .cnt{float:right;font:900 20px Rubik,sans-serif;color:var(--sky-d)}
+.mood:hover{border-color:var(--sky)}
+/* groups */
+.grp{border-radius:22px;padding:18px;color:var(--ink);background:#fff;border:3px solid var(--gc);box-shadow:0 8px 0 color-mix(in srgb,var(--gc) 55%,#fff);position:relative;overflow:hidden}
+.grp h3{font-size:26px;font-weight:800;margin-bottom:2px;color:color-mix(in srgb,var(--gc) 70%,#000)}
+.grp .sub{font-size:15px;color:var(--mut);margin-bottom:10px}
+.grp svg.orn{position:absolute;right:-10px;top:-6px;width:110px;height:70px;color:var(--gc);opacity:.25}
+.mem{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:color-mix(in srgb,var(--gc,#1b8fd6) 14%,#fff);border:1px solid color-mix(in srgb,var(--gc,#1b8fd6) 40%,#fff);border-radius:10px;padding:4px 10px;font-weight:700;font-size:15px;transition:transform .5s,opacity .5s}
+.shuffling .chip{transform:rotateY(180deg) scale(.6);opacity:.2}
+.pairs{display:grid;gap:6px;margin-top:10px}
+.pairs div{font-size:15px;background:#fff;border:1px dashed color-mix(in srgb,var(--gc) 50%,#fff);border-radius:10px;padding:4px 10px}
+/* tree */
+.tree{position:relative;min-height:380px}
+.tree svg{width:100%;height:100%;position:absolute;inset:0}
+.leafs{list-style:none;counter-reset:l;padding:0;margin:0 0 10px;display:grid;gap:6px;max-height:330px;overflow:auto}
+.leafs li{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin:0;cursor:pointer}
+.leafs li i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50% 0;background:var(--leaf);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px}
+.leafs li.ok i{background:var(--gold);color:#2a1c00}
+.leafs li .x{margin-left:auto;border:0;background:none;color:var(--mut);cursor:pointer;font-size:20px;min-width:36px;min-height:36px}
+input[type=text],textarea,select{font:16px Nunito,sans-serif;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink);width:100%}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--sky)}
+.addrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.bridge{display:grid;gap:8px}
+.bridge div{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.bridge .arr{color:var(--gold-d);font-weight:900}
+.bridge .to{color:var(--sky-d);font-weight:800;filter:blur(6px);transition:filter .4s}
+.bridge.show .to{filter:none}
+/* book */
+.text{font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.7;background:#fffdf7;border:1px solid #efe2c6;border-radius:16px;padding:18px 20px;box-shadow:inset 0 0 0 6px #fff}
+.text p{text-indent:1.5em;margin:0 0 .5em}
+.text b{color:var(--wood-d)}
+.text .ps{display:none;color:var(--red);font-weight:900;padding:0 2px}
+.text.marks .ps{display:inline}
+.text.marks u{text-decoration:underline 3px var(--sky);text-underline-offset:3px}
+.text u{text-decoration:none}
+.syn{display:grid;gap:8px}
+.syn button{display:grid;grid-template-columns:minmax(0,1fr) auto;text-align:left;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;min-height:44px;color:var(--ink);font-weight:700}
+.syn button span{color:var(--sky-d);opacity:0;transition:opacity .3s}
+.syn button.show span{opacity:1}
+.choice{display:grid;gap:8px}
+.opt{text-align:left;min-height:44px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;cursor:pointer;font-weight:700;color:var(--ink)}
+.opt:hover{border-color:var(--sky)}
+.opt.good{border-color:var(--leaf);background:#ebf8ec}
+.opt.bad{border-color:var(--red);background:#fdeceb}
+details.key{background:#fff;border:1px dashed var(--gold);border-radius:14px;padding:10px 14px;margin-top:12px}
+details.key summary{cursor:pointer;font-weight:800;color:var(--gold-d)}
+/* builder */
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.way{border-radius:18px;padding:16px;background:#fff;border:2px solid var(--wc);position:relative}
+.way h3{color:color-mix(in srgb,var(--wc) 75%,#000)}
+.way .ex{font-size:19px;font-weight:700}
+.way .ex mark{background:color-mix(in srgb,var(--wc) 25%,#fff);color:inherit;border-radius:6px;padding:0 3px}
+.vb{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.vb button,.pp button{min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:800;color:var(--ink)}
+.vb button[aria-pressed=true],.pp button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pp{display:flex;flex-wrap:wrap;gap:6px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:14px}
+.out div{background:#fff;border-radius:16px;padding:14px;border:2px solid var(--wc);transform-style:preserve-3d;animation:pop .5s}
+.out small{display:block;color:var(--mut);font-weight:700;font-size:14px}
+.out p{font:800 clamp(20px,2.4vw,26px)/1.25 Rubik,Nunito,sans-serif;margin:6px 0 0}
+.out mark{background:color-mix(in srgb,var(--wc) 30%,#fff);border-radius:6px;padding:0 2px;color:inherit}
+.out .no{font:700 16px Nunito,sans-serif;color:var(--mut)}
+@keyframes pop{from{transform:perspective(600px) rotateY(-50deg);opacity:0}}
+.tbl{overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--sky-l);font-weight:800}
+/* 3D stage */
+.stage{position:relative;height:min(68vh,620px);min-height:380px;border-radius:22px;overflow:hidden;background:linear-gradient(#bfe3f8,#f5ecd0);box-shadow:0 14px 34px -18px rgba(16,58,96,.6)}
+.cap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(92%,820px);text-align:center;font:700 clamp(17px,2.2vw,23px)/1.35 Rubik,Nunito,sans-serif;color:#fff;background:rgba(18,40,62,.72);border-radius:16px;padding:10px 16px;pointer-events:none;opacity:0;transition:opacity .5s}
+.cap.on{opacity:1}
+.cap b{color:#ffd45c}
+.lbls{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}
+.lbls.on{opacity:1}
+.lbl{position:absolute;transform:translate(-50%,-50%);font:800 14px Nunito,sans-serif;white-space:nowrap}
+.lbl::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px #fff}
+.lbl span{position:absolute;left:14px;top:-12px;background:#fff;color:var(--ink);border-radius:8px;padding:2px 8px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.sctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
+.parts button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;min-height:44px;color:var(--ink)}
+.parts button strong{display:block;color:var(--wood-d);font-size:17px}
+.parts button:hover{border-color:var(--gold)}
+/* tasks */
+.gtask{border-top:10px solid var(--gc);border-radius:22px;background:#fff;padding:18px;box-shadow:0 14px 30px -20px rgba(16,58,96,.5);display:flex;flex-direction:column}
+.gtask h3{font-size:22px;font-weight:800;color:color-mix(in srgb,var(--gc) 70%,#000)}
+.gtask .who2{font-size:14px;color:var(--mut);margin-bottom:8px}
+.gtask .desc{margin-top:auto}
+.legend{font-size:16px;background:#fffdf7;border:1px solid #efe2c6;border-radius:12px;padding:10px 12px;margin:8px 0;font-family:Georgia,serif;line-height:1.6}
+.timer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.timer output{font:800 34px Rubik,sans-serif;font-variant-numeric:tabular-nums;color:var(--sky-d);min-width:3.2em}
+.tmpl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff}
+.tmpl div{padding:8px 10px;border-right:1px solid var(--ink);font-weight:800;font-size:15px;background:var(--sky-l)}
+.tmpl div:last-child{border-right:0}
+.tmpl p{margin:0;padding:8px 10px;border-right:1px solid var(--ink);border-top:1px solid var(--ink);font-size:15px;min-height:60px;color:var(--mut)}
+.tmpl p:last-child{border-right:0}
+@media(max-width:600px){.tmpl{grid-template-columns:1fr}.tmpl div,.tmpl p{border-right:0}}
+/* grading */
+details.gp{margin-top:16px;background:#fff;border:2px solid var(--gold);border-radius:18px;padding:12px 14px}
+details.gp>summary{cursor:pointer;font:800 18px Rubik,Nunito,sans-serif;color:var(--wood-d);min-height:32px}
+.gpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px;margin:10px 0}
+.gpr{display:flex;justify-content:space-between;align-items:center;gap:8px;border:2px solid var(--gc);border-radius:12px;padding:5px 6px 5px 10px;font-weight:800;background:color-mix(in srgb,var(--gc) 10%,#fff)}
+.gpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:8px}
+.gpl>div{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:12px;padding:5px 6px 5px 10px;background:#fbfdff}
+.gpl .nm{font-weight:700;font-size:15px;line-height:1.15}
+.gpl .nm small{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.scs{display:flex;gap:4px;flex:none}
+.sc{width:38px;height:38px;border-radius:10px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
+.sc[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#fff;box-shadow:0 3px 0 var(--sky-d)}
+.jt td,.jt th{padding:5px 6px;white-space:nowrap}
+.jt td.sum,.jt td.mk{font:900 18px Rubik,sans-serif;text-align:center}
+.jt th small{display:block;font-weight:600;color:var(--mut)}
+.jt tr:nth-child(even) td{background:#f8fbfe}
+.mk5{color:var(--leaf)}.mk4{color:var(--sky-d)}.mk3{color:var(--gold-d)}.mk2{color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:12px 0}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stats b{display:block;font:800 30px Rubik,sans-serif;color:var(--sky-d)}
+.stats span{font-size:14px;color:var(--mut);font-weight:700}
+#copyBox{display:none;margin-top:10px;height:160px;font:14px monospace}
+.msg{font-weight:800;color:var(--leaf);min-height:1.4em}
+/* game */
+.track{display:grid;gap:10px}
+.lane{position:relative;height:96px;border-radius:16px;background:linear-gradient(#f6e6a8,#e3c96f);overflow:hidden;border:2px solid #d8b851}
+.lane::after{content:"";position:absolute;right:58px;top:0;bottom:0;width:10px;background:repeating-linear-gradient(#fff 0 10px,#222 10px 20px)}
+.lh{display:flex;justify-content:space-between;font:800 16px Rubik,sans-serif;margin:0 4px 4px}
+.lh b{font-weight:900;color:var(--wood-d)}
+.lane .mk{position:absolute;top:0;bottom:0;width:2px;background:rgba(120,80,0,.2)}
+.hz{position:absolute;bottom:4px;left:0;width:120px;height:86px;transition:left 1.4s cubic-bezier(.3,.7,.3,1);z-index:1}
+.hz svg{width:100%;height:100%;overflow:visible}
+.hz .lg{transform-box:fill-box;transform-origin:50% 0}
+.hz.run svg{animation:bob .28s infinite alternate}
+.hz.run .lg.a{animation:leg .28s infinite alternate}
+.hz.run .lg.b{animation:leg .28s infinite alternate-reverse}
+@keyframes bob{to{transform:translateY(-5px)}}
+@keyframes leg{from{transform:rotate(28deg)}to{transform:rotate(-28deg)}}
+.ln.turn .lane{box-shadow:0 0 0 4px var(--sky)}
+.ln.turn .lh span::after{content:' · кезек';color:var(--sky-d)}
+.qcard{background:#fff;border-radius:22px;padding:20px;border:3px solid var(--sky);box-shadow:0 8px 0 #b9daf0;margin-top:16px}
+.qcard .qn{font-weight:800;color:var(--mut);font-size:15px}
+.qcard h3{font-size:clamp(21px,2.6vw,28px);font-weight:800;margin:6px 0 14px}
+.qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.win{font:800 clamp(24px,3vw,34px) Rubik,sans-serif;text-align:center;color:var(--sky-d);padding:10px}
+/* reflection */
+.refl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.rf{border:3px solid var(--rc);border-radius:20px;background:#fff;padding:16px;cursor:pointer;text-align:left;color:var(--ink);box-shadow:0 6px 0 color-mix(in srgb,var(--rc) 45%,#fff);transition:transform .15s;min-height:44px}
+.rf:hover{transform:translateY(-3px) rotateX(4deg)}
+.rf strong{display:block;font:800 22px Rubik,sans-serif;color:color-mix(in srgb,var(--rc) 70%,#000)}
+.rf .bar2{height:12px;border-radius:6px;background:#eef3f7;margin-top:10px;overflow:hidden}
+.rf .bar2 i{display:block;height:100%;background:var(--rc);width:0;transition:width .5s}
+.rf .n{font:900 18px Rubik,sans-serif;float:right}
+.who3{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.who3 button{min-height:40px;border-radius:10px;border:2px solid var(--line);background:#fff;padding:4px 10px;cursor:pointer;font-weight:700;color:var(--ink)}
+.who3 button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.who3 button.done{border-color:var(--leaf)}
+.starts{display:grid;gap:8px}
+.starts p{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:18px}
+.starts b{color:var(--sky-d)}
+footer.pager{display:flex;justify-content:space-between;gap:10px;max-width:1240px;margin:0 auto;padding:0 max(3vw,16px) 30px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.h3d{min-height:340px;order:-1}.brand small{display:none}}
+@media(max-width:600px){body{font-size:16px}.jbtn b{display:none}.lane::after{right:30px}.hz{width:96px;height:70px}}
+@media(prefers-reduced-motion:reduce){.notes{display:none}.pane.on,.out div,.wish.flip{animation:none;transform:none}.hz{transition:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+<defs>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd4f5"/><stop offset=".6" stop-color="#e1f2fc"/><stop offset="1" stop-color="#fdf3d9"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0dc8e"/><stop offset="1" stop-color="#e2bd5c"/></linearGradient>
+<radialGradient id="sn"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#ffe27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#sk)"/>
+<circle cx="1250" cy="200" r="170" fill="url(#sn)"/>
+<circle cx="1250" cy="200" r="62" fill="#fff3b8"/>
+<path d="M0 600 L140 470 L230 530 L380 380 L470 450 L560 400 L700 520 L820 430 L960 540 L1100 420 L1230 500 L1380 390 L1500 470 L1600 430 V900 H0Z" fill="#bcd3ea"/>
+<path d="M380 380 L420 420 L400 418 L380 440 L360 415 L345 417Z M1380 390 L1415 425 L1395 422 L1380 440 L1362 420 L1350 422Z" fill="#fff"/>
+<path d="M0 640 C200 590 360 610 520 580 C700 548 900 600 1080 570 C1260 545 1440 590 1600 560 V900 H0Z" fill="#c9dfa0"/>
+<path d="M0 700 C260 660 520 690 800 665 C1080 640 1340 680 1600 650 V900 H0Z" fill="url(#st)"/>
+<g fill="#fffaf0" stroke="#d4b98a" stroke-width="2"><path d="M180 690 h70 v-30 q-35 -38 -70 0z"/><path d="M290 700 h54 v-24 q-27 -30 -54 0z"/></g>
+<path d="M200 690 h18 v-22 h-18z M305 700 h14 v-18 h-14z" fill="#c8452f"/>
+</svg>
+</div>
+<div class="notes" aria-hidden="true" id="notes"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="note" viewBox="0 0 40 60"><ellipse cx="13" cy="48" rx="11" ry="8" transform="rotate(-20 13 48)" fill="currentColor"/><path d="M21 46V6h5c2 8 12 10 12 22-3-6-8-8-12-8v26z" fill="currentColor"/></symbol>
+<symbol id="orn" viewBox="0 0 100 64"><path d="M50 62V24M50 24C44 10 30 6 21 14 12 23 21 36 32 31 38 28 36 19 29 21M50 24C56 10 70 6 79 14 88 23 79 36 68 31 62 28 64 19 71 21" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></symbol>
+<symbol id="bk" viewBox="0 0 24 24"><path d="M3 5c3-1.5 6-1.5 9 0v15c-3-1.5-6-1.5-9 0zM21 5c-3-1.5-6-1.5-9 0v15c3-1.5 6-1.5 9 0z" fill="#fff" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="shield" viewBox="0 0 48 48"><path d="M24 3 42 10v13c0 11-8 19-18 22C14 42 6 34 6 23V10z" fill="#1b8fd6"/><path d="M24 3 42 10v13c0 11-8 19-18 22z" fill="#0f6aa3"/><path d="M15 24l6 6 12-13" fill="none" stroke="#ffd45c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+<div class="bar">
+<div class="brand"><svg viewBox="0 0 30 44" aria-hidden="true"><path d="M13 2h4v20h-4z" fill="#9a5426"/><path d="M15 18c5 3 11 9 11 15a11 11 0 0 1-22 0c0-6 6-12 11-15z" fill="#e9a917"/><circle cx="15" cy="32" r="2.4" fill="#6b3412"/><path d="M14 4v34M16 4v34" stroke="#fff" stroke-width=".6"/></svg><div>Күй – халқымыздың рухани құндылығы. Қалау рай<small>Қазақ тілі · 7-сынып · 5-бөлім</small></div></div>
+<button class="jbtn" id="jBtn" type="button"><b>Журнал</b> <span id="jCnt">0/24</span></button>
+</div>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Сабақ кезеңдері"></nav>
+</header>
+
+<main id="main">
+
+<section class="pane" id="p-basty" data-t="Басты">
+<div class="card hero">
+<div class="txt">
+<h1>Күй – халқымыздың рухани құндылығы. Қалау рай</h1>
+<p class="quote">«Қазақ өнеріндегі ең күрделісі, ең толғаулысы, ең сырлысы – күй өнері.»</p>
+<p class="who">Мұхтар Әуезов</p>
+<div class="goal">
+<div><code>7.1.4.1</code><span>Мәтін тақырыбы, сөйлеушінің дауыс ырғағы мен сөйлеу мәнері арқылы негізгі ойды анықтау</span></div>
+<div><code>7.4.4.1</code><span>Етістіктің шақ, рай түрлерін тілдесім барысында қолдану</span></div>
+</div>
+</div>
+<div class="h3d" id="hero3d"><div class="fallback" id="fb1">Домбыраның 3D үлгісі жүктелуде…</div><span class="hint">Тышқанмен айналдыр · дөңгелекпен үлкейт</span></div>
+</div>
+<div class="g2">
+<div class="card">
+<h2>Сабақтың мақсаты</h2>
+<div class="lvl">
+<p><b>Барлық оқушылар:</b> күй туралы мәтінді оқып, негізгі ойды анықтайды; қалау райдың жасалу жолдарын біледі.</p>
+<p><b>Көпшілігі:</b> қалау райдың үш жолымен сөйлем құрап, оны І, ІІ, ІІІ жақта жіктейді.</p>
+<p><b>Кейбірі:</b> күй өнері туралы ойын дауыс ырғағын сақтап, қалау райлы етістіктермен мәнерлі жеткізеді.</p>
+</div>
+<div class="adal"><svg aria-hidden="true"><use href="#shield"/></svg><div><b>Адал азамат құндылықтары:</b> адалдық, әділдік, жауапкершілік, үлкенге құрмет. Сабақ бойы «Адал азамат сәті» белгісімен кездеседі.</div></div>
+</div>
+<div class="card">
+<h2>Сабақ барысы · 45 минут</h2>
+<ul class="plan" id="plan"></ul>
+</div>
+</div>
+</section>
+
+<section class="pane" id="p-ahual" data-t="Ахуал">
+<div class="g2">
+<div class="card">
+<h2>Психологиялық ахуал: «Тілек домбырасы»</h2>
+<p class="lead">Оқушылар шеңбер құрып тұрады. Күй әуені ойнап тұрғанда әркім көршісіне жылы тілек айтады. Тілек – қалау райда!</p>
+<ol>
+<li>«Күй әуенін қосу» батырмасын бас: домбыра үні естіледі.</li>
+<li>«Келесі тілек» батырмасы тақтаға үлгі тілекті шығарады.</li>
+<li>Оқушылар тілекті өз сөзімен көршісіне айтады: <b>-са игі еді</b>, <b>-ғым келеді</b>, <b>-ғай</b>.</li>
+</ol>
+<div class="row"><button class="btn gold" id="playTune" type="button">Күй әуенін қосу</button><button class="btn" id="nextWish" type="button">Келесі тілек</button></div>
+<div class="adal"><svg aria-hidden="true"><use href="#shield"/></svg><div><b>Адал азамат сәті:</b> «Бүгін бір-бірімізге адал әрі әділ болайық: жауапты көшірмейміз, досымызды тыңдаймыз, бағаны шынайы қоямыз».</div></div>
+</div>
+<div class="stack">
+<div class="wish card" id="wish"></div>
+<div class="card">
+<h3>Көңіл күйің қандай күйге ұқсайды?</h3>
+<p class="mut">Әр оқушы бір күйді таңдайды, мұғалім басады.</p>
+<div class="moods" id="moods"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="pane" id="p-topqa" data-t="Топқа бөлу">
+<div class="card">
+<div class="row" style="justify-content:space-between">
+<div><h2>Топқа бөлу генераторы</h2><p class="mut" style="margin:0">24 оқушы үш күйдің атымен үш топқа бөлінеді. Әр топта 8 оқушы, ішінде 4 жұп.</p></div>
+<div class="row"><button class="btn gold" id="shuffle" type="button">Топқа бөлу</button><button class="btn ghost" id="pairBtn" type="button">Жұптарды көрсету</button></div>
+</div>
+</div>
+<div class="g3" id="groups"></div>
+<div class="adal"><svg aria-hidden="true"><use href="#shield"/></svg><div><b>Адал азамат сәті:</b> топта әр мүшенің өз міндеті бар. Жауапкершілік – ортақ жұмыстың жартысын емес, өз үлесіңді адал орындау.</div></div>
+</section>
+
+<section class="pane" id="p-uy" data-t="Үй жұмысы">
+<div class="card">
+<div class="row" style="justify-content:space-between"><h2 style="margin:0">1-тапсырма. Үй жұмысын өзектендіру: «Кеңес ағашы»</h2><span class="pts">1 балл</span></div>
+<p style="margin-top:8px"><span class="book"><svg><use href="#bk"/></svg>133-бет, 4-тапсырма</span> Кішкентай іні-сіңлілеріңе, қарындастарыңа әдептілік жөнінде қандай ақыл-кеңес берер едіңдер? ІІ жақта айтып беріңдер.</p>
+<p class="mut">Әдіс: әр оқушы кеңесін дауыстап оқиды, мұғалім оны ағашқа жапырақ етіп іледі. Сынып етістікті тексереді: кеңес <b>бұйрық райдың ІІ жағында</b> тұр ма? Тексерілген жапырақ алтынға айналады.</p>
+</div>
+<div class="g2">
+<div class="card tree" id="tree"><svg viewBox="0 0 400 380" id="treeSvg" aria-label="Кеңес ағашы"></svg></div>
+<div class="card">
+<h3>Кеңестер</h3>
+<ol class="leafs" id="leafs"></ol>
+<form class="addrow" id="leafForm"><input type="text" id="leafIn" placeholder="Оқушының кеңесі, мысалы: Үлкенге сәлем бер" maxlength="90" aria-label="Жаңа кеңес"><button class="btn" type="submit">Ілу</button></form>
+</div>
+</div>
+<div class="card">
+<h3>Көпір: бұйрықтан – тілекке</h3>
+<p>Кеңесті тілекке айналдырсақ, етістіктің жаңа түрі шығады. Бұл – бүгінгі тақырып: <b>қалау рай</b>.</p>
+<div class="bridge" id="bridge">
+<div><span>Үлкенге сәлем бер!</span><span class="arr">→</span><span class="to">Інім үлкенге сәлем берсе игі еді.</span></div>
+<div><span>Әдепті бол!</span><span class="arr">→</span><span class="to">Сен әдепті болғайсың!</span></div>
+<div><span>Кітап оқы!</span><span class="arr">→</span><span class="to">Сіңлімнің кітап оқығысы келеді.</span></div>
+</div>
+<div class="row" style="margin-top:10px"><button class="btn gold" id="bridgeBtn" type="button">Тілекке айналдыру</button></div>
+<ul class="desc" style="margin-top:14px"><li><span class="pts">1 б</span><span><b>Дескриптор:</b> ІІ жақтағы бұйрық райлы етістікті қолданып, әдептілік жөнінде кемінде екі кеңес айтады.</span></li></ul>
+<div data-gp="0"></div>
+</div>
+</section>
+
+<section class="pane" id="p-kitap" data-t="Кітаппен жұмыс">
+<div class="card">
+<div class="row" style="justify-content:space-between"><h2 style="margin:0">Кітаппен жұмыс: «Күй»</h2><span class="book"><svg><use href="#bk"/></svg>134–135-бет, 1-тапсырма</span></div>
+<p class="mut" style="margin-top:8px">Мәтінді оқыңдар. Автор көзқарасын талдаңдар. Мәнерлеп оқу үшін «Ырғақ белгілері» батырмасын бас: <b style="color:var(--red)">|</b> – кідіріс, сызылған сөз – логикалық екпін.</p>
+<div class="row" style="margin-bottom:12px"><button class="btn ghost" id="marksBtn" type="button" aria-pressed="false">Ырғақ белгілері</button></div>
+<div class="g2">
+<div class="text" id="bookText">
+<p>Күй – <b>әуені</b> белгілі бір сюжетке негізделген, <span class="ps">|</span> домбыра, қобыз, сыбызғы сияқты аспаптарда орындалатын <span class="ps">|</span> ұлттық музыка өнерінің <b><u>көне жанры</u></b>. <span class="ps">||</span> Күй өнері – <u>тек қазақ халқына ғана</u> тән өнер түрі. <span class="ps">||</span> Күй әр музыка аспабының мүмкіндігіне негізделген <span class="ps">|</span> көркем ойлау жүйесінің көрінісін <u>саз түрінде</u> жеткізеді.</p>
+<p>Домбыра аспабында орындалатын күйлер табиғатына қарай <span class="ps">|</span> <u>«төкпе күйлер»</u> және <u>«шертпе күйлер»</u> деп бөлінеді.</p>
+<p>Дәстүрлі <b>таным-түсінік</b> бойынша, <span class="ps">|</span> күй – өткен өмірдің <u>тілсіз <b>шежіресі</b></u>. <span class="ps">||</span> «Күй түсінгенге – жыр, <span class="ps">|</span> түсінбегенге – дыр» деп келетін халық мәтелі осындай себептерден айтылса керек. Яғни, қазақтың бұрынғы дәстүрлі тыңдаушысы күйдің <b>сарыны</b> мен сазына ғана елтіп қоймаған, іштей сол әуеннің мәнін ашатын сөздің емеурін-ырғағын да тап басып тани білген. Кейбір күйшілердің күйдің басында ғана емес, керек жерінде күй әуенін кідірте тұрып, аңыздың желісін жалғастырып баяндап отыруы күйге ерекше тарихилық сипат береді. Сондықтан күйші өз елінің тарихынан хабары мол әрі өткені мен бүгініне терең талдау жасай алатын <b><u>зерделі адам</u></b> болды.</p>
+<p style="text-align:right;font-style:italic;text-indent:0">Этнографиялық энциклопедиядан</p>
+</div>
+<div class="stack">
+<div><h3>А. Мәтін мазмұны бойынша сұрақтарға жауап беріңдер</h3>
+<ol><li>Күй қандай ұлттық аспаптарда ойналады?</li><li>Күйдің қандай түрлері бар?</li><li>«Күй – тарихи хабар» дегенді қалай түсінесіңдер?</li></ol>
+<details class="key"><summary>Мұғалімге: жауаптар</summary><ol><li>Домбыра, қобыз, сыбызғы.</li><li>Төкпе күй және шертпе күй.</li><li>Күй – өткен өмірдің тілсіз шежіресі: күйші аңыз арқылы елдің тарихын жеткізеді.</li></ol></details></div>
+<div><h3>Мәтіннің негізгі ойы қандай?</h3>
+<div class="choice" id="mainIdea"></div></div>
+</div>
+</div>
+</div>
+<div class="g2">
+<div class="card"><h3>Ә. Қарамен берілген сөздерді мағыналас сөзбен алмастыр</h3><p class="mut">Сөзді бас – синонимі ашылады.</p><div class="syn" id="syn"></div></div>
+<div class="card"><h3>Б. Ойланайық</h3><p>Қазақтың күй өнері туралы не білесіңдер? Күй өнері неге әлем бойынша тек қазақ халқына ғана тән?</p>
+<p class="mut">Тыңдап көріңдер: «Сарыарқа» (Құрманғазы), «Әсем қоңыр» (Дина Нұрпейісова), «Сарыжайлау» (Тәттімбет). Сілтеме бөлек бетте ашылады.</p>
+<div class="row"><a class="btn ghost" href="https://www.youtube.com/results?search_query=%D0%A1%D0%B0%D1%80%D1%8B%D0%B0%D1%80%D2%9B%D0%B0+%D0%BA%D2%AF%D0%B9%D1%96+%D2%9A%D2%B1%D1%80%D0%BC%D0%B0%D2%A3%D2%93%D0%B0%D0%B7%D1%8B" target="_blank" rel="noopener">«Сарыарқа» күйін іздеу</a></div>
+<div class="adal"><svg aria-hidden="true"><use href="#shield"/></svg><div><b>Адал азамат сәті:</b> күйші – «зерделі адам». Ол тарихты бұрмаламай, сол күйінде жеткізген. Шындықты сақтау – адал азаматтың белгісі.</div></div></div>
+</div>
+</section>
+
+<section class="pane" id="p-zhana" data-t="Қалау рай">
+<div class="card">
+<h2>Қалау рай</h2>
+<p class="lead">Етістіктің <b>қалау райы</b> іс иесінің қимылды, іс-әрекетті қалауын, соған ынтасын, ниетін білдіреді. Мысалы: <i>Менің оқығым келеді. Ол үйіне жетсе игі еді. Не де болса шынын айтқайсың.</i></p>
+<div class="ways">
+<div class="way" style="--wc:#e9a917"><h3>1-жол: -ғы, -гі, -қы, -кі + кел</h3><p>Етістікке <b>-ғы, -гі, -қы, -кі</b> жұрнағы, тәуелдік жалғауы жалғанып, <b>кел</b> көмекші етістігі тіркеседі.</p><p class="ex">Менің бар<mark>ғым келеді</mark>.</p></div>
+<div class="way" style="--wc:#1b8fd6"><h3>2-жол: -са, -се + игі еді</h3><p>Шартты рай тұлғасына <b>игі еді</b> сөздері тіркеседі.</p><p class="ex">Мен бар<mark>сам игі еді</mark>.</p></div>
+<div class="way" style="--wc:#3c9447"><h3>3-жол: -ғай, -гей, -қай, -кей</h3><p>Етістікке <b>-ғай, -гей, -қай, -кей</b> жұрнағы жалғанып, ІІ және ІІІ жақта жіктеледі. <b>Ескерту:</b> І жақта жіктелмейді.</p><p class="ex">Сен бар<mark>ғайсың</mark>.</p></div>
+</div>
+</div>
+<div class="card">
+<h2>Қалау рай құрастырғыш</h2>
+<p class="mut">Етістік пен жақты таңда – үш жолдың бәрі бірден құралады. Жұрнақтар түспен белгіленеді.</p>
+<div class="vb" id="verbs" role="group" aria-label="Етістік"></div>
+<div class="pp" id="persons" role="group" aria-label="Жақ"></div>
+<div class="out" id="out"></div>
+</div>
+<div class="card">
+<h3>Қалау райдың жіктелу үлгісі <span class="book"><svg><use href="#bk"/></svg>136-бет</span></h3>
+<div class="tbl"><table>
+<thead><tr><th>-ғы, -гі, -қы, -кі жұрнақтары арқылы</th><th>Шартты рай тұлғасына (-са, -се) игі еді сөздерінің қосылуы</th><th>-ғай, -гей, -қай, -кей жұрнақтары арқылы</th></tr></thead>
+<tbody>
+<tr><td>(Менің) бар-ғы-м кел-е-ді</td><td>Мен барсам игі еді</td><td>Мен барғаймын</td></tr>
+<tr><td>(Сенің) бар-ғы-ң кел-е-ді</td><td>Сен барсаң игі еді</td><td>Сен барғайсың</td></tr>
+<tr><td>(Сіздің) бар-ғы-ңыз кел-е-ді</td><td>Сіз барсаңыз игі еді</td><td>Сіз барғайсыз</td></tr>
+<tr><td>(Оның) бар-ғы-сы кел-е-ді</td><td>Ол барса игі еді</td><td>Ол барғай</td></tr>
+</tbody></table></div>
+<p class="mut" style="margin-top:8px"><b>Ескерту:</b> қалау райдың -ғы, -гі, -қы, -кі жұрнақтары арқылы жасалатын түрі тәуелдік жалғауы жалғанып жіктеледі. Оқулық бойынша -ғай, -гей жұрнақты түрі І жақта жіктелмейді: кестедегі «Мен барғаймын» – көнерген, сирек кездесетін түр.</p>
+</div>
+</section>
+
+<section class="pane" id="p-video" data-t="3D бейне">
+<div class="card">
+<div class="row" style="justify-content:space-between"><h2 style="margin:0">3D бейне: «Дала мен домбыра»</h2><span class="mut">Three.js · дыбыс компьютерде синтезделеді</span></div>
+<div class="sctl">
+<button class="btn gold" id="vPlay" type="button">Бейнені ойнату</button>
+<button class="btn ghost" id="vFree" type="button">Еркін айналдыру</button>
+<button class="btn ghost" id="vLbl" type="button" aria-pressed="false">Бөліктерін көрсету</button>
+<button class="btn ghost" id="vIn" type="button" aria-label="Үлкейту">＋</button>
+<button class="btn ghost" id="vOut" type="button" aria-label="Кішірейту">－</button>
+<button class="btn ghost" id="vPluck" type="button">Ішекті шерт</button>
+</div>
+<div class="stage" id="stage3d"><div class="fallback" id="fb2">3D сахна жүктелуде…</div><div class="lbls" id="lbls"></div><div class="cap" id="cap"></div></div>
+<p class="mut" style="margin-top:10px">Тышқанмен немесе саусақпен айналдыр, дөңгелекпен немесе екі саусақпен үлкейт. Бөліктің атын бассаң, камера сол жерге ұшып барады.</p>
+</div>
+<div class="card"><h3>Домбыраның бөліктері</h3><div class="parts" id="parts"></div></div>
+</section>
+
+<section class="pane" id="p-toptyk" data-t="Топтық жұмыс">
+<div class="card">
+<div class="row" style="justify-content:space-between"><h2 style="margin:0">2-тапсырма. Топтық жұмыс</h2><span class="pts">3 балл</span></div>
+<p class="mut" style="margin-top:8px">Әр топ өз тапсырмасын 8 минутта орындап, 1 минут қорғайды. Басқа топтар «Екі жұлдыз, бір тілек» әдісімен бағалайды: тілекті қалау райда айтады, мысалы, <i>«Келесіде дауыстарың қаттырақ шықса игі еді»</i>.</p>
+<div class="timer"><output id="tOut">08:00</output><button class="btn" id="tGo" type="button">Бастау</button><button class="btn ghost" id="tRe" type="button">Қайта</button></div>
+</div>
+<div class="g3" id="gtasks"></div>
+<div class="card"><div data-gp="1"></div></div>
+</section>
+
+<section class="pane" id="p-zhuptyk" data-t="Жұптық жұмыс">
+<div class="g2">
+<div class="card">
+<div class="row" style="justify-content:space-between"><h2 style="margin:0">3-тапсырма. Жұптық жұмыс: «Күйші мен тыңдаушы»</h2><span class="pts">2 балл</span></div>
+<p style="margin-top:8px"><span class="book"><svg><use href="#bk"/></svg>136-бет, 3-тапсырма</span> Қалау райдың әр жасалу жолына үш мысалдан келтіріп, сөйлем құрастырыңдар.</p>
+<ol><li>Бірі – <b>күйші</b>, бірі – <b>тыңдаушы</b>. Күйші күй өнері туралы тілегін айтады, тыңдаушы қалау райдың басқа жолымен жауап қайтарады.</li>
+<li>Сөйлемдерді кестеге жазыңдар: әр бағанға үш сөйлем.</li>
+<li>Дәптерлеріңді алмастырып, жұбыңның жұмысын тексеріңдер, сосын диалогты мәнерлеп оқыңдар.</li></ol>
+<div class="tmpl"><div>-ғы, -гі, -қы, -кі + кел</div><div>-са, -се + игі еді</div><div>-ғай, -гей, -қай, -кей</div><p>Менің «Сарыарқаны» тартқым келеді.</p><p>Әр мектепте домбыра үйірмесі болса игі еді.</p><p>Сен атақты күйші болғайсың!</p></div>
+<p class="mut" style="margin-top:8px">Сөз банкі: тарт, шерт, тыңда, үйрен, орында, сақта, жалғастыр, мақтан.</p>
+<div class="adal"><svg aria-hidden="true"><use href="#shield"/></svg><div><b>Адал азамат сәті:</b> жұбыңның жұмысын <b>әділ</b> тексер: қатені жасырма, дұрысын мақта. Әділ баға – досқа көрсеткен құрмет.</div></div>
+<ul class="desc"><li><span class="pts">1 б</span><span>Қалау райдың үш жолының әрқайсысына сөйлем құрап, кестені толтырады.</span></li><li><span class="pts">1 б</span><span>Жұбының жұмысын әділ тексеріп, диалогты дауыс ырғағын сақтап мәнерлеп оқиды.</span></li></ul>
+</div>
+<div class="card"><h3>Жұптар</h3><p class="mut">Жұптар «Топқа бөлу» бетіндегі топтардан құралады.</p><div id="pairList" class="stack" style="gap:10px"></div></div>
+</div>
+<div class="card"><div data-gp="2"></div></div>
+</section>
+
+<section class="pane" id="p-zheke" data-t="Жеке жұмыс">
+<div class="g2">
+<div class="card">
+<div class="row" style="justify-content:space-between"><h2 style="margin:0">4-тапсырма. Жеке жұмыс</h2><span class="pts">3 балл</span></div>
+<h3 style="margin-top:12px">А. Қалау райлы етістіктерді жіктеңдер <span class="book"><svg><use href="#bk"/></svg>136-бет, 4-тапсырма</span></h3>
+<div class="tbl"><table><thead><tr><th>Жақ</th><th>көргісі келеді</th><th>орындағым келеді</th><th>барсаң игі еді</th><th>барғысы келеді</th></tr></thead>
+<tbody id="conj"></tbody></table></div>
+<div class="row" style="margin-top:10px"><button class="btn gold" id="conjBtn" type="button">Жауабын көрсету</button></div>
+<h3 style="margin-top:16px">Ә. «Менің арманым»</h3>
+<p>Күй, домбыра немесе өз арманың туралы қалау райдың үш жолымен үш сөйлем жаз.</p>
+<p class="mut">Үлгі: <i>Менің домбыра тартуды үйренгім келеді. Атам маған «Сарыжайлауды» үйретсе игі еді. Інім де күйші болғай!</i></p>
+</div>
+<div class="card">
+<h3>Дескрипторлар</h3>
+<ul class="desc"><li><span class="pts">1 б</span><span>Берілген етістіктерді І, ІІ, ІІІ жақта дұрыс жіктейді.</span></li><li><span class="pts">1 б</span><span>Қалау райдың үш жолын қолданып, үш сөйлем құрайды.</span></li><li><span class="pts">1 б</span><span>Сөйлемдері тақырыпқа сай, мағыналы, емлесі дұрыс.</span></li></ul>
+<div class="adal"><svg aria-hidden="true"><use href="#shield"/></svg><div><b>Адал азамат сәті:</b> жеке жұмыс – өз біліміңнің айнасы. Көршіңнен көшірмей, өз ойыңды жаз: адал еңбектің жемісі тәтті.</div></div>
+</div>
+</div>
+<div class="card"><div data-gp="3"></div></div>
+</section>
+
+<section class="pane" id="p-bekitu" data-t="Бекіту ойыны">
+<div class="card">
+<div class="row" style="justify-content:space-between"><h2 style="margin:0">5-тапсырма. Бекіту ойыны: «Тұлпарлар бәйгесі»</h2><span class="pts">1 балл</span></div>
+<p class="mut" style="margin-top:8px">Топтар кезекпен жауап береді. Дұрыс жауап – топтың тұлпары бір саты алға шабады. Мәреге бірінші жеткен топ жеңеді. Дескриптор: <b>бәйге сұрағына дұрыс жауап береді (1 б)</b>.</p>
+<div class="track" id="track"></div>
+<div class="qcard" id="qcard"></div>
+<div class="row" style="margin-top:14px"><button class="btn ghost" id="gRe" type="button">Бәйгені қайта бастау</button></div>
+</div>
+<div class="card"><div data-gp="4"></div></div>
+</section>
+
+<section class="pane" id="p-refleksia" data-t="Рефлексия">
+<div class="card">
+<h2>Рефлексия: «Бүгінгі сабақ қай күйге ұқсайды?»</h2>
+<p class="mut">Оқушының атын бас, сосын күйді таңда. Таңдау журналға жазылады.</p>
+<div class="who3" id="who3"></div>
+<div class="refl" id="refl"></div>
+</div>
+<div class="card">
+<h3>Ойыңды қалау раймен аяқта</h3>
+<div class="starts">
+<p>Бүгінгі сабақтан кейін мен <b>… -ғым / -гім келеді</b>.</p>
+<p>Келесі сабақта біз <b>… -сақ игі еді</b>.</p>
+<p>Адал азамат ретінде мен <b>… -ғым келеді</b>.</p>
+</div>
+</div>
+</section>
+
+<section class="pane" id="p-uyge" data-t="Үй тапсырмасы">
+<div class="card">
+<h2>Үй тапсырмасы</h2>
+<p><span class="book"><svg><use href="#bk"/></svg>136-бет, Г тапсырмасы</span></p>
+<p class="lead">Мәтіндегі ойды жалғастырып, <b>«Қазақтың ұлттық күй өнері»</b> тақырыбына эссе жазыңдар. Қалау райлы етістіктерді пайдаланыңдар.</p>
+<ul class="desc">
+<li><span class="pts">✓</span><span>Көлемі – 8–10 сөйлем.</span></li>
+<li><span class="pts">✓</span><span>Қалау райдың үш жолын да қолдан, етістіктердің астын сыз.</span></li>
+<li><span class="pts">✓</span><span>Бір атақты күйші мен оның күйін ата.</span></li>
+<li><span class="pts">✓</span><span>Қосымша: үйде отбасыңмен бір күй тыңдап, үлкендеріңнің күй туралы бір әңгімесін жазып кел.</span></li>
+</ul>
+</div>
+</section>
+
+<section class="pane" id="p-zhurnal" data-t="Журнал">
+<div class="card">
+<div class="row" style="justify-content:space-between">
+<div><h2 style="margin:0">«Электронды журнал» бағалау парағы</h2><p class="mut" style="margin:4px 0 0">Балл қойылған сәтте сақталады. Басқа бетке өтсең де, бетті жаңартсаң да жоғалмайды.</p></div>
+<div class="row"><button class="btn gold" id="cpTsv" type="button">Excel үшін көшіру</button><button class="btn ghost" id="cpTxt" type="button">Мәтін ретінде көшіру</button></div>
+</div>
+<div class="msg" id="cpMsg" role="status"></div>
+<textarea id="copyBox" readonly aria-label="Көшіруге арналған нәтиже"></textarea>
+<div class="stats" id="stats"></div>
+<div class="tbl"><table class="jt" id="jt"></table></div>
+<p class="mut" style="margin-top:10px">Баға шкаласы: 9–10 балл – «5», 7–8 балл – «4», 5–6 балл – «3», 0–4 балл – «2».</p>
+<div class="row"><button class="btn red" id="clr" type="button">Барлық балды тазалау</button><span id="clrAsk" class="mut"></span></div>
+</div>
+<div class="card">
+<h3>Бағалау дескрипторлары</h3>
+<div class="tbl"><table><thead><tr><th>Тапсырма</th><th>Дескриптор</th><th>Балл</th></tr></thead><tbody id="dtab"></tbody></table></div>
+</div>
+</section>
+
+</main>
+<footer class="pager"><button class="btn ghost" id="prev" type="button">← Алдыңғы</button><button class="btn" id="next" type="button">Келесі →</button></footer>
+
+<script src="three.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='kui7-sabak-v1';
+const NAMES=['Абылайхан','Ерасыл','Абырой','Заңғар','Жанару','Қайсар','Әли','Перизат','Раура','Нияз','Аяулым','Нұртай','Айзере','Айша','Толғанай','Інжу','Сафя','Нұрбақыт','Айданақ','Нұрдәулет','Расул','Бақдәулет','Мирас','Диас'];
+const GR=[
+ {n:'Сарыарқа',a:'Құрманғазы Сағырбайұлы',c:'#e9a917',d:'Дала кеңдігі мен ел қуанышын жырлайтын екпінді төкпе күй.'},
+ {n:'Әсемқоңыр',a:'Дина Нұрпейісова',c:'#1b8fd6',d:'Нәзік әрі сырлы, әуені жұмсақ, көңілге жақын күй.'},
+ {n:'Сарыжайлау',a:'Тәттімбет Қазанғапұлы',c:'#3c9447',d:'Жайлаудың сұлулығын суреттейтін шертпе күйдің інжу-маржаны.'}];
+const TASKS=[
+ {n:'Үй жұмысы',s:'Т1',max:1,tab:'uy',d:['ІІ жақтағы бұйрық райлы етістікті қолданып, әдептілік жөнінде кемінде екі кеңес айтады.']},
+ {n:'Топтық жұмыс',s:'Т2',max:3,tab:'toptyk',d:['Мәтіннің (аңыздың, күйдің) негізгі ойын анықтайды.','Тапсырманы мазмұнына сай толық орындап, тобымен бірге қорғайды.','Қалау райлы етістіктерді дұрыс қолданып сөйлем құрайды.']},
+ {n:'Жұптық жұмыс',s:'Т3',max:2,tab:'zhuptyk',d:['Қалау райдың үш жолының әрқайсысына сөйлем құрап, кестені толтырады.','Жұбының жұмысын әділ тексеріп, диалогты мәнерлеп оқиды.']},
+ {n:'Жеке жұмыс',s:'Т4',max:3,tab:'zheke',d:['Берілген етістіктерді І, ІІ, ІІІ жақта дұрыс жіктейді.','Қалау райдың үш жолын қолданып, үш сөйлем құрайды.','Сөйлемдері тақырыпқа сай, мағыналы, емлесі дұрыс.']},
+ {n:'Бекіту ойыны',s:'Т5',max:1,tab:'bekitu',d:['Бәйге сұрағына дұрыс жауап береді.']}];
+const RF=[{n:'«Сарыарқа»',t:'Тақырыпты толық түсіндім, басқаларға түсіндіре аламын!',c:'#e9a917'},{n:'«Әсемқоңыр»',t:'Түсіндім, бірақ кейбір сұрақтарым әлі бар.',c:'#1b8fd6'},{n:'«Ақсақ құлан»',t:'Әлі де қиналдым, маған көмек керек.',c:'#cf4636'}];
+
+/* state */
+function seeded(seed){let s=seed;return()=>(s=s*16807%2147483647)/2147483647}
+function shuffled(rnd){const a=NAMES.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function split(a){return [a.slice(0,8),a.slice(8,16),a.slice(16,24)]}
+let ST={};
+try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){ST={}}
+if(!Array.isArray(ST.groups)||ST.groups.length!==3)ST.groups=split(shuffled(seeded(20261205)));
+if(!ST.scores||typeof ST.scores!=='object')ST.scores={};
+if(!ST.refl)ST.refl={};
+if(!Array.isArray(ST.leaves))ST.leaves=[{t:'Үлкенге сәлем бер.',ok:true},{t:'Кішіге қамқор бол.',ok:true},{t:'Сөйлеп тұрған адамның сөзін бөлме.',ok:false},{t:'Рақмет айтуды ұмытпа.',ok:false},{t:'Өтірік айтпа, уәдеңде тұр.',ok:false}];
+if(!ST.moods)ST.moods=[0,0,0];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const grpOf=i=>ST.groups.findIndex(g=>g.includes(i));
+const sc=(i,t)=>{const r=ST.scores[i];return r&&r[t]!=null?r[t]:null};
+const setSc=(i,t,v)=>{const r=ST.scores[i]||(ST.scores[i]=[null,null,null,null,null]);r[t]=v;save();refreshGrades()};
+const total=i=>{const r=ST.scores[i];return r?r.reduce((s,v)=>s+(v||0),0):0};
+const graded=i=>{const r=ST.scores[i];return !!r&&r.some(v=>v!=null)};
+const mark=t=>t>=9?5:t>=7?4:t>=5?3:2;
+
+/* background notes */
+{const n=$('#notes');let h='';for(let i=0;i<11;i++){h+=`<i style="left:${(i*9.3+3)%100}%;animation-delay:${-i*1.7}s;animation-duration:${15+i%5*2}s;color:${i%3?'#e9a917':'#1b8fd6'};scale:${.6+i%4*.2}"><svg><use href="#note"/></svg></i>`}n.innerHTML=h}
+
+/* tabs */
+const panes=$$('.pane');const ids=panes.map(p=>p.id.slice(2));
+const badge={uy:'1 б',toptyk:'3 б',zhuptyk:'2 б',zheke:'3 б',bekitu:'1 б'};
+$('#tabs').innerHTML=panes.map(p=>{const id=p.id.slice(2);return `<button class="tab" role="tab" id="t-${id}" aria-controls="${p.id}" aria-selected="false" type="button" data-id="${id}">${p.dataset.t}${badge[id]?`<em>${badge[id]}</em>`:''}</button>`}).join('');
+let cur='';
+function show(id){if(!ids.includes(id))id='basty';if(id===cur)return;cur=id;
+ panes.forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
+ $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.id===id));
+ const tb=$('#t-'+id);tb&&tb.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+ if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);
+ const k=ids.indexOf(id);$('#prev').disabled=k===0;$('#next').disabled=k===ids.length-1;
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='zhuptyk')renderPairs();
+ if(window.__three)window.__three.mount(id);
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');b&&show(b.dataset.id)});
+$('#tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const k=ids.indexOf(cur)+(e.key==='ArrowRight'?1:-1);if(k>=0&&k<ids.length){show(ids[k]);$('#t-'+ids[k]).focus()}});
+$('#prev').onclick=()=>show(ids[Math.max(0,ids.indexOf(cur)-1)]);
+$('#next').onclick=()=>show(ids[Math.min(ids.length-1,ids.indexOf(cur)+1)]);
+$('#jBtn').onclick=()=>show('zhurnal');
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* plan */
+const PLAN=[['ahual','Психологиялық ахуал',2],['topqa','Топқа бөлу',2],['uy','Үй жұмысы',5],['kitap','Кітаппен жұмыс',6],['zhana','Жаңа тақырып',5],['video','3D бейне',3],['toptyk','Топтық жұмыс',9],['zhuptyk','Жұптық жұмыс',4],['zheke','Жеке жұмыс',4],['bekitu','Бекіту ойыны',3],['refleksia','Рефлексия',1],['uyge','Үй тапсырмасы',1]];
+$('#plan').innerHTML=PLAN.map(p=>`<li><button type="button" data-go="${p[0]}">${p[1]}<span>${p[2]} мин</span></button></li>`).join('');
+$('#plan').onclick=e=>{const b=e.target.closest('[data-go]');b&&show(b.dataset.go)};
+
+/* audio: Karplus-Strong plucked strings */
+let AC=null;const bufs={};let srcs=[];
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended')AC.resume();return AC}
+function ksBuf(f){const k=Math.round(f*10);if(bufs[k])return bufs[k];const sr=AC.sampleRate,N=Math.round(sr/f),L=Math.floor(sr*1.8),b=AC.createBuffer(1,L,sr),d=b.getChannelData(0),r=new Float32Array(N);for(let i=0;i<N;i++)r[i]=Math.random()*2-1;let p=0;for(let i=0;i<L;i++){const q=(p+1)%N,v=r[p];r[p]=.4985*(v+r[q]);d[i]=v;p=q}return bufs[k]=b}
+function pluck(f,t,g){const s=AC.createBufferSource(),G=AC.createGain();s.buffer=ksBuf(f);G.gain.value=g;s.connect(G).connect(AC.destination);s.start(t);srcs.push(s)}
+const LOW=146.83,HIGH=196;
+const TUNE=[7,7,5,3,5,5,3,2,3,3,2,0,2,0,-2,0,5,7,8,7,5,3,5,3,2,3,2,0,-2,0,0,0];
+function playTune(dur=14,onNote){const a=ac();if(!a)return 0;stopTune();const t0=a.currentTime+.08,step=.36;let i=0;
+ for(let t=0;t<dur;t+=step,i++){const m=TUNE[i%TUNE.length],hi=HIGH*2**(m/12),lo=LOW*2**((i%8===4?5:0)/12);
+  pluck(hi,t0+t,.32);pluck(lo,t0+t+.005,.22);pluck(hi,t0+t+.12,.14);pluck(hi,t0+t+.24,.2);pluck(lo,t0+t+.245,.14);
+  if(onNote)setTimeout(()=>onNote(i),(t+.08)*1000)}
+ return dur}
+function stopTune(){srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[]}
+let tuneOn=false;
+$('#playTune').onclick=e=>{if(tuneOn){stopTune();tuneOn=false;e.target.textContent='Күй әуенін қосу';return}if(playTune(20,()=>window.__three&&window.__three.pluck())){tuneOn=true;e.target.textContent='Әуенді тоқтату';setTimeout(()=>{tuneOn=false;e.target.textContent='Күй әуенін қосу'},20000)}};
+
+/* wishes */
+const WISH=['Бүгінгі сабағымыз күйдей әуезді <b>өтсе игі еді</b>!','Досым, сенің арманың <b>орындалғай</b>!','Бәріміздің жаңа тақырыпты <b>түсінгіміз келеді</b>!','Сен бүгін тақтада жарқырап <b>жауап бергейсің</b>!','Сыныбымыз әрдайым ынтымақты <b>болса игі еді</b>!','Менің күй тыңдап, <b>шабыттанғым келеді</b>!','Әрқайсымыз адал азамат болып <b>өссек игі еді</b>!','Бүгін бәріміз бес <b>алсақ игі еді</b>!'];
+let wi=0;const wEl=$('#wish');wEl.innerHTML=WISH[0];
+$('#nextWish').onclick=()=>{wi=(wi+1)%WISH.length;wEl.classList.remove('flip');void wEl.offsetWidth;wEl.classList.add('flip');setTimeout(()=>wEl.innerHTML=WISH[wi],200)};
+const MOOD=[['Шабыттымын','«Сарыарқадай» екпінді'],['Сабырлымын','«Әсемқоңырдай» байсалды'],['Ойланып тұрмын','«Көкейкестідей» ойлы']];
+function renderMoods(){$('#moods').innerHTML=MOOD.map((m,i)=>`<button class="mood" type="button" data-m="${i}"><span class="cnt">${ST.moods[i]}</span><strong>${m[0]}</strong>${m[1]}</button>`).join('')}
+renderMoods();$('#moods').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;ST.moods[+b.dataset.m]++;save();renderMoods()};
+
+/* groups */
+function renderGroups(){$('#groups').innerHTML=GR.map((g,k)=>`<div class="grp" style="--gc:${g.c}"><svg class="orn" aria-hidden="true"><use href="#orn"/></svg><h3>«${g.n}»</h3><div class="sub">${g.a} · ${g.d}</div><div class="mem">${ST.groups[k].map(i=>`<span class="chip">${NAMES[i]}</span>`).join('')}</div>${showPairs?`<div class="pairs">${pairsOf(k).map((p,j)=>`<div>${j+1}-жұп: ${p.map(i=>NAMES[i]).join(' – ')}</div>`).join('')}</div>`:''}</div>`).join('')}
+const pairsOf=k=>{const m=ST.groups[k],r=[];for(let i=0;i<m.length;i+=2)r.push(m.slice(i,i+2));return r};
+let showPairs=false;renderGroups();
+$('#shuffle').onclick=()=>{const g=$('#groups');g.classList.add('shuffling');let n=0;const iv=setInterval(()=>{ST.groups=split(shuffled(Math.random));renderGroups();if(++n>6){clearInterval(iv);g.classList.remove('shuffling');save();refreshGrades();renderPairs()}},140)};
+$('#pairBtn').onclick=e=>{showPairs=!showPairs;e.target.textContent=showPairs?'Жұптарды жасыру':'Жұптарды көрсету';renderGroups()};
+function renderPairs(){$('#pairList').innerHTML=GR.map((g,k)=>`<div class="grp" style="--gc:${g.c};padding:12px"><h3 style="font-size:19px">«${g.n}»</h3><div class="pairs" style="margin:0">${pairsOf(k).map((p,j)=>`<div>${j+1}-жұп: ${p.map(i=>NAMES[i]).join(' – ')}</div>`).join('')}</div></div>`).join('')}
+renderPairs();
+
+/* advice tree */
+const SLOTS=[[200,70],[150,95],[250,95],[110,135],[200,120],[290,135],[150,160],[250,160],[80,180],[320,180],[195,170],[120,215],[280,215],[200,215],[60,225],[340,225],[160,250],[240,250],[100,260],[300,260],[200,265],[140,110],[260,120],[175,140]];
+function renderTree(){const L=ST.leaves;let s=`<defs><radialGradient id="cr" cx=".45" cy=".4"><stop offset="0" stop-color="#bfe6a8"/><stop offset="1" stop-color="#7cc36b"/></radialGradient><linearGradient id="tr" x1="0" x2="1"><stop offset="0" stop-color="#7a4520"/><stop offset=".6" stop-color="#a4612f"/><stop offset="1" stop-color="#6b3412"/></linearGradient></defs>
+<ellipse cx="200" cy="362" rx="120" ry="12" fill="rgba(80,60,20,.18)"/>
+<path d="M182 360 C188 300 186 270 170 240 L188 236 C198 260 200 280 200 300 C204 270 214 250 236 232 L248 244 C226 262 218 290 220 360Z" fill="url(#tr)"/>
+<ellipse cx="200" cy="160" rx="175" ry="125" fill="url(#cr)"/><ellipse cx="160" cy="120" rx="80" ry="45" fill="#d7f0c4" opacity=".5"/>`;
+L.forEach((l,i)=>{const p=SLOTS[i%SLOTS.length];s+=`<g transform="translate(${p[0]} ${p[1]}) scale(1.35) rotate(${(i*37)%60-30})" style="cursor:pointer" data-li="${i}"><path d="M0 -17 C14 -12 14 10 0 17 C-14 10 -14 -12 0 -17Z" fill="${l.ok?'#f2bd2e':'#2f8a3c'}" stroke="#fff" stroke-width="2"/><text y="5" text-anchor="middle" font-size="13" font-weight="900" fill="${l.ok?'#3a2600':'#fff'}" transform="rotate(${-((i*37)%60-30)})">${i+1}</text></g>`});
+$('#treeSvg').innerHTML=s;
+$('#leafs').innerHTML=L.map((l,i)=>`<li class="${l.ok?'ok':''}" data-li="${i}" title="Тексерілді деп белгілеу"><i>${i+1}</i><span>${esc(l.t)}</span><button class="x" type="button" data-del="${i}" aria-label="Өшіру">×</button></li>`).join('')}
+renderTree();
+const togLeaf=e=>{const d=e.target.closest('[data-del]');if(d){ST.leaves.splice(+d.dataset.del,1);save();renderTree();return}const l=e.target.closest('[data-li]');if(l){const x=ST.leaves[+l.dataset.li];x.ok=!x.ok;save();renderTree()}};
+$('#leafs').onclick=togLeaf;$('#treeSvg').onclick=togLeaf;
+$('#leafForm').onsubmit=e=>{e.preventDefault();const v=$('#leafIn').value.trim();if(!v)return;ST.leaves.push({t:v,ok:false});$('#leafIn').value='';save();renderTree()};
+$('#bridgeBtn').onclick=()=>$('#bridge').classList.toggle('show');
+
+/* book */
+$('#marksBtn').onclick=e=>{const on=$('#bookText').classList.toggle('marks');e.target.setAttribute('aria-pressed',on)};
+const MI=[['Күй – тек қазақ халқына ғана тән көне өнер, ол ел тарихын әуенмен жеткізетін тілсіз шежіре.',1],['Домбыра – қазақтың екі ішекті аспабы.',0],['Күйшілер тек ән айтумен айналысқан.',0]];
+$('#mainIdea').innerHTML=MI.map((m,i)=>`<button class="opt" type="button" data-ok="${m[1]}">${m[0]}</button>`).join('');
+$('#mainIdea').onclick=e=>{const b=e.target.closest('.opt');if(b)b.classList.add(b.dataset.ok==='1'?'good':'bad')};
+const SYN=[['әуені','сазы, үні'],['көне жанры','ежелгі түрі'],['таным-түсінік','ұғым, көзқарас'],['шежіресі','тарихы, жылнамасы'],['сарыны','әуені, ырғағы'],['зерделі адам','білімді, көкірегі ояу адам']];
+$('#syn').innerHTML=SYN.map(s=>`<button type="button">${s[0]}<span>→ ${s[1]}</span></button>`).join('');
+$('#syn').onclick=e=>{const b=e.target.closest('button');b&&b.classList.toggle('show')};
+
+/* qalau rai builder */
+const VB=['бар','кел','тарт','шерт','тыңда','оқы','үйрен','орында','айт','көр','жаз','біл'];
+const PR=[['І жақ','Менің','Мен'],['ІІ жақ','Сенің','Сен'],['ІІ жақ (сыпайы)','Сіздің','Сіз'],['ІІІ жақ','Оның','Ол']];
+let vSel=2,pSel=0;
+const back=w=>{const v=[...w].reverse().find(c=>'аәоөұүыіеэияю'.includes(c));return !v||'аоұыяю'.includes(v)};
+const vless=w=>'птқкшсфхцчщ'.includes(w.slice(-1));
+function forms(w,p){const b=back(w),vl=vless(w);
+ const s1=vl?(b?'қы':'кі'):(b?'ғы':'гі');const p1=[ 'м','ң',b?'ңыз':'ңіз',b?'сы':'сі'][p];
+ const s2=b?'са':'се';const p2=['м','ң',b?'ңыз':'ңіз',''][p];
+ const s3=vl?(b?'қай':'кей'):(b?'ғай':'гей');const p3=[null,b?'сың':'сің',b?'сыз':'сіз',''][p];
+ return [`${PR[p][1]} ${w}<mark>${s1}${p1} келеді</mark>`,`${PR[p][2]} ${w}<mark>${s2}${p2} игі еді</mark>`,p3==null?null:`${PR[p][2]} ${w}<mark>${s3}${p3}</mark>`]}
+function renderB(){$('#verbs').innerHTML=VB.map((v,i)=>`<button type="button" aria-pressed="${i===vSel}" data-v="${i}">${v}</button>`).join('');
+ $('#persons').innerHTML=PR.map((p,i)=>`<button type="button" aria-pressed="${i===pSel}" data-p="${i}">${p[0]}</button>`).join('');
+ const f=forms(VB[vSel],pSel),C=['#e9a917','#1b8fd6','#3c9447'],N=['1-жол: -ғы/-гі + кел','2-жол: -са/-се + игі еді','3-жол: -ғай/-гей'];
+ $('#out').innerHTML=f.map((x,i)=>`<div style="--wc:${C[i]}"><small>${N[i]}</small>${x?`<p>${x}</p>`:`<p class="no">І жақта жіктелмейді (оқулық ескертуі).</p>`}</div>`).join('')}
+renderB();
+$('#verbs').onclick=e=>{const b=e.target.closest('[data-v]');if(b){vSel=+b.dataset.v;renderB()}};
+$('#persons').onclick=e=>{const b=e.target.closest('[data-p]');if(b){pSel=+b.dataset.p;renderB()}};
+
+/* group tasks */
+const GT=[
+ {t:'Күй – тарихтың тілсіз шежіресі',p:'Мәтінмен жұмыс · 134–135-бет',b:`<ol><li>Мәтінді оқып, негізгі ойды бір сөйлеммен жазыңдар.</li><li>«Күй» кластерін құрыңдар: аспаптары, түрлері, атақты күйшілер, күйлер (кемінде 6 дерек).</li><li>Кітаптағы <b>В тапсырмасы</b>: мәтіндегі 4 сөйлемді қалау райға айналдырыңдар. Мысалы: <i>Күй ұрпақтан-ұрпаққа жалғасса игі еді.</i><div class="legend"><ol style="margin:0"><li>Күй әр музыка аспабының мүмкіндігіне негізделген көркем ойлау жүйесінің көрінісін саз түрінде жеткізеді.</li><li>«Күй түсінгенге – жыр, түсінбегенге – дыр» деп келетін халық мәтелі осындай себептермен айтылса керек.</li><li>Яғни, қазақтың бұрынғы дәстүрлі тыңдаушысы күйдің сарыны мен сазына ғана елтіп қоймаған, іштей сол әуеннің мәнін ашатын сөздің емеурін-ырғағын да тап басып тани білген.</li><li>Сондықтан күйші өз елінің тарихынан хабары мол әрі өткені мен бүгініне терең талдау жасай алатын зерделі адам болды.</li></ol></div></li></ol>`,d:['Мәтіннің негізгі ойын бір сөйлеммен дәл анықтайды.','Кластерге кемінде 6 дерек жазып, тобымен қорғайды.','Сөйлемдерді қалау райға дұрыс айналдырады.']},
+ {t:'Күйдің үні – көңіл айнасы',p:'Тыңдалым және дауыс ырғағы',b:`<ol><li>Күй әуенін тыңдаңдар («3D бейне» бетіндегі әуен немесе «Әсем қоңыр» күйі). Ырғағы мен сарынына қарай көңіл күйін анықтаңдар: шабытты ма, мұңлы ма, сабырлы ма? Дәлелдеңдер.</li><li>Ш.Сариевтің өлеңін мәнерлеп, дауыс ырғағын сақтап оқыңдар:<div class="legend">Домбыра бұл үнсіз қалып көрмеген,<br>Қуаныш та, қайғы-мұң да кернеген.<br>Үзіледі, үзіледі әуендер,<br>Ғашықтардың көз жасындай пернеден.</div></li><li>«Домбыра сөйлесе…» тақырыбына қалау райдың үш жолын қолданып, 4 сөйлем жазыңдар.</li></ol>`,d:['Күйдің көңіл күйін ырғағы мен сарыны арқылы анықтап, дәлелдейді.','Өлеңді дауыс ырғағын сақтап, мәнерлеп оқиды.','Қалау райдың үш жолын қолданып, 4 сөйлем құрайды.']},
+ {t:'Аңыз-күй: «Ақсақ құлан»',p:'Аңыз және Адал азамат',b:`<div class="legend">Шыңғыс ханның үлкен ұлы Жошы аңға шығып, құландардың үйірін қуады. Үйірді бастаған ақсақ құлан ханзаданы мерт қылады. Қаһарлы хан: «Кімде-кім ұлымның өлімін естіртсе, аузына қорғасын құямын!» – деп жар салады. Ешкім батылы барып айта алмайды. Сонда Кетбұға күйші домбырасын алып, хан алдында күй тартады. Күйде құландардың дүбірі, жас ханзаданың қазасы, әкенің қайғысы естіледі. Хан бәрін түсініп: «Ұлым өлген екен ғой!» – дейді. Күйші: «Естірткен мен емес, өзіңіз айттыңыз», – деп жауап береді. Хан уәдесінде тұрып, қорғасынды домбыраның шанағына құйғызады. Содан бері домбыраның қақпағында ойық қалған екен деседі.</div><ol><li>Аңыздың негізгі ойын анықтаңдар: күйші хабарды қалай жеткізді?</li><li>Күйшінің қандай қасиетін құптайсыңдар? «Адал азамат» құндылықтарымен байланыстырыңдар.</li><li>Хан, күйші, халық атынан қалау райдың үш жолымен 3 сөйлем құраңдар.</li></ol>`,d:['Аңыздың негізгі ойын анықтайды.','Күйші әрекетін адалдық, батылдық құндылықтарымен байланыстырады.','Кейіпкерлер атынан қалау райдың үш жолымен сөйлем құрайды.']}];
+$('#gtasks').innerHTML=GT.map((g,k)=>`<div class="gtask" style="--gc:${GR[k].c}"><h3>«${GR[k].n}» тобы</h3><div class="who2">${g.p}</div><h3 style="font-size:19px;color:var(--ink)">${g.t}</h3>${g.b}${k===2?`<div class="adal"><svg aria-hidden="true"><use href="#shield"/></svg><div><b>Адал азамат сәті:</b> күйші өлім қаупіне қарамай, шындықты жасырмады, бірақ оны ақылмен, өнер арқылы жеткізді.</div></div>`:''}<ul class="desc">${g.d.map(x=>`<li><span class="pts">1 б</span><span>${x}</span></li>`).join('')}</ul></div>`).join('');
+
+/* timer */
+let tLeft=480,tIv=null;const tOut=$('#tOut');const tShow=()=>tOut.textContent=`${String(Math.floor(tLeft/60)).padStart(2,'0')}:${String(tLeft%60).padStart(2,'0')}`;
+$('#tGo').onclick=e=>{if(tIv){clearInterval(tIv);tIv=null;e.target.textContent='Жалғастыру';return}e.target.textContent='Кідірту';tIv=setInterval(()=>{tLeft=Math.max(0,tLeft-1);tShow();if(!tLeft){clearInterval(tIv);tIv=null;e.target.textContent='Бастау';if(ac())playTune(3)}},1000)};
+$('#tRe').onclick=()=>{clearInterval(tIv);tIv=null;tLeft=480;tShow();$('#tGo').textContent='Бастау'};
+
+/* individual key */
+const CJ=[['І','көргім келеді','орындағым келеді','барсам игі еді','барғым келеді'],['ІІ','көргің келеді','орындағың келеді','барсаң игі еді','барғың келеді'],['ІІІ','көргісі келеді','орындағысы келеді','барса игі еді','барғысы келеді']];
+let cjOn=false;const renderCJ=()=>$('#conj').innerHTML=CJ.map(r=>`<tr><th>${r[0]} жақ</th>${r.slice(1).map(c=>`<td>${cjOn?`<b style="color:var(--sky-d)">${c}</b>`:'<span class="mut">……………</span>'}</td>`).join('')}</tr>`).join('');
+renderCJ();$('#conjBtn').onclick=e=>{cjOn=!cjOn;e.target.textContent=cjOn?'Жауабын жасыру':'Жауабын көрсету';renderCJ()};
+
+/* grading panels */
+function gpHTML(t){const T=TASKS[t];const btns=i=>{let h='';for(let v=0;v<=T.max;v++)h+=`<button class="sc" type="button" data-i="${i}" data-t="${t}" data-v="${v}" aria-pressed="${sc(i,t)===v}" aria-label="${NAMES[i]}: ${v} балл">${v}</button>`;return h};
+ return `<details class="gp" open><summary>Осы тапсырманы бағалау · ${T.s} (${T.max} балл)</summary>${t===1?`<div class="gpg">${GR.map((g,k)=>{let h='';for(let v=0;v<=T.max;v++)h+=`<button class="sc" type="button" data-g="${k}" data-v="${v}" aria-label="«${g.n}» тобына ${v} балл">${v}</button>`;return `<div class="gpr" style="--gc:${g.c}"><span>«${g.n}» тобына</span><span class="scs">${h}</span></div>`}).join('')}</div><p class="mut" style="margin:0 0 6px">Топқа бір батырмамен балл қойып, кейін әр оқушыны жеке түзетуге болады.</p>`:''}<div class="gpl">${NAMES.map((n,i)=>`<div><span class="nm">${n}<small>«${GR[grpOf(i)].n}»</small></span><span class="scs">${btns(i)}</span></div>`).join('')}</div></details>`}
+function refreshGP(){$$('[data-gp]').forEach(el=>{const t=+el.dataset.gp;const open=el.querySelector('details');const o=open?open.open:true;el.innerHTML=gpHTML(t);el.querySelector('details').open=o})}
+document.addEventListener('click',e=>{const b=e.target.closest('.sc[data-i]');if(b){const i=+b.dataset.i,t=+b.dataset.t,v=+b.dataset.v;setSc(i,t,sc(i,t)===v?null:v);return}
+ const g=e.target.closest('[data-g]');if(g){const k=+g.dataset.g,v=+g.dataset.v;ST.groups[k].forEach(i=>{const r=ST.scores[i]||(ST.scores[i]=[null,null,null,null,null]);r[1]=v});save();refreshGrades()}});
+
+/* journal */
+function renderJ(){let h=`<thead><tr><th>№</th><th>Оқушы</th><th>Топ</th>${TASKS.map(T=>`<th>${T.s}<small>${T.n} · ${T.max} б</small></th>`).join('')}<th>Жиыны<small>10 б</small></th><th>Баға</th><th>Рефлексия</th></tr></thead><tbody>`;
+ NAMES.forEach((n,i)=>{h+=`<tr><td>${i+1}</td><td><b>${n}</b></td><td>${GR[grpOf(i)].n}</td>${TASKS.map((T,t)=>{let b='';for(let v=0;v<=T.max;v++)b+=`<button class="sc" type="button" data-i="${i}" data-t="${t}" data-v="${v}" aria-pressed="${sc(i,t)===v}" aria-label="${n}, ${T.s}: ${v}">${v}</button>`;return `<td><span class="scs">${b}</span></td>`}).join('')}<td class="sum">${graded(i)?total(i):'–'}</td><td class="sum mk${mark(total(i))}">${graded(i)?mark(total(i)):'–'}</td><td>${ST.refl[i]!=null?RF[ST.refl[i]].n:'–'}</td></tr>`});
+ $('#jt').innerHTML=h+'</tbody>';
+ const gs=NAMES.map((_,i)=>i).filter(graded);const av=gs.length?(gs.reduce((s,i)=>s+total(i),0)/gs.length):0;const m=[5,4,3,2].map(k=>gs.filter(i=>mark(total(i))===k).length);
+ $('#stats').innerHTML=`<div><b>${gs.length}/24</b><span>бағаланды</span></div><div><b>${av.toFixed(1)}</b><span>орташа балл</span></div><div><b>${m[0]}</b><span>«5» алғандар</span></div><div><b>${m[1]}</b><span>«4» алғандар</span></div><div><b>${m[2]+m[3]}</b><span>«3» және «2»</span></div>`;
+ $('#jCnt').textContent=`${gs.length}/24`}
+function refreshGrades(){refreshGP();renderJ()}
+$('#dtab').innerHTML=TASKS.map(T=>T.d.map((d,j)=>`<tr>${j===0?`<td rowspan="${T.d.length}"><b>${T.s}. ${T.n}</b></td>`:''}<td>${d}</td><td>1</td></tr>`).join('')).join('')+'<tr><td><b>Барлығы</b></td><td></td><td><b>10</b></td></tr>';
+const today=()=>{const d=new Date();return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`};
+function exportText(tsv){const S=tsv?'\t':' | ';const head=['№','Оқушы','Топ',...TASKS.map(T=>`${T.s} (${T.max})`),'Жиыны (10)','Баға','Рефлексия'];
+ const rows=NAMES.map((n,i)=>[i+1,n,GR[grpOf(i)].n,...TASKS.map((_,t)=>sc(i,t)??''),graded(i)?total(i):'',graded(i)?mark(total(i)):'',ST.refl[i]!=null?RF[ST.refl[i]].n:'']);
+ const gs=NAMES.map((_,i)=>i).filter(graded);const av=gs.length?(gs.reduce((s,i)=>s+total(i),0)/gs.length).toFixed(1):'0';
+ return [`Қазақ тілі, 7-сынып. ${today()}`,'Тақырып: Күй – халқымыздың рухани құндылығы. Қалау рай','',head.join(S),...rows.map(r=>r.join(S)),'',`Бағаланды: ${gs.length}/24${S}Орташа балл: ${av}`].join('\n')}
+async function copy(tsv){const txt=exportText(tsv),box=$('#copyBox');try{await navigator.clipboard.writeText(txt);$('#cpMsg').textContent=tsv?'Көшірілді! Excel немесе Google Sheets кестесіне қойыңыз (Ctrl+V).':'Көшірілді! WhatsApp, Word немесе күнделікке қоюға болады.';box.style.display='none'}catch(e){box.style.display='block';box.value=txt;box.focus();box.select();$('#cpMsg').textContent='Төмендегі мәтін белгіленді: Ctrl+C басып көшіріңіз.'}}
+$('#cpTsv').onclick=()=>copy(true);$('#cpTxt').onclick=()=>copy(false);
+let clrStep=0;$('#clr').onclick=e=>{if(!clrStep){clrStep=1;e.target.textContent='Иә, бәрін өшіру';$('#clrAsk').textContent='Сенімдісіз бе? Тағы бір рет басыңыз.';setTimeout(()=>{clrStep=0;e.target.textContent='Барлық балды тазалау';$('#clrAsk').textContent=''},5000);return}ST.scores={};ST.refl={};save();clrStep=0;e.target.textContent='Барлық балды тазалау';$('#clrAsk').textContent='Тазаланды.';refreshGrades();renderRefl()};
+
+/* game */
+const Q=[
+ ['Қалау рай нені білдіреді?',['Іс-әрекетті орындауға бұйыруды','Іс иесінің қалауын, ниетін, тілегін','Іс-әрекеттің өткен шақта болғанын'],1],
+ ['«Менің күй тыңдағым келеді». Қалау райлы етістікті тап.',['тыңдағым келеді','менің күй','күй тыңда'],0],
+ ['-ғай, -гей, -қай, -кей жұрнақты қалау рай қай жақта жіктелмейді?',['ІІІ жақта','ІІ жақта','І жақта'],2],
+ ['«Мен домбыра үйренсем игі еді». Қалау рай қалай жасалған?',['-ғы/-гі + кел','Шартты рай + игі еді','-ғай/-гей жұрнағы'],1],
+ ['Дұрыс жазылғанын тап.',['көрғім келеді','көрқім келеді','көргім келеді'],2],
+ ['«Ол күй … келеді». Бос орынға қай сөз келеді?',['тартқысы','тартқым','тартсам'],0],
+ ['«Сен ақын болғайсың!» Қалау райдың жұрнағы қайсы?',['-сың','-ғай','бол-'],1],
+ ['«Сарыарқа» күйінің авторы кім?',['Дина Нұрпейісова','Тәттімбет','Құрманғазы'],2],
+ ['Домбыра күйлері табиғатына қарай қалай бөлінеді?',['Төкпе және шертпе','Ұзақ және қысқа','Ән және жыр'],0],
+ ['«Күй түсінгенге – жыр, түсінбегенге – …»',['сыр','дыр','мұң'],1],
+ ['«Ол келсе игі еді» – етістік қай жақта тұр?',['І жақ','ІІ жақ','ІІІ жақ'],2],
+ ['«Ақсақ құлан» аңызындағы күйші қандай қасиет көрсетті?',['Шындықты күй арқылы батыл жеткізді','Ханнан қорқып, жасырынып қалды','Хабарды өтірік айтты'],0]];
+const HORSE='<path d="M30 40C14 38 8 54 12 70 18 58 22 50 32 47Z" fill="#4a2a12"/><g class="lg a"><rect x="34" y="50" width="7" height="34" rx="3.5" fill="#6b3a17"/></g><g class="lg b"><rect x="44" y="50" width="7" height="34" rx="3.5" fill="#8a4b23"/></g><g class="lg b"><rect x="72" y="50" width="7" height="34" rx="3.5" fill="#6b3a17"/></g><g class="lg a"><rect x="82" y="50" width="7" height="34" rx="3.5" fill="#8a4b23"/></g><ellipse cx="60" cy="44" rx="33" ry="15" fill="#8a4b23"/><ellipse cx="60" cy="40" rx="28" ry="7" fill="#a8622f"/><path d="M78 42 90 14 102 19 92 48Z" fill="#8a4b23"/><path d="M90 10 114 21 112 30 96 27Z" fill="#8a4b23"/><path d="M92 11 95 2 100 11Z" fill="#6b3a17"/><path d="M80 38 90 12 87 30Z" fill="#4a2a12"/><circle cx="103" cy="18" r="1.8" fill="#111"/><path d="M53 24h14l-2 16h-10z" style="fill:var(--tc)"/><circle cx="60" cy="17" r="6.5" fill="#f2c9a0"/><path d="M53 15a7 7 0 0 1 14 0z" style="fill:var(--tc)"/><path d="M64 27 84 22" stroke="#4a2a12" stroke-width="2"/>';
+const STEPS=4;let G={pos:[0,0,0],q:0,turn:0,lock:false};
+function renderTrack(){$('#track').innerHTML=GR.map((g,k)=>`<div class="ln ${k===G.turn&&G.q<Q.length?'turn':''}"><div class="lh"><span style="color:${g.c}">«${g.n}»</span><b id="st${k}">${G.pos[k]}/${STEPS}</b></div><div class="lane" style="--tc:${g.c}">${[1,2,3].map(s=>`<i class="mk" style="left:calc(${s/STEPS} * (100% - 178px) + 60px)"></i>`).join('')}<div class="hz" id="hz${k}" style="left:calc(${Math.min(G.pos[k],STEPS)/STEPS} * (100% - 178px))"><svg viewBox="0 0 120 90" aria-label="«${g.n}» тұлпары">${HORSE}</svg></div></div></div>`).join('')}
+function renderQ(){const c=$('#qcard');if(G.q>=Q.length||G.pos.some(p=>p>=STEPS)){const mx=Math.max(...G.pos),w=GR.filter((_,k)=>G.pos[k]===mx).map(g=>`«${g.n}»`).join(', ');c.innerHTML=`<div class="win">Бәйгенің жеңімпазы: ${w}!</div><p style="text-align:center" class="mut">Жеңімпаз топқа: «Сендер әрдайым осылай алда <b>болғайсыңдар</b>!»</p>`;return}
+ const q=Q[G.q];c.innerHTML=`<div class="qn">${G.q+1}/${Q.length}-сұрақ · кезек: <b style="color:${GR[G.turn].c}">«${GR[G.turn].n}»</b></div><h3>${q[0]}</h3><div class="qopts">${q[1].map((o,i)=>`<button class="opt" type="button" data-a="${i}">${o}</button>`).join('')}</div>`}
+function newGame(){G={pos:[0,0,0],q:0,turn:0,lock:false};renderTrack();renderQ()}
+$('#qcard').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||G.lock)return;G.lock=true;const q=Q[G.q],ok=+b.dataset.a===q[2];b.classList.add(ok?'good':'bad');if(!ok)$(`#qcard [data-a="${q[2]}"]`).classList.add('good');
+ const k=G.turn;if(ok){G.pos[k]++;const h=$('#hz'+k);h.classList.add('run');h.style.left=`calc(${G.pos[k]/STEPS} * (100% - 178px))`;$('#st'+k).textContent=`${G.pos[k]}/${STEPS}`;if(ac()){const a=AC.currentTime;[0,2,4,7].forEach((m,j)=>pluck(HIGH*2**(m/12),a+j*.12,.3))}setTimeout(()=>h.classList.remove('run'),1400)}
+ setTimeout(()=>{G.q++;G.turn=(G.turn+1)%3;G.lock=false;renderTrack();renderQ()},ok?1700:1500)};
+$('#gRe').onclick=newGame;newGame();
+
+/* reflection */
+let rWho=null;
+function renderRefl(){const cnt=[0,0,0];Object.values(ST.refl).forEach(v=>cnt[v]++);const all=Math.max(1,cnt.reduce((a,b)=>a+b,0));
+ $('#who3').innerHTML=NAMES.map((n,i)=>`<button type="button" data-w="${i}" aria-pressed="${rWho===i}" class="${ST.refl[i]!=null?'done':''}">${n}</button>`).join('');
+ $('#refl').innerHTML=RF.map((r,k)=>`<button class="rf" type="button" data-r="${k}" style="--rc:${r.c}"><span class="n">${cnt[k]}</span><strong>${r.n}</strong>${r.t}<div class="bar2"><i style="width:${cnt[k]/all*100}%"></i></div></button>`).join('')}
+renderRefl();
+$('#who3').onclick=e=>{const b=e.target.closest('[data-w]');if(b){rWho=+b.dataset.w;renderRefl()}};
+$('#refl').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;if(rWho==null){$('#who3').animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});return}ST.refl[rWho]=+b.dataset.r;rWho=null;save();renderRefl();renderJ()};
+
+/* parts list */
+const PARTS=[['Шанақ','Домбыраның дыбыс шығаратын қуыс денесі.'],['Қақпақ','Шанақтың бетін жабатын жұқа тақтай, үнді күшейтеді.'],['Тиек','Ішектерді қақпақтан көтеріп ұстап тұрады.'],['Ішек','Екі ішек: бірі жуан, бірі жіңішке үн береді.'],['Мойын','Ішектер тартылатын ұзын бөлігі.'],['Перне','Мойынға байланған белгі: дыбыс биіктігін өзгертеді.'],['Құлақ','Ішекті бұрап, домбыраны күйге келтіреді.']];
+$('#parts').innerHTML=PARTS.map((p,i)=>`<button type="button" data-part="${i}"><strong>${p[0]}</strong>${p[1]}</button>`).join('');
+
+refreshGrades();
+window.__app={show,ac:()=>ac(),pluck:(f,t,g)=>pluck(f,t,g),playTune,stopTune,PARTS,HIGH,LOW};
+show(location.hash.slice(1)||'basty');
+}
+</script>
+<script>
+{
+/* ---------- Three.js: dombyra, steppe film, free orbit ---------- */
+const app=window.__app;
+const fb=[document.getElementById('fb1'),document.getElementById('fb2')];
+if(!window.THREE){fb.forEach(f=>f.textContent='3D кітапхана жүктелмеді. three.min.js файлы index.html-мен бір папкада тұруы керек.')}
+else{
+const T=THREE;
+let R;try{R=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){R=null}
+if(!R){fb.forEach(f=>f.textContent='Бұл браузерде WebGL қосылмаған.')}
+else{
+fb.forEach(f=>f.remove());
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new T.Scene();
+const cam=new T.PerspectiveCamera(36,1,.1,600);
+scene.add(new T.HemisphereLight(0xe8f6ff,0xb89550,.62));
+const sun=new T.DirectionalLight(0xfff1d6,.78);sun.position.set(6,10,8);scene.add(sun);
+const rim=new T.DirectionalLight(0x9fd0ff,.3);rim.position.set(-8,4,-6);scene.add(rim);
+
+/* textures */
+function cv(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.anisotropy=4;return t}
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const woodTex=cv(256,512,(g,w,h)=>{g.fillStyle='#8f4a1f';g.fillRect(0,0,w,h);for(let i=0;i<70;i++){g.strokeStyle=`rgba(${rnd()<.5?'60,25,8':'170,95,45'},${.15+rnd()*.25})`;g.lineWidth=1+rnd()*3;const x=rnd()*w;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+rnd()*20-10,h*.3,x+rnd()*20-10,h*.7,x+rnd()*16-8,h);g.stroke()}});
+const BX=1.25,BY0=-3.3,BY1=-.3;
+const topTex=cv(512,640,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#e3b875');gr.addColorStop(.5,'#f3d39c');gr.addColorStop(1,'#e0b26c');g.fillStyle=gr;g.fillRect(0,0,w,h);
+ for(let i=0;i<60;i++){g.strokeStyle=`rgba(150,95,40,${.08+rnd()*.12})`;g.lineWidth=1+rnd()*2;const x=rnd()*w;g.beginPath();g.moveTo(x,0);g.lineTo(x+rnd()*8-4,h);g.stroke()}
+ const P=(u,v)=>[u*w,(1-v)*h];
+ g.fillStyle='#5a2c0e';const [cx,cy]=P(.5,.66);for(let k=0;k<8;k++){const a=k/8*Math.PI*2;g.beginPath();g.arc(cx+Math.cos(a)*34,cy+Math.sin(a)*34,7,0,7);g.fill()}g.beginPath();g.arc(cx,cy,9,0,7);g.fill();
+ g.strokeStyle='#b2731c';g.lineWidth=10;g.lineCap='round';const [ox,oy]=P(.5,.44);g.save();g.translate(ox,oy);g.scale(1.7,1.7);
+ const horn=s=>{g.beginPath();g.moveTo(0,40);g.lineTo(0,0);g.bezierCurveTo(s*-14,-28,s*-50,-30,s*-56,-6);g.bezierCurveTo(s*-60,14,s*-36,22,s*-28,8);g.bezierCurveTo(s*-24,-2,s*-34,-8,s*-38,0);g.stroke()};horn(1);horn(-1);g.restore();
+ g.strokeStyle='rgba(120,60,15,.55)';g.lineWidth=5;g.setLineDash([14,9]);g.beginPath();g.ellipse(w/2,h*.62,w*.4,h*.33,0,0,7);g.stroke()});
+const mWood=new T.MeshStandardMaterial({map:woodTex,roughness:.55,metalness:.05});
+const mDark=new T.MeshStandardMaterial({color:0x4a220b,roughness:.6});
+const mTop=new T.MeshStandardMaterial({map:topTex,roughness:.6});
+const mStr=new T.MeshStandardMaterial({color:0xf8f3e6,roughness:.3,emissive:0x332a18});
+const mGold=new T.MeshStandardMaterial({color:0xd9a520,roughness:.35,metalness:.6});
+
+/* dombyra */
+const dom=new T.Group(),pivot=new T.Group();pivot.add(dom);scene.add(pivot);
+const s=new T.Shape();s.moveTo(.2,BY1);s.bezierCurveTo(.55,-.75,1.22,-1.25,1.2,-2.15);s.bezierCurveTo(1.18,-2.95,.6,BY0,0,BY0);s.bezierCurveTo(-.6,BY0,-1.18,-2.95,-1.2,-2.15);s.bezierCurveTo(-1.22,-1.25,-.55,-.75,-.2,BY1);s.lineTo(.2,BY1);
+const DEP=.5,BT=.2;
+const bodyG=new T.ExtrudeGeometry(s,{depth:DEP,bevelEnabled:true,bevelThickness:BT,bevelSize:.14,bevelSegments:8,curveSegments:40});bodyG.translate(0,0,-DEP/2);
+dom.add(new T.Mesh(bodyG,mWood));
+const ZF=DEP/2+BT;
+const topG=new T.ShapeGeometry(s,40);const uv=topG.attributes.uv,ps=topG.attributes.position;for(let i=0;i<uv.count;i++){uv.setXY(i,(ps.getX(i)+BX)/(2*BX),(ps.getY(i)-BY0)/(BY1-BY0))}
+const top=new T.Mesh(topG,mTop);top.position.z=ZF+.003;dom.add(top);
+const NECK0=-.4,NUT=3.05;
+const neck=new T.Mesh(new T.BoxGeometry(.36,NUT-NECK0+.2,.24),mWood);neck.position.set(0,(NUT+NECK0)/2,ZF-.1);dom.add(neck);
+const fb2=new T.Mesh(new T.BoxGeometry(.34,NUT-NECK0,.02),mDark);fb2.position.set(0,(NUT+NECK0)/2,ZF+.03);dom.add(fb2);
+const BR=-2.55,LEN=NUT-BR;
+for(let n=1;n<=13;n++){const y=NUT-LEN*(1-2**(-n/12));if(y<NECK0+.1)break;const f=new T.Mesh(new T.BoxGeometry(.42,.035,.3),mDark);f.position.set(0,y,ZF-.07);dom.add(f)}
+const nut=new T.Mesh(new T.BoxGeometry(.38,.06,.08),mGold);nut.position.set(0,NUT,ZF+.07);dom.add(nut);
+const head=new T.Group();head.position.set(0,NUT+.05,ZF-.1);head.rotation.x=-.32;dom.add(head);
+const hb=new T.Mesh(new T.BoxGeometry(.38,.95,.2),mWood);hb.position.y=.5;head.add(hb);
+const pegs=[];for(let k=0;k<2;k++){const pg=new T.Group();pg.position.set(0,.3+k*.4,0);const ax=new T.Mesh(new T.CylinderGeometry(.045,.045,.7,12),mDark);ax.rotation.z=Math.PI/2;pg.add(ax);const kn=new T.Mesh(new T.SphereGeometry(.11,16,12),mGold);kn.scale.set(.6,1,1);kn.position.x=(k?-1:1)*.38;pg.add(kn);head.add(pg);pegs.push(pg)}
+const br=new T.Mesh(new T.BoxGeometry(.56,.08,.16),mDark);br.position.set(0,BR,ZF+.08);dom.add(br);
+const tail=new T.Mesh(new T.SphereGeometry(.08,12,10),mGold);tail.position.set(0,BY0-.08,0);dom.add(tail);
+function rod(a,b,r,m){const A=new T.Vector3(...a),B=new T.Vector3(...b),d=B.clone().sub(A),me=new T.Mesh(new T.CylinderGeometry(r,r,d.length(),6),m);me.position.copy(A).add(B).multiplyScalar(.5);me.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return me}
+const strings=[];[-.07,.07].forEach(x=>{const g=new T.Group();g.add(rod([x,BY0-.05,.05],[x,BR,ZF+.17],.011,mStr));const up=rod([x,BR,ZF+.17],[x,NUT,ZF+.11],.011,mStr);g.add(up);dom.add(g);strings.push({m:up,a:0})});
+dom.position.y=.15;
+const shadow=new T.Mesh(new T.CircleGeometry(1.6,40),new T.MeshBasicMaterial({color:0x5a3d10,transparent:true,opacity:.22}));shadow.rotation.x=-Math.PI/2;
+const PARTP=[[-.9,-2.4,.2],[.45,-1.6,ZF],[0,BR,ZF+.12],[.07,.4,ZF+.12],[0,1.4,ZF],[0,2.3,ZF+.04],[.38,NUT+.6,0]];
+
+/* steppe world (film mode) */
+const world=new T.Group();scene.add(world);
+const skyG=new T.SphereGeometry(300,32,16);const sc=[];const pa=skyG.attributes.position;const c1=new T.Color(0x7fc3ef),c2=new T.Color(0xfdf1d2);for(let i=0;i<pa.count;i++){const y=Math.max(0,pa.getY(i)/300);const c=c2.clone().lerp(c1,Math.min(1,y*1.6));sc.push(c.r,c.g,c.b)}skyG.setAttribute('color',new T.Float32BufferAttribute(sc,3));
+world.add(new T.Mesh(skyG,new T.MeshBasicMaterial({vertexColors:true,side:T.BackSide,fog:false})));
+const sunS=new T.Sprite(new T.SpriteMaterial({map:cv(128,128,(g)=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'#fffbe6');r.addColorStop(.35,'#ffe58a');r.addColorStop(1,'rgba(255,229,138,0)');g.fillStyle=r;g.fillRect(0,0,128,128)}),fog:false,depthWrite:false}));sunS.position.set(60,55,-200);sunS.scale.set(70,70,1);world.add(sunS);
+const ground=new T.Mesh(new T.CircleGeometry(260,64),new T.MeshLambertMaterial({color:0xd9bd5e}));ground.rotation.x=-Math.PI/2;world.add(ground);
+const near=new T.Mesh(new T.CircleGeometry(30,48),new T.MeshLambertMaterial({color:0xb5c46a}));near.rotation.x=-Math.PI/2;near.position.y=.01;world.add(near);
+for(let i=0;i<14;i++){const h=14+rnd()*16,m=new T.Mesh(new T.ConeGeometry(h*.9,h,6),new T.MeshStandardMaterial({color:new T.Color().setHSL(.58,.25,.62+rnd()*.12),flatShading:true,roughness:1}));const a=-1.9+i*.27+rnd()*.1;m.position.set(Math.cos(a)*120*(1+rnd()*.3),h/2-1,Math.sin(a)*120);world.add(m);const cap=new T.Mesh(new T.ConeGeometry(h*.27,h*.3,6),new T.MeshStandardMaterial({color:0xffffff,flatShading:true,roughness:1}));cap.position.set(m.position.x,h-1-h*.15+.2,m.position.z);world.add(cap)}
+for(let i=0;i<7;i++){const m=new T.Mesh(new T.SphereGeometry(10+rnd()*8,20,10),new T.MeshLambertMaterial({color:0xb9cf7e}));m.scale.y=.22;const a=-2.4+i*.5;m.position.set(Math.cos(a)*55,0,Math.sin(a)*55-10);world.add(m)}
+function yurt(x,z,r){const g=new T.Group();const wall=new T.Mesh(new T.CylinderGeometry(r,r,r*.85,28),new T.MeshLambertMaterial({color:0xfbf6ea}));wall.position.y=r*.42;g.add(wall);const dome=new T.Mesh(new T.SphereGeometry(r*1.02,28,12,0,Math.PI*2,0,Math.PI/2),new T.MeshLambertMaterial({color:0xf4ecda}));dome.scale.y=.6;dome.position.y=r*.85;g.add(dome);const band=new T.Mesh(new T.CylinderGeometry(r*1.005,r*1.005,r*.12,28,1,true),new T.MeshLambertMaterial({color:0xc8452f}));band.position.y=r*.72;g.add(band);const door=new T.Mesh(new T.BoxGeometry(r*.45,r*.65,.05),new T.MeshLambertMaterial({color:0xd0532b}));door.position.set(0,r*.33,r);g.add(door);g.position.set(x,0,z);g.rotation.y=.4;world.add(g)}
+yurt(-10,-7,1.7);yurt(-14.5,-11,1.4);yurt(11,-16,1.5);
+const clouds=[];for(let i=0;i<6;i++){const g=new T.Group();for(let j=0;j<4;j++){const b=new T.Mesh(new T.SphereGeometry(2.4+rnd()*1.6,14,10),new T.MeshLambertMaterial({color:0xffffff,emissive:0x8899aa,emissiveIntensity:.25}));b.position.set(j*2.6-4,rnd()*1.2,rnd()*1.5);g.add(b)}g.scale.y=.6;g.position.set(-80+i*32,26+rnd()*10,-70-rnd()*40);world.add(g);clouds.push(g)}
+const ped=new T.Mesh(new T.CylinderGeometry(1.9,2.1,.4,48),new T.MeshStandardMaterial({color:0x8a4a1f,roughness:.7}));ped.position.y=.2;world.add(ped);
+const ring=new T.Mesh(new T.TorusGeometry(2,.06,8,64),mGold);ring.rotation.x=Math.PI/2;ring.position.y=.41;world.add(ring);
+/* horses */
+const horses=[];const HC=[0x7a4422,0xa0522d,0xd8d2c8,0x3a2a22,0xc8963e];
+function horse(col){const g=new T.Group(),m=new T.MeshLambertMaterial({color:col}),dk=new T.MeshLambertMaterial({color:0x2a1a10});
+ const body=new T.Mesh(new T.SphereGeometry(1,18,12),m);body.scale.set(1.25,.5,.45);body.position.y=1.5;g.add(body);
+ const nk=new T.Mesh(new T.CylinderGeometry(.22,.32,1.1,10),m);nk.position.set(1.15,2.05,0);nk.rotation.z=-.7;g.add(nk);
+ const hd=new T.Mesh(new T.BoxGeometry(.75,.3,.3),m);hd.position.set(1.65,2.45,0);hd.rotation.z=-.45;g.add(hd);
+ const mn=new T.Mesh(new T.BoxGeometry(.9,.12,.1),dk);mn.position.set(1.05,2.25,0);mn.rotation.z=-.75;g.add(mn);
+ const tl=new T.Mesh(new T.ConeGeometry(.14,1.1,8),dk);tl.position.set(-1.35,1.35,0);tl.rotation.z=-2.4;g.add(tl);
+ const legs=[];[[.75,.22],[.75,-.22],[-.75,.22],[-.75,-.22]].forEach(([x,z])=>{const p=new T.Group();p.position.set(x,1.35,z);const l=new T.Mesh(new T.CylinderGeometry(.08,.065,1.3,8),m);l.position.y=-.65;p.add(l);const hf=new T.Mesh(new T.BoxGeometry(.16,.12,.16),dk);hf.position.y=-1.3;p.add(hf);g.add(p);legs.push(p)});
+ g.userData={legs,body};return g}
+for(let i=0;i<6;i++){const h=horse(HC[i%5]);h.scale.setScalar(1.05);h.userData.off=i*7.5+rnd()*3;h.userData.z=-11-rnd()*4;h.userData.ph=rnd()*6;world.add(h);horses.push(h)}
+/* notes */
+const noteTex=cv(64,64,(g)=>{g.fillStyle='#e9a917';g.font='bold 54px serif';g.textAlign='center';g.textBaseline='middle';g.fillText('♪',32,34)});
+const noteTex2=cv(64,64,(g)=>{g.fillStyle='#1b8fd6';g.font='bold 50px serif';g.textAlign='center';g.textBaseline='middle';g.fillText('♫',32,34)});
+const notes=[];for(let i=0;i<14;i++){const sp=new T.Sprite(new T.SpriteMaterial({map:i%2?noteTex:noteTex2,transparent:true,depthWrite:false}));sp.scale.setScalar(.6);sp.userData={a:rnd()*6.28,r:2.2+rnd()*1.8,y:rnd()*8,sp:.4+rnd()*.5};scene.add(sp);notes.push(sp)}
+
+/* camera control */
+const ctl={tgt:new T.Vector3(),th:0,ph:1.35,r:13,drag:null,pts:new Map(),auto:true,idle:0};
+let mode='hero',film=null,flyTo=null;
+function setCam(){const sp=Math.sin(ctl.ph);cam.position.set(ctl.tgt.x+ctl.r*sp*Math.sin(ctl.th),ctl.tgt.y+ctl.r*Math.cos(ctl.ph),ctl.tgt.z+ctl.r*sp*Math.cos(ctl.th));cam.lookAt(ctl.tgt)}
+const cvs=R.domElement;
+cvs.addEventListener('pointerdown',e=>{cvs.setPointerCapture(e.pointerId);ctl.pts.set(e.pointerId,[e.clientX,e.clientY]);if(film)stopFilm(true);flyTo=null;ctl.auto=false;cvs.style.cursor='grabbing'});
+cvs.addEventListener('pointermove',e=>{if(!ctl.pts.has(e.pointerId))return;const p=ctl.pts.get(e.pointerId);if(ctl.pts.size===1){ctl.th-=(e.clientX-p[0])*.008;ctl.ph=Math.min(2.6,Math.max(.25,ctl.ph-(e.clientY-p[1])*.006))}else if(ctl.pts.size===2){const o=[...ctl.pts.values()].find(q=>q!==p);const d0=Math.hypot(p[0]-o[0],p[1]-o[1]),d1=Math.hypot(e.clientX-o[0],e.clientY-o[1]);if(d1>0)zoom(d0/d1)}ctl.pts.set(e.pointerId,[e.clientX,e.clientY])});
+const up=e=>{ctl.pts.delete(e.pointerId);cvs.style.cursor='grab';ctl.idle=0};cvs.addEventListener('pointerup',up);cvs.addEventListener('pointercancel',up);
+cvs.addEventListener('wheel',e=>{e.preventDefault();if(film)stopFilm(true);zoom(1+Math.sign(e.deltaY)*.1)},{passive:false});
+function zoom(f){ctl.r=Math.min(mode==='hero'?22:60,Math.max(3,ctl.r*f))}
+
+/* film */
+const K=[[0,[0,9,34],[0,5,-20]],[6,[6,5.5,15],[0,3.8,0]],[12,[2.4,4.4,6.6],[0,2.6,0]],[17,[-1.2,7.2,5.6],[0,6.2,0]],[22,[9,2.6,8],[0,2,-14]],[28,[-9,3.2,7],[0,2.4,-13]],[33,[0,4.6,8.6],[0,3.6,0]],[39,[-5.5,5,9],[0,3.8,0]],[46,[0,6,16],[0,3.8,0]]];
+const CAP=[[0,'Ұлы дала. Күй – ғасырлар бойы жеткен халқымыздың рухани мұрасы.'],[6,'Домбыра – қазақтың киелі, екі ішекті аспабы.'],[12,'Шанақ пен қақпақ күйдің үнін күшейтеді, ал тиек ішектерді көтеріп тұрады.'],[17,'Мойындағы пернелер мен құлақ күйдің әр сазын дәл келтіреді.'],[22,'Құрманғазының «Сарыарқа» күйінен дала кеңдігі мен тұлпар дүбірі естіледі.'],[28,'Домбыра күйлері екі түрлі: төкпе күй және шертпе күй.'],[33,'Аңыз бойынша «Ақсақ құлан» күйі сөзбен айтуға болмайтын шындықты жеткізген.'],[39,'Мен де күй <b>тартқым келеді</b>! Әр шаңырақта домбыра <b>болса игі еді</b>!'],[46,'Енді домбыраны өзің айналдырып, жақындатып көр.']];
+const capEl=document.getElementById('cap');let capI=-1;
+const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+function filmCam(t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1],u=ease(Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0]))));const P=a[1].map((v,j)=>v+(b[1][j]-v)*u),Q=a[2].map((v,j)=>v+(b[2][j]-v)*u);cam.position.set(...P);cam.lookAt(...Q)
+ let c=0;while(c<CAP.length-1&&t>=CAP[c+1][0])c++;if(c!==capI){capI=c;capEl.classList.remove('on');setTimeout(()=>{capEl.innerHTML=CAP[c][1];capEl.classList.add('on')},250)}}
+const vPlay=document.getElementById('vPlay');
+function startFilm(){if(mode!=='film-host')mount('video');film={t0:performance.now()};capI=-1;ctl.auto=false;vPlay.textContent='Тоқтату';if(app.ac())app.playTune(46,()=>pluck())}
+function stopFilm(toFree){film=null;app.stopTune();vPlay.textContent='Бейнені ойнату';capEl.classList.remove('on');if(toFree){ctl.tgt.set(0,3.8,0);const d=cam.position.clone().sub(ctl.tgt);ctl.r=Math.min(40,d.length());ctl.th=Math.atan2(d.x,d.z);ctl.ph=Math.acos(Math.min(1,Math.max(-1,d.y/ctl.r)))}}
+vPlay.onclick=()=>film?stopFilm(true):startFilm();
+document.getElementById('vFree').onclick=()=>{if(film)stopFilm(true);flyTo={tgt:new T.Vector3(0,3.8,0),r:15};ctl.auto=true};
+document.getElementById('vIn').onclick=()=>{if(film)stopFilm(true);zoom(.8)};
+document.getElementById('vOut').onclick=()=>{if(film)stopFilm(true);zoom(1.25)};
+const lblBtn=document.getElementById('vLbl'),lbls=document.getElementById('lbls');
+lbls.innerHTML=app.PARTS.map(p=>`<div class="lbl"><span>${p[0]}</span></div>`).join('');
+lblBtn.onclick=()=>{const on=lbls.classList.toggle('on');lblBtn.setAttribute('aria-pressed',on);if(on&&film)stopFilm(true)};
+function pluck(){strings.forEach(s=>s.a=1)}
+document.getElementById('vPluck').onclick=()=>{const A=app.ac();if(A){const a=A.currentTime;app.pluck(app.LOW,a,.4);app.pluck(app.HIGH,a+.03,.4)}pluck()};
+document.getElementById('parts').onclick=e=>{const b=e.target.closest('[data-part]');if(!b)return;if(cur()!=='video')return;if(film)stopFilm(true);const p=dom.localToWorld(new T.Vector3(...PARTP[+b.dataset.part]));flyTo={tgt:p,r:4.2};ctl.auto=false;lbls.classList.add('on');lblBtn.setAttribute('aria-pressed','true');document.getElementById('stage3d').scrollIntoView({behavior:'smooth',block:'center'})};
+const cur=()=>location.hash.slice(1)||'basty';
+
+/* mount between hero and film stage */
+let host=null;const ro=new ResizeObserver(()=>size());
+function size(){if(!host)return;const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+function mount(id){const el=id==='basty'?document.getElementById('hero3d'):id==='video'?document.getElementById('stage3d'):null;
+ if(film&&id!=='video')stopFilm(false);
+ if(!el){host=null;return}
+ if(host)ro.unobserve(host);host=el;el.insertBefore(cvs,el.firstChild);ro.observe(el);
+ if(id==='basty'){mode='hero';world.visible=false;pivot.position.set(0,0,0);pivot.rotation.set(0,0,-.42);ctl.tgt.set(0,.45,0);ctl.r=13;ctl.ph=1.4;ctl.auto=true;notes.forEach(n=>n.visible=false);scene.fog=null}
+ else{mode='film-host';world.visible=true;pivot.position.set(0,3.65,0);pivot.rotation.set(0,0,.06);ctl.tgt.set(0,3.8,0);ctl.r=15;ctl.ph=1.3;ctl.auto=true;notes.forEach(n=>n.visible=true);scene.fog=new T.Fog(0xe6f1f2,70,320)}
+ size()}
+window.__three={mount,pluck};
+mount(cur());
+
+/* loop */
+const tmpV=new T.Vector3(),lblEls=[...lbls.children];let last=performance.now();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;if(!host||document.hidden)return;const t=now/1000;
+ strings.forEach((s,i)=>{s.a*=.94;const w=1+s.a*2.5*Math.sin(t*90+i);s.m.scale.set(w,1,w)});
+ if(film){const ft=(now-film.t0)/1000;filmCam(ft);if(ft>47){stopFilm(true);ctl.auto=true}}
+ else{if(flyTo){ctl.tgt.lerp(flyTo.tgt,.08);ctl.r+=(flyTo.r-ctl.r)*.08;if(ctl.tgt.distanceTo(flyTo.tgt)<.01&&Math.abs(ctl.r-flyTo.r)<.02)flyTo=null}
+  if(!ctl.pts.size){ctl.idle+=dt;if(ctl.auto&&!reduce)ctl.th+=dt*.25;else if(ctl.idle>8&&!reduce)ctl.auto=true}
+  setCam()}
+ if(mode==='hero'&&!reduce)dom.rotation.y=Math.sin(t*.6)*.15;
+ if(world.visible){horses.forEach(h=>{const u=h.userData;const x=((t*7+u.off)%84)-42;h.position.set(x,0,u.z);const ph=t*12+u.ph;u.legs.forEach((l,j)=>l.rotation.z=Math.sin(ph+(j<2?0:Math.PI))*.7*(j%2?1:.85));u.body.position.y=1.5+Math.abs(Math.sin(ph))*.12});
+  clouds.forEach((c,i)=>{c.position.x+=dt*(.6+i*.1);if(c.position.x>110)c.position.x=-110});
+  notes.forEach(n=>{const u=n.userData;u.y+=dt*u.sp;if(u.y>9)u.y=0;u.a+=dt*.4;n.position.set(Math.cos(u.a)*u.r,1+u.y,Math.sin(u.a)*u.r);n.material.opacity=Math.min(1,u.y)*Math.min(1,(9-u.y)/2)})}
+ R.render(scene,cam);
+ if(lbls.classList.contains('on')&&mode!=='hero'){const W=host.clientWidth,H=host.clientHeight;PARTP.forEach((p,i)=>{tmpV.set(...p);dom.localToWorld(tmpV);tmpV.project(cam);const el=lblEls[i];if(tmpV.z>1){el.style.display='none';return}el.style.display='';el.style.left=((tmpV.x+1)/2*W)+'px';el.style.top=((1-tmpV.y)/2*H)+'px'})}
+}
+requestAnimationFrame(frame);
+}}
+}
+</script>
+</body>
+</html>

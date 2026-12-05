@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Жұмыс парақтары</title>
+<link rel="stylesheet" href="../fonts.css">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font:11pt/1.35 Nunito,Arial,sans-serif;color:#1c2a3a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:10mm 11mm 9mm;position:relative;overflow:hidden;page-break-after:always;background:radial-gradient(circle at 85% 6%,#fff6cf 0,transparent 32%),linear-gradient(180deg,var(--l1) 0,#ffffff 30%,#ffffff 78%,var(--l2) 100%)}
+.page:last-child{page-break-after:auto}
+.page::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14mm;background:linear-gradient(180deg,transparent,var(--l2));z-index:0}
+.page>*{position:relative;z-index:1}
+.head{display:grid;grid-template-columns:1fr 36mm;gap:4mm;align-items:center;margin-bottom:2mm}
+.kick{display:inline-block;background:var(--c);color:#fff;font:800 10pt Rubik,sans-serif;border-radius:10px;padding:2px 10px;box-shadow:0 3px 0 var(--d)}
+h1{font:800 23pt/1.02 Rubik,sans-serif;margin:2mm 0 1.5mm;color:var(--c);text-shadow:0 1px 0 var(--d),0 2px 0 var(--d),0 3px 0 var(--d),0 4px 0 var(--d),0 7px 9px rgba(0,0,0,.22)}
+h1 small{display:block;font-size:12.5pt;color:#1c2a3a;text-shadow:none;margin-top:2mm}
+.topic{font-weight:700;color:#4f5f70;font-size:10.5pt}
+.char{width:36mm;height:45mm}
+.who{display:grid;grid-template-columns:auto 1fr;gap:1mm 3mm;align-items:end;background:#fff;border:2px solid var(--c);border-radius:14px;padding:1.5mm 4mm 2mm;box-shadow:0 4px 0 var(--d);margin-bottom:3.5mm}
+.who b{font:800 10.5pt Rubik,sans-serif}
+.line{border-bottom:1.4px dashed #9fb3c4;height:7mm}
+.lines{background:repeating-linear-gradient(180deg,transparent 0 calc(8mm - 1.4px),#b5c6d4 calc(8mm - 1.4px) 8mm);margin-top:1mm}
+.box{background:#fff;border-radius:16px;padding:2.4mm 4mm 2.8mm;margin-bottom:3mm;border:1.5px solid #dbe6ee;box-shadow:0 5px 0 var(--sh),0 8px 14px -8px rgba(20,50,80,.35)}
+.box h2{display:flex;align-items:center;gap:2.5mm;font:800 11.5pt/1.2 Rubik,sans-serif;margin:0 0 1.2mm}
+.n{flex:none;width:8mm;height:8mm;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 11pt Rubik,sans-serif;background:radial-gradient(circle at 35% 30%,var(--l),var(--c) 60%,var(--d));box-shadow:0 2px 0 var(--d)}
+.box p{margin:0 0 1.2mm}
+.ex{}
+.text{font-family:Georgia,serif;font-size:10pt;line-height:1.38;background:#fffbf0;border:1px solid #f0dfbd;border-radius:10px;padding:2mm 3mm;margin:1mm 0 1.5mm}
+.poem{font:700 13pt/1.6 Georgia,serif;text-align:center;background:#fffbf0;border:1px solid #f0dfbd;border-radius:12px;padding:2.5mm;margin:1mm 0}
+.ticks{display:flex;flex-wrap:wrap;gap:2mm 3mm;margin:1mm 0}
+.ticks span{display:inline-flex;align-items:center;gap:1.6mm;border:1.5px solid var(--c);border-radius:9px;padding:1px 8px;font-weight:700;font-size:10.5pt;background:#fff}
+.ticks span::before{content:"";width:3.6mm;height:3.6mm;border:1.6px solid #1c2a3a;border-radius:3px;background:#fff}
+table{border-collapse:collapse;width:100%}
+td,th{border:1.4px solid #4f6476;padding:1.1mm 2mm;vertical-align:top;font-size:10pt;line-height:1.3;text-align:left}
+th{background:var(--l1);font:800 10pt Rubik,sans-serif}
+td.w{height:12.5mm}
+.desc td,.desc th{font-size:9.5pt;padding:.9mm 2mm}
+.desc td.c{width:17mm;text-align:center}
+.cb{display:inline-block;width:4.2mm;height:4.2mm;border:1.6px solid #1c2a3a;border-radius:3px;vertical-align:middle;background:#fff}
+.adal{display:flex;gap:3mm;align-items:center;background:linear-gradient(135deg,#fff7df,#e8f5ff);border:1.5px solid #ecd28a;border-radius:14px;padding:2mm 3.5mm;font-size:10pt;margin-bottom:3mm}
+.adal svg{width:10mm;height:10mm;flex:none}
+.cl{display:grid;grid-template-columns:1fr 34mm 1fr;grid-template-rows:auto auto;gap:2.5mm;align-items:center}
+.cl .core{grid-column:2;grid-row:1/3;height:26mm;border-radius:50%;display:grid;place-items:center;font:800 18pt Rubik,sans-serif;color:#fff;background:radial-gradient(circle at 35% 30%,var(--l),var(--c) 55%,var(--d));box-shadow:0 5px 0 var(--d),0 9px 14px -6px rgba(0,0,0,.4)}
+.cl .leaf{border:2px solid var(--c);border-radius:14px;padding:1.5mm 3mm;background:#fff;font-weight:800;font-size:10pt;min-height:14mm}
+.dl{display:grid;grid-template-columns:31mm 1fr;align-items:end;gap:1mm 2mm;font-weight:800}
+.foot{position:absolute;left:11mm;right:11mm;bottom:5mm;display:flex;justify-content:space-between;font-size:8.5pt;color:#4f5f70;z-index:2}
+.stars{font:800 10pt Rubik,sans-serif}
+</style>
+</head>
+<body>
+
+<!-- 1. Сарыарқа -->
+<section class="page" style="--c:#d99a0b;--d:#9d6d00;--l:#ffe28a;--l1:#fff1c6;--l2:#ffe9a8;--sh:#f2d58a">
+<div class="head"><div><span class="kick">Топтық жұмыс · 3 балл</span><h1>«Сарыарқа» тобы<small>Күй – тарихтың тілсіз шежіресі</small></h1><div class="topic">Қазақ тілі · 7-сынып · Күй – халқымыздың рухани құндылығы. Қалау рай</div></div><svg class="char" data-kid="boy" data-shirt="#e9a917" data-hat="#c8452f" viewBox="-10 -22 220 275"></svg></div>
+<div class="who"><b>Топ мүшелері:</b><div class="line"></div><span></span><div class="line"></div></div>
+<div class="box"><h2><span class="n">1</span>Кітаптағы мәтінді (134–135-бет) оқып, негізгі ойды бір сөйлеммен жазыңдар.</h2><div class="lines" style="height:22mm"></div></div>
+<div class="box"><h2><span class="n">2</span>«Күй» кластерін толтырыңдар (кемінде 6 дерек).</h2>
+<div class="cl"><div class="leaf">Аспаптары:</div><div class="core">КҮЙ</div><div class="leaf">Түрлері:</div><div class="leaf">Атақты күйшілер:</div><div class="leaf">Күйлер:</div></div></div>
+<div class="box"><h2><span class="n">3</span>В тапсырмасы: сөйлемдерді қалау райға айналдырып жазыңдар.</h2>
+<table><tr><th style="width:50%">Мәтіндегі сөйлем (134–135-бет)</th><th>Қалау райдағы түрі</th></tr>
+<tr><td>Күй көркем ойлау жүйесінің көрінісін саз түрінде жеткізеді.</td><td></td></tr>
+<tr><td>«Күй түсінгенге – жыр, түсінбегенге – дыр» деген мәтел осындай себептермен айтылса керек.</td><td></td></tr>
+<tr><td>Дәстүрлі тыңдаушы әуеннің мәнін ашатын сөздің ырғағын тани білген.</td><td></td></tr>
+<tr><td>Күйші өз елінің тарихынан хабары мол, зерделі адам болды.</td><td></td></tr></table></div>
+<table class="desc"><tr><th>Дескриптор</th><th class="c">Балл</th><th class="c">Өзімізді</th><th class="c">Мұғалім</th></tr>
+<tr><td>Мәтіннің негізгі ойын бір сөйлеммен дәл анықтайды.</td><td class="c">1</td><td class="c"><span class="cb"></span></td><td class="c"><span class="cb"></span></td></tr>
+<tr><td>Кластерге кемінде 6 дерек жазып, тобымен қорғайды.</td><td class="c">1</td><td class="c"><span class="cb"></span></td><td class="c"><span class="cb"></span></td></tr>
+<tr><td>Сөйлемдерді қалау райға дұрыс айналдырады.</td><td class="c">1</td><td class="c"><span class="cb"></span></td><td class="c"><span class="cb"></span></td></tr></table>
+<div class="foot"><span>Адал азамат: топтағы әр мүше өз үлесін адал орындайды.</span><span class="stars">Жиыны: ___ / 3</span></div>
+</section>
+
+<!-- 2. Әсемқоңыр -->
+<section class="page" style="--c:#1b8fd6;--d:#0f5f92;--l:#9fdcff;--l1:#dcf1ff;--l2:#c6e8ff;--sh:#b5dbf3">
+<div class="head"><div><span class="kick">Топтық жұмыс · 3 балл</span><h1>«Әсемқоңыр» тобы<small>Күйдің үні – көңіл айнасы</small></h1><div class="topic">Қазақ тілі · 7-сынып · Күй – халқымыздың рухани құндылығы. Қалау рай</div></div><svg class="char" data-kid="girl" data-shirt="#1b8fd6" data-hat="#7b2cbf" viewBox="-10 -22 220 275"></svg></div>
+<div class="who"><b>Топ мүшелері:</b><div class="line"></div><span></span><div class="line"></div></div>
+<div class="box"><h2><span class="n">1</span>Күй әуенін тыңдаңдар. Ырғағы мен сарынына қарай көңіл күйін белгілеңдер.</h2>
+<div class="ticks"><span>шабытты</span><span>қуанышты</span><span>мұңлы</span><span>сабырлы</span><span>салтанатты</span><span>ойлы</span></div>
+<p><b>Дәлеліміз:</b> әуен ырғағы …</p><div class="lines" style="height:22mm"></div></div>
+<div class="box"><h2><span class="n">2</span>Өлеңді мәнерлеп оқыңдар. Кідірісті <b>&nbsp;|&nbsp;</b> белгісімен, логикалық екпінді астын сызып белгілеңдер.</h2>
+<div class="poem">Домбыра бұл үнсіз қалып көрмеген,<br>Қуаныш та, қайғы-мұң да кернеген.<br>Үзіледі, үзіледі әуендер,<br>Ғашықтардың көз жасындай пернеден.</div><p style="text-align:right;font-style:italic;margin:0">Ш. Сариев</p></div>
+<div class="box"><h2><span class="n">3</span>«Домбыра сөйлесе…» тақырыбына қалау райдың үш жолын қолданып, 4 сөйлем жазыңдар.</h2>
+<div class="dl"><span>-ғы/-гі + кел</span><div class="line"></div><span>-са/-се + игі еді</span><div class="line"></div><span>-ғай/-гей</span><div class="line"></div><span>өз таңдауымыз</span><div class="line"></div></div></div>
+<table class="desc"><tr><th>Дескриптор</th><th class="c">Балл</th><th class="c">Өзімізді</th><th class="c">Мұғалім</th></tr>
+<tr><td>Күйдің көңіл күйін ырғағы мен сарыны арқылы анықтап, дәлелдейді.</td><td class="c">1</td><td class="c"><span class="cb"></span></td><td class="c"><span class="cb"></span></td></tr>
+<tr><td>Өлеңді дауыс ырғағын сақтап, мәнерлеп оқиды.</td><td class="c">1</td><td class="c"><span class="cb"></span></td><td class="c"><span class="cb"></span></td></tr>
+<tr><td>Қалау райдың үш жолын қолданып, 4 сөйлем құрайды.</td><td class="c">1</td><td class="c"><span class="cb"></span></td><td class="c"><span class="cb"></span></td></tr></table>
+<div class="foot"><span>Адал азамат: бір-біріміздің ойымызды құрметпен тыңдаймыз.</span><span class="stars">Жиыны: ___ / 3</span></div>
+</section>
+
+<!-- 3. Сарыжайлау -->
+<section class="page" style="--c:#2f8a3c;--d:#1d5e27;--l:#a8e6a0;--l1:#e1f6dc;--l2:#cdeec4;--sh:#bfe3b6">
+<div class="head"><div><span class="kick">Топтық жұмыс · 3 балл</span><h1>«Сарыжайлау» тобы<small>Аңыз-күй: «Ақсақ құлан»</small></h1><div class="topic">Қазақ тілі · 7-сынып · Күй – халқымыздың рухани құндылығы. Қалау рай</div></div><svg class="char" data-kid="boy" data-shirt="#3c9447" data-hat="#1b4f8a" viewBox="-10 -22 220 275"></svg></div>
+<div class="who"><b>Топ мүшелері:</b><div class="line"></div><span></span><div class="line"></div></div>
+<div class="text">Шыңғыс ханның үлкен ұлы Жошы аңға шығып, құландардың үйірін қуады. Үйірді бастаған ақсақ құлан ханзаданы мерт қылады. Қаһарлы хан: «Кімде-кім ұлымның өлімін естіртсе, аузына қорғасын құямын!» – деп жар салады. Ешкім батылы барып айта алмайды. Сонда Кетбұға күйші домбырасын алып, хан алдында күй тартады. Күйде құландардың дүбірі, жас ханзаданың қазасы, әкенің қайғысы естіледі. Хан бәрін түсініп: «Ұлым өлген екен ғой!» – дейді. Күйші: «Естірткен мен емес, өзіңіз айттыңыз», – деп жауап береді. Хан уәдесінде тұрып, қорғасынды домбыраның шанағына құйғызады. Содан бері домбыраның қақпағында ойық қалған екен деседі.</div>
+<div class="box"><h2><span class="n">1</span>Аңыздың негізгі ойы қандай? Күйші хабарды қалай жеткізді?</h2><div class="lines" style="height:22mm"></div></div>
+<div class="box"><h2><span class="n">2</span>Күйшінің қандай қасиетін құптайсыңдар? Белгілеп, себебін жазыңдар.</h2>
+<div class="ticks"><span>адалдық</span><span>батылдық</span><span>ақылдылық</span><span>шыншылдық</span><span>жауапкершілік</span></div><div class="lines" style="height:16mm"></div></div>
+<div class="box"><h2><span class="n">3</span>Кейіпкерлер атынан қалау райлы сөйлем құраңдар.</h2>
+<table><tr><th style="width:30%">Кейіпкер · жол</th><th>Сөйлем</th></tr><tr><td><b>Хан</b> · -ғы/-гі + кел</td><td class="w" style="height:13mm"></td></tr><tr><td><b>Күйші</b> · -са/-се + игі еді</td><td class="w" style="height:13mm"></td></tr><tr><td><b>Халық</b> · -ғай/-гей</td><td class="w" style="height:13mm"></td></tr></table></div>
+<table class="desc"><tr><th>Дескриптор</th><th class="c">Балл</th><th class="c">Өзімізді</th><th class="c">Мұғалім</th></tr>
+<tr><td>Аңыздың негізгі ойын анықтайды.</td><td class="c">1</td><td class="c"><span class="cb"></span></td><td class="c"><span class="cb"></span></td></tr>
+<tr><td>Күйші әрекетін адалдық, батылдық құндылықтарымен байланыстырады.</td><td class="c">1</td><td class="c"><span class="cb"></span></td><td class="c"><span class="cb"></span></td></tr>
+<tr><td>Кейіпкерлер атынан қалау райдың үш жолымен сөйлем құрайды.</td><td class="c">1</td><td class="c"><span class="cb"></span></td><td class="c"><span class="cb"></span></td></tr></table>
+<div class="foot"><span>Адал азамат: шындықты ақылмен, әдеппен жеткізе біл.</span><span class="stars">Жиыны: ___ / 3</span></div>
+</section>
+
+<!-- 4. Жұптық -->
+<section class="page" style="--c:#d2552f;--d:#93371b;--l:#ffb89c;--l1:#ffe6db;--l2:#ffd6c4;--sh:#f3c4b1">
+<div class="head"><div><span class="kick">Жұптық жұмыс · 2 балл</span><h1>Күйші мен тыңдаушы<small>136-бет, 3-тапсырма</small></h1><div class="topic">Қазақ тілі · 7-сынып · Күй – халқымыздың рухани құндылығы. Қалау рай</div></div><svg class="char" data-kid="mascot" data-shirt="#d2552f" viewBox="-10 -22 220 275"></svg></div>
+<div class="who"><b>Күйші:</b><div class="line"></div><b>Тыңдаушы:</b><div class="line"></div></div>
+<div class="box"><h2><span class="n">1</span>Қалау райдың әр жасалу жолына үш мысалдан келтіріп, сөйлем құрастырыңдар.</h2>
+<table><tr><th>-ғы, -гі, -қы, -кі + кел</th><th>-са, -се + игі еді</th><th>-ғай, -гей, -қай, -кей</th></tr>
+<tr><td class="w">1.</td><td class="w">1.</td><td class="w">1.</td></tr><tr><td class="w">2.</td><td class="w">2.</td><td class="w">2.</td></tr><tr><td class="w">3.</td><td class="w">3.</td><td class="w">3.</td></tr></table>
+<p style="margin-top:1.5mm;font-size:10pt;color:#4f5f70">Сөз банкі: тарт, шерт, тыңда, үйрен, орында, сақта, жалғастыр, мақтан.</p></div>
+<div class="box"><h2><span class="n">2</span>Сөйлемдеріңнен шағын диалог құрап, мәнерлеп оқыңдар.</h2>
+<div class="dl"><span>Күйші:</span><div class="line"></div><span>Тыңдаушы:</span><div class="line"></div><span>Күйші:</span><div class="line"></div><span>Тыңдаушы:</span><div class="line"></div></div></div>
+<div class="box"><h2><span class="n">3</span>Жұбыңды әділ бағала: «Екі жұлдыз, бір тілек»</h2>
+<div class="dl"><span>★ жұлдыз</span><div class="line"></div><span>★ жұлдыз</span><div class="line"></div><span>Тілек</span><div class="line"></div></div><p style="font-size:9.5pt;color:#4f5f70;margin-top:1mm">Тілекті қалау раймен жаз: «Келесіде … -са игі еді».</p></div>
+<table class="desc"><tr><th>Дескриптор</th><th class="c">Балл</th><th class="c">Жұбым</th><th class="c">Мұғалім</th></tr>
+<tr><td>Қалау райдың үш жолының әрқайсысына сөйлем құрап, кестені толтырады.</td><td class="c">1</td><td class="c"><span class="cb"></span></td><td class="c"><span class="cb"></span></td></tr>
+<tr><td>Жұбының жұмысын әділ тексеріп, диалогты дауыс ырғағын сақтап мәнерлеп оқиды.</td><td class="c">1</td><td class="c"><span class="cb"></span></td><td class="c"><span class="cb"></span></td></tr></table>
+<div class="foot"><span>Адал азамат: әділ баға – досқа көрсеткен құрмет.</span><span class="stars">Жиыны: ___ / 2</span></div>
+</section>
+
+<!-- 5. Жеке -->
+<section class="page" style="--c:#7b3fc4;--d:#4e2188;--l:#d6b8ff;--l1:#efe4ff;--l2:#e3d2ff;--sh:#d4c2f0">
+<div class="head"><div><span class="kick">Жеке жұмыс · 3 балл</span><h1>Менің қалау райым<small>136-бет, 4-тапсырма және «Менің арманым»</small></h1><div class="topic">Қазақ тілі · 7-сынып · Күй – халқымыздың рухани құндылығы. Қалау рай</div></div><svg class="char" data-kid="girl" data-shirt="#7b3fc4" data-hat="#c8452f" viewBox="-10 -22 220 275"></svg></div>
+<div class="who"><b>Аты-жөнім:</b><div class="line"></div></div>
+<div class="box"><h2><span class="n">А</span>Қалау райлы етістіктерді І, ІІ, ІІІ жақта жіктеңдер.</h2>
+<table><tr><th style="width:12%">Жақ</th><th>көргісі келеді</th><th>орындағым келеді</th><th>барсаң игі еді</th><th>барғысы келеді</th></tr>
+<tr><th>І</th><td class="w"></td><td class="w"></td><td class="w"></td><td class="w"></td></tr><tr><th>ІІ</th><td class="w"></td><td class="w"></td><td class="w"></td><td class="w"></td></tr><tr><th>ІІІ</th><td class="w"></td><td class="w"></td><td class="w"></td><td class="w"></td></tr></table></div>
+<div class="box"><h2><span class="n">Ә</span>«Менің арманым»: күй, домбыра немесе өз арманың туралы үш сөйлем жаз.</h2>
+<div class="dl"><span>-ғы/-гі + кел</span><div class="line"></div><span></span><div class="line"></div><span>-са/-се + игі еді</span><div class="line"></div><span></span><div class="line"></div><span>-ғай/-гей</span><div class="line"></div><span></span><div class="line"></div></div></div>
+<div class="adal"><svg viewBox="0 0 48 48"><path d="M24 3 42 10v13c0 11-8 19-18 22C14 42 6 34 6 23V10z" fill="#1b8fd6"/><path d="M24 3 42 10v13c0 11-8 19-18 22z" fill="#0f6aa3"/><path d="M15 24l6 6 12-13" fill="none" stroke="#ffd45c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Адал азамат уәдесі:</b> мен бұл жұмысты ешкімнен көшірмей, өз бетімше орындадым. <span class="cb"></span></div></div>
+<table class="desc"><tr><th>Дескриптор</th><th class="c">Балл</th><th class="c">Өзімді</th><th class="c">Мұғалім</th></tr>
+<tr><td>Берілген етістіктерді І, ІІ, ІІІ жақта дұрыс жіктейді.</td><td class="c">1</td><td class="c"><span class="cb"></span></td><td class="c"><span class="cb"></span></td></tr>
+<tr><td>Қалау райдың үш жолын қолданып, үш сөйлем құрайды.</td><td class="c">1</td><td class="c"><span class="cb"></span></td><td class="c"><span class="cb"></span></td></tr>
+<tr><td>Сөйлемдері тақырыпқа сай, мағыналы, емлесі дұрыс.</td><td class="c">1</td><td class="c"><span class="cb"></span></td><td class="c"><span class="cb"></span></td></tr></table>
+<div class="foot"><span>Жеке жұмыс – өз біліміңнің айнасы.</span><span class="stars">Жиыны: ___ / 3</span></div>
+</section>
+
+<script>
+{
+let uid=0;
+function dombyra(id,x,y,rot,sc){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})">
+<rect x="-5" y="-150" width="10" height="120" rx="3" fill="url(#nk${id})"/>
+<rect x="-6" y="-170" width="12" height="26" rx="4" fill="#7a3d15"/><circle cx="-10" cy="-162" r="4" fill="#f2bd2e"/><circle cx="10" cy="-154" r="4" fill="#f2bd2e"/>
+${[...Array(9)].map((_,i)=>`<rect x="-6" y="${-140+i*12}" width="12" height="2" fill="#4a220b"/>`).join('')}
+<path d="M-6 -40 C-20 -28 -38 -8 -38 14 C-38 38 -20 52 0 52 C20 52 38 38 38 14 C38 -8 20 -28 6 -40Z" fill="url(#bd${id})" stroke="#7a3d15" stroke-width="3"/>
+<path d="M-4 -30 C-15 -20 -28 -4 -28 14 C-28 32 -14 42 0 42 C14 42 28 32 28 14 C28 -4 15 -20 4 -30Z" fill="url(#tp${id})"/>
+<circle cx="0" cy="0" r="4" fill="#5a2c0e"/>${[0,1,2,3,4,5].map(k=>`<circle cx="${Math.cos(k*1.047)*9}" cy="${Math.sin(k*1.047)*9}" r="2" fill="#5a2c0e"/>`).join('')}
+<rect x="-10" y="28" width="20" height="4" rx="1" fill="#4a220b"/>
+<path d="M-2 34 L-2 -150 M2 34 L2 -150" stroke="#fffaf0" stroke-width="1"/>
+<ellipse cx="-14" cy="6" rx="6" ry="14" fill="#fff" opacity=".35" transform="rotate(20 -14 6)"/></g>`}
+function defs(id,shirt){return `<defs>
+<radialGradient id="sk${id}" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffe2c6"/><stop offset=".6" stop-color="#f2bf93"/><stop offset="1" stop-color="#d9976a"/></radialGradient>
+<radialGradient id="sh${id}" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="${shirt}"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+<radialGradient id="ey${id}" cx=".4" cy=".35"><stop offset="0" stop-color="#7a4a24"/><stop offset=".7" stop-color="#3d2210"/><stop offset="1" stop-color="#1a0d05"/></radialGradient>
+<radialGradient id="bd${id}" cx=".35" cy=".3"><stop offset="0" stop-color="#d08a4a"/><stop offset="1" stop-color="#7a3d15"/></radialGradient>
+<radialGradient id="tp${id}" cx=".4" cy=".35"><stop offset="0" stop-color="#ffeec8"/><stop offset="1" stop-color="#e2b06a"/></radialGradient>
+<linearGradient id="nk${id}" x1="0" x2="1"><stop offset="0" stop-color="#6b3412"/><stop offset=".5" stop-color="#a5612f"/><stop offset="1" stop-color="#6b3412"/></linearGradient>
+<radialGradient id="ht${id}" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".4" stop-color="currentColor"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>
+</defs>`}
+function eyes(id){return [76,124].map(x=>`<ellipse cx="${x}" cy="104" rx="16" ry="19" fill="#fff" stroke="#3b2a1e" stroke-width="1.5"/><circle cx="${x+2}" cy="107" r="11" fill="url(#ey${id})"/><circle cx="${x+2}" cy="108" r="5.5" fill="#0b0503"/><circle cx="${x-3}" cy="101" r="4.2" fill="#fff"/><circle cx="${x+6}" cy="112" r="2" fill="#fff"/>`).join('')}
+function kid(el){const id=++uid,sh=el.dataset.shirt,hat=el.dataset.hat,girl=el.dataset.kid==='girl';
+ let s=defs(id,sh)+`<ellipse cx="100" cy="240" rx="62" ry="8" fill="#000" opacity=".15"/>
+<path d="M44 248 C44 196 66 172 100 172 C134 172 156 196 156 248Z" fill="url(#sh${id})"/>
+<path d="M84 174 L100 196 L116 174" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`;
+ if(girl)s+=`<path d="M40 96 C34 150 44 186 60 196 L66 120Z M160 96 C166 150 156 186 140 196 L134 120Z" fill="#2b1a10"/>`;
+ s+=`<circle cx="38" cy="108" r="12" fill="url(#sk${id})"/><circle cx="162" cy="108" r="12" fill="url(#sk${id})"/>
+<circle cx="100" cy="100" r="64" fill="url(#sk${id})"/>`;
+ s+=girl?`<path d="M36 100 C32 50 66 30 100 30 C134 30 168 50 164 100 C150 76 128 66 100 66 C72 66 50 76 36 100Z" fill="#2b1a10"/>`
+ :`<path d="M38 92 C36 52 66 34 100 34 C134 34 164 52 162 92 C150 72 132 62 112 64 C118 58 116 52 112 50 C104 62 80 64 60 70 C50 76 42 84 38 92Z" fill="#2b1a10"/>`;
+ s+=`<g color="${hat}"><path d="M58 52 C62 26 82 16 100 16 C118 16 138 26 142 52 C122 44 78 44 58 52Z" fill="url(#ht${id})"/><path d="M60 50 C80 43 120 43 140 50" fill="none" stroke="#f2bd2e" stroke-width="4"/><path d="M84 30 q8 -6 16 0 q8 6 16 0" fill="none" stroke="#f2bd2e" stroke-width="2.5"/></g>`;
+ if(girl)s+=`<path d="M108 18 C112 -6 132 -10 140 -2 C128 0 118 8 112 20Z" fill="#f7f3ea" stroke="#9a8f80" stroke-width="1.2"/><path d="M114 16 C122 4 132 0 138 0" stroke="#9a8f80" stroke-width="1" fill="none"/>`;
+ s+=`<path d="M60 82 q16 -10 30 -2 M110 80 q14 -8 30 2" stroke="#2b1a10" stroke-width="5" stroke-linecap="round" fill="none"/>${eyes(id)}
+<ellipse cx="62" cy="132" rx="11" ry="7" fill="#ff8a8a" opacity=".45"/><ellipse cx="138" cy="132" rx="11" ry="7" fill="#ff8a8a" opacity=".45"/>
+<path d="M95 124 q5 6 10 0" stroke="#b9704a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M80 140 C88 154 112 154 120 140 C110 146 90 146 80 140Z" fill="#7a2418"/><path d="M86 143 C94 148 106 148 114 143" stroke="#fff" stroke-width="3" fill="none"/>`;
+ s+=dombyra(id,146,226,22,.56);
+ s+=`<ellipse cx="128" cy="224" rx="14" ry="12" fill="url(#sk${id})"/><ellipse cx="170" cy="172" rx="12" ry="11" fill="url(#sk${id})"/>`;
+ el.innerHTML=s}
+function mascot(el){const id=++uid;let s=defs(id,el.dataset.shirt)+`<ellipse cx="100" cy="242" rx="58" ry="8" fill="#000" opacity=".15"/>`;
+ s+=dombyra(id,100,180,8,1.45);
+ s+=`<g transform="translate(103 192)">${[-20,20].map(x=>`<ellipse cx="${x}" cy="0" rx="12" ry="14" fill="#fff" stroke="#3b2a1e" stroke-width="1.5"/><circle cx="${x+2}" cy="2" r="7.5" fill="url(#ey${id})"/><circle cx="${x+2}" cy="3" r="3.6" fill="#0b0503"/><circle cx="${x-2}" cy="-3" r="3" fill="#fff"/>`).join('')}
+<path d="M-12 22 C-6 32 6 32 12 22Z" fill="#7a2418"/><ellipse cx="-34" cy="16" rx="8" ry="5" fill="#ff8a8a" opacity=".55"/><ellipse cx="34" cy="16" rx="8" ry="5" fill="#ff8a8a" opacity=".55"/></g>
+<path d="M50 190 C30 180 26 160 34 150" stroke="#7a3d15" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="34" cy="148" r="9" fill="#f2bd2e"/>
+<path d="M156 196 C176 190 182 176 178 164" stroke="#7a3d15" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="178" cy="160" r="9" fill="#f2bd2e"/>
+<text x="168" y="70" font-size="34" fill="#e9a917" font-family="serif">♪</text><text x="22" y="96" font-size="28" fill="#1b8fd6" font-family="serif">♫</text>`;
+ el.innerHTML=s}
+document.querySelectorAll('svg.char').forEach(el=>el.dataset.kid==='mascot'?mascot(el):kid(el));
+}
+</script>
+</body>
+</html>
