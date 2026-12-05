@@ -75,6 +75,28 @@ li{margin-bottom:.3em}
 .adal b{color:var(--wood-d)}
 .quote{font-size:clamp(18px,2vw,21px);font-weight:700;color:var(--wood-d);margin:0 0 4px}
 .who{color:var(--mut);font-style:italic}
+/* kui player */
+.kp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 14px;align-items:center;background:linear-gradient(135deg,#fff4d4,#e3f3fe);border:2px solid var(--gold);border-radius:18px;padding:12px 14px;margin:12px 0}
+.kpb{width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ffe08a,var(--gold) 60%,var(--gold-d));box-shadow:0 4px 0 var(--gold-d);display:grid;place-items:center}
+.kpb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gold-d)}
+.kpb svg{width:26px;height:26px;fill:#2a1c00}
+.kpb .i-pause,.kp.on .kpb .i-play{display:none}
+.kp.on .kpb .i-pause{display:inline}
+.kp.on .kpb{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 4px 0 var(--gold-d),0 0 0 8px rgba(233,169,23,.25)}}
+.kpi strong{display:block;font:800 18px Rubik,Nunito,sans-serif;line-height:1.15}
+.kpi small{display:block;color:var(--mut);font-weight:700;font-size:14px}
+.kpi input{width:100%;accent-color:var(--gold-d);margin:6px 0 0;height:24px}
+.kpt{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.kpf{position:relative;overflow:hidden;font-size:15px}
+.kpf input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.kpm{grid-column:1/-1;margin:0;font-weight:700;color:var(--wood-d);font-size:15px}
+.kpm:empty{display:none}
+.kbtn{border-color:var(--sky);background:var(--sky-l)}
+.kbtn svg{width:18px;height:18px;fill:var(--sky-d)}
+.kbtn .i-pause,.kbtn.on .i-play{display:none}
+.kbtn.on .i-pause{display:inline}
+@media(max-width:600px){.kp{grid-template-columns:auto minmax(0,1fr)}.kpf{grid-column:1/-1}.kbtn b{display:none}}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:10px;align-items:stretch;padding:0;overflow:hidden}
 .hero .txt{padding:clamp(18px,3vw,36px)}
@@ -292,6 +314,7 @@ footer.pager{display:flex;justify-content:space-between;gap:10px;max-width:1240p
 <header class="top">
 <div class="bar">
 <div class="brand"><svg viewBox="0 0 30 44" aria-hidden="true"><path d="M13 2h4v20h-4z" fill="#9a5426"/><path d="M15 18c5 3 11 9 11 15a11 11 0 0 1-22 0c0-6 6-12 11-15z" fill="#e9a917"/><circle cx="15" cy="32" r="2.4" fill="#6b3412"/><path d="M14 4v34M16 4v34" stroke="#fff" stroke-width=".6"/></svg><div>Күй – халқымыздың рухани құндылығы. Қалау рай<small>Қазақ тілі · 7-сынып · 5-бөлім</small></div></div>
+<button class="jbtn kbtn" id="kBtn" type="button" aria-label="Күйді ойнату немесе тоқтату"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l13-7.5z"/><path class="i-pause" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg><b>Күй</b></button>
 <button class="jbtn" id="jBtn" type="button"><b>Журнал</b> <span id="jCnt">0/24</span></button>
 </div>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Сабақ кезеңдері"></nav>
@@ -335,11 +358,11 @@ footer.pager{display:flex;justify-content:space-between;gap:10px;max-width:1240p
 <h2>Психологиялық ахуал: «Тілек домбырасы»</h2>
 <p class="lead">Оқушылар шеңбер құрып тұрады. Күй әуені ойнап тұрғанда әркім көршісіне жылы тілек айтады. Тілек – қалау райда!</p>
 <ol>
-<li>«Күй әуенін қосу» батырмасын бас: домбыра үні естіледі.</li>
+<li>Асылбек Еңсеповтің «Детство» күйін қос: домбыра үні естіледі.</li>
 <li>«Келесі тілек» батырмасы тақтаға үлгі тілекті шығарады.</li>
 <li>Оқушылар тілекті өз сөзімен көршісіне айтады: <b>-са игі еді</b>, <b>-ғым келеді</b>, <b>-ғай</b>.</li>
 </ol>
-<div class="row"><button class="btn gold" id="playTune" type="button">Күй әуенін қосу</button><button class="btn" id="nextWish" type="button">Келесі тілек</button></div>
+<div class="kp" data-kp><button class="kpb" type="button" data-kp-play aria-label="Күйді ойнату"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l13-7.5z"/><path class="i-pause" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button><div class="kpi"><strong data-kp-name>«Детство» күйі</strong><small>Асылбек Еңсепов · домбыра</small><input type="range" data-kp-seek min="0" max="1000" value="0" aria-label="Күйдің орны"><span class="kpt" data-kp-time>0:00 / 2:49</span></div><label class="btn ghost kpf">Күй файлын таңдау<input type="file" accept="audio/*,.mp3"></label><p class="kpm" data-kp-msg role="status"></p></div><div class="row"><button class="btn" id="nextWish" type="button">Келесі тілек</button></div>
 <div class="adal"><svg aria-hidden="true"><use href="#shield"/></svg><div><b>Адал азамат сәті:</b> «Бүгін бір-бірімізге адал әрі әділ болайық: жауапты көшірмейміз, досымызды тыңдаймыз, бағаны шынайы қоямыз».</div></div>
 </div>
 <div class="stack">
@@ -455,7 +478,7 @@ footer.pager{display:flex;justify-content:space-between;gap:10px;max-width:1240p
 
 <section class="pane" id="p-video" data-t="3D бейне">
 <div class="card">
-<div class="row" style="justify-content:space-between"><h2 style="margin:0">3D бейне: «Дала мен домбыра»</h2><span class="mut">Three.js · дыбыс компьютерде синтезделеді</span></div>
+<div class="row" style="justify-content:space-between"><h2 style="margin:0">3D бейне: «Дала мен домбыра»</h2><span class="mut">Three.js · әуен: Асылбек Еңсепов, «Детство» күйі</span></div>
 <div class="sctl">
 <button class="btn gold" id="vPlay" type="button">Бейнені ойнату</button>
 <button class="btn ghost" id="vFree" type="button">Еркін айналдыру</button>
@@ -474,7 +497,7 @@ footer.pager{display:flex;justify-content:space-between;gap:10px;max-width:1240p
 <div class="card">
 <div class="row" style="justify-content:space-between"><h2 style="margin:0">2-тапсырма. Топтық жұмыс</h2><span class="pts">3 балл</span></div>
 <p class="mut" style="margin-top:8px">Әр топ өз тапсырмасын 8 минутта орындап, 1 минут қорғайды. Басқа топтар «Екі жұлдыз, бір тілек» әдісімен бағалайды: тілекті қалау райда айтады, мысалы, <i>«Келесіде дауыстарың қаттырақ шықса игі еді»</i>.</p>
-<div class="timer"><output id="tOut">08:00</output><button class="btn" id="tGo" type="button">Бастау</button><button class="btn ghost" id="tRe" type="button">Қайта</button></div>
+<div class="kp" data-kp><button class="kpb" type="button" data-kp-play aria-label="Күйді ойнату"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l13-7.5z"/><path class="i-pause" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button><div class="kpi"><strong data-kp-name>«Детство» күйі</strong><small>Асылбек Еңсепов · домбыра</small><input type="range" data-kp-seek min="0" max="1000" value="0" aria-label="Күйдің орны"><span class="kpt" data-kp-time>0:00 / 2:49</span></div><label class="btn ghost kpf">Күй файлын таңдау<input type="file" accept="audio/*,.mp3"></label><p class="kpm" data-kp-msg role="status"></p></div><div class="timer"><output id="tOut">08:00</output><button class="btn" id="tGo" type="button">Бастау</button><button class="btn ghost" id="tRe" type="button">Қайта</button></div>
 </div>
 <div class="g3" id="gtasks"></div>
 <div class="card"><div data-gp="1"></div></div>
@@ -664,13 +687,11 @@ function playTune(dur=14,onNote){const a=ac();if(!a)return 0;stopTune();const t0
   if(onNote)setTimeout(()=>onNote(i),(t+.08)*1000)}
  return dur}
 function stopTune(){srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[]}
-let tuneOn=false;
-$('#playTune').onclick=e=>{if(tuneOn){stopTune();tuneOn=false;e.target.textContent='Күй әуенін қосу';return}if(playTune(20,()=>window.__three&&window.__three.pluck())){tuneOn=true;e.target.textContent='Әуенді тоқтату';setTimeout(()=>{tuneOn=false;e.target.textContent='Күй әуенін қосу'},20000)}};
 
 /* wishes */
 const WISH=['Бүгінгі сабағымыз күйдей әуезді <b>өтсе игі еді</b>!','Досым, сенің арманың <b>орындалғай</b>!','Бәріміздің жаңа тақырыпты <b>түсінгіміз келеді</b>!','Сен бүгін тақтада жарқырап <b>жауап бергейсің</b>!','Сыныбымыз әрдайым ынтымақты <b>болса игі еді</b>!','Менің күй тыңдап, <b>шабыттанғым келеді</b>!','Әрқайсымыз адал азамат болып <b>өссек игі еді</b>!','Бүгін бәріміз бес <b>алсақ игі еді</b>!'];
-let wi=0;const wEl=$('#wish');wEl.innerHTML=WISH[0];
-$('#nextWish').onclick=()=>{wi=(wi+1)%WISH.length;wEl.classList.remove('flip');void wEl.offsetWidth;wEl.classList.add('flip');setTimeout(()=>wEl.innerHTML=WISH[wi],200)};
+let wi=0;const wEl=$('#wish');wEl.innerHTML='<span>'+WISH[0]+'</span>';
+$('#nextWish').onclick=()=>{wi=(wi+1)%WISH.length;wEl.classList.remove('flip');void wEl.offsetWidth;wEl.classList.add('flip');setTimeout(()=>wEl.innerHTML='<span>'+WISH[wi]+'</span>',200)};
 const MOOD=[['Шабыттымын','«Сарыарқадай» екпінді'],['Сабырлымын','«Әсемқоңырдай» байсалды'],['Ойланып тұрмын','«Көкейкестідей» ойлы']];
 function renderMoods(){$('#moods').innerHTML=MOOD.map((m,i)=>`<button class="mood" type="button" data-m="${i}"><span class="cnt">${ST.moods[i]}</span><strong>${m[0]}</strong>${m[1]}</button>`).join('')}
 renderMoods();$('#moods').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;ST.moods[+b.dataset.m]++;save();renderMoods()};
@@ -730,7 +751,7 @@ $('#persons').onclick=e=>{const b=e.target.closest('[data-p]');if(b){pSel=+b.dat
 /* group tasks */
 const GT=[
  {t:'Күй – тарихтың тілсіз шежіресі',p:'Мәтінмен жұмыс · 134–135-бет',b:`<ol><li>Мәтінді оқып, негізгі ойды бір сөйлеммен жазыңдар.</li><li>«Күй» кластерін құрыңдар: аспаптары, түрлері, атақты күйшілер, күйлер (кемінде 6 дерек).</li><li>Кітаптағы <b>В тапсырмасы</b>: мәтіндегі 4 сөйлемді қалау райға айналдырыңдар. Мысалы: <i>Күй ұрпақтан-ұрпаққа жалғасса игі еді.</i><div class="legend"><ol style="margin:0"><li>Күй әр музыка аспабының мүмкіндігіне негізделген көркем ойлау жүйесінің көрінісін саз түрінде жеткізеді.</li><li>«Күй түсінгенге – жыр, түсінбегенге – дыр» деп келетін халық мәтелі осындай себептермен айтылса керек.</li><li>Яғни, қазақтың бұрынғы дәстүрлі тыңдаушысы күйдің сарыны мен сазына ғана елтіп қоймаған, іштей сол әуеннің мәнін ашатын сөздің емеурін-ырғағын да тап басып тани білген.</li><li>Сондықтан күйші өз елінің тарихынан хабары мол әрі өткені мен бүгініне терең талдау жасай алатын зерделі адам болды.</li></ol></div></li></ol>`,d:['Мәтіннің негізгі ойын бір сөйлеммен дәл анықтайды.','Кластерге кемінде 6 дерек жазып, тобымен қорғайды.','Сөйлемдерді қалау райға дұрыс айналдырады.']},
- {t:'Күйдің үні – көңіл айнасы',p:'Тыңдалым және дауыс ырғағы',b:`<ol><li>Күй әуенін тыңдаңдар («3D бейне» бетіндегі әуен немесе «Әсем қоңыр» күйі). Ырғағы мен сарынына қарай көңіл күйін анықтаңдар: шабытты ма, мұңлы ма, сабырлы ма? Дәлелдеңдер.</li><li>Ш.Сариевтің өлеңін мәнерлеп, дауыс ырғағын сақтап оқыңдар:<div class="legend">Домбыра бұл үнсіз қалып көрмеген,<br>Қуаныш та, қайғы-мұң да кернеген.<br>Үзіледі, үзіледі әуендер,<br>Ғашықтардың көз жасындай пернеден.</div></li><li>«Домбыра сөйлесе…» тақырыбына қалау райдың үш жолын қолданып, 4 сөйлем жазыңдар.</li></ol>`,d:['Күйдің көңіл күйін ырғағы мен сарыны арқылы анықтап, дәлелдейді.','Өлеңді дауыс ырғағын сақтап, мәнерлеп оқиды.','Қалау райдың үш жолын қолданып, 4 сөйлем құрайды.']},
+ {t:'Күйдің үні – көңіл айнасы',p:'Тыңдалым және дауыс ырғағы',b:`<ol><li>Асылбек Еңсепов орындауындағы «Детство» күйін тыңдаңдар (жоғарыдағы ойнатқыш немесе тақырыптағы «Күй» батырмасы). Ырғағы мен сарынына қарай көңіл күйін анықтаңдар: шабытты ма, мұңлы ма, сабырлы ма? Дәлелдеңдер.</li><li>Ш.Сариевтің өлеңін мәнерлеп, дауыс ырғағын сақтап оқыңдар:<div class="legend">Домбыра бұл үнсіз қалып көрмеген,<br>Қуаныш та, қайғы-мұң да кернеген.<br>Үзіледі, үзіледі әуендер,<br>Ғашықтардың көз жасындай пернеден.</div></li><li>«Домбыра сөйлесе…» тақырыбына қалау райдың үш жолын қолданып, 4 сөйлем жазыңдар.</li></ol>`,d:['Күйдің көңіл күйін ырғағы мен сарыны арқылы анықтап, дәлелдейді.','Өлеңді дауыс ырғағын сақтап, мәнерлеп оқиды.','Қалау райдың үш жолын қолданып, 4 сөйлем құрайды.']},
  {t:'Аңыз-күй: «Ақсақ құлан»',p:'Аңыз және Адал азамат',b:`<div class="legend">Шыңғыс ханның үлкен ұлы Жошы аңға шығып, құландардың үйірін қуады. Үйірді бастаған ақсақ құлан ханзаданы мерт қылады. Қаһарлы хан: «Кімде-кім ұлымның өлімін естіртсе, аузына қорғасын құямын!» – деп жар салады. Ешкім батылы барып айта алмайды. Сонда Кетбұға күйші домбырасын алып, хан алдында күй тартады. Күйде құландардың дүбірі, жас ханзаданың қазасы, әкенің қайғысы естіледі. Хан бәрін түсініп: «Ұлым өлген екен ғой!» – дейді. Күйші: «Естірткен мен емес, өзіңіз айттыңыз», – деп жауап береді. Хан уәдесінде тұрып, қорғасынды домбыраның шанағына құйғызады. Содан бері домбыраның қақпағында ойық қалған екен деседі.</div><ol><li>Аңыздың негізгі ойын анықтаңдар: күйші хабарды қалай жеткізді?</li><li>Күйшінің қандай қасиетін құптайсыңдар? «Адал азамат» құндылықтарымен байланыстырыңдар.</li><li>Хан, күйші, халық атынан қалау райдың үш жолымен 3 сөйлем құраңдар.</li></ol>`,d:['Аңыздың негізгі ойын анықтайды.','Күйші әрекетін адалдық, батылдық құндылықтарымен байланыстырады.','Кейіпкерлер атынан қалау райдың үш жолымен сөйлем құрайды.']}];
 $('#gtasks').innerHTML=GT.map((g,k)=>`<div class="gtask" style="--gc:${GR[k].c}"><h3>«${GR[k].n}» тобы</h3><div class="who2">${g.p}</div><h3 style="font-size:19px;color:var(--ink)">${g.t}</h3>${g.b}${k===2?`<div class="adal"><svg aria-hidden="true"><use href="#shield"/></svg><div><b>Адал азамат сәті:</b> күйші өлім қаупіне қарамай, шындықты жасырмады, бірақ оны ақылмен, өнер арқылы жеткізді.</div></div>`:''}<ul class="desc">${g.d.map(x=>`<li><span class="pts">1 б</span><span>${x}</span></li>`).join('')}</ul></div>`).join('');
 
@@ -808,7 +829,27 @@ const PARTS=[['Шанақ','Домбыраның дыбыс шығаратын �
 $('#parts').innerHTML=PARTS.map((p,i)=>`<button type="button" data-part="${i}"><strong>${p[0]}</strong>${p[1]}</button>`).join('');
 
 refreshGrades();
-window.__app={show,ac:()=>ac(),pluck:(f,t,g)=>pluck(f,t,g),playTune,stopTune,PARTS,HIGH,LOW};
+/* kui player: audio/kui.mp3 beside the page, else a file chosen once (kept in IndexedDB) */
+const KUI={a:new Audio(),ok:false,stage:0};KUI.a.preload='auto';
+const fmt=t=>isFinite(t)?`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`:'0:00';
+function kuiUI(){const a=KUI.a,on=!a.paused;$$('[data-kp]').forEach(k=>{k.classList.toggle('on',on);k.querySelector('[data-kp-play]').setAttribute('aria-label',on?'Күйді тоқтату':'Күйді ойнату');const sk=k.querySelector('[data-kp-seek]');if(document.activeElement!==sk)sk.value=a.duration?Math.round(a.currentTime/a.duration*1000):0;k.querySelector('[data-kp-time]').textContent=`${fmt(a.currentTime)} / ${fmt(a.duration||169)}`});$('#kBtn').classList.toggle('on',on)}
+const kuiMsg=t=>$$('[data-kp-msg]').forEach(m=>m.textContent=t);
+function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('kui7',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+const idbGet=()=>idb().then(db=>new Promise(res=>{const q=db.transaction('f').objectStore('f').get('kui');q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})).catch(()=>null);
+const idbPut=b=>idb().then(db=>new Promise(res=>{const t=db.transaction('f','readwrite');t.objectStore('f').put(b,'kui');t.oncomplete=res;t.onerror=res})).catch(()=>{});
+KUI.a.addEventListener('loadedmetadata',()=>{KUI.ok=true;kuiMsg('');kuiUI()});
+KUI.a.addEventListener('error',()=>{KUI.ok=false;if(KUI.stage===0){KUI.stage=1;idbGet().then(b=>{if(b)KUI.a.src=URL.createObjectURL(b);else kuiMsg('Күй файлы әлі қосылмаған: «Күй файлын таңдау» батырмасымен MP3 файлын бір рет таңдаңыз, браузер оны есте сақтайды.')})}else kuiMsg('Бұл файлды ойнату мүмкін болмады. Басқа MP3 файлын таңдап көріңіз.')});
+['play','pause','timeupdate','ended','durationchange'].forEach(ev=>KUI.a.addEventListener(ev,kuiUI));
+KUI.a.src='audio/kui.mp3';
+function kuiPlay(from){if(!KUI.ok){kuiMsg('Алдымен «Күй файлын таңдау» батырмасымен күйдің MP3 файлын таңдаңыз.');return false}if(from!=null)KUI.a.currentTime=from;const pr=KUI.a.play();if(pr)pr.catch(()=>kuiMsg('Ойнату үшін батырманы тағы бір рет басыңыз.'));return true}
+const kuiPause=()=>KUI.a.pause();
+const kuiToggle=()=>KUI.a.paused?kuiPlay():kuiPause();
+$('#kBtn').onclick=kuiToggle;
+document.addEventListener('click',e=>{if(e.target.closest('[data-kp-play]'))kuiToggle()});
+document.addEventListener('input',e=>{if(e.target.matches('[data-kp-seek]')&&KUI.a.duration)KUI.a.currentTime=e.target.value/1000*KUI.a.duration});
+document.addEventListener('change',e=>{if(!e.target.matches('.kpf input'))return;const f=e.target.files[0];if(!f)return;KUI.stage=2;KUI.a.src=URL.createObjectURL(f);idbPut(f);kuiMsg('');e.target.value=''});
+kuiUI();
+window.__app={kuiPlay,kuiPause,kuiOk:()=>KUI.ok,kuiOn:()=>!KUI.a.paused,show,ac:()=>ac(),pluck:(f,t,g)=>pluck(f,t,g),playTune,stopTune,PARTS,HIGH,LOW};
 show(location.hash.slice(1)||'basty');
 }
 </script>
@@ -924,8 +965,8 @@ const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
 function filmCam(t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1],u=ease(Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0]))));const P=a[1].map((v,j)=>v+(b[1][j]-v)*u),Q=a[2].map((v,j)=>v+(b[2][j]-v)*u);cam.position.set(...P);cam.lookAt(...Q)
  let c=0;while(c<CAP.length-1&&t>=CAP[c+1][0])c++;if(c!==capI){capI=c;capEl.classList.remove('on');setTimeout(()=>{capEl.innerHTML=CAP[c][1];capEl.classList.add('on')},250)}}
 const vPlay=document.getElementById('vPlay');
-function startFilm(){if(mode!=='film-host')mount('video');film={t0:performance.now()};capI=-1;ctl.auto=false;vPlay.textContent='Тоқтату';if(app.ac())app.playTune(46,()=>pluck())}
-function stopFilm(toFree){film=null;app.stopTune();vPlay.textContent='Бейнені ойнату';capEl.classList.remove('on');if(toFree){ctl.tgt.set(0,3.8,0);const d=cam.position.clone().sub(ctl.tgt);ctl.r=Math.min(40,d.length());ctl.th=Math.atan2(d.x,d.z);ctl.ph=Math.acos(Math.min(1,Math.max(-1,d.y/ctl.r)))}}
+function startFilm(){if(mode!=='film-host')mount('video');film={t0:performance.now()};capI=-1;ctl.auto=false;vPlay.textContent='Тоқтату';if(!app.kuiPlay(0)&&app.ac())app.playTune(46,()=>pluck())}
+function stopFilm(toFree,keep){film=null;app.stopTune();if(!keep)app.kuiPause();vPlay.textContent='Бейнені ойнату';capEl.classList.remove('on');if(toFree){ctl.tgt.set(0,3.8,0);const d=cam.position.clone().sub(ctl.tgt);ctl.r=Math.min(40,d.length());ctl.th=Math.atan2(d.x,d.z);ctl.ph=Math.acos(Math.min(1,Math.max(-1,d.y/ctl.r)))}}
 vPlay.onclick=()=>film?stopFilm(true):startFilm();
 document.getElementById('vFree').onclick=()=>{if(film)stopFilm(true);flyTo={tgt:new T.Vector3(0,3.8,0),r:15};ctl.auto=true};
 document.getElementById('vIn').onclick=()=>{if(film)stopFilm(true);zoom(.8)};
@@ -955,8 +996,9 @@ mount(cur());
 const tmpV=new T.Vector3(),lblEls=[...lbls.children];let last=performance.now();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;if(!host||document.hidden)return;const t=now/1000;
+ if(app.kuiOn()&&Math.random()<.18)pluck();
  strings.forEach((s,i)=>{s.a*=.94;const w=1+s.a*2.5*Math.sin(t*90+i);s.m.scale.set(w,1,w)});
- if(film){const ft=(now-film.t0)/1000;filmCam(ft);if(ft>47){stopFilm(true);ctl.auto=true}}
+ if(film){const ft=(now-film.t0)/1000;filmCam(ft);if(ft>47){stopFilm(true,true);ctl.auto=true}}
  else{if(flyTo){ctl.tgt.lerp(flyTo.tgt,.08);ctl.r+=(flyTo.r-ctl.r)*.08;if(ctl.tgt.distanceTo(flyTo.tgt)<.01&&Math.abs(ctl.r-flyTo.r)<.02)flyTo=null}
   if(!ctl.pts.size){ctl.idle+=dt;if(ctl.auto&&!reduce)ctl.th+=dt*.25;else if(ctl.idle>8&&!reduce)ctl.auto=true}
   setCam()}
