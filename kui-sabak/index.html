@@ -168,6 +168,8 @@ input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var
 .opt.bad{border-color:var(--red);background:#fdeceb}
 details.key{background:#fff;border:1px dashed var(--gold);border-radius:14px;padding:10px 14px;margin-top:12px}
 details.key summary{cursor:pointer;font-weight:800;color:var(--gold-d)}
+details.roster{margin:0 0 16px;border-style:solid;border-width:2px}
+details.roster summary{font-size:17px}
 /* builder */
 .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
 .way{border-radius:18px;padding:16px;background:#fff;border:2px solid var(--wc);position:relative}
@@ -313,9 +315,9 @@ footer.pager{display:flex;justify-content:space-between;gap:10px;max-width:1240p
 
 <header class="top">
 <div class="bar">
-<div class="brand"><svg viewBox="0 0 30 44" aria-hidden="true"><path d="M13 2h4v20h-4z" fill="#9a5426"/><path d="M15 18c5 3 11 9 11 15a11 11 0 0 1-22 0c0-6 6-12 11-15z" fill="#e9a917"/><circle cx="15" cy="32" r="2.4" fill="#6b3412"/><path d="M14 4v34M16 4v34" stroke="#fff" stroke-width=".6"/></svg><div>Күй – халқымыздың рухани құндылығы. Қалау рай<small>Қазақ тілі · 7-сынып · 5-бөлім</small></div></div>
+<div class="brand"><svg viewBox="0 0 30 44" aria-hidden="true"><path d="M13 2h4v20h-4z" fill="#9a5426"/><path d="M15 18c5 3 11 9 11 15a11 11 0 0 1-22 0c0-6 6-12 11-15z" fill="#e9a917"/><circle cx="15" cy="32" r="2.4" fill="#6b3412"/><path d="M14 4v34M16 4v34" stroke="#fff" stroke-width=".6"/></svg><div>Күй – халқымыздың рухани құндылығы. Қалау рай<small>Қазақ тілі · <span id="clsLbl">7-сынып</span> · 5-бөлім</small></div></div>
 <button class="jbtn kbtn" id="kBtn" type="button" aria-label="Күйді ойнату немесе тоқтату"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l13-7.5z"/><path class="i-pause" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg><b>Күй</b></button>
-<button class="jbtn" id="jBtn" type="button"><b>Журнал</b> <span id="jCnt">0/24</span></button>
+<button class="jbtn" id="jBtn" type="button"><b>Журнал</b> <span id="jCnt">0</span></button>
 </div>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Сабақ кезеңдері"></nav>
 </header>
@@ -380,10 +382,19 @@ footer.pager{display:flex;justify-content:space-between;gap:10px;max-width:1240p
 <section class="pane" id="p-topqa" data-t="Топқа бөлу">
 <div class="card">
 <div class="row" style="justify-content:space-between">
-<div><h2>Топқа бөлу генераторы</h2><p class="mut" style="margin:0">24 оқушы үш күйдің атымен үш топқа бөлінеді. Әр топта 8 оқушы, ішінде 4 жұп.</p></div>
+<div><h2>Топқа бөлу генераторы</h2><p class="mut" style="margin:0" id="grpInfo"></p></div>
 <div class="row"><button class="btn gold" id="shuffle" type="button">Топқа бөлу</button><button class="btn ghost" id="pairBtn" type="button">Жұптарды көрсету</button></div>
 </div>
 </div>
+<details class="key roster" id="roster"><summary>Сынып пен оқушылар тізімін өзгерту</summary>
+<p class="mut" style="margin:8px 0">Басқа сыныпқа өткізсеңіз, осы жерге оқушылардың есімін жазыңыз: <b>әр жолға бір оқушы</b>. Тізімді Word немесе Excel-ден көшіріп қоюға да болады.</p>
+<label for="clsName" style="font-weight:800;display:block">Сынып</label>
+<input type="text" id="clsName" placeholder="Мысалы: 7 «Ә»" style="margin:4px 0 10px;max-width:260px">
+<label for="rosterTa" style="font-weight:800;display:block">Оқушылар (<span id="rosterN">0</span>)</label>
+<textarea id="rosterTa" rows="10" spellcheck="false" style="margin-top:4px;resize:vertical"></textarea>
+<div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn gold" id="rosterSave" type="button">Тізімді сақтау</button><button class="btn ghost" id="rosterClear" type="button">Тізімді бос қалдыру</button><button class="btn ghost" id="rosterDef" type="button">Бастапқы тізім</button></div>
+<p class="mut" id="rosterMsg" role="status" style="margin:8px 0 0">Тізім өзгерсе, топтар қайта бөлінеді, журналдағы балдар мен рефлексия тазаланады.</p>
+</details>
 <div class="g3" id="groups"></div>
 <div class="adal"><svg aria-hidden="true"><use href="#shield"/></svg><div><b>Адал азамат сәті:</b> топта әр мүшенің өз міндеті бар. Жауапкершілік – ортақ жұмыстың жартысын емес, өз үлесіңді адал орындау.</div></div>
 </section>
@@ -603,7 +614,7 @@ footer.pager{display:flex;justify-content:space-between;gap:10px;max-width:1240p
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='kui7-sabak-v1';
-const NAMES=['Абылайхан','Ерасыл','Абырой','Заңғар','Жанару','Қайсар','Әли','Перизат','Раура','Нияз','Аяулым','Нұртай','Айзере','Айша','Толғанай','Інжу','Сафя','Нұрбақыт','Айданақ','Нұрдәулет','Расул','Бақдәулет','Мирас','Диас'];
+const DEF_NAMES=['Абылайхан','Ерасыл','Абырой','Заңғар','Жанару','Қайсар','Әли','Перизат','Раура','Нияз','Аяулым','Нұртай','Айзере','Айша','Толғанай','Інжу','Сафя','Нұрбақыт','Айданақ','Нұрдәулет','Расул','Бақдәулет','Мирас','Диас'];
 const GR=[
  {n:'Сарыарқа',a:'Құрманғазы Сағырбайұлы',c:'#e9a917',d:'Дала кеңдігі мен ел қуанышын жырлайтын екпінді төкпе күй.'},
  {n:'Әсемқоңыр',a:'Дина Нұрпейісова',c:'#1b8fd6',d:'Нәзік әрі сырлы, әуені жұмсақ, көңілге жақын күй.'},
@@ -619,9 +630,11 @@ const RF=[{n:'«Сарыарқа»',t:'Тақырыпты толық түсін�
 /* state */
 function seeded(seed){let s=seed;return()=>(s=s*16807%2147483647)/2147483647}
 function shuffled(rnd){const a=NAMES.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function split(a){return [a.slice(0,8),a.slice(8,16),a.slice(16,24)]}
+function split(a){const n=a.length,b=Math.floor(n/3),x=n%3,s1=b+(x>0?1:0),s2=s1+b+(x>1?1:0);return [a.slice(0,s1),a.slice(s1,s2),a.slice(s2)]}
 let ST={};
 try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){ST={}}
+const NAMES=Array.isArray(ST.names)&&ST.names.length?ST.names.map(String):DEF_NAMES.slice();
+{const f=Array.isArray(ST.groups)?ST.groups.flat():[];if(f.length!==NAMES.length||new Set(f).size!==f.length||f.some(i=>!(i>=0&&i<NAMES.length)))ST.groups=null}
 if(!Array.isArray(ST.groups)||ST.groups.length!==3)ST.groups=split(shuffled(seeded(20261205)));
 if(!ST.scores||typeof ST.scores!=='object')ST.scores={};
 if(!ST.refl)ST.refl={};
@@ -690,12 +703,33 @@ let mClr=0,mT;$('#moodClr').onclick=e=>{const b=e.currentTarget;if(!mClr){mClr=1
 
 /* groups */
 function renderGroups(){$('#groups').innerHTML=GR.map((g,k)=>`<div class="grp" style="--gc:${g.c}"><svg class="orn" aria-hidden="true"><use href="#orn"/></svg><h3>«${g.n}»</h3><div class="sub">${g.a} · ${g.d}</div><div class="mem">${ST.groups[k].map(i=>`<span class="chip">${NAMES[i]}</span>`).join('')}</div>${showPairs?`<div class="pairs">${pairsOf(k).map((p,j)=>`<div>${j+1}-жұп: ${p.map(i=>NAMES[i]).join(' – ')}</div>`).join('')}</div>`:''}</div>`).join('')}
-const pairsOf=k=>{const m=ST.groups[k],r=[];for(let i=0;i<m.length;i+=2)r.push(m.slice(i,i+2));return r};
+const pairsOf=k=>{const m=ST.groups[k],r=[];for(let i=0;i<m.length;i+=2)r.push(m.slice(i,i+2));if(r.length>1&&r[r.length-1].length===1)r[r.length-2].push(r.pop()[0]);return r};
 let showPairs=false;renderGroups();
+function grpInfo(){const z=ST.groups.map(g=>g.length);$('#grpInfo').textContent=`${NAMES.length} оқушы үш күйдің атымен үш топқа бөлінеді: ${z.join(', ')} оқушыдан. Әр топ ішінде жұптарға бөлінеді.`}grpInfo();
 $('#shuffle').onclick=()=>{const g=$('#groups');g.classList.add('shuffling');let n=0;const iv=setInterval(()=>{ST.groups=split(shuffled(Math.random));renderGroups();if(++n>6){clearInterval(iv);g.classList.remove('shuffling');save();refreshGrades();renderPairs()}},140)};
 $('#pairBtn').onclick=e=>{showPairs=!showPairs;e.target.textContent=showPairs?'Жұптарды жасыру':'Жұптарды көрсету';renderGroups()};
 function renderPairs(){$('#pairList').innerHTML=GR.map((g,k)=>`<div class="grp" style="--gc:${g.c};padding:12px"><h3 style="font-size:19px">«${g.n}»</h3><div class="pairs" style="margin:0">${pairsOf(k).map((p,j)=>`<div>${j+1}-жұп: ${p.map(i=>NAMES[i]).join(' – ')}</div>`).join('')}</div></div>`).join('')}
 renderPairs();
+
+/* roster editor */
+{const ta=$('#rosterTa'),cn=$('#clsName'),msg=$('#rosterMsg'),sv=$('#rosterSave');
+ const parse=()=>ta.value.split(/\r?\n|\t|;/).map(x=>x.replace(/^\s*\d+[.)]?\s*/,'').replace(/\s+/g,' ').trim()).filter(Boolean);
+ const cnt=()=>{$('#rosterN').textContent=parse().length};
+ const lbl=()=>{$('#clsLbl').textContent=ST.cls?ST.cls+' сынып':'7-сынып'};lbl();
+ ta.value=NAMES.join('\n');cn.value=ST.cls||'';cnt();ta.oninput=cnt;
+ cn.onchange=()=>{ST.cls=cn.value.trim();save();lbl();msg.textContent='Сынып атауы сақталды.'};
+ $('#rosterClear').onclick=()=>{ta.value='';cnt();ta.focus()};
+ $('#rosterDef').onclick=()=>{ta.value=DEF_NAMES.join('\n');cnt()};
+ let ask=0,tm;sv.onclick=()=>{const L=parse();
+  if(L.length<3){msg.textContent='Кемінде 3 оқушының есімін жазыңыз (әр жолға біреуден).';ta.focus();return}
+  if(L.length>60){msg.textContent='Тізім тым ұзын: 60 оқушыдан аспауы керек.';return}
+  const same=L.length===NAMES.length&&L.every((n,i)=>n===NAMES[i]);
+  const has=Object.keys(ST.scores).length||Object.keys(ST.refl).length;
+  if(!same&&has&&!ask){ask=1;sv.textContent='Иә, сақтау';msg.textContent='Журналда балдар бар. Тізім өзгерсе, олар тазаланады. Сенімдісіз бе? Тағы бір рет басыңыз.';tm=setTimeout(()=>{ask=0;sv.textContent='Тізімді сақтау'},5000);return}
+  clearTimeout(tm);ST.cls=cn.value.trim();
+  if(same){save();lbl();msg.textContent='Сақталды.';return}
+  ST.names=L;ST.groups=split(shuffled(Math.random));ST.scores={};ST.refl={};save();location.reload()};
+}
 
 /* advice tree */
 const SLOTS=[[200,70],[150,95],[250,95],[110,135],[200,120],[290,135],[150,160],[250,160],[80,180],[320,180],[195,170],[120,215],[280,215],[200,215],[60,225],[340,225],[160,250],[240,250],[100,260],[300,260],[200,265],[140,110],[260,120],[175,140]];
@@ -769,15 +803,15 @@ function renderJ(){let h=`<thead><tr><th>№</th><th>Оқушы</th><th>Топ</
  NAMES.forEach((n,i)=>{h+=`<tr><td>${i+1}</td><td><b>${n}</b></td><td>${GR[grpOf(i)].n}</td>${TASKS.map((T,t)=>{let b='';for(let v=0;v<=T.max;v++)b+=`<button class="sc" type="button" data-i="${i}" data-t="${t}" data-v="${v}" aria-pressed="${sc(i,t)===v}" aria-label="${n}, ${T.s}: ${v}">${v}</button>`;return `<td><span class="scs">${b}</span></td>`}).join('')}<td class="sum">${graded(i)?total(i):'–'}</td><td class="sum mk${mark(total(i))}">${graded(i)?mark(total(i)):'–'}</td><td>${ST.refl[i]!=null?RF[ST.refl[i]].n:'–'}</td></tr>`});
  $('#jt').innerHTML=h+'</tbody>';
  const gs=NAMES.map((_,i)=>i).filter(graded);const av=gs.length?(gs.reduce((s,i)=>s+total(i),0)/gs.length):0;const m=[5,4,3,2].map(k=>gs.filter(i=>mark(total(i))===k).length);
- $('#stats').innerHTML=`<div><b>${gs.length}/24</b><span>бағаланды</span></div><div><b>${av.toFixed(1)}</b><span>орташа балл</span></div><div><b>${m[0]}</b><span>«5» алғандар</span></div><div><b>${m[1]}</b><span>«4» алғандар</span></div><div><b>${m[2]+m[3]}</b><span>«3» және «2»</span></div>`;
- $('#jCnt').textContent=`${gs.length}/24`}
+ $('#stats').innerHTML=`<div><b>${gs.length}/${NAMES.length}</b><span>бағаланды</span></div><div><b>${av.toFixed(1)}</b><span>орташа балл</span></div><div><b>${m[0]}</b><span>«5» алғандар</span></div><div><b>${m[1]}</b><span>«4» алғандар</span></div><div><b>${m[2]+m[3]}</b><span>«3» және «2»</span></div>`;
+ $('#jCnt').textContent=`${gs.length}/${NAMES.length}`}
 function refreshGrades(){refreshGP();renderJ()}
 $('#dtab').innerHTML=TASKS.map(T=>T.d.map((d,j)=>`<tr>${j===0?`<td rowspan="${T.d.length}"><b>${T.s}. ${T.n}</b></td>`:''}<td>${d}</td><td>1</td></tr>`).join('')).join('')+'<tr><td><b>Барлығы</b></td><td></td><td><b>10</b></td></tr>';
 const today=()=>{const d=new Date();return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`};
 function exportText(tsv){const S=tsv?'\t':' | ';const head=['№','Оқушы','Топ',...TASKS.map(T=>`${T.s} (${T.max})`),'Жиыны (10)','Баға','Рефлексия'];
  const rows=NAMES.map((n,i)=>[i+1,n,GR[grpOf(i)].n,...TASKS.map((_,t)=>sc(i,t)??''),graded(i)?total(i):'',graded(i)?mark(total(i)):'',ST.refl[i]!=null?RF[ST.refl[i]].n:'']);
  const gs=NAMES.map((_,i)=>i).filter(graded);const av=gs.length?(gs.reduce((s,i)=>s+total(i),0)/gs.length).toFixed(1):'0';
- return [`Қазақ тілі, 7-сынып. ${today()}`,'Тақырып: Күй – халқымыздың рухани құндылығы. Қалау рай','',head.join(S),...rows.map(r=>r.join(S)),'',`Бағаланды: ${gs.length}/24${S}Орташа балл: ${av}`].join('\n')}
+ return [`Қазақ тілі, ${ST.cls?ST.cls+' сынып':'7-сынып'}. ${today()}`,'Тақырып: Күй – халқымыздың рухани құндылығы. Қалау рай','',head.join(S),...rows.map(r=>r.join(S)),'',`Бағаланды: ${gs.length}/${NAMES.length}${S}Орташа балл: ${av}`].join('\n')}
 async function copy(tsv){const txt=exportText(tsv),box=$('#copyBox');try{await navigator.clipboard.writeText(txt);$('#cpMsg').textContent=tsv?'Көшірілді! Excel немесе Google Sheets кестесіне қойыңыз (Ctrl+V).':'Көшірілді! WhatsApp, Word немесе күнделікке қоюға болады.';box.style.display='none'}catch(e){box.style.display='block';box.value=txt;box.focus();box.select();$('#cpMsg').textContent='Төмендегі мәтін белгіленді: Ctrl+C басып көшіріңіз.'}}
 $('#cpTsv').onclick=()=>copy(true);$('#cpTxt').onclick=()=>copy(false);
 let clrStep=0;$('#clr').onclick=e=>{if(!clrStep){clrStep=1;e.target.textContent='Иә, бәрін өшіру';$('#clrAsk').textContent='Сенімдісіз бе? Тағы бір рет басыңыз.';setTimeout(()=>{clrStep=0;e.target.textContent='Барлық балды тазалау';$('#clrAsk').textContent=''},5000);return}ST.scores={};ST.refl={};save();clrStep=0;e.target.textContent='Барлық балды тазалау';$('#clrAsk').textContent='Тазаланды.';refreshGrades();renderRefl()};
