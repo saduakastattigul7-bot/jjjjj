@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Уақыт – алтын қазына. Антонимдер</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: мейірімді, ойын аралас электронды оқулық — 5-сынып оқушысына арналған, мұғалім тақтада жүргізеді.
+IDEA: бұрынғы дисктегі электронды оқулық: алтын мұқабалы кітап ашылып, әр бөлім бет болып аударылады.
+PICTURE: 3D айналатын алтын сағат-тиын, Сағат ата кейіпкері, күн мен түн (антоним идеясы).
+COLOUR: бал-алтын (негізгі), түнгі көк (қарама-қарсы жұп), маржан-қызыл (екпін); әр бөлімнің өз фоны.
+TYPE: Nunito 800–900 тақырыптар, Nunito 600–700 мәтін. LAYOUT: сол жақта мазмұны, оң жақта бет; телефонда жоғарыда мазмұн жолағы.
+*/
+:root{color-scheme:light;--gold:#f5b428;--gold2:#ffd76b;--honey:#fff4d6;--ink:#3b2410;--ink2:#6e4a22;--night:#283276;--night2:#4b5ea8;--coral:#e4463a;--green:#2f9e57;--paper:#fffdf6;--line:#ecd9ad;--bg1:#fff3cf;--bg2:#ffe0a3}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:600 17px/1.55 Nunito,"Segoe UI",Arial,sans-serif;background:linear-gradient(160deg,var(--bg1),var(--bg2));transition:background .8s;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,44px);color:#7a3f00}
+h3{font-size:22px;color:#8a4b0c}
+p{margin:.3em 0 .8em}
+button{font:inherit;cursor:pointer}
+button,input,textarea,select{font-size:16px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btn{min-height:44px;padding:10px 20px;border:0;border-radius:16px;background:linear-gradient(#ffd35a,#f0a515);color:#4a2600;font-weight:900;box-shadow:0 5px 0 #c27d07,0 10px 18px rgba(150,80,0,.25);transition:transform .12s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #c27d07}
+.btn.blue{background:linear-gradient(#6f84d8,#34408f);color:#fff;box-shadow:0 5px 0 #1f2766,0 10px 18px rgba(30,40,110,.3)}
+.btn.red{background:linear-gradient(#ff7b6b,#d8382b);color:#fff;box-shadow:0 5px 0 #9c1f16,0 10px 18px rgba(150,30,20,.3)}
+.btn.ghost{background:#fff;color:var(--ink2);box-shadow:0 4px 0 #e3cf9f}
+.btn.sm{min-height:38px;padding:6px 14px;border-radius:12px;font-size:15px}
+/* decorative 3D background */
+#deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.fl{position:absolute;opacity:.35;animation:float 14s ease-in-out infinite}
+.fl svg{display:block;animation:spinY 6s linear infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-40px)}}
+@keyframes spinY{to{transform:rotateY(360deg)}}
+/* cover */
+#cover{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#fff8de,#ffd982 60%,#eea53a);perspective:1600px;transition:opacity .8s .9s}
+#cover.gone{opacity:0;pointer-events:none}
+.book3d{position:relative;width:min(430px,78vw);aspect-ratio:3/4;transform-style:preserve-3d;transform:rotateX(14deg) rotateY(-22deg);animation:hover3d 6s ease-in-out infinite}
+@keyframes hover3d{50%{transform:rotateX(10deg) rotateY(-14deg) translateY(-12px)}}
+.book3d .pages{position:absolute;inset:6px 6px 6px 12px;background:repeating-linear-gradient(90deg,#fffaf0 0 3px,#efe3c5 3px 4px);border-radius:4px 14px 14px 4px;transform:translateZ(-18px)}
+.book3d .back{position:absolute;inset:0;border-radius:6px 18px 18px 6px;background:#8a1f16;transform:translateZ(-36px);box-shadow:0 40px 60px rgba(90,30,0,.45)}
+.book3d .front{position:absolute;inset:0;border-radius:6px 18px 18px 6px;background:linear-gradient(135deg,#e4463a,#a5221a);transform-origin:left center;transition:transform 1.3s cubic-bezier(.6,.05,.3,1);box-shadow:inset 14px 0 0 rgba(0,0,0,.18),inset 0 0 0 10px rgba(255,215,107,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:26px;text-align:center;color:#fff;backface-visibility:hidden}
+#cover.open .book3d{animation:none;transform:rotateX(0) rotateY(0) scale(1.05);transition:transform .6s}
+#cover.open .front{transform:rotateY(-165deg)}
+.front .t1{font-size:clamp(26px,4.2vw,40px);font-weight:900;line-height:1.05;color:#ffe9a6;text-shadow:0 3px 0 #7a1a10}
+.front .t2{font-size:18px;font-weight:800;opacity:.95}
+.front .tag{font-size:14px;letter-spacing:.02em;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px}
+.coinwrap{perspective:600px}
+.coinwrap svg{animation:spinY 4s linear infinite;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
+#openBtn{margin-top:28px}
+.cover-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px}
+.cover-note{font-weight:800;color:#7a3f00;text-align:center;max-width:460px}
+/* app shell */
+#app{position:relative;z-index:1;display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;max-width:1360px;margin:0 auto;padding:16px max(2vw,12px) 40px;min-height:100%}
+header.top{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:rgba(255,255,255,.75);backdrop-filter:blur(6px);border-radius:20px;padding:10px 16px;box-shadow:0 6px 20px rgba(140,80,0,.12)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:#7a3f00;font-size:19px;flex:1 1 260px}
+.brand small{display:block;font-size:13px;color:var(--ink2);font-weight:700}
+#timer{display:flex;align-items:center;gap:8px;font-weight:900;font-variant-numeric:tabular-nums;background:#fff;border-radius:14px;padding:6px 12px;box-shadow:0 3px 0 #e3cf9f;min-height:44px;border:0;color:var(--ink)}
+#timer.warn{color:var(--coral)}
+nav.toc{background:rgba(255,255,255,.82);border-radius:22px;padding:14px;box-shadow:0 10px 30px rgba(140,80,0,.15);align-self:start;position:sticky;top:12px}
+nav.toc h3{font-size:16px;margin:4px 6px 10px;color:var(--ink2)}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+nav.toc a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;color:var(--ink);text-decoration:none;font-weight:800;font-size:15.5px;line-height:1.2;min-height:44px}
+nav.toc a .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--honey);color:#8a4b0c;font-size:13px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+nav.toc a:hover{background:#fff4d6}
+nav.toc a.on{background:linear-gradient(90deg,#ffd35a,#ffe9a6);box-shadow:0 3px 0 #e0a529}
+nav.toc a.on .n{background:var(--coral);color:#fff}
+nav.toc a .pt{margin-left:auto;font-size:12.5px;color:#a0621a;white-space:nowrap}
+/* book page */
+.stagewrap{perspective:2200px;min-height:70vh}
+.page{position:relative;background:var(--paper);border-radius:10px 26px 26px 10px;padding:clamp(18px,3.2vw,44px);box-shadow:inset 22px 0 30px -22px rgba(120,70,0,.35),0 2px 0 #ead9b0,0 6px 0 #f6ecd2,0 10px 0 #e6d3a5,0 30px 50px rgba(120,70,0,.25);transform-origin:left center;min-height:70vh}
+.page.turn{animation:turn .85s cubic-bezier(.2,.7,.2,1)}
+@keyframes turn{0%{transform:rotateY(-78deg);opacity:.2;filter:brightness(.8)}60%{opacity:1}100%{transform:rotateY(0);filter:none}}
+.page .corner{position:absolute;right:0;bottom:0;width:60px;height:60px;background:linear-gradient(135deg,transparent 50%,#efe0b8 50%);border-radius:0 0 26px 0}
+.sec{display:none}.sec.on{display:block}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:15px;color:#fff;background:var(--coral);padding:4px 14px;border-radius:999px;margin-bottom:10px}
+.kicker.blue{background:var(--night2)}.kicker.green{background:var(--green)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:28px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
+.box{background:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 4px 0 var(--line),0 10px 24px rgba(140,80,0,.08)}
+.box.y{background:linear-gradient(#fffbe9,#fff3cc)}
+.box.n{background:linear-gradient(#eef1ff,#dfe5ff)}
+.adal{display:flex;gap:14px;align-items:center;background:linear-gradient(90deg,#e7f3ff,#fff);border:2px solid #9cc8f2;border-radius:20px;padding:12px 16px;margin:18px 0}
+.adal svg{flex:none}
+.adal b{color:#0c4a8a}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:#fff;font-weight:800;color:var(--ink)}
+.chip.on{background:var(--night);color:#fff;border-color:var(--night)}
+.goal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;margin:8px 0}
+.goal code{font-family:inherit;font-weight:900;background:var(--honey);color:#8a4b0c;border-radius:8px;padding:2px 8px;white-space:nowrap}
+/* scoring widget */
+.score{margin-top:22px;border:2px dashed #e0c27a;border-radius:20px;padding:14px 16px;background:#fffdf3}
+.score h4{margin:0 0 8px;font-size:17px;color:#7a3f00;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.score table{width:100%;border-collapse:collapse}
+.score th,.score td{padding:6px 8px;border-bottom:1px solid #f1e3bf;text-align:left;vertical-align:middle}
+.score th{font-size:14px;color:var(--ink2)}
+.score td.c{text-align:center;width:64px}
+.score .tot{font-weight:900;color:var(--coral);white-space:nowrap;text-align:right}
+.ck{appearance:none;width:30px;height:30px;border-radius:9px;border:2px solid #d8b864;background:#fff;cursor:pointer;display:inline-grid;place-items:center;vertical-align:middle}
+.ck:checked{background:radial-gradient(circle at 35% 30%,#fff6b8,#ffcc33 50%,#c77a00);border-color:#b87000}
+.ck:checked::after{content:"1";font-weight:900;color:#5a3300;font-size:14px}
+.desc{font-size:15px}
+/* Ia game */
+.ia-stage{display:grid;place-items:center;text-align:center;padding:20px;border-radius:26px;background:radial-gradient(circle at 50% 0,#fff,#ffe8b0);min-height:300px;position:relative;overflow:hidden}
+.ia-q{font-size:clamp(24px,3.4vw,40px);font-weight:900;color:#7a3f00;max-width:760px}
+.ia-yes{font-size:clamp(40px,6vw,72px);padding:12px 46px;border-radius:30px;margin-top:16px}
+.ia-dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.ia-dots i{width:16px;height:16px;border-radius:50%;background:#f1dca6}.ia-dots i.on{background:var(--coral)}
+.burst{position:absolute;pointer-events:none;animation:burst 1.2s ease-out forwards}
+@keyframes burst{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(400deg);opacity:0}}
+/* wheel */
+.wheelbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.wheel{position:relative;width:min(420px,100%);aspect-ratio:1;margin:auto}
+.wheel svg.w{width:100%;height:100%;transition:transform 4.2s cubic-bezier(.12,.6,.1,1);filter:drop-shadow(0 16px 22px rgba(120,60,0,.35))}
+.wheel .ptr{position:absolute;left:50%;top:-8px;transform:translateX(-50%);width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:40px solid var(--coral);filter:drop-shadow(0 4px 2px rgba(0,0,0,.3));z-index:2}
+.result{font-size:clamp(30px,4vw,52px);font-weight:900;color:var(--night);min-height:1.3em}
+.reveal{background:#eef1ff;border-radius:16px;padding:10px 14px;font-weight:800;color:var(--night);margin-top:8px}
+/* text */
+.textbook{background:#fffaf0 repeating-linear-gradient(#fffaf0 0 33px,#f3e6c6 33px 34px);border-radius:16px;padding:18px 22px;border-left:10px solid #e4463a;font-size:18.5px;line-height:34px;box-shadow:0 6px 18px rgba(120,70,0,.12)}
+.textbook p{margin:0 0 0;text-indent:28px}
+.w{cursor:pointer;border-radius:6px;padding:0 2px;transition:background .2s}
+.w:hover{background:#fff1b8}
+.w.f{color:#fff;font-weight:900}
+.w.miss{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.found{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.found span{padding:6px 12px;border-radius:999px;color:#fff;font-weight:900}
+details.q{background:#fff;border-radius:14px;padding:10px 14px;margin:8px 0;box-shadow:0 3px 0 var(--line)}
+details.q summary{cursor:pointer;font-weight:800;min-height:28px}
+details.q div{margin-top:6px;color:var(--night);font-weight:800}
+.tbinput{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tbinput input,.tbinput textarea{border:2px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;font-size:16px;background:#fff}
+.tbinput input{width:90px}
+textarea{width:100%;min-height:96px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;font-size:16px;background:#fff;resize:vertical}
+/* flip cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.flip{perspective:800px;height:110px;border:0;background:none;padding:0}
+.flip .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .fa,.flip .fb{position:absolute;inset:0;border-radius:18px;display:grid;place-items:center;font-size:26px;font-weight:900;backface-visibility:hidden;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.flip .fa{background:linear-gradient(#fff3b0,#ffc94d);color:#7a3f00}
+.flip .fb{background:linear-gradient(#5b6fc4,#283276);color:#fff;transform:rotateY(180deg)}
+.flip small{display:block;font-size:12px;font-weight:800;opacity:.8}
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px}
+.match .col{display:grid;gap:10px}
+.mi{min-height:52px;border-radius:16px;border:3px solid transparent;font-weight:900;font-size:20px;background:linear-gradient(#fff3b0,#ffd35a);color:#7a3f00;box-shadow:0 4px 0 #d79a1e}
+.col.r .mi{background:linear-gradient(#6f84d8,#34408f);color:#fff;box-shadow:0 4px 0 #1f2766}
+.mi.sel{border-color:var(--coral);transform:scale(1.04)}
+.mi.ok{opacity:.95;outline:4px solid var(--green)}
+.mi.bad{animation:shake .4s}
+.prov{display:grid;gap:10px}
+.prov .row{background:#fff;border-radius:14px;padding:10px 14px;font-size:19px;font-weight:800;box-shadow:0 3px 0 var(--line)}
+.gap{display:inline-block;min-width:110px;min-height:38px;border-bottom:3px dashed var(--coral);text-align:center;padding:0 8px;cursor:pointer;border-radius:8px;vertical-align:bottom}
+.gap.sel{background:#ffe5e1}.gap.ok{border-bottom-color:var(--green);color:var(--green)}.gap.bad{color:var(--coral)}
+.bank{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+/* tabs individual */
+.stabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.ant{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px}
+.ant label{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 3px 0 var(--line);font-weight:900;font-size:19px}
+.ant label span{flex:none;min-width:84px}
+.ant input{flex:1;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;font-size:17px}
+.ant input.ok{border-color:var(--green);background:#eafaf0}.ant input.bad{border-color:var(--coral);background:#fff0ee}
+/* game */
+.game{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.arena{position:relative;border-radius:26px;padding:20px;min-height:380px;background:radial-gradient(circle at 50% 20%,#fff9df,#ffd46b 70%,#e89b25);overflow:hidden;text-align:center}
+.gword{font-size:clamp(36px,5vw,62px);font-weight:900;color:#5a2d00;margin:16px 0 10px;text-shadow:0 3px 0 #fff3b0}
+.opts{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;perspective:700px}
+.opt{width:140px;height:140px;border-radius:50%;border:0;font-weight:900;font-size:21px;color:#5a3300;background:radial-gradient(circle at 35% 30%,#fff6b8,#ffcc33 50%,#c77a00);box-shadow:0 8px 0 #9c5d00,0 16px 26px rgba(0,0,0,.25);transition:transform .2s}
+.opt:hover{transform:rotateY(18deg) translateY(-4px)}
+.opt.ok{animation:toChest .6s forwards}.opt.no{animation:shake .4s;filter:grayscale(.7)}
+@keyframes toChest{to{transform:translateY(240px) scale(.2) rotateY(720deg);opacity:0}}
+.ghud{display:flex;justify-content:space-between;font-weight:900;font-size:20px;color:#5a2d00}
+.chest{margin-top:14px}
+.board td{font-size:18px}
+/* refl */
+.refl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px}
+.rcard{background:#fff;border-radius:22px;padding:16px;text-align:center;box-shadow:0 5px 0 var(--line)}
+.rcard h3{margin-bottom:6px}
+.lv{display:grid;gap:8px;margin-top:10px}
+.lv button{min-height:48px;border-radius:14px;border:2px solid transparent;font-weight:900;text-align:left;padding:8px 12px}
+.lv .g{background:#fff3c4;color:#7a4b00}.lv .s{background:#eef0f4;color:#4a4f5c}.lv .b{background:#f6dfcc;color:#7a3a10}
+.lv button.on{border-color:var(--ink);transform:scale(1.02)}
+/* journal */
+#drawer{position:fixed;inset:0;z-index:30;display:none}
+#drawer.on{display:block}
+#drawer .sh{position:absolute;inset:0;background:rgba(40,20,0,.35)}
+#drawer .pn{position:absolute;right:0;top:0;bottom:0;width:min(1040px,100%);background:var(--paper);box-shadow:-20px 0 40px rgba(0,0,0,.25);padding:20px;overflow:auto;animation:slin .35s}
+@keyframes slin{from{transform:translateX(60px);opacity:0}}
+.jt{width:100%;border-collapse:collapse;font-size:15px}
+.jt th,.jt td{border:1px solid #ecd9ad;padding:6px 8px;text-align:center;vertical-align:middle}
+.jt th{background:#fff1c9;color:#7a3f00}
+.jt td.nm{text-align:left;font-weight:900;white-space:nowrap}
+.jt input[type=text]{width:100%;min-width:140px;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:inherit;font-size:15px}
+.lvl{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:900;white-space:nowrap}
+.scroll{overflow-x:auto}
+.jbar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+#copyOut{display:none;margin-top:10px;font-size:13px;min-height:160px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:14px;font-weight:800;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.modal{position:fixed;inset:0;z-index:70;display:none;place-items:center;background:rgba(40,20,0,.4)}
+.modal.on{display:grid}
+.modal .bx{background:#fff;border-radius:22px;padding:22px;max-width:420px;margin:16px}
+.hw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
+.hw img{width:100%;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.18);background:#fff}
+video{width:100%;border-radius:22px;background:#2b1a08;box-shadow:0 18px 40px rgba(80,40,0,.35)}
+.act{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}
+.actc{border-radius:22px;padding:20px;text-align:center;font-size:clamp(26px,3vw,36px);font-weight:900;min-height:150px;display:grid;place-items:center}
+@media(max-width:900px){#app{grid-template-columns:minmax(0,1fr)}nav.toc{position:static}nav.toc ol{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}nav.toc li{flex:none}nav.toc a .pt{display:none}nav.toc h3{display:none}}
+@media(max-width:600px){.wheelbox,.game{grid-template-columns:minmax(0,1fr)}.match{gap:10px 14px}.mi{font-size:17px}.opt{width:104px;height:104px;font-size:17px}body{font-size:16px}.page{border-radius:10px 18px 18px 10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="deco" aria-hidden="true"></div>
+
+<!-- COVER -->
+<div id="cover">
+ <div class="cover-wrap">
+  <div class="book3d">
+   <div class="back"></div><div class="pages"></div>
+   <div class="front">
+    <span class="tag">Электронды оқулық · Қазақ тілі · 5-сынып</span>
+    <div class="coinwrap"><svg width="150" height="150" viewBox="0 0 300 300"><use href="#coinClock"/></svg></div>
+    <div class="t1">Уақыт – алтын қазына</div>
+    <div class="t2">Антонимдер</div>
+    <span class="tag">5-бөлім: Бос уақыт және хобби</span>
+   </div>
+  </div>
+  <button class="btn red" id="openBtn">Кітапты ашу</button>
+  <div class="cover-note">Сабақ бет-бетімен ашылады. Бағалау журналы әр бетте сақталып тұрады.</div>
+ </div>
+</div>
+
+<div id="app">
+ <header class="top">
+  <div class="brand"><svg width="44" height="44" viewBox="0 0 300 300"><use href="#coinClock"/></svg><div>Уақыт – алтын қазына. Антонимдер<small>Қазақ тілі · 5-сынып · Ақселеу, Айсұлтан, Армат</small></div></div>
+  <button id="timer" title="Сабақ уақыты: басу арқылы тоқтату / жалғастыру"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span id="tm">40:00</span></button>
+  <button class="btn sm blue" id="jOpen">Электронды журнал</button>
+ </header>
+
+ <nav class="toc" aria-label="Мазмұны"><h3>Мазмұны</h3><ol id="toc"></ol></nav>
+
+ <main class="stagewrap"><article class="page" id="page"><div class="corner"></div>
+
+  <!-- 0 -->
+  <section class="sec" id="kirispe" data-bg="#fff3cf,#ffd88f">
+   <span class="kicker">Сабақ паспорты</span>
+   <h2>Уақыт – алтын қазына. Антонимдер</h2>
+   <div class="grid2">
+    <div class="box y">
+     <h3>Оқу бағдарламасына сәйкес оқыту мақсаттары</h3>
+     <div class="goal"><code>5.2.6.1</code><span>(О) оқылым стратегияларын қолдану: жалпы мазмұнын түсіну үшін оқу, нақты ақпаратты табу үшін оқу;</span></div>
+     <div class="goal"><code>5.4.3.1</code><span>(ӘТН) омоним, антоним, синонимдерді көркемдік ерекшеліктеріне сай қолдану;</span></div>
+     <div class="goal"><code>5.1.5.1</code><span>(Т/А) тыңдалған мәтін мазмұны негізінде сұрақтарға жауап беру, көтерілген мәселе бойынша өз ойын білдіру.</span></div>
+    </div>
+    <div class="box">
+     <h3>Сабақ мақсаты</h3>
+     <p><b>Барлық оқушылар:</b> антоним ұғымын біледі, мәтіннен антонимдерді табады.</p>
+     <p><b>Көптеген оқушылар:</b> антонимдерді сөйлемде, мақалда орынды қолданады, тыңдалған мәтін бойынша сұраққа жауап береді.</p>
+     <p><b>Кейбір оқушылар:</b> антонимдерді қатыстырып көркем мәтін құрайды, уақыттың қадірі туралы өз ойын дәлелдейді.</p>
+    </div>
+   </div>
+   <div class="adal"><svg width="56" height="64" viewBox="0 0 280 320"><use href="#medal"/></svg><div><b>Құндылық: «Адал азамат».</b> Уақытты бағалау, уәдеге беріктік, еңбекқорлық, өз ісіне адалдық, бір-біріне құрмет. Құндылық сабақтың әр кезеңінде «Адал азамат сәті» болып беріледі.</div></div>
+   <div class="grid2">
+    <div class="box"><h3>Сабақ барысы</h3><ol style="margin:0;padding-left:22px">
+     <li>Психологиялық ахуал: «Иә» ойыны</li><li>1-тапсырма. Үй жұмысын өзектендіру — 1 балл</li><li>Бейнесабақ «Сағат ата» + тыңдалым</li><li>2-тапсырма. Кітаппен жұмыс — 3 балл</li><li>Сергіту сәті</li><li>3-тапсырма. Жұптық жұмыс — 2 балл</li><li>4-тапсырма. Жеке жұмыс — 3 балл</li><li>5-тапсырма. Бекіту ойыны — 1 балл</li><li>Рефлексия, бағалау, үй жұмысы</li></ol></div>
+    <div class="box n"><h3>Сынып</h3><p>3 оқушы, сондықтан топтық жұмыс орнына <b>кітаппен ұжымдық жұмыс</b> алынды. Барлығы — <b>10 балл</b>.</p>
+     <div class="chips" id="stuChips"></div>
+     <p style="margin-top:12px">Ресурстар: оқулық, электронды оқулық (осы бет), бейнесабақ, дескрипторлар, үй жұмысы парақтары (PDF).</p></div>
+   </div>
+  </section>
+
+  <!-- 1 -->
+  <section class="sec" id="ia" data-bg="#ffe9d6,#ffd0a8">
+   <span class="kicker">Психологиялық ахуал</span>
+   <h2>«Иә» ойыны</h2>
+   <p>Мұғалім сұрақты оқиды, оқушылар бірауыздан қолдарын көтеріп: <b>«Иә!»</b> — деп жауап береді.</p>
+   <div class="ia-stage" id="iaStage">
+    <div><div class="ia-q" id="iaQ"></div><button class="btn red ia-yes" id="iaYes">Иә!</button><div class="ia-dots" id="iaDots"></div></div>
+   </div>
+   <div class="adal"><svg width="48" height="56" viewBox="0 0 280 320"><use href="#medal"/></svg><div><b>Адал азамат сәті.</b> «Бір-бірімізге құрмет көрсетеміз бе?» — «Иә!». Адал азамат досының сөзін бөлмейді, оның уақытын да құрметтейді.</div></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="sec" id="uy" data-bg="#fff1c2,#ffcf70">
+   <span class="kicker">1-тапсырма · 1 балл</span>
+   <h2>Үй жұмысын өзектендіру: «Сиқырлы сағат» әдісі</h2>
+   <p>Өткен сабақ: <b>«Апта. Уақыт өлшемі. Синонимдер»</b>. Оқушы кезекпен сағатты айналдырады. Тіл тоқтаған сөздің <b>синонимін</b> айтып, сол сөзбен <b>сөйлем</b> құрайды.</p>
+   <div class="chips" id="uyStu" style="margin-bottom:12px"></div>
+   <div class="wheelbox">
+    <div class="wheel"><div class="ptr"></div><svg class="w" id="wheel" viewBox="-160 -160 320 320"></svg></div>
+    <div style="text-align:center">
+     <div style="font-weight:800;color:var(--ink2)" id="uyWho">Кезек: —</div>
+     <div class="result" id="uyWord">?</div>
+     <div class="chips" style="justify-content:center;margin:10px 0"><button class="btn" id="spin">Айналдыру</button><button class="btn ghost" id="uyShow">Синонимін көрсету</button></div>
+     <div class="reveal" id="uyRev" hidden></div>
+     <p style="margin-top:12px">Мысал сөйлем: <i>Жылдам — тез: Айсұлтан сабағын <b>тез</b> орындады.</i></p>
+    </div>
+   </div>
+   <div class="adal"><svg width="48" height="56" viewBox="0 0 280 320"><use href="#medal"/></svg><div><b>Адал азамат сәті.</b> Үй жұмысын өзі, уақытында орындаған оқушы — өз-өзіне адал оқушы.</div></div>
+   <div class="score" data-t="t1"></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="sec" id="video" data-bg="#dff2ff,#fff1cf">
+   <span class="kicker blue">Жаңа сабақ · Тыңдалым</span>
+   <h2>Бейнесабақ: «Сағат ата» және антонимдер</h2>
+   <p>Бейнежазбаны мұқият тыңдаңдар. Соңынан сұрақтарға жауап беріп, өз ойларыңды айтасыңдар <b>(5.1.5.1)</b>.</p>
+   <video id="vid" controls playsinline preload="metadata" poster="media/poster.jpg" src="media/sagat-ata-video.mp4"></video>
+   <div class="grid2" style="margin-top:18px">
+    <div>
+     <h3>Тыңдалым сұрақтары</h3>
+     <details class="q"><summary>1. Сағат ата әр секундты неге теңеді?</summary><div>Алтын тиынға теңеді. Уақыт — алтын қазына.</div></details>
+     <details class="q"><summary>2. «Күндіз» сөзінің антонимі қандай?</summary><div>Түн (түнде).</div></details>
+     <details class="q"><summary>3. «Көп сөз – көмір, аз сөз – алтын» мақалында қандай антонимдер бар?</summary><div>көп — аз. Мақалдағы антоним ойды әсерлі, көркем етеді.</div></details>
+     <details class="q"><summary>4. Ерте тұрған бала мен кеш тұрған баланың айырмашылығы неде?</summary><div>Ерте тұрған көп іс бітіреді, кеш тұрған уақытын жоғалтады.</div></details>
+     <details class="q"><summary>5. Өз ойың: «Жоғалған уақыт қайтып оралмайды» дегенмен келісесің бе? Неге?</summary><div>Оқушы өз ойын дәлелмен айтады.</div></details>
+    </div>
+    <div>
+     <h3>Есте сақта!</h3>
+     <div class="box y"><p style="font-size:19px"><b>Антонимдер</b> — мағыналары бір-біріне <b>қарама-қарсы</b> сөздер. Антонимдер сөйлемге, мақал-мәтелге, өлеңге көркемдік, әсерлілік береді.</p>
+     <p>Сын есім: <b>ұзақ — қысқа</b> · Зат есім: <b>күн — түн</b> · Етістік: <b>кіру — шығу</b> · Үстеу: <b>ерте — кеш</b></p></div>
+     <p style="margin-top:10px">Карточканы басып, антонимін аш:</p>
+     <div class="flips" id="flips"></div>
+    </div>
+   </div>
+   <div class="adal"><svg width="48" height="56" viewBox="0 0 280 320"><use href="#medal"/></svg><div><b>Адал азамат сәті.</b> Адал азамат уәдесінде тұрады: «Келемін» десе — уақытында келеді. Ол өзгенің уақытын да құрметтейді.</div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="sec" id="kitap" data-bg="#fbf1dc,#ecd7ad">
+   <span class="kicker">2-тапсырма · Кітаппен жұмыс · 3 балл</span>
+   <h2>Мәтінмен жұмыс: «Алтыннан қымбат»</h2>
+   <p><b>Оқылым стратегиясы (5.2.6.1):</b> алдымен мәтінді <b>жалпы мазмұнын түсіну</b> үшін оқыңдар, сосын <b>нақты ақпаратты табу</b> үшін қайта оқыңдар. Үш оқушы мәтінді абзац бойынша кезекпен оқиды.</p>
+   <div class="box y" style="margin-bottom:16px">
+    <div class="tbinput"><b>Оқулықпен байланыс:</b> оқулықтың <input id="tbPage" inputmode="numeric" aria-label="бет"> -беті, <input id="tbEx" inputmode="numeric" aria-label="жаттығу"> -жаттығу</div>
+    <textarea id="tbTask" style="margin-top:8px;min-height:70px" aria-label="Оқулықтағы тапсырма">Оқулықтағы мәтінді оқып, ондағы антонимдерді жұп-жұбымен дәптерге көшіріп жазыңдар. Олар сөйлемге қандай көркемдік беріп тұр?</textarea>
+    <p style="font-size:14px;color:var(--ink2);margin:6px 0 0">Мұғалім оқулықтағы бет пен жаттығу нөмірін және тапсырма мәтінін осында жаза алады, жазылғаны сақталады. Төмендегі мәтін — оқулық үлгісіндегі қосымша мәтін.</p>
+   </div>
+   <div class="textbook" id="tb"></div>
+   <div class="grid2" style="margin-top:18px">
+    <div>
+     <h3>А. Негізгі ой (1 балл)</h3>
+     <p>Мәтіннің негізгі ойы қандай? Тақырыпқа неге «Алтыннан қымбат» деп ат қойылған?</p>
+     <details class="q"><summary>Жауабын көрсету</summary><div>Уақытты бағалау керек: бүгінгі істі ертеңге қалдырмау қажет. Жоғалған алтынды табуға болады, ал өткен уақыт қайтып келмейді — сондықтан уақыт алтыннан қымбат.</div></details>
+     <h3 style="margin-top:14px">В. Нақты ақпарат (1 балл)</h3>
+     <details class="q"><summary>1. Шалдың неше ұлы болды? Олардың мінезі қандай?</summary><div>Екі ұлы: үлкені Асқар — еңбекқор, кішісі Ерлан — жалқау.</div></details>
+     <details class="q"><summary>2. Асқар тарыны қашан екті?</summary><div>Сол күні-ақ, ерте көктемде екті.</div></details>
+     <details class="q"><summary>3. Ерлан неге өкінді?</summary><div>Егінді кеш екті, тарысы піспей қалды — уақытын жоғалтты.</div></details>
+     <details class="q"><summary>4. Әкесі қандай ақыл айтты?</summary><div>«Уақыт – алтын қазына. Аз уақытты дұрыс пайдаланған көп нәрсеге жетеді».</div></details>
+    </div>
+    <div>
+     <h3>Б. Мәтіннен антонимдерді тап (1 балл)</h3>
+     <p>Мәтіндегі сөзді басыңдар. Антоним жұбының екеуі де табылса, бір түске боялады.</p>
+     <div style="font-weight:900;font-size:20px">Табылған жұптар: <span id="antCnt">0</span> / 7</div>
+     <div class="found" id="antFound"></div>
+     <button class="btn ghost sm" id="antReset" style="margin-top:12px">Қайта бастау</button>
+    </div>
+   </div>
+   <div class="adal"><svg width="48" height="56" viewBox="0 0 280 320"><use href="#medal"/></svg><div><b>Адал азамат сәті.</b> Ерлан «ертең» деп ісін кейінге қалдырды. Адал азамат өз ісіне жауапты: бүгінгі істі бүгін бітіреді.</div></div>
+   <div class="score" data-t="t2"></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="sec" id="sergitu" data-bg="#e3f8d9,#b9e8a6">
+   <span class="kicker green">Сергіту сәті</span>
+   <h2>«Керісінше жаса!»</h2>
+   <p>Мұғалім сөзді айтады, оқушылар оның <b>антонимін</b> айтып, сол қимылды жасайды. Мысалы: «Тұрыңдар!» — «Отырамыз!»</p>
+   <div class="act">
+    <div class="actc" style="background:linear-gradient(#fff3b0,#ffc94d);color:#7a3f00" id="acA">Тұр</div>
+    <div class="actc" style="background:linear-gradient(#5b6fc4,#283276);color:#fff" id="acB">?</div>
+   </div>
+   <div class="chips" style="margin-top:16px"><button class="btn" id="acShow">Антонимін көрсету</button><button class="btn ghost" id="acNext">Келесі сөз</button></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="sec" id="jup" data-bg="#fff4cc,#c9d2ff">
+   <span class="kicker blue">3-тапсырма · Жұптық жұмыс · 2 балл</span>
+   <h2>«Күн мен түн» жұптары</h2>
+   <p><b>Жұптар:</b> 1-жұп — Ақселеу мен Айсұлтан; 2-жұп — Армат пен мұғалім (немесе жұп ауысып отырады). Жұптар ақылдасып, бір-біріне көмектесіп орындайды.</p>
+   <div class="grid2">
+    <div>
+     <h3>А. Антоним жұбын сәйкестендір (1 балл)</h3>
+     <p>Сары сөзді, сосын оның көк антонимін басыңдар.</p>
+     <div class="match"><div class="col l" id="mL"></div><div class="col r" id="mR"></div></div>
+     <p style="font-weight:900;margin-top:8px" id="mStat"></p>
+    </div>
+    <div>
+     <h3>Ә. Мақалды толықтыр (1 балл)</h3>
+     <p>Бос орынды басып, қажетті антонимді таңдаңдар. Бір мақалдың мағынасын түсіндіріңдер.</p>
+     <div class="bank" id="bank"></div>
+     <div class="prov" id="prov"></div>
+     <button class="btn ghost sm" id="provReset" style="margin-top:10px">Қайта бастау</button>
+    </div>
+   </div>
+   <div class="adal"><svg width="48" height="56" viewBox="0 0 280 320"><use href="#medal"/></svg><div><b>Адал азамат сәті.</b> «Үлкенге құрмет, кішіге ізет». Жұбыңның пікірін тыңда, бірге шешім қабылда — бұл да адалдық.</div></div>
+   <div class="score" data-t="t3"></div>
+  </section>
+
+  <!-- 7 -->
+  <section class="sec" id="jeke" data-bg="#f1ecff,#d9e9ff">
+   <span class="kicker">4-тапсырма · Жеке жұмыс · 3 балл</span>
+   <h2>Менің жеке парағым</h2>
+   <p>Әр оқушының сөздері әртүрлі. Атыңды таңдап, тапсырманы өз бетіңше орында. Жазғандарың сақталады.</p>
+   <div class="stabs" id="jTabs"></div>
+   <div class="box">
+    <h3>1. Сөздердің антонимін жаз (1 балл)</h3>
+    <div class="ant" id="jAnt"></div>
+    <button class="btn sm" id="jCheck" style="margin-top:12px">Тексеру</button> <span id="jRes" style="font-weight:900;margin-left:8px"></span>
+    <h3 style="margin-top:20px">2. Антонимдерді қатыстырып, «Менің бір күнім» тақырыбына 3–4 сөйлем жаз (1 балл)</h3>
+    <p style="font-size:15px;color:var(--ink2)">Кемінде екі антоним жұбын қолдан: <i>таңертең — кешке, ерте — кеш, тез — баяу...</i></p>
+    <textarea id="jTxt"></textarea>
+    <h3 style="margin-top:20px">3. Бейнесабақ бойынша: «Жоғалған уақыт қайтып оралмайды». Сен келісесің бе? Неге? Өз ойыңды жаз (1 балл)</h3>
+    <textarea id="jOy"></textarea>
+   </div>
+   <div class="adal"><svg width="48" height="56" viewBox="0 0 280 320"><use href="#medal"/></svg><div><b>Адал азамат сәті.</b> Жеке жұмысты өз бетіңше, көшірмей орында. Адал еңбектің бағасы — нағыз алтын.</div></div>
+   <div class="score" data-t="t4"></div>
+  </section>
+
+  <!-- 8 -->
+  <section class="sec" id="bekitu" data-bg="#fff1b8,#f7c15a">
+   <span class="kicker">5-тапсырма · Бекіту · 1 балл</span>
+   <h2>Ойын: «Алтын сандық»</h2>
+   <p>Уақыт — 30 секунд! Сөздің антонимі жазылған алтын тиынды басып, сандыққа сал. Әр оқушы кезекпен ойнайды. Ойын ережесін адал сақтаймыз: көмектеспейміз, айқайламаймыз.</p>
+   <div class="chips" id="gStu" style="margin-bottom:12px"></div>
+   <div class="game">
+    <div class="arena">
+     <div class="ghud"><span>Уақыт: <span id="gT">30</span> с</span><span>Тиын: <span id="gS">0</span></span></div>
+     <div class="gword" id="gW">Дайынсың ба?</div>
+     <div class="opts" id="gO"></div>
+     <div class="chest"><svg width="150" height="110" viewBox="0 0 150 110"><rect x="10" y="40" width="130" height="62" rx="10" fill="#8a4b12"/><rect x="10" y="40" width="130" height="16" fill="#6b3608"/><path d="M10 44 Q75 -6 140 44Z" fill="#a85d1a"/><rect x="66" y="48" width="18" height="22" rx="4" fill="#ffcc33"/><rect x="10" y="40" width="10" height="62" fill="#ffcc33"/><rect x="130" y="40" width="10" height="62" fill="#ffcc33"/></svg></div>
+     <button class="btn red" id="gStart">Бастау</button>
+    </div>
+    <div class="box">
+     <h3>Нәтижелер тақтасы</h3>
+     <table class="jt board"><thead><tr><th>Оқушы</th><th>Жиналған тиын</th></tr></thead><tbody id="gBoard"></tbody></table>
+     <p style="font-size:15px;margin-top:10px">Дескриптор: ойын барысында антонимдерді жылдам әрі дұрыс табады — 1 балл (кемінде 6 тиын жинаса).</p>
+    </div>
+   </div>
+   <div class="score" data-t="t5"></div>
+  </section>
+
+  <!-- 9 -->
+  <section class="sec" id="refleksia" data-bg="#ffe1c9,#e5d4ff">
+   <span class="kicker">Рефлексия</span>
+   <h2>«Алтын құмсағат»</h2>
+   <p>Бүгінгі сабақта уақытың қалай өтті? Құмсағатыңды толтыр: <b>алтын</b>, <b>күміс</b> немесе <b>қола</b>. Сөйлемді аяқта.</p>
+   <div class="refl" id="refl"></div>
+  </section>
+
+  <!-- 10 -->
+  <section class="sec" id="bagalau" data-bg="#eaf4ff,#fff1cf">
+   <span class="kicker blue">Бағалау</span>
+   <h2>Электронды журнал</h2>
+   <p>Мұғалім дескриптор бойынша бағалайды: әр орындалған дескриптор — 1 балл. Балл тапсырма беттерінде немесе осы кестеде қойылады, басқа бетті ашқанда да, бетті жаңартқанда да сақталады.</p>
+   <div id="jFull"></div>
+  </section>
+
+  <!-- 11 -->
+  <section class="sec" id="uyjumysy" data-bg="#ffe9f1,#dff3ff">
+   <span class="kicker green">Үй жұмысы</span>
+   <h2>Үйге тапсырма</h2>
+   <div class="grid2">
+    <div class="box y"><h3>Жұптық тапсырма</h3><p>Жұбыңмен (немесе отбасы мүшесімен) бірге «Менің бір күнім» кестесін толтыр: таңертең / кешке, ерте / кеш, тез / баяу орындайтын істерің. Антонимдер қатысқан 2 мақал жазып, мағынасын түсіндір.</p></div>
+    <div class="box n"><h3>Жеке тапсырма</h3><p>Суреттерге қарап антоним жұптарын жаз. Сөздердің антонимін тап. «Уақыт – алтын қазына» тақырыбына антонимдерді қатыстырып, 5–6 сөйлемнен шағын мәтін жаз.</p></div>
+   </div>
+   <p style="margin-top:14px">Әр оқушыға аты жазылған түрлі түсті жұмыс парағы (PDF) дайын: басып шығарып, оқушыға таратыңыз.</p>
+   <p id="pdfLink" hidden><a class="btn" href="uy-jumysy.pdf" target="_blank" rel="noopener">Үй жұмысы парағын ашу (PDF)</a></p>
+   <div class="hw"><img src="media/hw1.jpg" alt="Жұптық тапсырма парағы" loading="lazy"><img src="media/hw2.jpg" alt="Жеке тапсырма парағы" loading="lazy"></div>
+   <div class="adal"><svg width="48" height="56" viewBox="0 0 280 320"><use href="#medal"/></svg><div><b>Адал азамат сәті.</b> Үй жұмысын өз уақытында, өз күшіңмен орында. Уәде — иман!</div></div>
+  </section>
+
+  <div class="pager"><button class="btn ghost" id="prev">← Алдыңғы бет</button><button class="btn" id="next">Келесі бет →</button></div>
+ </article></main>
+</div>
+
+<!-- JOURNAL DRAWER -->
+<div id="drawer" aria-modal="true" role="dialog" aria-label="Электронды журнал"><div class="sh" id="jClose2"></div><div class="pn">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Электронды журнал</h2><button class="btn ghost sm" id="jClose">Жабу ✕</button></div>
+ <div id="jDrawer"></div>
+</div></div>
+<div class="modal" id="modal"><div class="bx"><p id="mText" style="font-weight:800"></p><div class="chips"><button class="btn red sm" id="mYes">Иә, тазалау</button><button class="btn ghost sm" id="mNo">Жоқ</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <radialGradient id="gGold" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff6b8"/><stop offset=".45" stop-color="#ffcc33"/><stop offset="1" stop-color="#c77a00"/></radialGradient>
+ <radialGradient id="gFace" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fdf0d0"/></radialGradient>
+ <linearGradient id="gSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a0"/><stop offset="1" stop-color="#e09a12"/></linearGradient>
+ <symbol id="coinClock" viewBox="0 0 300 300"><circle cx="150" cy="158" r="132" fill="#a35f00"/><circle cx="150" cy="150" r="132" fill="url(#gGold)"/><circle cx="150" cy="150" r="104" fill="url(#gFace)" stroke="#d89a1c" stroke-width="8"/><g stroke="#7a4a00" stroke-width="6" stroke-linecap="round"><line x1="150" y1="58" x2="150" y2="74"/><line x1="150" y1="226" x2="150" y2="242"/><line x1="58" y1="150" x2="74" y2="150"/><line x1="226" y1="150" x2="242" y2="150"/></g><line x1="150" y1="150" x2="150" y2="92" stroke="#5a3300" stroke-width="9" stroke-linecap="round"/><line x1="150" y1="150" x2="196" y2="170" stroke="#d62828" stroke-width="6" stroke-linecap="round"/><circle cx="150" cy="150" r="10" fill="#5a3300"/><ellipse cx="105" cy="80" rx="40" ry="16" fill="#fff" opacity=".55" transform="rotate(-30 105 80)"/></symbol>
+ <symbol id="medal" viewBox="0 0 280 320"><path d="M90 0 L140 110 L190 0 L230 0 L160 140 L120 140 L50 0Z" fill="#2f80ed"/><path d="M110 0 L140 70 L170 0Z" fill="#e63b2e"/><circle cx="140" cy="210" r="100" fill="#b86e00"/><circle cx="140" cy="204" r="100" fill="url(#gGold)"/><circle cx="140" cy="204" r="72" fill="none" stroke="#fff3a6" stroke-width="6"/><path d="M140 150 L156 186 L196 190 L166 216 L175 255 L140 235 L105 255 L114 216 L84 190 L124 186Z" fill="#fff6c8" stroke="#c77a00" stroke-width="4"/></symbol>
+ <symbol id="hourglass" viewBox="0 0 120 180"><rect x="10" y="4" width="100" height="14" rx="6" fill="#8a4b12"/><rect x="10" y="162" width="100" height="14" rx="6" fill="#8a4b12"/><path d="M22 18 H98 Q98 70 64 90 Q98 110 98 162 H22 Q22 110 56 90 Q22 70 22 18Z" fill="#eaf6ff" stroke="#9cc8f2" stroke-width="4"/></symbol>
+</defs></svg>
+
+<script>
+{
+const STU=['Ақселеу','Айсұлтан','Армат'];
+const TASKS=[
+ {id:'t1',name:'1-тапсырма. Үй жұмысын өзектендіру',short:'1-тапс.',d:['Сөздің синонимін тауып, онымен сөйлем құрайды']},
+ {id:'t2',name:'2-тапсырма. Кітаппен жұмыс',short:'2-тапс.',d:['Мәтіннің негізгі ойын анықтайды','Мәтіннен антоним жұптарын табады','Сұрақтарға мәтіннен нақты ақпарат тауып жауап береді']},
+ {id:'t3',name:'3-тапсырма. Жұптық жұмыс',short:'3-тапс.',d:['Уақытқа қатысты антоним жұптарын сәйкестендіреді','Мақалдағы антонимді тауып қойып, мағынасын түсіндіреді']},
+ {id:'t4',name:'4-тапсырма. Жеке жұмыс',short:'4-тапс.',d:['Берілген сөздерге антоним табады','Антонимдерді қатыстырып, көркем сөйлем құрайды','Тыңдалған мәтін бойынша сұраққа жауап беріп, өз ойын білдіреді']},
+ {id:'t5',name:'5-тапсырма. Бекіту ойыны',short:'5-тапс.',d:['Ойын барысында антонимдерді жылдам әрі дұрыс табады']}];
+const MAX=10;
+const KEY='uakyt-antonim-5-v1';
+let S={sc:{},cm:{},refl:{},rt:{},game:{},jk:{},tb:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)};
+const COL=['#e4463a','#2f80ed','#2f9e57','#c06a00','#8a4fd8','#d6336c','#0f8a8a'];
+
+/* deco */
+{const h=[];for(let i=0;i<12;i++){const s=34+((i*37)%50);h.push(`<div class="fl" style="left:${(i*83)%96}%;top:${(i*47)%92}%;animation-delay:${-i*1.3}s"><svg width="${s}" height="${s}" viewBox="0 0 ${i%3===2?'120 180':'300 300'}" style="animation-duration:${4+i%5}s"><use href="#${i%3===2?'hourglass':'coinClock'}"/></svg></div>`)}$('#deco').innerHTML=h.join('')}
+
+/* sections & nav */
+const SECS=[['kirispe','Сабақ паспорты',''],['ia','«Иә» ойыны',''],['uy','Үй жұмысын өзектендіру','1 б'],['video','Бейнесабақ',''],['kitap','Кітаппен жұмыс','3 б'],['sergitu','Сергіту сәті',''],['jup','Жұптық жұмыс','2 б'],['jeke','Жеке жұмыс','3 б'],['bekitu','Бекіту ойыны','1 б'],['refleksia','Рефлексия',''],['bagalau','Бағалау',''],['uyjumysy','Үй жұмысы','']];
+$('#toc').innerHTML=SECS.map((s,i)=>`<li><a href="#${s[0]}" data-s="${s[0]}"><span class="n">${i+1}</span>${s[1]}${s[2]?`<span class="pt">${s[2]}</span>`:''}</a></li>`).join('');
+let cur=-1;
+function go(id,anim=true){let i=SECS.findIndex(s=>s[0]===id);if(i<0)i=0;if(i===cur)return;cur=i;
+ $$('.sec').forEach(s=>s.classList.toggle('on',s.id===SECS[i][0]));
+ $$('#toc a').forEach(a=>a.classList.toggle('on',a.dataset.s===SECS[i][0]));
+ const bg=$('#'+SECS[i][0]).dataset.bg.split(',');document.body.style.background=`linear-gradient(160deg,${bg[0]},${bg[1]})`;
+ const p=$('#page');if(anim){p.classList.remove('turn');void p.offsetWidth;p.classList.add('turn')}
+ $('#prev').style.visibility=i?'visible':'hidden';$('#next').style.visibility=i<SECS.length-1?'visible':'hidden';
+ if(location.hash!=='#'+SECS[i][0])history.replaceState(null,'','#'+SECS[i][0]);
+ const v=$('#vid');if(v&&SECS[i][0]!=='video')v.pause();
+ renderScores();if(SECS[i][0]==='bagalau')renderJournal($('#jFull'));
+ window.scrollTo({top:0,behavior:'smooth'})}
+$('#toc').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();go(a.dataset.s)});
+$('#prev').onclick=()=>go(SECS[Math.max(0,cur-1)][0]);$('#next').onclick=()=>go(SECS[Math.min(SECS.length-1,cur+1)][0]);
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName)||!$('#cover').classList.contains('gone'))return;if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click()});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+/* cover & timer */
+let tLeft=40*60,tRun=false,tH=null;
+const drawT=()=>{$('#tm').textContent=`${String(Math.floor(tLeft/60)).padStart(2,'0')}:${String(tLeft%60).padStart(2,'0')}`;$('#timer').classList.toggle('warn',tLeft<=300)};
+const tick=()=>{if(tLeft>0){tLeft--;drawT()}else{clearInterval(tH);tRun=false;toast('Сабақ уақыты аяқталды!')}};
+const startT=()=>{if(!tRun){tRun=true;tH=setInterval(tick,1000)}};
+$('#timer').onclick=()=>{if(tRun){clearInterval(tH);tRun=false;toast('Уақыт тоқтатылды')}else{startT();toast('Уақыт жүріп жатыр')}};
+$('#openBtn').onclick=()=>{$('#cover').classList.add('open');setTimeout(()=>{$('#cover').classList.add('gone');startT()},1300)};
+if(location.hash.length>1){$('#cover').classList.add('gone')}
+
+/* students chips */
+$('#stuChips').innerHTML=STU.map(s=>`<span class="chip">${s}</span>`).join('');
+
+/* ===== scoring ===== */
+const pts=(s,t)=>(S.sc[s]?.[t]||[]).filter(Boolean).length;
+const total=s=>TASKS.reduce((a,t)=>a+pts(s,t.id),0);
+const level=n=>n>=9?['Жоғары','5','#2f9e57']:n>=7?['Жақсы','4','#2f80ed']:n>=5?['Орта','3','#c06a00']:['Қолдау керек','2','#e4463a'];
+function setPt(s,t,i,v){S.sc[s]=S.sc[s]||{};S.sc[s][t]=S.sc[s][t]||[];S.sc[s][t][i]=v;save();renderScores();if(cur===10)renderJournal($('#jFull'));if($('#drawer').classList.contains('on'))renderJournal($('#jDrawer'));if(v)toast(`${s}: +1 балл`)}
+function renderScores(){$$('.score').forEach(box=>{const t=TASKS.find(x=>x.id===box.dataset.t);
+ box.innerHTML=`<h4><svg width="22" height="22" viewBox="0 0 300 300"><use href="#coinClock"/></svg>Бағалау: ${t.name} — ${t.d.length} балл</h4><div class="scroll"><table><thead><tr><th>Дескриптор</th>${STU.map(s=>`<th style="text-align:center">${s}</th>`).join('')}</tr></thead><tbody>${t.d.map((d,i)=>`<tr><td class="desc">${d} — 1 балл</td>${STU.map(s=>`<td class="c"><input type="checkbox" class="ck" aria-label="${s}: ${d}" data-s="${s}" data-t="${t.id}" data-i="${i}" ${S.sc[s]?.[t.id]?.[i]?'checked':''}></td>`).join('')}</tr>`).join('')}<tr><td class="tot">Барлығы:</td>${STU.map(s=>`<td class="c tot">${pts(s,t.id)} / ${t.d.length}</td>`).join('')}</tr></tbody></table></div>`})}
+document.addEventListener('change',e=>{const c=e.target;if(c.classList.contains('ck'))setPt(c.dataset.s,c.dataset.t,+c.dataset.i,c.checked)});
+
+/* ===== journal ===== */
+function renderJournal(el){const today=new Date();const ds=`${String(today.getDate()).padStart(2,'0')}.${String(today.getMonth()+1).padStart(2,'0')}.${today.getFullYear()}`;
+ el.innerHTML=`<p>Күні: <b>${ds}</b> · Ең жоғары балл: <b>${MAX}</b> · Деңгей: 9–10 «Жоғары», 7–8 «Жақсы», 5–6 «Орта», 0–4 «Қолдау керек»</p>
+ <div class="scroll"><table class="jt"><thead><tr><th rowspan="2">Оқушы</th>${TASKS.map(t=>`<th colspan="${t.d.length}" title="${esc(t.name)}">${t.short} (${t.d.length} б)</th>`).join('')}<th rowspan="2">Барлығы</th><th rowspan="2">Деңгей / баға</th><th rowspan="2">Ойын</th><th rowspan="2">Рефлексия</th><th rowspan="2">Мұғалім пікірі</th></tr>
+ <tr>${TASKS.map(t=>t.d.map((d,i)=>`<th title="${esc(d)}">Д${i+1}</th>`).join('')).join('')}</tr></thead><tbody>
+ ${STU.map(s=>{const n=total(s),L=level(n);return `<tr><td class="nm">${s}</td>${TASKS.map(t=>t.d.map((d,i)=>`<td><input type="checkbox" class="ck" aria-label="${s}: ${esc(d)}" data-s="${s}" data-t="${t.id}" data-i="${i}" ${S.sc[s]?.[t.id]?.[i]?'checked':''}></td>`).join('')).join('')}<td style="font-weight:900;font-size:18px">${n}/${MAX}</td><td><span class="lvl" style="background:${L[2]}22;color:${L[2]}">${L[0]} · ${L[1]}</span></td><td>${S.game[s]??'—'}</td><td>${esc(reflTxt(s))}</td><td><input type="text" data-cm="${s}" value="${esc(S.cm[s]||'')}" placeholder="Пікір жазу"></td></tr>`}).join('')}
+ </tbody></table></div>
+ <details class="q"><summary>Дескрипторлар тізімі</summary><div style="color:var(--ink)">${TASKS.map(t=>`<p><b>${t.name} (${t.d.length} б):</b><br>${t.d.map((d,i)=>`Д${i+1}. ${d} — 1 балл`).join('<br>')}</p>`).join('')}</div></details>
+ <div class="jbar"><button class="btn" data-copy="txt">Нәтижені көшіру (мәтін)</button><button class="btn blue" data-copy="tsv">Excel-ге көшіру</button><button class="btn ghost" data-dl="csv">CSV файл жүктеу</button><button class="btn ghost" data-reset>Журналды тазалау</button></div>
+ <textarea class="copyOut" id="copyOut" readonly></textarea>`}
+const reflTxt=s=>{const r=S.refl[s];const m={g:'Алтын',s:'Күміс',b:'Қола'};return r?m[r]+(S.rt[s]?': '+S.rt[s]:''):(S.rt[s]||'—')};
+function exportRows(){const head=['Оқушы',...TASKS.map(t=>`${t.short} (${t.d.length} б)`),'Барлығы (10)','Деңгей','Баға','Ойын (тиын)','Рефлексия','Мұғалім пікірі'];
+ return [head,...STU.map(s=>{const n=total(s),L=level(n);return [s,...TASKS.map(t=>String(pts(s,t.id))),String(n),L[0],L[1],String(S.game[s]??''),reflTxt(s),S.cm[s]||'']})]}
+function exportText(kind){const rows=exportRows();const d=new Date();const hdr=`Сабақ: Уақыт – алтын қазына. Антонимдер · Қазақ тілі · 5-сынып · ${d.toLocaleDateString('kk-KZ')}`;
+ if(kind==='tsv')return rows.map(r=>r.map(c=>String(c).replace(/\t|\n/g,' ')).join('\t')).join('\n');
+ if(kind==='csv')return '﻿'+[[hdr],...rows].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';')).join('\r\n');
+ return hdr+'\n\n'+STU.map(s=>{const n=total(s),L=level(n);return `${s}: ${TASKS.map(t=>`${t.short} ${pts(s,t.id)}/${t.d.length}`).join(', ')}. Барлығы: ${n}/${MAX} (${L[0]}, баға ${L[1]}). Ойын: ${S.game[s]??'—'} тиын. Рефлексия: ${reflTxt(s)}.${S.cm[s]?' Пікір: '+S.cm[s]:''}`}).join('\n')}
+async function doCopy(kind,root){const txt=exportText(kind);const out=root.querySelector('.copyOut');
+ try{await navigator.clipboard.writeText(txt);toast('Көшірілді! Енді қажетті жерге қойыңыз.');out.style.display='none'}
+ catch(e){out.value=txt;out.style.display='block';out.focus();out.select();toast('Мәтін төменде белгіленді: Ctrl+C басыңыз')}}
+function doDownload(root){try{const b=new Blob([exportText('csv')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='baga-uakyt-antonim.csv';document.body.appendChild(a);a.click();a.remove();toast('CSV жүктелді (жүктелмесе, «Excel-ге көшіру» батырмасын қолданыңыз)')}catch(e){doCopy('tsv',root)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy],[data-dl],[data-reset]');if(!b)return;const root=b.closest('#jFull,#jDrawer');
+ if(b.dataset.copy)doCopy(b.dataset.copy,root);else if(b.dataset.dl)doDownload(root);else{$('#mText').textContent='Журналдағы барлық балл, пікір мен рефлексия өшіріледі. Сенімдісіз бе?';$('#modal').classList.add('on')}});
+$('#mNo').onclick=()=>$('#modal').classList.remove('on');
+$('#mYes').onclick=()=>{S.sc={};S.cm={};S.refl={};S.rt={};S.game={};save();$('#modal').classList.remove('on');renderScores();renderJournal($('#jFull'));if($('#drawer').classList.contains('on'))renderJournal($('#jDrawer'));renderRefl();renderBoard();toast('Журнал тазаланды')};
+document.addEventListener('input',e=>{const c=e.target.dataset.cm;if(c!==undefined){S.cm[c]=e.target.value;save()}});
+$('#jOpen').onclick=()=>{renderJournal($('#jDrawer'));$('#drawer').classList.add('on')};
+$('#jClose').onclick=$('#jClose2').onclick=()=>{$('#drawer').classList.remove('on');renderScores();if(cur===10)renderJournal($('#jFull'))};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#drawer').classList.remove('on');$('#modal').classList.remove('on')}});
+
+/* ===== Ia ===== */
+const IA=['Сабақтың мақсатына жетеміз бе?','Бүгінгі сабаққа белсене қатысамыз ба?','Көңіл-күйіміз жақсы бола ма?','Жұптық, жеке тапсырмаларды жүйелі орындаймыз ба?','Бір-бірімізге құрмет көрсетеміз бе?'];
+let ia=0;const drawIa=()=>{$('#iaQ').textContent=ia<IA.length?`${ia+1}. ${IA[ia]}`:'Жарайсыңдар! Ендеше, сабағымызды бастайық!';$('#iaYes').textContent=ia<IA.length?'Иә!':'Қайтадан';$('#iaDots').innerHTML=IA.map((_,i)=>`<i class="${i<ia?'on':''}"></i>`).join('')};
+function burst(host){const r=host.getBoundingClientRect();for(let i=0;i<14;i++){const d=document.createElement('div');d.className='burst';d.style.left=r.width/2+'px';d.style.top=r.height/2+'px';const a=Math.random()*Math.PI*2,R=120+Math.random()*180;d.style.setProperty('--dx',Math.cos(a)*R+'px');d.style.setProperty('--dy',Math.sin(a)*R+'px');d.innerHTML='<svg width="34" height="34" viewBox="0 0 300 300"><use href="#coinClock"/></svg>';host.appendChild(d);setTimeout(()=>d.remove(),1300)}}
+$('#iaYes').onclick=()=>{if(ia>=IA.length){ia=0}else{ia++;burst($('#iaStage'))}drawIa()};drawIa();
+
+/* ===== wheel (synonyms) ===== */
+const WH=[['жылдам','тез, шапшаң, шұғыл'],['мезгіл','уақыт, кез, шақ'],['әдемі','сұлу, көркем, әсем'],['ақылды','зерек, дана, білімді'],['батыл','ержүрек, қайсар, батыр'],['үлкен','зор, ірі, алып'],['көңілді','шат, қуанышты'],['дос','жолдас, құрбы, серік'],['сөйлеу','айту, тілдесу'],['көне','ескі, байырғы, ежелгі']];
+{const n=WH.length,R=150,cols=['#ffd35a','#ff9f7a','#ffe48a','#8fb2ff','#ffc94d','#a6e3a1','#ffd35a','#ff9f7a','#ffe48a','#8fb2ff'];let h='';
+ WH.forEach((w,i)=>{const a0=(i/n)*2*Math.PI-Math.PI/2,a1=((i+1)/n)*2*Math.PI-Math.PI/2,am=(a0+a1)/2;
+  h+=`<path d="M0 0 L${R*Math.cos(a0)} ${R*Math.sin(a0)} A${R} ${R} 0 0 1 ${R*Math.cos(a1)} ${R*Math.sin(a1)}Z" fill="${cols[i]}" stroke="#fff" stroke-width="3"/>`;
+  const tx=96*Math.cos(am),ty=96*Math.sin(am),deg=am*180/Math.PI;h+=`<text x="${tx}" y="${ty}" transform="rotate(${deg} ${tx} ${ty})" text-anchor="middle" dominant-baseline="middle" font-family="Nunito" font-weight="900" font-size="17" fill="#3b2410">${w[0]}</text>`});
+ h+=`<circle r="152" fill="none" stroke="#c77a00" stroke-width="8"/><circle r="34" fill="url(#gGold)" stroke="#a35f00" stroke-width="4"/><circle r="8" fill="#5a3300"/>`;$('#wheel').innerHTML=h}
+let rot=0,wIdx=-1,uyS=0;
+const uyChips=()=>{$('#uyStu').innerHTML=STU.map((s,i)=>`<button class="chip ${i===uyS?'on':''}" data-i="${i}">${s}</button>`).join('');$('#uyWho').textContent='Кезек: '+STU[uyS]};uyChips();
+$('#uyStu').onclick=e=>{const b=e.target.closest('button');if(b){uyS=+b.dataset.i;uyChips()}};
+$('#spin').onclick=()=>{const n=WH.length;let t;do{t=Math.floor(Math.random()*n)}while(t===wIdx);wIdx=t;const center=(t+.5)*360/n;const base=rot-(rot%360);rot=base+360*5+(360-center)+(Math.random()*16-8);$('#wheel').style.transform=`rotate(${rot}deg)`;$('#uyWord').textContent='...';$('#uyRev').hidden=true;
+ setTimeout(()=>{$('#uyWord').textContent=WH[t][0]},4200)};
+$('#uyShow').onclick=()=>{if(wIdx<0)return toast('Алдымен сағатты айналдырыңыз');$('#uyRev').hidden=false;$('#uyRev').textContent=`${WH[wIdx][0]} — ${WH[wIdx][1]}`};
+
+/* ===== flip cards ===== */
+const FL=[['ерте','кеш'],['жылдам','баяу'],['ұзақ','қысқа'],['кеше','ертең'],['күндіз','түн'],['өткен','болашақ'],['бастау','аяқтау'],['еңбекқор','жалқау']];
+$('#flips').innerHTML=FL.map(f=>`<button class="flip" aria-label="${f[0]}"><div class="in"><div class="fa"><div>${f[0]}<small>басып көр</small></div></div><div class="fb">${f[1]}</div></div></button>`).join('');
+$('#flips').onclick=e=>{const b=e.target.closest('.flip');if(b)b.classList.toggle('on')};
+
+/* ===== textbook text with antonyms ===== */
+const TXT=[
+ 'Ертеде бір шалдың екі ұлы болыпты. {Үлкені|0} Асқар {еңбекқор|1}, {кішісі|0} Ерлан {жалқау|1} екен. Асқар таңертең {ерте|2} тұрып, {күндіз|3} егістікте еңбек етіпті, {түнде|3} кітап оқыпты. Ерлан болса {кеш|2} тұрып, күні бойы бос жүріпті.',
+ 'Бірде әкесі екеуіне бір-бір уыс тары беріп: «Мұны егіңдер. Кімнің егіні мол болса, сол — нағыз диқан», — депті. Асқар тарыны сол күні-ақ егіпті. Ерлан: «Әлі уақыт көп қой, {ертең|5} егемін», — деп ісін кейінге қалдыра беріпті. Ертеңі бүгінге, бүгіні {кешеге|5} айналып, жаз да өте шығыпты.',
+ 'Күз келгенде Асқардың егіні сарғайып, дәні толыпты. Ал Ерлан тарыны жаздың соңында ғана екті. Оның егіні піспей, суыққа ұрынды. Сонда ол уақыттың қадірін түсініп, қатты өкініпті.',
+ 'Әкесі: «Балам, уақыт — алтын қазына. {Жоғалтқан|6} алтынды {табуға|6} болады, ал өткен уақыт қайтып келмейді. {Аз|4} уақытты дұрыс пайдаланған {көп|4} нәрсеге жетеді», — депті.'];
+const PAIRN=['үлкен — кіші','еңбекқор — жалқау','ерте — кеш','күндіз — түн','аз — көп','ертең — кеше','жоғалту — табу'];
+$('#tb').innerHTML=`<h3 style="text-align:center;line-height:34px;margin:0">Алтыннан қымбат</h3>`+TXT.map(p=>'<p>'+p.replace(/\{([^|]+)\|(\d)\}/g,'<span class="w" data-p="$2">$1</span>').replace(/(^|[\s«(—])([А-Яа-яӘәҒғҚқҢңӨөҰұҮүҺһІі]+)(?=[\s,.!?:;»)—]|$)/g,(m,a,b)=>`${a}<span class="w">${b}</span>`)+'</p>').join('');
+let antHit={};
+const drawAnt=()=>{const done=Object.keys(antHit).filter(k=>antHit[k].size===2);$$('#tb .w').forEach(w=>{const p=w.dataset.p;const on=p!==undefined&&antHit[p]&&antHit[p].has(w.textContent);w.classList.toggle('f',!!on);w.style.background=on?COL[p]:''});$('#antCnt').textContent=done.length;$('#antFound').innerHTML=done.map(k=>`<span style="background:${COL[k]}">${PAIRN[k]}</span>`).join('');if(done.length===7)toast('Барлық антоним жұбы табылды!')};
+$('#tb').addEventListener('click',e=>{const w=e.target.closest('.w');if(!w)return;const p=w.dataset.p;if(p===undefined){w.classList.remove('miss');void w.offsetWidth;w.classList.add('miss');return}(antHit[p]=antHit[p]||new Set()).add(w.textContent);drawAnt()});
+$('#antReset').onclick=()=>{antHit={};drawAnt()};
+for(const k of ['tbPage','tbEx','tbTask']){const el=$('#'+k);if(S.tb[k]!==undefined)el.value=S.tb[k];el.addEventListener('input',()=>{S.tb[k]=el.value;save()})}
+
+/* ===== sergitu ===== */
+const ACT=[['Тұр!','Отыр!'],['Қолды жоғары көтер!','Қолды төмен түсір!'],['Оңға қара!','Солға қара!'],['Көзіңді жұм!','Көзіңді аш!'],['Үлкен бол!','Кішкентай бол!'],['Жылдам жүр!','Баяу жүр!'],['Ал алға қадам!','Артқа қадам!'],['Күліп көрсет!','Мұңайып көрсет!']];
+let ai=0;const drawAct=(show)=>{$('#acA').textContent=ACT[ai][0];$('#acB').textContent=show?ACT[ai][1]:'?'};drawAct(false);
+$('#acShow').onclick=()=>drawAct(true);$('#acNext').onclick=()=>{ai=(ai+1)%ACT.length;drawAct(false)};
+
+/* ===== matching ===== */
+const MP=[['ерте','кеш'],['жылдам','баяу'],['ұзақ','қысқа'],['өткен','болашақ'],['таңертең','кешке'],['ескі','жаңа'],['бастау','аяқтау']];
+let mSel=null,mDone=new Set();
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function drawMatch(){$('#mL').innerHTML=MP.map((p,i)=>`<button class="mi" data-l="${i}">${p[0]}</button>`).join('');$('#mR').innerHTML=shuffle(MP.map((p,i)=>i)).map(i=>`<button class="mi" data-r="${i}">${MP[i][1]}</button>`).join('');mSel=null;mDone=new Set();$('#mStat').textContent=''}
+drawMatch();
+$('#mL').onclick=e=>{const b=e.target.closest('.mi');if(!b||b.classList.contains('ok'))return;$$('#mL .mi').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');mSel=+b.dataset.l};
+$('#mR').onclick=e=>{const b=e.target.closest('.mi');if(!b||b.classList.contains('ok'))return;if(mSel===null)return toast('Алдымен сары сөзді таңдаңыз');
+ if(+b.dataset.r===mSel){const l=$(`#mL [data-l="${mSel}"]`);const c=COL[mSel%COL.length];[l,b].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.style.background=c;x.style.color='#fff';x.style.boxShadow='none'});mDone.add(mSel);mSel=null;$('#mStat').textContent=`Дұрыс: ${mDone.size} / ${MP.length}`;if(mDone.size===MP.length){$('#mStat').textContent='Жарайсыңдар! Барлық жұп табылды.';burst($('#mL').closest('div'))}}
+ else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad')}};
+const PV=[['Көп сөз – көмір, ','аз',' сөз – алтын.'],['Үлкенге құрмет, ','кішіге',' ізет.'],['Жақсыдан үйрен, ','жаманнан',' жирен.'],['Бүгінгі істі ','ертеңге',' қалдырма.'],['Білімді мыңды жығар, білекті ','бірді',' жығар.']];
+let gapSel=null;
+function drawProv(){$('#prov').innerHTML=PV.map((p,i)=>`<div class="row">${i+1}. ${p[0]}<span class="gap" data-g="${i}" tabindex="0" role="button"></span>${p[2]}</div>`).join('');$('#bank').innerHTML=shuffle(PV.map(p=>p[1])).map(w=>`<button class="chip" data-w="${w}">${w}</button>`).join('');gapSel=null}
+drawProv();
+$('#prov').onclick=e=>{const g=e.target.closest('.gap');if(!g||g.classList.contains('ok'))return;$$('.gap').forEach(x=>x.classList.remove('sel'));g.classList.add('sel');gapSel=+g.dataset.g};
+$('#bank').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;if(gapSel===null)return toast('Алдымен бос орынды басыңыз');const g=$(`.gap[data-g="${gapSel}"]`);g.textContent=b.dataset.w;
+ if(b.dataset.w===PV[gapSel][1]){g.className='gap ok';b.remove();gapSel=null;if(!$('#bank').children.length)toast('Мақалдар толық құрастырылды!')}else{g.className='gap bad sel';setTimeout(()=>{if(g.classList.contains('bad')){g.textContent='';g.classList.remove('bad')}},900)}};
+$('#provReset').onclick=drawProv;
+
+/* ===== individual ===== */
+const JW={'Ақселеу':[['ерте','кеш'],['ұзақ','қысқа'],['күндіз','түн|түнде'],['жылдам','баяу|ақырын|жай'],['жаңа','ескі|көне']],
+ 'Айсұлтан':[['таңертең','кешке|кеш|кешкілік'],['бастау','аяқтау|бітіру|тәмамдау'],['ертең','кеше'],['ыстық','суық'],['кіру','шығу']],
+ 'Армат':[['жалқау','еңбекқор|ынталы'],['аз','көп'],['үлкен','кіші|кішкентай'],['өткен','болашақ|келешек'],['жарық','қараңғы']]};
+let jS=STU[0];
+const norm=s=>s.trim().toLowerCase().replace(/ё/g,'е');
+function drawJeke(){$('#jTabs').innerHTML=STU.map(s=>`<button class="chip ${s===jS?'on':''}" data-s="${s}">${s}</button>`).join('');const k=S.jk[jS]||{};
+ $('#jAnt').innerHTML=JW[jS].map((w,i)=>`<label><span>${w[0]} —</span><input data-ji="${i}" value="${esc(k['a'+i]||'')}" autocomplete="off" aria-label="${w[0]} сөзінің антонимі"></label>`).join('');
+ $('#jTxt').value=k.txt||'';$('#jOy').value=k.oy||'';$('#jRes').textContent=''}
+drawJeke();
+$('#jTabs').onclick=e=>{const b=e.target.closest('.chip');if(b){jS=b.dataset.s;drawJeke()}};
+const jset=(f,v)=>{S.jk[jS]=S.jk[jS]||{};S.jk[jS][f]=v;save()};
+$('#jAnt').addEventListener('input',e=>{const i=e.target.dataset.ji;if(i!==undefined){jset('a'+i,e.target.value);e.target.classList.remove('ok','bad')}});
+$('#jTxt').addEventListener('input',e=>jset('txt',e.target.value));$('#jOy').addEventListener('input',e=>jset('oy',e.target.value));
+$('#jCheck').onclick=()=>{let ok=0;$$('#jAnt input').forEach(inp=>{const w=JW[jS][+inp.dataset.ji];const good=w[1].split('|').includes(norm(inp.value));inp.classList.toggle('ok',good);inp.classList.toggle('bad',!good&&inp.value.trim()!=='');if(good)ok++});$('#jRes').textContent=`${ok} / 5 дұрыс`;if(ok===5)toast(`${jS}, жарайсың!`)};
+
+/* ===== game ===== */
+const GP=[['ерте','кеш'],['жылдам','баяу'],['ұзақ','қысқа'],['күндіз','түн'],['ескі','жаңа'],['ыстық','суық'],['үлкен','кіші'],['жарық','қараңғы'],['кіру','шығу'],['көп','аз'],['жақсы','жаман'],['кеше','ертең'],['бай','кедей'],['ашу','жабу'],['биік','аласа'],['еңбекқор','жалқау'],['қуаныш','қайғы'],['өткен','болашақ'],['жоғары','төмен'],['ақ','қара'],['ауыр','жеңіл'],['батыл','қорқақ']];
+let gS=0,gT=30,gH=null,gN=0,gOn=false,gLast=-1;
+const gChips=()=>{$('#gStu').innerHTML=STU.map((s,i)=>`<button class="chip ${i===gS?'on':''}" data-i="${i}">${s}</button>`).join('')};gChips();
+$('#gStu').onclick=e=>{const b=e.target.closest('.chip');if(b&&!gOn){gS=+b.dataset.i;gChips()}};
+const renderBoard=()=>{$('#gBoard').innerHTML=STU.map(s=>`<tr><td class="nm">${s}</td><td style="font-weight:900">${S.game[s]??'—'}</td></tr>`).join('')};renderBoard();
+function gRound(){let i;do{i=Math.floor(Math.random()*GP.length)}while(i===gLast);gLast=i;const rev=Math.random()<.5;const w=rev?GP[i][1]:GP[i][0],a=rev?GP[i][0]:GP[i][1];
+ const others=shuffle(GP.filter((_,j)=>j!==i)).slice(0,2).map(p=>p[Math.random()<.5?0:1]);$('#gW').textContent=w;
+ $('#gO').innerHTML=shuffle([a,...others]).map(o=>`<button class="opt" data-ok="${o===a?1:0}">${o}</button>`).join('')}
+$('#gO').onclick=e=>{const b=e.target.closest('.opt');if(!b||!gOn)return;if(b.dataset.ok==='1'){b.classList.add('ok');gN++;$('#gS').textContent=gN;setTimeout(gRound,450)}else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}};
+$('#gStart').onclick=()=>{if(gOn)return;gOn=true;gN=0;gT=30;$('#gS').textContent=0;$('#gT').textContent=30;$('#gStart').hidden=true;gRound();
+ gH=setInterval(()=>{gT--;$('#gT').textContent=gT;if(gT<=0){clearInterval(gH);gOn=false;$('#gO').innerHTML='';const s=STU[gS];S.game[s]=Math.max(S.game[s]||0,gN);save();renderBoard();$('#gW').textContent=`${s}: ${gN} алтын тиын!`;$('#gStart').hidden=false;$('#gStart').textContent='Келесі ойыншы';if(gN>=6&&!S.sc[s]?.t5?.[0])toast(`${s} 6+ тиын жинады — 1 балл қоюға болады`);gS=(gS+1)%STU.length;gChips()}},1000)};
+
+/* ===== reflection ===== */
+const RL=[['g','Алтын: бәрін түсіндім, досыма түсіндіре аламын',100],['s','Күміс: түсіндім, бірақ сұрағым бар',62],['b','Қола: маған әлі де уақыт керек',30]];
+function renderRefl(){$('#refl').innerHTML=STU.map(s=>{const r=S.refl[s];const fill=r?RL.find(x=>x[0]===r)[2]:0;const fc=r==='s'?'#c9ced8':r==='b'?'#d9925a':'url(#gSand)';
+ return `<div class="rcard"><h3>${s}</h3><svg width="96" height="144" viewBox="0 0 120 180" aria-hidden="true"><use href="#hourglass"/><clipPath id="cl${s.length}${s.charCodeAt(1)}"><path d="M24 92 Q24 112 56 92 L64 92 Q96 112 96 160 H24Z"/></clipPath><rect x="20" y="${160-62*fill/100}" width="80" height="${62*fill/100}" fill="${fc}" clip-path="url(#cl${s.length}${s.charCodeAt(1)})"/></svg>
+ <div class="lv">${RL.map(x=>`<button class="${x[0]} ${r===x[0]?'on':''}" data-rs="${s}" data-rv="${x[0]}">${x[1]}</button>`).join('')}</div>
+ <textarea data-rt="${s}" style="min-height:70px;margin-top:10px" placeholder="Бүгін мен ... білдім. Уақытымды ... пайдаландым.">${esc(S.rt[s]||'')}</textarea></div>`}).join('')}
+renderRefl();
+$('#refl').addEventListener('click',e=>{const b=e.target.closest('[data-rs]');if(!b)return;S.refl[b.dataset.rs]=b.dataset.rv;save();renderRefl()});
+$('#refl').addEventListener('input',e=>{const s=e.target.dataset.rt;if(s){S.rt[s]=e.target.value;save()}});
+
+/* pdf link only where the file exists */
+if(location.protocol==='file:')$('#pdfLink').hidden=false;else fetch('uy-jumysy.pdf',{method:'HEAD'}).then(r=>{if(r.ok)$('#pdfLink').hidden=false}).catch(()=>{});
+
+go(location.hash.slice(1)||'kirispe',false);
+}
+</script>
+</body>
+</html>
