@@ -43,7 +43,7 @@ let h=G.map(g=>`<section class="pg" style="--bg:${g[4]};--bgc:${g[4]};--c1:${g[1
 <div class="foot"><span>«Еңлік-Кебек» дастанының идеясы · 8 «А»</span><span>Композиция құрылысы</span></div></section>`).join('');
 const Q=[['Білу','Шәкәрім Құдайбердіұлы «Еңлік-Кебек» поэмасын кімнің ақыл-кеңесімен жазған?'],['Білу','Абайдың Шәкәрім шығармашылығына тигізген әсері туралы айтып беріңдер.'],['Білу','«Еңлік-Кебек» поэмасының оқиға желісі қандай?'],['Білу','Шәкәрімнің «Еңлік-Кебек» поэмасында қандай мәселе көтерілген?'],['Түсіну','Шыңғыс тауына Матай елінің келу себебін түсіндіріңдер.'],['Түсіну','Аңға шыққан Кебектің адасуына не себеп болды?'],['Түсіну','Неліктен рубасылары екі жасты өлімге қиды?']];
 h+=`<section class="pg" style="--bg:#fdf3fb;--bgc:#fdf3fb;--c1:#c08ac6;--c2:#8a4d8f;--c3:#5f2f64"><div class="hd"><b>Талқылау сұрақтары</b><span>Оқулық, 102-бет, «Білу», «Түсіну»<br>Сұрақ карточкаларын қиып алып, топтарға таратыңыз.</span></div>
-<div class="grid">${Q.map((q,i)=>`<div class="cell"><div class="card q" style="--qc:${q[0]==='Білу'?'#4f8a45':'#8a4d8f'}"><em>${i+1}. ${q[0]}</em>${q[1]}</div></div>`).join('')}<div class="cell"><div class="card lab" style="--a:#f2c35a;--b:#d9961a;--d:#a86f10"><small>1-ТАПСЫРМА</small><b>3 ұпай</b></div></div></div>
+<div class="grid">${Q.map((q,i)=>`<div class="cell"><div class="card q" style="--qc:${q[0]==='Білу'?'#4f8a45':'#8a4d8f'}"><em>${i+1}. ${q[0]}</em>${q[1]}</div></div>`).join('')}<div class="cell"><div class="card lab" style="--a:#f2c35a;--b:#d9961a;--d:#a86f10"><small>1-ТАПСЫРМА</small><b>2 ұпай</b></div></div></div>
 <div class="foot"><span>«Еңлік-Кебек» дастанының идеясы · 8 «А»</span><span>Талқылау сұрақтары</span></div></section>`;
 document.getElementById('out').innerHTML=h;
 </script>

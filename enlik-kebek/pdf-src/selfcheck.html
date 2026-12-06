@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Еңлік-Кебек: өзін-өзі бағалау парағы</title>
+<link rel="stylesheet" href="../vendor/fonts.css">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font:13px/1.4 Nunito,sans-serif;color:#2d1b2e;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:210mm;height:297mm;overflow:hidden;page-break-after:always;display:grid;grid-template-rows:1fr 1fr}
+.pg:last-child{page-break-after:auto}
+.sh{position:relative;overflow:hidden;padding:8mm 11mm 6mm;background:var(--bg)}
+.sh+.sh{border-top:2px dashed #c9b394}
+.cut{position:absolute;left:4mm;top:-9px;font-size:13px;color:#a8916f}
+.blob{position:absolute;border-radius:50%;opacity:.5}
+.ban{position:relative;z-index:2;display:flex;align-items:center;gap:12px;border-radius:22px;padding:8px 16px;background:linear-gradient(160deg,var(--c1),var(--c2));color:#fff;box-shadow:inset 0 3px 0 #fff5,0 6px 0 var(--c3),0 10px 16px #0002}
+.ban .ic{width:62px;height:62px;flex:none;border-radius:50%;background:#fff;overflow:hidden;box-shadow:0 4px 0 #0002}
+.ban .ic svg{width:100%;height:100%}
+.ban small{font-weight:900;font-size:11px;letter-spacing:.03em}
+.ban h1{font:700 23px/1.1 Lora,serif;margin:2px 0 0;text-shadow:0 2px 0 var(--c3),0 4px 8px #0003}
+.who{position:relative;z-index:2;display:flex;gap:8px;margin:9px 0 7px}
+.who div{flex:1;background:#fff;border-radius:12px;padding:5px 10px;font-weight:900;font-size:13px;border:2px solid #f0e2c8;box-shadow:0 3px 0 #0001}
+.who b{font:700 16px Lora,serif;color:#7b2a24;margin-left:4px}
+.who span{display:inline-block;border-bottom:2px dotted #bfa781;width:55%;margin-left:4px}
+table{position:relative;z-index:2;width:100%;border-collapse:separate;border-spacing:0;border-radius:14px;overflow:hidden;border:2px solid #efd9b4;background:#fff;font-size:12px}
+th{background:#7b2a24;color:#fff;padding:5px 8px;text-align:left;font-size:11.5px}
+td{border-top:1px solid #f0e2c8;padding:4px 8px;vertical-align:middle}
+td.t{font-weight:900;width:30mm;color:#fff;text-align:center;font-size:12px;line-height:1.2}
+td.n{width:14mm;text-align:center;font-weight:900}
+td.m{width:24mm;text-align:center}
+.box{display:inline-block;width:30px;height:20px;border:2px solid #b9a184;border-radius:6px;background:#fffdf7;vertical-align:middle}
+tr.tot td{background:#fff3e4;font-weight:900}
+.ng{position:relative;z-index:2;margin-top:7px;display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;border:2px solid #e8dcc8;padding:5px 10px;font-size:11.5px;font-weight:700;color:#5d4a55}
+.ng i{font-style:normal;display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:99px;background:#f6efe4}
+.ng i::before{content:"";width:11px;height:11px;border-radius:3px;border:2px solid #b9a184;background:#fff}
+.foot{position:relative;z-index:2;display:flex;justify-content:space-between;margin-top:5px;font-size:10px;color:#8a7258}
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script>
+/*FACE*/
+const SWAN='<svg viewBox="0 0 120 120"><defs><radialGradient id="swb" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e9e2d8"/></radialGradient></defs><rect width="120" height="120" fill="#fff4d6"/><ellipse cx="62" cy="108" rx="44" ry="7" fill="#7fb6a6" opacity=".45"/><ellipse cx="64" cy="86" rx="40" ry="22" fill="url(#swb)"/><path d="M44 80 C60 60 94 64 102 84 C86 82 66 90 44 80Z" fill="#f3eee6" stroke="#e2d8ca"/><path d="M38 84 C20 62 28 36 46 30" stroke="#fbf8f2" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="50" cy="28" r="14" fill="#fff"/><path d="M41 15 L44 6 L48 13 L52 4 L56 13 L60 7 L60 17 Z" fill="#f5c242" stroke="#d99a1a"/><ellipse cx="54" cy="26" rx="5" ry="6" fill="#2a1a22"/><circle cx="56" cy="23.5" r="2" fill="#fff"/><ellipse cx="46" cy="34" rx="4" ry="2.4" fill="#ff9a8a" opacity=".6"/><path d="M61 27 L78 31 L61 33Z" fill="#f29a38"/><path d="M61 33 L74 33 L61 37Z" fill="#d9731f"/></svg>';
+/*STUD*/
+const TH=[{bg:'linear-gradient(170deg,#fff4ee,#ffe1d6)',c1:'#f07a6c',c2:'#c2362f',c3:'#8f221d',b:'#ffcf9e'},
+          {bg:'linear-gradient(170deg,#f3fbef,#ddefd3)',c1:'#86b977',c2:'#4f8a45',c3:'#35642e',b:'#c8e6a6'},
+          {bg:'linear-gradient(170deg,#fffaf0,#ffeec2)',c1:'#f4c24a',c2:'#d9961a',c3:'#a86f10',b:'#ffd8b0'},
+          {bg:'linear-gradient(170deg,#fbf3fc,#efdcf2)',c1:'#b27ab6',c2:'#7e4583',c3:'#5a2c5e',b:'#f3c9e6'}];
+const T1='linear-gradient(160deg,#f2c35a,#d9961a)',T3='linear-gradient(160deg,#86b977,#4f8a45)';
+function sheet(name,k){const t=TH[k%TH.length];
+ return `<div class="sh" style="--bg:${t.bg};--c1:${t.c1};--c2:${t.c2};--c3:${t.c3}">
+ ${k%2?'<span class="cut">✂</span>':''}
+ <div class="blob" style="width:70mm;height:70mm;background:${t.b};right:-22mm;top:-24mm"></div>
+ <div class="blob" style="width:40mm;height:40mm;background:${t.b};left:-14mm;bottom:-12mm"></div>
+ <div class="ban"><div class="ic">${k%3===0?SWAN:face(CHAR[k%4])}</div><div><small>«ЕҢЛІК-КЕБЕК» ДАСТАНЫНЫҢ ИДЕЯСЫ · 8 «А»</small><h1>Өзін-өзі бағалау парағы</h1></div></div>
+ <div class="who"><div>Аты:${name?`<b>${name}</b>`:'<span></span>'}</div><div style="flex:.55">Топ:<span></span></div><div style="flex:.5">Күні:<span></span></div></div>
+ <table><tr><th>Тапсырма</th><th>Дескриптор</th><th style="text-align:center">Ұпай</th><th style="text-align:center">Менің ұпайым</th></tr>
+  <tr><td class="t" rowspan="2" style="background:${T1}">1-тапсырма<br><small>Үй жұмысы</small></td><td>Композиция бөліктерін ретімен қойып, оқиғаларды дұрыс сәйкестендірдім</td><td class="n">1</td><td class="m"><span class="box"></span></td></tr>
+  <tr><td>Талқылау сұрақтарына мәтінге сүйеніп жауап бердім</td><td class="n">1</td><td class="m"><span class="box"></span></td></tr>
+  <tr><td class="t" rowspan="4" style="background:${T3}">3-тапсырма<br><small>Жеке жұмыс · ПОМС</small></td><td>П — өз позициямды нақты білдірдім</td><td class="n">2</td><td class="m"><span class="box"></span></td></tr>
+  <tr><td>О — дастанның идеясы мен трагедиялық пафосын анықтап, негіздедім</td><td class="n">2</td><td class="m"><span class="box"></span></td></tr>
+  <tr><td>М — мәтіннен нақты мысал келтірдім</td><td class="n">2</td><td class="m"><span class="box"></span></td></tr>
+  <tr><td>С — ұлттық мүдде тұрғысынан қорытынды жасадым</td><td class="n">2</td><td class="m"><span class="box"></span></td></tr>
+  <tr class="tot"><td colspan="2" style="text-align:right">Барлығы</td><td class="n">10</td><td class="m"><span class="box" style="width:44px"></span></td></tr></table>
+ <div class="ng">Бағаланбайды, бірақ белсенді қатыстым:<i>Топтық жұмыс</i><i>2-тапсырма</i><i>Бекіту ойыны</i></div>
+ <div class="foot"><span>Өзіңді әділ бағала!</span><span>Ең жоғары ұпай — 10</span></div>
+ </div>`;}
+const list=STUD.map(s=>s[0]).concat(['']);
+let h='';for(let i=0;i<list.length;i+=2)h+=`<section class="pg">${sheet(list[i],i)}${sheet(list[i+1],i+1)}</section>`;
+document.getElementById('out').innerHTML=h;
+</script>
+</body>
+</html>
