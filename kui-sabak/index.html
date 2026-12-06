@@ -371,6 +371,7 @@ footer.pager{display:flex;justify-content:space-between;gap:10px;max-width:1240p
 <h3>Көңіл күйің қандай күйге ұқсайды?</h3>
 <p class="mut">Әр оқушы бір күйді таңдайды, мұғалім басады.</p>
 <div class="moods" id="moods"></div>
+<div class="row" style="margin-top:12px;justify-content:space-between;align-items:center"><span class="mut" id="moodSum"></span><button class="btn red" id="moodClr" type="button">Тазалау (0-ге қайтару)</button></div>
 </div>
 </div>
 </div>
@@ -688,8 +689,9 @@ const WISH=['Бүгінгі сабағымыз күйдей әуезді <b>өт
 let wi=0;const wEl=$('#wish');wEl.innerHTML='<span>'+WISH[0]+'</span>';
 $('#nextWish').onclick=()=>{wi=(wi+1)%WISH.length;wEl.classList.remove('flip');void wEl.offsetWidth;wEl.classList.add('flip');setTimeout(()=>wEl.innerHTML='<span>'+WISH[wi]+'</span>',200)};
 const MOOD=[['Шабыттымын','«Сарыарқадай» екпінді'],['Сабырлымын','«Әсемқоңырдай» байсалды'],['Ойланып тұрмын','«Көкейкестідей» ойлы']];
-function renderMoods(){$('#moods').innerHTML=MOOD.map((m,i)=>`<button class="mood" type="button" data-m="${i}"><span class="cnt">${ST.moods[i]}</span><strong>${m[0]}</strong>${m[1]}</button>`).join('')}
+function renderMoods(){$('#moodSum').textContent='Барлығы: '+ST.moods.reduce((x,y)=>x+y,0)+' оқушы';$('#moods').innerHTML=MOOD.map((m,i)=>`<button class="mood" type="button" data-m="${i}"><span class="cnt">${ST.moods[i]}</span><strong>${m[0]}</strong>${m[1]}</button>`).join('')}
 renderMoods();$('#moods').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;ST.moods[+b.dataset.m]++;save();renderMoods()};
+let mClr=0,mT;$('#moodClr').onclick=e=>{const b=e.currentTarget;if(!mClr){mClr=1;b.textContent='Иә, нөлдеу';mT=setTimeout(()=>{mClr=0;b.textContent='Тазалау (0-ге қайтару)'},3000);return}clearTimeout(mT);mClr=0;b.textContent='Тазалау (0-ге қайтару)';ST.moods=ST.moods.map(()=>0);save();renderMoods()};
 
 /* groups */
 function renderGroups(){$('#groups').innerHTML=GR.map((g,k)=>`<div class="grp" style="--gc:${g.c}"><svg class="orn" aria-hidden="true"><use href="#orn"/></svg><h3>«${g.n}»</h3><div class="sub">${g.a} · ${g.d}</div><div class="mem">${ST.groups[k].map(i=>`<span class="chip">${NAMES[i]}</span>`).join('')}</div>${showPairs?`<div class="pairs">${pairsOf(k).map((p,j)=>`<div>${j+1}-жұп: ${p.map(i=>NAMES[i]).join(' – ')}</div>`).join('')}</div>`:''}</div>`).join('')}
