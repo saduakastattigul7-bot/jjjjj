@@ -12,6 +12,13 @@ ${girl ? `<path d="M18 60c-6 30 2 46 14 50l4-40zM82 60c6 30-2 46-14 50l-4-40z" f
 <circle cx="28" cy="72" r="5" fill="#ff8a8a" opacity=".45"/><circle cx="72" cy="72" r="5" fill="#ff8a8a" opacity=".45"/><path d="M41 75q9 9 18 0" stroke="#7a3b2a" stroke-width="3.2" fill="#fff" stroke-linecap="round"/></svg>`;
 }
 const CSS = `
+@font-face{font-family:Nunito;font-weight:400;src:url(../fonts/Nunito-400.ttf) format('truetype')}
+@font-face{font-family:Nunito;font-weight:700;src:url(../fonts/Nunito-700.ttf) format('truetype')}
+@font-face{font-family:Nunito;font-weight:800;src:url(../fonts/Nunito-800.ttf) format('truetype')}
+@font-face{font-family:Nunito;font-weight:900;src:url(../fonts/Nunito-900.ttf) format('truetype')}
+@font-face{font-family:Rubik;font-weight:500;src:url(../fonts/Rubik-500.ttf) format('truetype')}
+@font-face{font-family:Rubik;font-weight:700;src:url(../fonts/Rubik-700.ttf) format('truetype')}
+@font-face{font-family:Rubik;font-weight:800;src:url(../fonts/Rubik-800.ttf) format('truetype')}
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
 body{margin:0;font:12.5px/1.45 Nunito,Arial,sans-serif;color:#16263d;background:#dfeefc}
@@ -66,7 +73,7 @@ function page(o) {
 ${o.body}
 <div class="ft"><span>Қазақ тілі · 9-сынып · «Бала және жастар құқығы. Қарсылықты салалас құрмалас сөйлем»</span><span>Оқулық: М. Мамаева, 50–52-бет</span></div>${orn}</section>`;
 }
-const doc = (title, pages) => `<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet"><style>${CSS}</style></head><body>${pages.join('')}</body></html>`;
+const doc = (title, pages) => `<!DOCTYPE html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><style>${CSS}</style></head><body>${pages.join('')}</body></html>`;
 
 /* ---------- ТОПТЫҚ ---------- */
 const G = [
