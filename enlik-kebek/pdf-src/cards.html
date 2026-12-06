@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Еңлік-Кебек: композиция карточкалары</title>
+<link rel="stylesheet" href="../vendor/fonts.css">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 Nunito,sans-serif;color:#2d1b2e;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:210mm;height:297mm;padding:9mm 10mm 8mm;page-break-after:always;position:relative;overflow:hidden;background:var(--bg)}
+.pg:last-child{page-break-after:auto}
+.hd{display:flex;align-items:center;gap:12px;border-radius:20px;padding:8px 16px;color:#fff;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:inset 0 3px 0 #fff5,0 6px 0 var(--c3),0 12px 18px #0002;margin-bottom:6mm}
+.hd b{font:700 22px Lora,serif;text-shadow:0 2px 0 var(--c3)}
+.hd span{font-size:12px;font-weight:800;margin-left:auto;text-align:right;max-width:95mm}
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:48mm;border-top:2px dashed #b9a184;border-left:2px dashed #b9a184}
+.cell{border-right:2px dashed #b9a184;border-bottom:2px dashed #b9a184;padding:4mm;position:relative}
+.cell::before{content:"✂";position:absolute;left:-9px;top:-11px;font-size:14px;color:#8a7258;background:var(--bgc);line-height:1}
+.card{height:100%;border-radius:18px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.lab{color:#fff;text-align:center;align-items:center;background:linear-gradient(160deg,var(--a),var(--b));box-shadow:inset 0 4px 0 #fff6,inset 0 -7px 0 #0002,0 6px 0 var(--d),0 10px 14px #0002}
+.lab small{font-weight:900;font-size:11px;letter-spacing:.06em;opacity:.95}
+.lab b{font:700 26px/1.1 Lora,serif;text-shadow:0 2px 0 var(--d),0 4px 8px #0003;margin-top:2px}
+.lab::after{content:"";position:absolute;right:-12mm;top:-12mm;width:30mm;height:30mm;border-radius:50%;background:#fff3}
+.lab::before{content:"";position:absolute;left:-8mm;bottom:-10mm;width:22mm;height:22mm;border-radius:50%;background:#fff2}
+.ev{background:linear-gradient(#fff,#fff8ea);border:3px solid #f0c060;padding:10px 14px 10px 46px;font-weight:800;font-size:14.5px;box-shadow:0 6px 0 #e2b560,0 10px 14px #8a5a2a22}
+.ev i{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 10%,#ffd166 45%,#e0a526);box-shadow:0 3px 0 #b77a12}
+.q{background:#fff;border:3px solid var(--qc);padding:10px 14px;font-weight:800;font-size:14.5px;box-shadow:0 6px 0 var(--qc),0 10px 14px #0002;justify-content:flex-start}
+.q em{font-style:normal;align-self:flex-start;color:#fff;background:var(--qc);border-radius:99px;padding:1px 10px;font-size:11.5px;margin-bottom:6px}
+.foot{position:absolute;left:10mm;right:10mm;bottom:3mm;font-size:10px;color:#8a7258;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script>
+const L=[['Экспозиция','(басталуы)','#f07a6c','#c2362f','#8f221d'],['Байланыс','(түйін)','#f2a35e','#c2622f','#8f4520'],['Оқиғаның','дамуы','#f2c35a','#d9961a','#a86f10'],['Шарықтау','шегі','#86b977','#4f8a45','#33602c'],['Шешімі','','#c08ac6','#8a4d8f','#5f2f64']];
+const E=['Жоңғар шапқыншылығынан босқан Матай елі Шыңғыс тауының баурайына, Тобықты жеріне көшіп келеді.','Аңға шыққан Кебек адасып, Матай ауылына тап болады. Еңлік пен Кебек бір-бірін ұнатады.','Басқаға айттырылған Еңлік Кебекпен бірге елден кетіп, тау арасын паналайды.','Матай елі дау көтереді. Рулар арасындағы тартыс ушығып, Кеңгірбай би екі ғашықты өлімге кеседі.','Еңлік пен Кебек ескі салт пен рулық тартыстың құрбаны болады.'];
+const ORDER=[['e',3],['l',1],['e',0],['l',4],['l',2],['e',4],['e',1],['l',0],['l',3],['e',2]];
+const G=[['1-топ «Әділет»','#f07a6c','#c2362f','#8f221d','#fff1ec'],['2-топ «Бірлік»','#f4c24a','#d9961a','#a86f10','#fff8e6'],['3-топ «Адалдық»','#8cc47c','#4f8a45','#33602c','#f1f9ec']];
+const lab=k=>{const l=L[k];return `<div class="card lab" style="--a:${l[2]};--b:${l[3]};--d:${l[4]}"><small>КОМПОЗИЦИЯ БӨЛІГІ</small><b>${l[0]}${l[1]?'<br>'+l[1]:''}</b></div>`;};
+const ev=k=>`<div class="card ev"><i></i>${E[k]}</div>`;
+let h=G.map(g=>`<section class="pg" style="--bg:${g[4]};--bgc:${g[4]};--c1:${g[1]};--c2:${g[2]};--c3:${g[3]}"><div class="hd"><b>${g[0]}</b><span>1-тапсырма · Үй жұмысын өзектендіру<br>Карточкаларды қиып алып, композиция бөліктерін ретімен қойыңдар және әрқайсысына сәйкес оқиғаны табыңдар.</span></div>
+<div class="grid">${ORDER.map(([t,k])=>`<div class="cell">${t==='l'?lab(k):ev(k)}</div>`).join('')}</div>
+<div class="foot"><span>«Еңлік-Кебек» дастанының идеясы · 8 «А»</span><span>Композиция құрылысы</span></div></section>`).join('');
+const Q=[['Білу','Шәкәрім Құдайбердіұлы «Еңлік-Кебек» поэмасын кімнің ақыл-кеңесімен жазған?'],['Білу','Абайдың Шәкәрім шығармашылығына тигізген әсері туралы айтып беріңдер.'],['Білу','«Еңлік-Кебек» поэмасының оқиға желісі қандай?'],['Білу','Шәкәрімнің «Еңлік-Кебек» поэмасында қандай мәселе көтерілген?'],['Түсіну','Шыңғыс тауына Матай елінің келу себебін түсіндіріңдер.'],['Түсіну','Аңға шыққан Кебектің адасуына не себеп болды?'],['Түсіну','Неліктен рубасылары екі жасты өлімге қиды?']];
+h+=`<section class="pg" style="--bg:#fdf3fb;--bgc:#fdf3fb;--c1:#c08ac6;--c2:#8a4d8f;--c3:#5f2f64"><div class="hd"><b>Талқылау сұрақтары</b><span>Оқулық, 102-бет, «Білу», «Түсіну»<br>Сұрақ карточкаларын қиып алып, топтарға таратыңыз.</span></div>
+<div class="grid">${Q.map((q,i)=>`<div class="cell"><div class="card q" style="--qc:${q[0]==='Білу'?'#4f8a45':'#8a4d8f'}"><em>${i+1}. ${q[0]}</em>${q[1]}</div></div>`).join('')}<div class="cell"><div class="card lab" style="--a:#f2c35a;--b:#d9961a;--d:#a86f10"><small>1-ТАПСЫРМА</small><b>3 ұпай</b></div></div></div>
+<div class="foot"><span>«Еңлік-Кебек» дастанының идеясы · 8 «А»</span><span>Талқылау сұрақтары</span></div></section>`;
+document.getElementById('out').innerHTML=h;
+</script>
+</body>
+</html>

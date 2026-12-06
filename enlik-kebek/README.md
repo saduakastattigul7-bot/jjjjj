@@ -4,6 +4,7 @@
 
 - `index.html` — сайт. Бүкіл папканы көшіріп, `index.html` файлын Chrome/Edge арқылы ашыңыз (интернетсіз де жұмыс істейді).
 - `Enlik-Kebek_jumys_paraktary.pdf` — топтық, жұптық, жеке тапсырмалар мен үй жұмысының парақтары.
+- `Enlik-Kebek_kompozitsiya_kartochkalary.pdf` — 1-тапсырмаға арналған композиция карточкалары (әр топқа бір бет) және талқылау сұрақтары.
 - `audio/` — баяндаушы Аққудың дауысы; `vendor/` — Three.js және қаріптер.
 - `pdf-src/` — PDF-тің бастапқы файлы (`node pdf-src/build.js`).
 
