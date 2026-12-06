@@ -38,22 +38,23 @@ button,input,textarea,select{font-size:16px}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-40px)}}
 @keyframes spinY{to{transform:rotateY(360deg)}}
 /* cover */
-#cover{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#fff8de,#ffd982 60%,#eea53a);perspective:1600px;transition:opacity .8s .9s}
+#cover{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow-y:auto;background:radial-gradient(circle at 50% 35%,#fff8de,#ffd982 60%,#eea53a);perspective:1600px;transition:opacity .8s .9s}
 #cover.gone{opacity:0;pointer-events:none}
-.book3d{position:relative;width:min(430px,78vw);aspect-ratio:3/4;transform-style:preserve-3d;transform:rotateX(14deg) rotateY(-22deg);animation:hover3d 6s ease-in-out infinite}
+.book3d{position:relative;width:min(430px,78vw,calc((100vh - 170px)*.75));width:min(430px,78vw,calc((100dvh - 170px)*.75));min-width:180px;aspect-ratio:3/4;cursor:pointer;transform-style:preserve-3d;transform:rotateX(14deg) rotateY(-22deg);animation:hover3d 6s ease-in-out infinite}
 @keyframes hover3d{50%{transform:rotateX(10deg) rotateY(-14deg) translateY(-12px)}}
 .book3d .pages{position:absolute;inset:6px 6px 6px 12px;background:repeating-linear-gradient(90deg,#fffaf0 0 3px,#efe3c5 3px 4px);border-radius:4px 14px 14px 4px;transform:translateZ(-18px)}
 .book3d .back{position:absolute;inset:0;border-radius:6px 18px 18px 6px;background:#8a1f16;transform:translateZ(-36px);box-shadow:0 40px 60px rgba(90,30,0,.45)}
-.book3d .front{position:absolute;inset:0;border-radius:6px 18px 18px 6px;background:linear-gradient(135deg,#e4463a,#a5221a);transform-origin:left center;transition:transform 1.3s cubic-bezier(.6,.05,.3,1);box-shadow:inset 14px 0 0 rgba(0,0,0,.18),inset 0 0 0 10px rgba(255,215,107,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:26px;text-align:center;color:#fff;backface-visibility:hidden}
+.book3d .front{position:absolute;inset:0;border-radius:6px 18px 18px 6px;background:linear-gradient(135deg,#e4463a,#a5221a);transform-origin:left center;transition:transform 1.3s cubic-bezier(.6,.05,.3,1);box-shadow:inset 14px 0 0 rgba(0,0,0,.18),inset 0 0 0 10px rgba(255,215,107,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.6vh,14px);padding:clamp(12px,3vh,26px);text-align:center;color:#fff;backface-visibility:hidden}
+.front .coinwrap svg{width:min(150px,17vh);height:auto}
 #cover.open .book3d{animation:none;transform:rotateX(0) rotateY(0) scale(1.05);transition:transform .6s}
 #cover.open .front{transform:rotateY(-165deg)}
-.front .t1{font-size:clamp(26px,4.2vw,40px);font-weight:900;line-height:1.05;color:#ffe9a6;text-shadow:0 3px 0 #7a1a10}
-.front .t2{font-size:18px;font-weight:800;opacity:.95}
-.front .tag{font-size:14px;letter-spacing:.02em;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px}
+.front .t1{font-size:clamp(20px,min(4.2vw,5.5vh),40px);font-weight:900;line-height:1.05;color:#ffe9a6;text-shadow:0 3px 0 #7a1a10}
+.front .t2{font-size:clamp(14px,2.6vh,18px);font-weight:800;opacity:.95}
+.front .tag{font-size:clamp(11px,2vh,14px);letter-spacing:.02em;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px}
 .coinwrap{perspective:600px}
 .coinwrap svg{animation:spinY 4s linear infinite;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
-#openBtn{margin-top:28px}
-.cover-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px}
+#openBtn{margin-top:clamp(12px,3vh,28px);flex:none}
+.cover-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 16px 20px}
 .cover-note{font-weight:800;color:#7a3f00;text-align:center;max-width:460px}
 /* app shell */
 #app{position:relative;z-index:1;display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;max-width:1360px;margin:0 auto;padding:16px max(2vw,12px) 40px;min-height:100%}
@@ -222,7 +223,7 @@ video{width:100%;border-radius:22px;background:#2b1a08;box-shadow:0 18px 40px rg
 <!-- COVER -->
 <div id="cover">
  <div class="cover-wrap">
-  <div class="book3d">
+  <div class="book3d" id="book" role="button" tabindex="0" aria-label="Кітапты ашу">
    <div class="back"></div><div class="pages"></div>
    <div class="front">
     <span class="tag">Электронды оқулық · Қазақ тілі · 5-сынып</span>
@@ -544,7 +545,9 @@ const drawT=()=>{$('#tm').textContent=`${String(Math.floor(tLeft/60)).padStart(2
 const tick=()=>{if(tLeft>0){tLeft--;drawT()}else{clearInterval(tH);tRun=false;toast('Сабақ уақыты аяқталды!')}};
 const startT=()=>{if(!tRun){tRun=true;tH=setInterval(tick,1000)}};
 $('#timer').onclick=()=>{if(tRun){clearInterval(tH);tRun=false;toast('Уақыт тоқтатылды')}else{startT();toast('Уақыт жүріп жатыр')}};
-$('#openBtn').onclick=()=>{$('#cover').classList.add('open');setTimeout(()=>{$('#cover').classList.add('gone');startT()},1300)};
+const openBook=()=>{if($('#cover').classList.contains('open'))return;$('#cover').classList.add('open');setTimeout(()=>{$('#cover').classList.add('gone');startT()},1300)};
+$('#openBtn').onclick=openBook;$('#book').onclick=openBook;
+document.addEventListener('keydown',e=>{if(!$('#cover').classList.contains('gone')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openBook()}});
 if(location.hash.length>1){$('#cover').classList.add('gone')}
 
 /* students chips */
