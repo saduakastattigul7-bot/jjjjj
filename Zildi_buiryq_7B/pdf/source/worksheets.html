@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>«Зілді бұйрық» — жұмыс парақтары</title>
+<style>
+@font-face{font-family:'PT Serif';font-weight:700;src:url(../../assets/fonts/pt-serif-cyrillic-ext-700-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:'PT Serif';font-weight:700;src:url(../../assets/fonts/pt-serif-cyrillic-700-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:'PT Serif';font-weight:700;src:url(../../assets/fonts/pt-serif-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'PT Serif';font-style:italic;src:url(../../assets/fonts/pt-serif-cyrillic-ext-400-italic.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:'PT Serif';font-style:italic;src:url(../../assets/fonts/pt-serif-cyrillic-400-italic.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:'PT Serif';font-style:italic;src:url(../../assets/fonts/pt-serif-latin-400-italic.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Montserrat';font-weight:500;src:url(../../assets/fonts/montserrat-cyrillic-ext-500-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:'Montserrat';font-weight:500;src:url(../../assets/fonts/montserrat-cyrillic-500-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:'Montserrat';font-weight:500;src:url(../../assets/fonts/montserrat-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Montserrat';font-weight:800;src:url(../../assets/fonts/montserrat-cyrillic-ext-800-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:'Montserrat';font-weight:800;src:url(../../assets/fonts/montserrat-cyrillic-800-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:'Montserrat';font-weight:800;src:url(../../assets/fonts/montserrat-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Montserrat';font-weight:700;src:url(../../assets/fonts/montserrat-cyrillic-ext-700-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:'Montserrat';font-weight:700;src:url(../../assets/fonts/montserrat-cyrillic-700-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:'Montserrat';font-weight:700;src:url(../../assets/fonts/montserrat-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font:500 11.5pt/1.4 'Montserrat',sans-serif;color:#33251a}
+.sheet{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;padding:11mm 12mm 10mm;
+  background:radial-gradient(ellipse at 85% 0%,#ffe3c2 0,transparent 45%),linear-gradient(180deg,#bfe4f2 0,#e6f4f8 26%,#fff8ec 52%,#fff3df 100%)}
+.sheet:last-child{page-break-after:auto}
+.hills{position:absolute;left:0;right:0;top:0;height:62mm;z-index:0}
+.top{position:relative;z-index:2;display:flex;align-items:flex-start;gap:5mm}
+.badge{display:inline-block;padding:2.2mm 5mm;border-radius:8mm;color:#fff;font:800 11pt 'Montserrat';background:linear-gradient(180deg,#ff9f5a,#e0662a);box-shadow:0 1.4mm 0 #a8461a,0 3mm 6mm rgba(168,70,26,.35),inset 0 1mm 0 rgba(255,255,255,.45)}
+.badge.blue{background:linear-gradient(180deg,#5ec3e8,#2a8fbf);box-shadow:0 1.4mm 0 #1d6488,0 3mm 6mm rgba(29,100,136,.35),inset 0 1mm 0 rgba(255,255,255,.45)}
+.badge.green{background:linear-gradient(180deg,#8fd36a,#4fa23a);box-shadow:0 1.4mm 0 #367a26,0 3mm 6mm rgba(54,122,38,.35),inset 0 1mm 0 rgba(255,255,255,.45)}
+.title{font:700 26pt/1.05 'PT Serif';margin:3mm 0 1.5mm;color:#ef7a3a;text-shadow:0 .4mm 0 #d0612a,0 .8mm 0 #b04e1f,0 1.2mm 0 #9a431a,0 3mm 4mm rgba(90,40,10,.3)}
+.title.b{color:#2f9fd0;text-shadow:0 .4mm 0 #237aa5,0 .8mm 0 #1d6488,0 1.2mm 0 #17526f,0 3mm 4mm rgba(20,60,90,.3)}
+.title.g{color:#5cb244;text-shadow:0 .4mm 0 #438d31,0 .8mm 0 #367a26,0 1.2mm 0 #2b631e,0 3mm 4mm rgba(30,70,20,.3)}
+.sub{font:500 10pt 'Montserrat';color:#2c5c70;margin:0;max-width:120mm}
+.who{position:relative;z-index:2;display:flex;gap:5mm;margin:3mm 0 2mm}
+.who div{flex:1;background:#fff;border-radius:4mm;padding:2mm 3.5mm;font-weight:700;color:#8a4a2a;box-shadow:0 1.2mm 0 #f0d6b8,0 3mm 7mm rgba(120,70,30,.12)}
+.who div::after{content:"";display:block;border-bottom:.4mm dashed #d9b48d;height:5mm}
+.card{position:relative;z-index:2;background:#fff;border-radius:5mm;padding:3.5mm 4.5mm;margin-top:3.5mm;box-shadow:0 1.6mm 0 #f2dcc2,0 4mm 10mm rgba(120,70,30,.14)}
+.card h3{margin:0 0 1.5mm;font:700 13pt 'PT Serif';color:#c45a26}
+.task{background:linear-gradient(90deg,#fff1df,#fff);border-left:2mm solid #e0662a}
+.task p{margin:0;font:700 12.5pt/1.35 'PT Serif'}
+.task small{display:block;font:700 9pt 'Montserrat';color:#2a8fbf;margin-bottom:.8mm}
+.lines{background:repeating-linear-gradient(180deg,transparent 0 7.6mm,#cfdbe2 7.6mm 7.9mm);min-height:8mm}
+/* кластер */
+.cl{position:relative;height:106mm;margin-top:2mm}
+.core{position:absolute;left:50%;top:50%;width:36mm;height:36mm;margin:-18mm 0 0 -18mm;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 13pt 'Montserrat';text-shadow:0 .6mm 0 #9a431a;
+  background:radial-gradient(circle at 34% 28%,#ffd2a8 0,#ff9f5a 22%,#e0662a 60%,#a8461a 100%);box-shadow:0 3mm 0 #85391a,0 7mm 12mm rgba(133,57,26,.4),inset 0 -3mm 5mm rgba(0,0,0,.15)}
+.core::before{content:"";position:absolute;left:22%;top:12%;width:30%;height:16%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(.6mm)}
+.bub{position:absolute;width:58mm;background:#fff;border-radius:5mm;padding:2mm 3mm 1.5mm;box-shadow:0 1.3mm 0 var(--c2),0 3.5mm 8mm rgba(40,80,110,.15);border:.6mm solid var(--c)}
+.bub b{display:block;font:800 9.5pt 'Montserrat';color:var(--c2)}
+.bub .lines{height:16mm}
+.link{position:absolute;inset:0;width:100%;height:100%}
+.rules{display:flex;gap:4mm;align-items:center}
+.rules ol{margin:0;padding-left:5mm;font-size:10.5pt}
+.rules .say{font:italic 10.5pt 'PT Serif';color:#2a8fbf;margin-top:1mm}
+.dt{width:100%;border-collapse:separate;border-spacing:0 1.4mm;font-size:10pt}
+.dt th{font:800 8.5pt 'Montserrat';color:#8a4a2a;text-align:left}
+.dt td{background:#fff8ef;padding:1.6mm 2.4mm}
+.dt td:first-child{border-radius:2.5mm 0 0 2.5mm}.dt td:last-child{border-radius:0 2.5mm 2.5mm 0}
+.dt .c{text-align:center;width:16mm}
+.box{display:inline-block;width:5mm;height:5mm;border-radius:1.2mm;border:.5mm solid #e0662a;background:#fff;vertical-align:middle}
+.pt{font-weight:800;color:#c45a26;white-space:nowrap}
+/* баспалдақ */
+.stairs{position:relative;height:100mm;margin-top:2mm}
+.st{position:absolute;bottom:0;width:35mm;border-radius:4mm 4mm 2mm 2mm;padding:2.5mm 2.5mm 2mm;color:#33251a;
+  background:linear-gradient(180deg,#fff,var(--c) 260%);box-shadow:0 2mm 0 var(--c2),0 5mm 9mm rgba(60,40,20,.2),inset 0 -1.5mm 0 rgba(0,0,0,.06)}
+.st .n{position:absolute;top:-5mm;left:3mm;width:10mm;height:10mm;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 12pt 'Montserrat';background:radial-gradient(circle at 35% 30%,#fff6,transparent 45%),var(--c2);box-shadow:0 1mm 0 rgba(0,0,0,.25)}
+.st b{display:block;font:700 10.5pt 'PT Serif';color:var(--c2);margin:3.5mm 0 1mm}
+.st i{font:700 8pt 'Montserrat';font-style:normal;color:#7a6a5a}
+.st .lines{height:12mm;margin-bottom:1mm}
+/* карта */
+.mapbox{position:relative;height:88mm;border-radius:5mm;background:linear-gradient(180deg,#f7ecd6,#efdfbd);box-shadow:inset 0 1mm 0 #fff,inset 0 -1.5mm 3mm rgba(120,80,40,.2)}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.stn{position:absolute;width:38mm;transform:translate(-50%,-50%);background:#fff;border-radius:3.5mm;padding:1.5mm 2.2mm;box-shadow:0 1mm 0 #e3c9a3,0 3mm 6mm rgba(120,70,30,.15)}
+.stn b{font:800 8.5pt 'Montserrat';color:#c45a26}
+.stn .lines{height:15mm}
+.foot{position:absolute;left:12mm;right:12mm;bottom:6mm;display:flex;justify-content:space-between;font:700 8pt 'Montserrat';color:#8aa7b5;z-index:2}
+.kid{position:absolute;z-index:1}
+.stars{display:flex;gap:2mm;align-items:center;font-size:10pt}
+.stars span{width:9mm;height:9mm;background:radial-gradient(circle at 35% 30%,#fff8,transparent 50%),#ffc94a;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);box-shadow:0 1mm 0 #d99a18}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <radialGradient id="skin" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffe0c4"/><stop offset=".55" stop-color="#f0b58a"/><stop offset="1" stop-color="#c98157"/></radialGradient>
+    <radialGradient id="shine" cx=".35" cy=".3" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="greenC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd06a"/><stop offset="1" stop-color="#3f8f33"/></linearGradient>
+    <linearGradient id="redC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7b6b"/><stop offset="1" stop-color="#c53a2c"/></linearGradient>
+    <linearGradient id="blueC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fc7ee"/><stop offset="1" stop-color="#2a7fb0"/></linearGradient>
+    <linearGradient id="goldC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#e09a1c"/></linearGradient>
+    <linearGradient id="felt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#e6d6b8"/></linearGradient>
+    <linearGradient id="mtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ec9de"/><stop offset="1" stop-color="#6ea4c0"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8e08a"/><stop offset="1" stop-color="#86c25e"/></linearGradient>
+    <symbol id="boy" viewBox="0 0 120 170">
+      <ellipse cx="60" cy="164" rx="34" ry="6" fill="#000" opacity=".12"/>
+      <path d="M28 160 Q26 112 60 104 Q94 112 92 160Z" fill="url(#blueC)"/>
+      <path d="M44 106 L60 128 L76 106" fill="none" stroke="#ffd76a" stroke-width="4"/>
+      <circle cx="60" cy="66" r="40" fill="url(#skin)"/>
+      <path d="M22 54 Q24 22 60 20 Q96 22 98 54 Q86 40 60 38 Q34 40 22 54Z" fill="#3a2414"/>
+      <path d="M26 40 Q60 6 94 40 L92 30 Q60 0 28 30Z" fill="url(#greenC)"/>
+      <path d="M28 30 Q60 4 92 30 L94 40 Q60 22 26 40Z" fill="url(#greenC)"/>
+      <path d="M40 22 Q60 14 80 22" stroke="#ffd76a" stroke-width="3" fill="none"/>
+      <ellipse cx="45" cy="66" rx="9" ry="11" fill="#fff"/><ellipse cx="75" cy="66" rx="9" ry="11" fill="#fff"/>
+      <circle cx="47" cy="68" r="6" fill="#3b2412"/><circle cx="77" cy="68" r="6" fill="#3b2412"/>
+      <circle cx="49" cy="65" r="2.2" fill="#fff"/><circle cx="79" cy="65" r="2.2" fill="#fff"/>
+      <path d="M36 52 Q45 47 53 52 M67 52 Q75 47 84 52" stroke="#3a2414" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="36" cy="82" rx="7" ry="4.5" fill="#ff8a7a" opacity=".5"/><ellipse cx="84" cy="82" rx="7" ry="4.5" fill="#ff8a7a" opacity=".5"/>
+      <path d="M48 86 Q60 97 72 86" stroke="#8a3a2a" stroke-width="3.5" fill="#fff" stroke-linecap="round"/>
+      <circle cx="60" cy="66" r="40" fill="url(#shine)"/>
+    </symbol>
+    <symbol id="girl" viewBox="0 0 120 170">
+      <ellipse cx="60" cy="164" rx="34" ry="6" fill="#000" opacity=".12"/>
+      <path d="M26 160 Q26 110 60 104 Q94 110 94 160Z" fill="url(#redC)"/>
+      <path d="M40 120 h40" stroke="#ffd76a" stroke-width="4"/>
+      <path d="M24 62 Q20 120 30 132 L38 130 Q30 100 34 70Z" fill="#2a1a10"/><path d="M96 62 Q100 120 90 132 L82 130 Q90 100 86 70Z" fill="#2a1a10"/>
+      <circle cx="60" cy="66" r="40" fill="url(#skin)"/>
+      <path d="M20 60 Q22 22 60 20 Q98 22 100 60 Q90 36 60 36 Q30 36 20 60Z" fill="#2a1a10"/>
+      <path d="M34 34 Q36 10 60 8 Q84 10 86 34 Q60 26 34 34Z" fill="url(#redC)"/>
+      <path d="M36 30 Q60 22 84 30" stroke="#ffd76a" stroke-width="3" fill="none"/>
+      <path d="M62 8 Q70 -18 92 -4 Q76 -2 66 10Z" fill="#fffdf7" stroke="#d8cfc0" stroke-width="1.5"/>
+      <ellipse cx="45" cy="66" rx="9.5" ry="11.5" fill="#fff"/><ellipse cx="75" cy="66" rx="9.5" ry="11.5" fill="#fff"/>
+      <circle cx="46" cy="68" r="6.2" fill="#3b2412"/><circle cx="76" cy="68" r="6.2" fill="#3b2412"/>
+      <circle cx="48" cy="65" r="2.3" fill="#fff"/><circle cx="78" cy="65" r="2.3" fill="#fff"/>
+      <path d="M36 55 l-4 -4 M40 54 l-2 -5 M84 55 l4 -4 M80 54 l2 -5" stroke="#2a1a10" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="35" cy="82" rx="7.5" ry="4.5" fill="#ff7b8a" opacity=".55"/><ellipse cx="85" cy="82" rx="7.5" ry="4.5" fill="#ff7b8a" opacity=".55"/>
+      <path d="M50 86 Q60 95 70 86" stroke="#8a3a2a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <circle cx="60" cy="66" r="40" fill="url(#shine)"/>
+    </symbol>
+    <symbol id="yurt" viewBox="0 0 120 90">
+      <ellipse cx="60" cy="86" rx="56" ry="5" fill="#000" opacity=".12"/>
+      <rect x="10" y="44" width="100" height="40" rx="4" fill="url(#felt)"/>
+      <path d="M8 46 Q60 -6 112 46Z" fill="url(#felt)" stroke="#e3d3b4"/>
+      <path d="M10 60 h100" stroke="#d24a32" stroke-width="5"/><path d="M10 60 h100" stroke="#ffd76a" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <rect x="49" y="52" width="22" height="32" rx="2" fill="url(#redC)"/><path d="M53 60 q7 -7 14 0 q-7 7 -14 0" fill="none" stroke="#ffd76a" stroke-width="2"/>
+      <ellipse cx="60" cy="16" rx="12" ry="4" fill="#8a5a32"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- =============== 1-парақ: жұптық =============== -->
+<section class="sheet">
+  <svg class="hills" viewBox="0 0 210 62" preserveAspectRatio="none"><path d="M0 40 L30 14 L48 30 L70 6 L96 34 L120 12 L150 36 L176 10 L210 30 V62 H0Z" fill="url(#mtn)" opacity=".55"/><path d="M0 50 Q50 34 105 46 T210 42 V62 H0Z" fill="url(#hill)" opacity=".45"/></svg>
+  <svg class="kid" style="right:10mm;top:6mm;width:30mm;height:42mm"><use href="#girl"/></svg>
+  <svg class="kid" style="right:36mm;top:10mm;width:28mm;height:40mm"><use href="#boy"/></svg>
+  <div class="top"><div>
+    <span class="badge">3-тапсырма · Жұптық жұмыс · 2 балл</span>
+    <h1 class="title">«Бұйрық» кластері</h1>
+    <p class="sub">Ж. Жабаев «Зілді бұйрық» · 7 «Б» сынып · Қазақ әдебиеті</p>
+  </div></div>
+  <div class="who"><div>1-оқушы:</div><div>2-оқушы:</div><div style="flex:.5">Күні:</div></div>
+  <div class="card task"><small>Оқулықтан: 3-тапсырма (79-бет)</small><p><i>Бұйрық</i> сөзіне кластер-сызба құрастырыңдар.</p></div>
+  <div class="card" style="padding-bottom:2mm">
+    <div class="cl">
+      <svg class="link" viewBox="0 0 186 118" preserveAspectRatio="none"><g stroke="#f0b58a" stroke-width="1.6" stroke-dasharray="2.5 2" fill="none"><path d="M93 59 L36 12"/><path d="M93 59 L150 12"/><path d="M93 59 L30 59"/><path d="M93 59 L156 59"/><path d="M93 59 L36 106"/><path d="M93 59 L150 106"/></g></svg>
+      <div class="core">БҰЙРЫҚ</div>
+      <div class="bub" style="--c:#5ec3e8;--c2:#1d6488;left:0;top:0"><b>Кім берді? Қайдан?</b><div class="lines"></div></div>
+      <div class="bub" style="--c:#8fd36a;--c2:#367a26;right:0;top:0"><b>Не талап етті?</b><div class="lines"></div></div>
+      <div class="bub" style="--c:#ffb35a;--c2:#a8461a;left:-2mm;top:41mm;width:50mm"><b>Халыққа әсері</b><div class="lines"></div></div>
+      <div class="bub" style="--c:#c99bf0;--c2:#6a3a9a;right:-2mm;top:41mm;width:50mm"><b>Елдің жауабы</b><div class="lines"></div></div>
+      <div class="bub" style="--c:#ff8a8a;--c2:#a83030;left:0;bottom:0"><b>Неге себеп болды?</b><div class="lines"></div></div>
+      <div class="bub" style="--c:#ffd76a;--c2:#9a6a10;right:0;bottom:0"><b>Сюжеттегі орны</b><div class="lines"></div></div>
+    </div>
+  </div>
+  <div class="card rules">
+    <svg style="width:18mm;height:26mm;flex:none"><use href="#boy"/></svg>
+    <div><h3>«Адал азамат» жұп ережесі</h3>
+      <ol><li>Серіктесің сөйлеп тұрғанда бөлмей тыңда.</li><li>Келіспесең, сыпайы дәлелде.</li><li>Ортақ жауапқа екеуің де жауаптысыңдар.</li></ol>
+      <div class="say">«Сенің ойыңды түсіндім, бірақ өлеңде … деп жазылған».</div></div>
+  </div>
+  <div class="card">
+    <table class="dt"><tr><th>Дескриптор</th><th class="c">Мен</th><th class="c">Жұбым</th><th class="c">Балл</th></tr>
+      <tr><td>«Бұйрық» сөзіне кемінде 4 тармақты кластер құрып, әр тармаққа өлеңнен дәлел келтіреді</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td><td class="c pt">1 балл</td></tr>
+      <tr><td>Бұйрықтың сюжеттегі орнын анықтайды; серіктесін бөлмей тыңдап, пікірін сыпайы дәлелдейді</td><td class="c"><span class="box"></span></td><td class="c"><span class="box"></span></td><td class="c pt">1 балл</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Ж. Жабаев «Зілді бұйрық» · 1-сабақ</span><span>Оқу мақсаты 7.1.1.1</span></div>
+</section>
+
+<!-- =============== 2-парақ: жеке =============== -->
+<section class="sheet">
+  <svg class="hills" viewBox="0 0 210 62" preserveAspectRatio="none"><path d="M0 36 L26 10 L50 30 L78 4 L104 30 L132 8 L160 34 L186 12 L210 28 V62 H0Z" fill="url(#mtn)" opacity=".55"/><path d="M0 48 Q60 32 120 46 T210 40 V62 H0Z" fill="url(#hill)" opacity=".45"/></svg>
+  <svg class="kid" style="right:12mm;top:8mm;width:30mm;height:42mm"><use href="#boy"/></svg>
+  <svg class="kid" style="right:42mm;top:8mm;width:28mm;height:40mm"><use href="#girl"/></svg>
+  <div class="top"><div>
+    <span class="badge blue">4-тапсырма · Жеке жұмыс · 3 балл</span>
+    <h1 class="title b">«Сюжет баспалдағы»</h1>
+    <p class="sub">Баспалдақпен шыңға көтеріл: әр сатыға оқиғаны және өлеңнен дәлел жолды жаз</p>
+  </div></div>
+  <div class="who"><div>Аты-жөнім:</div><div style="flex:.5">Күні:</div></div>
+  <div class="card">
+    <div class="stairs">
+      <div class="st" style="--c:#8fd36a;--c2:#367a26;left:0;height:50mm"><span class="n">1</span><b>Экспозиция</b><i>Оқиға:</i><div class="lines"></div><i>Дәлел жол:</i><div class="lines"></div></div>
+      <div class="st" style="--c:#5ec3e8;--c2:#1d6488;left:36.5mm;height:62mm"><span class="n">2</span><b>Байланыс</b><i>Оқиға:</i><div class="lines"></div><i>Дәлел жол:</i><div class="lines"></div></div>
+      <div class="st" style="--c:#ffd76a;--c2:#9a6a10;left:73mm;height:74mm"><span class="n">3</span><b>Оқиғаның дамуы</b><i>Оқиға:</i><div class="lines"></div><i>Дәлел жол:</i><div class="lines"></div></div>
+      <div class="st" style="--c:#ff9f5a;--c2:#a8461a;left:109.5mm;height:86mm"><span class="n">4</span><b>Шарықтау шегі</b><i>Оқиға:</i><div class="lines"></div><i>Дәлел жол:</i><div class="lines"></div></div>
+      <div class="st" style="--c:#c99bf0;--c2:#6a3a9a;left:146mm;height:62mm"><span class="n">5</span><b>Шешім</b><i>Оқиға:</i><div class="lines"></div><i>Дәлел жол:</i><div class="lines"></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Ойлан да жаз (3–4 сөйлем)</h3>
+    <p style="margin:0 0 1mm">Егер бұйрық болмағанда, оқиға қалай өрбір еді? «Бұйрық» оқиғасы сюжетте қандай қызмет атқарады?</p>
+    <div class="lines" style="height:32mm"></div>
+  </div>
+  <div class="card">
+    <table class="dt"><tr><th>Дескриптор</th><th class="c">Өзім</th><th class="c">Балл</th></tr>
+      <tr><td>Сюжеттің бес бөлігіне сай оқиғаларды дұрыс ретпен анықтайды</td><td class="c"><span class="box"></span></td><td class="c pt">1 балл</td></tr>
+      <tr><td>Әр бөлікке өлеңнен сәйкес дәлел жол келтіреді</td><td class="c"><span class="box"></span></td><td class="c pt">1 балл</td></tr>
+      <tr><td>«Бұйрық» оқиғасының сюжеттегі рөлін 3–4 сөйлеммен түсіндіреді</td><td class="c"><span class="box"></span></td><td class="c pt">1 балл</td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Ж. Жабаев «Зілді бұйрық» · 1-сабақ</span><span>Оқу мақсаты 7.1.1.1</span></div>
+</section>
+
+<!-- =============== 3-парақ: үй жұмысы =============== -->
+<section class="sheet">
+  <svg class="hills" viewBox="0 0 210 62" preserveAspectRatio="none"><path d="M0 38 L34 12 L56 30 L84 6 L110 32 L140 10 L168 34 L194 14 L210 26 V62 H0Z" fill="url(#mtn)" opacity=".55"/><path d="M0 50 Q70 34 140 48 T210 42 V62 H0Z" fill="url(#hill)" opacity=".45"/></svg>
+  <svg class="kid" style="right:10mm;top:6mm;width:30mm;height:42mm"><use href="#girl"/></svg>
+  <svg class="kid" style="right:40mm;top:8mm;width:28mm;height:40mm"><use href="#boy"/></svg>
+  <div class="top"><div>
+    <span class="badge green">Үй жұмысы</span>
+    <h1 class="title g">Сюжет картасы</h1>
+    <p class="sub">«Зілді бұйрық» өлеңінің оқиға жолын картаға түсір</p>
+  </div></div>
+  <div class="who"><div>Аты-жөнім:</div><div style="flex:.5">Күні:</div></div>
+  <div class="card">
+    <h3>1. «Сюжет картасы»</h3>
+    <p style="margin:0 0 2mm">Өлеңнің сюжет желісін 5 бөлікке бөл. Әр бекетке оқиғаны және өлеңнен бір дәлел жолды жаз. Жолдың бойына өз суретіңді салуға болады.</p>
+    <div class="mapbox">
+      <svg viewBox="0 0 186 88" preserveAspectRatio="none"><path d="M10 74 C40 74 44 60 60 58 C82 56 80 34 100 30 C116 26 120 12 138 12 C156 12 158 44 172 58 C178 64 182 70 184 74" fill="none" stroke="#e0662a" stroke-width="1.6" stroke-dasharray="3 2.4" stroke-linecap="round"/><g fill="#9ec9de" opacity=".6"><path d="M122 22 l12 -18 l12 18z"/><path d="M134 22 l8 -12 l10 12z"/></g></svg>
+      <div class="stn" style="left:14%;top:72%"><b>1. Экспозиция</b><div class="lines"></div></div>
+      <div class="stn" style="left:33%;top:42%"><b>2. Байланыс</b><div class="lines"></div></div>
+      <div class="stn" style="left:56%;top:24%"><b>3. Оқиғаның дамуы</b><div class="lines"></div></div>
+      <div class="stn" style="left:79%;top:24%"><b>4. Шарықтау шегі</b><div class="lines"></div></div>
+      <div class="stn" style="left:80%;top:76%"><b>5. Шешім</b><div class="lines"></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>2. Шағын жазылым: «Адал азамат қиын сәтте…»</h3>
+    <p style="margin:0 0 1mm">Бекболаттың немесе «Қырсаң да, баламызды бермейміз» деген әке-шешенің әрекеті туралы 5–6 сөйлем жаз. Бұл оқиға сюжеттің қай бөлігінде тұр? Дәлелде.</p>
+    <div class="lines" style="height:56mm"></div>
+  </div>
+  <div class="card stars"><b style="font:700 11pt 'PT Serif';color:#c45a26;margin-right:2mm">Өзімді бағалаймын:</b><span></span><span></span><span></span><span></span><span></span><i style="font:italic 10pt 'PT Serif';color:#2c5c70;margin-left:2mm">керегін бояп қой</i></div>
+  <div class="foot"><span>Ж. Жабаев «Зілді бұйрық» · үй жұмысы</span><span>Оқу мақсаты 7.1.1.1</span></div>
+</section>
+</body>
+</html>

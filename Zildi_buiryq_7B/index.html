@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ж. Жабаев «Зілді бұйрық» — 7 «Б»</title>
+<meta name="claude:search" content="Қазақ әдебиетінен 7-сыныпқа арналған интерактивті электронды оқулық-сабақ: Жамбыл Жабаевтың «Зілді бұйрық» өлеңі, сюжеттің құрамдас бөліктерін талдау. 3D кітап мұқабасы, парақтай ауысатын бөлімдер, 3D анимациялық бейне, топқа бөлу генераторы, сюжет картасы ойыны, рефлексия және бағалау журналы. Interactive e-textbook lesson for a Kazakh literature class.">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- ===================== МҰҚАБА ===================== -->
+  <section id="cover" class="cover-scene" aria-label="Кітап мұқабасы">
+    <div class="cover-bg"></div>
+    <div class="book3d" id="book3d">
+      <div class="b-back"></div>
+      <div class="b-pages"></div>
+      <div class="b-leaf"><b>Зілді бұйрық</b><span>7.1.1.1 · сюжеттің құрамдас бөліктерін талдау</span></div>
+      <div class="b-spine"><span>Ж. Жабаев · Зілді бұйрық</span></div>
+      <div class="b-front" id="bFront">
+        <div class="b-front-in">
+          <div class="orn orn-t"></div>
+          <p class="b-sub">Қазақ әдебиеті · 7 «Б» сынып</p>
+          <div class="medal"><img src="assets/img/zhambyl.jpg" alt="Жамбыл Жабаев портреті"></div>
+          <h1 class="b-author">Жамбыл Жабаев</h1>
+          <p class="b-years">1846 – 1945</p>
+          <h2 class="b-title">«Зілді бұйрық»</h2>
+          <p class="b-meta">Электронды оқулық-сабақ · 1-сабақ, 1-сағат</p>
+          <div class="orn orn-b"></div>
+        </div>
+      </div>
+    </div>
+    <button class="open-btn" id="openBook">Кітапты ашу</button>
+    <p class="cover-hint">немесе Enter / → пернесін басыңыз</p>
+  </section>
+
+  <!-- ===================== КІТАП ===================== -->
+  <div id="book" class="book" hidden>
+    <div class="book-frame">
+      <div class="pages" id="pages">
+
+        <!-- 1. Мазмұны -->
+        <section class="page" data-bg="steppe" data-title="Мазмұны" id="p-mazmuny">
+          <div class="pg">
+            <header class="ph"><span class="ph-sec">Сабақ төлқұжаты</span><span class="ph-time">45 минут</span></header>
+            <div class="toc-grid">
+              <div class="passport">
+                <h1 class="h1">Ж. Жабаев «Зілді бұйрық»</h1>
+                <p class="lead">1-сабақ, 1-сағат · Қазақ әдебиеті · 7 «Б» сынып</p>
+                <dl class="pass">
+                  <dt>Оқу мақсаты</dt><dd><b>7.1.1.1</b> әдеби шығарма сюжетінің құрамдас бөлшектерін талдау.</dd>
+                  <dt>Сабақ мақсаты</dt><dd><b>Барлығы:</b> өлеңдегі негізгі оқиғаларды атап, сюжет бөліктерін ажыратады. <b>Көпшілігі:</b> әр бөлікке өлеңнен дәлел жол тауып, оның оқиға желісіндегі орнын түсіндіреді. <b>Кейбірі:</b> «бұйрық» оқиғасының бүкіл сюжетті қозғаушы күш екенін дәлелдейді.</dd>
+                  <dt>Бағалау критерийі</dt><dd>Сюжеттің құрамдас бөліктерін өлеңдегі нақты оқиғалар арқылы анықтайды және әр бөліктің сюжеттегі орнын дәлелмен талдайды.</dd>
+                  <dt>Құндылық</dt><dd>«Адал азамат»: әділдік, ел бірлігі, жауапкершілік, серіктесін бөлмей тыңдау.</dd>
+                  <dt>Дереккөз</dt><dd>Қазақ әдебиеті. Ақтанова А.С., 7-сынып оқулығы, 75–81-беттер.</dd>
+                </dl>
+              </div>
+              <nav class="toc" aria-label="Мазмұны">
+                <h2 class="h2">Мазмұны</h2>
+                <ol id="tocList"></ol>
+              </nav>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Иә ойыны -->
+        <section class="page" data-bg="steppe" data-title="Психологиялық ахуал: «Иә» ойыны" data-min="2" id="p-ia">
+          <div class="pg">
+            <header class="ph"><span class="ph-sec">I. Ұйымдастыру кезеңі</span><span class="ph-time">2 мин</span></header>
+            <h1 class="h1">«Иә» деген ойын</h1>
+            <p class="lead">Мұғалім сұрақ қояды — сынып бірауыздан қолын көтеріп: <b>«Иә!»</b> дейді.</p>
+            <div class="ia-wrap">
+              <ol class="ia-list" id="iaList">
+                <li>Сабақтың мақсатына жетеміз бе?</li>
+                <li>Бүгінгі сабаққа белсене қатысамыз ба?</li>
+                <li>Көңіл-күйіміз жақсы бола ма?</li>
+                <li>Топтық, жұптық, өздік тапсырмаларды жүйелі орындаймыз ба?</li>
+                <li>Бір-бірімізге құрмет көрсетеміз бе?</li>
+              </ol>
+              <div class="ia-side">
+                <div class="seal" id="iaSeal" aria-live="polite">ИӘ!</div>
+                <button class="btn btn-big" id="iaNext">Келесі сұрақ</button>
+                <button class="btn btn-ghost" id="iaReset">Басынан</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Топқа бөлу -->
+        <section class="page" data-bg="steppe" data-title="Топқа бөлу генераторы" data-min="1" id="p-top">
+          <div class="pg">
+            <header class="ph"><span class="ph-sec">I. Ұйымдастыру кезеңі</span><span class="ph-time">1 мин</span></header>
+            <h1 class="h1">Топқа бөлу генераторы</h1>
+            <div class="gen-bar">
+              <label class="fld">Топ саны
+                <select id="grpCount"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select>
+              </label>
+              <button class="btn btn-big" id="grpGo">Топқа бөлу</button>
+              <span class="muted" id="presentInfo"></span>
+            </div>
+            <div class="groups" id="groups"></div>
+            <details class="roster">
+              <summary>Сынып тізімі: сабаққа қатысатын оқушыларды белгілеу</summary>
+              <div class="roster-list" id="roster"></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 4. Үй жұмысы: 1-тапсырма -->
+        <section class="page" data-bg="steppe" data-title="1-тапсырма. Үй жұмысын өзектендіру" data-min="5" id="p-t1">
+          <div class="pg">
+            <header class="ph"><span class="ph-sec">II. Үй жұмысын өзектендіру</span><span class="ph-time">5 мин</span><span class="chip">1-тапсырма · 1 балл</span></header>
+            <h1 class="h1">«Ыстық орындық» әдісі</h1>
+            <p class="lead">Алдыңғы тапсырма: Ж. Жабаевтың «Зілді бұйрық» өлеңін оқып келу. Кездейсоқ таңдалған оқушы «ыстық орындыққа» отырып, сыныптастарының сұрағына өлеңнен мысал келтіре жауап береді.</p>
+            <div class="t1-grid">
+              <div class="picker">
+                <div class="drum" id="drum"><span>?</span></div>
+                <button class="btn btn-big" id="pickBtn">Оқушыны таңдау</button>
+                <p class="muted small">Таңдалғандар қайталанбайды.</p>
+              </div>
+              <div class="qcards" id="qcards">
+                <button class="qcard"><span>1</span>Бұйрықты кім берді, ол қайдан шықты?</button>
+                <button class="qcard"><span>2</span>«Отыз бір – он тоғызды алады» деген жолды қалай түсіндің?</button>
+                <button class="qcard"><span>3</span>Суық хабарды естіген халық қандай күй кешті?</button>
+                <button class="qcard"><span>4</span>Пристав не сұрап келді? Ел оған не деп жауап берді?</button>
+                <button class="qcard"><span>5</span>Губернатор жандарал қандай сұрақ қойды?</button>
+                <button class="qcard"><span>6</span>Абақтыға кімдер қамалды? Олар қандай күй кешті?</button>
+              </div>
+            </div>
+            <div class="extra">
+              <h3 class="h3">Қосымша тапсырма: «Үндестік көпірі»</h3>
+              <p>Дәптерге жазған 3 сөйлемді оқу: Сүйінбай айтысындағы <b>ел намысы</b> мен «Зілді бұйрық» өлеңіндегі <b>халық наразылығының</b> үндестігі. Тыңдаушылар бір ортақ ойды атайды.</p>
+            </div>
+            <div class="desc">
+              <h3 class="h3">Дескриптор</h3>
+              <table class="dtab"><tr><td>Сұраққа өлең мазмұнына сай жауап береді және өлеңнен дәлел жол келтіреді</td><td class="pt">1 балл</td></tr></table>
+            </div>
+            <div class="key" data-key>
+              <h3 class="h3">Жауап кілті</h3>
+              <ol>
+                <li>«Верныйдан» жандаралдар бұйрық қылды (Верный – қазіргі Алматы).</li>
+                <li>19 бен 31 жас аралығындағы жігіттерді алу туралы бұйрық (1916 жылғы патша жарлығы).</li>
+                <li>«Жылады сорлы халық…», «Дейді де еңірейді, егіледі», «Суық хабар халықты бұлқындырды».</li>
+                <li>Бала сұрап келді; ел: «Қырсаң да, баламызды бермейміз» деді.</li>
+                <li>«Жайлауда ту көтеріп, шапқан кім?»</li>
+                <li>«Жақсыдан жақсы қоймай алды санап, Қамалды абақтыға қырғыз, қазақ… Қамалғандар тірідей тартты азап».</li>
+              </ol>
+              <p><b>Үндестік:</b> екеуінде де ақын ел намысын қорғайды, әділетсіздікке қарсы халық үнін жеткізеді.</p>
+            </div>
+            <div class="row-end"><button class="btn" data-grade="0">Бағалау: 1-тапсырма</button></div>
+          </div>
+        </section>
+
+        <!-- 5. Бейне -->
+        <section class="page" data-bg="night" data-title="Ой шақыру: «Бұйрық жеткен сәт» бейнесі" data-min="3" id="p-video">
+          <div class="pg">
+            <header class="ph"><span class="ph-sec">III. Ой шақыру</span><span class="ph-time">3 мин</span></header>
+            <h1 class="h1">«Бұйрық жеткен сәт»</h1>
+            <div class="player" id="player">
+              <div class="pv" id="pv">
+                <img class="poster" src="assets/img/kadr_auyl.jpg" alt="Тау бөктеріндегі ауыл">
+                <div class="lb lb-t"></div><div class="lb lb-b"></div>
+                <div class="ov-title" id="ovTitle"><b>Бұйрық жеткен сәт</b><i>Ж. Жабаев «Зілді бұйрық» өлеңі бойынша</i></div>
+                <div class="ov-sub" id="ovSub"></div>
+                <div class="ov-q" id="ovQ"><b>Бір хабар елдің көңіл күйін қалай өзгертті?</b><i>Одан кейін не болғанын өлеңнен бірге анықтайық.</i></div>
+                <div class="ov-fade" id="ovFade"></div>
+                <button class="bigplay" id="bigPlay" aria-label="Ойнату"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+              </div>
+              <div class="pc">
+                <button class="btn" id="pPlay">Ойнату</button>
+                <button class="btn btn-ghost" id="pReplay">Қайта көру</button>
+                <input type="range" id="pSeek" min="0" max="58" step="0.1" value="0" aria-label="Уақыт">
+                <span class="ptime" id="pTime">0:00 / 0:58</span>
+                <label class="tog"><input type="checkbox" id="pSubs" checked> Субтитр</label>
+                <label class="tog"><input type="checkbox" id="pSound" checked> Дыбыс</label>
+                <button class="btn btn-ghost" id="pFull">Кең экран</button>
+              </div>
+            </div>
+            <div class="vid-after">
+              <p class="q-big">Бір хабар елдің көңіл күйін қалай өзгертті? Одан кейін не болғанын өлеңнен бірге анықтайық.</p>
+              <details class="note">
+                <summary>Диктор мәтіні және файлдар</summary>
+                <ol class="narr" id="narr"></ol>
+                <p class="small">Файлдар: <a href="video/buiryq_zhetken_sat.mp4">MP4 бейне</a> · <a href="assets/subtitles/buiryq_zhetken_sat.srt">субтитр (.srt)</a> · <a href="assets/subtitles/buiryq_zhetken_sat.vtt">субтитр (.vtt)</a> · <a href="assets/subtitles/diktor_matini.txt">диктор мәтіні (.txt)</a>. Бейненің фондық дыбысы (жел, домбыра, тұяқ дүбірі) браузерде синтезделеді; диктор мәтінін мұғалім субтитрмен қатар оқи алады.</p>
+              </details>
+            </div>
+            <div class="goal" id="goalCard">
+              <button class="btn btn-big" id="goalBtn">Сабақтың мақсатын ашу</button>
+              <div class="goal-in">
+                <h3 class="h3">Бүгін біз…</h3>
+                <p>өлеңдегі оқиғаларды <b>сюжеттің құрамдас бөліктеріне</b> бөліп, әр оқиғаның сюжеттегі орнын өлеңнен дәлел келтіріп талдаймыз. <span class="muted">(7.1.1.1)</span></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Кітаппен жұмыс -->
+        <section class="page" data-bg="paper" data-title="Кітаппен жұмыс: өлең мәтіні" data-min="6" id="p-text">
+          <div class="pg">
+            <header class="ph"><span class="ph-sec">IV. Мағынаны тану · Кітаппен жұмыс</span><span class="ph-time">6 мин</span></header>
+            <h1 class="h1">Оқулықтың 75–77-беттерін ашыңдар</h1>
+            <div class="text-grid">
+              <div class="poem-col">
+                <div class="tabs" role="tablist">
+                  <button class="tab on" data-tab="poem">Өлең мәтіні</button>
+                  <button class="tab" data-tab="scan">Оқулық беті</button>
+                </div>
+                <div class="tabpane on" data-pane="poem">
+                  <div class="poem-tools"><button class="btn btn-ghost" id="readStep">Шумақты белгілеу ↓</button><span class="muted small">Тізбектей оқу: әр оқушы бір шумақ</span></div>
+                  <div class="poem" id="poem">
+                    <h2 class="poem-title">Зілді бұйрық</h2>
+                    <p class="pgmark">75-бет</p>
+                    <p class="st">«Верныйдан»<sup>1</sup> жандаралдар бұйрық қылды,<br>Құйрығы бұйрығының тіпті зілді.<br>«Отыз бір – он тоғызды алады» деген.<br>Суық хабар халықты бұлқындырды.</p>
+                    <p class="st">Жылады сорлы халық малын айтып,<br>«Кеткен соң қолдан шығып, келмес қайтып», –<br>Дейді де еңірейді, егіледі,<br>Қайғының күні-түні күйін тартып.</p>
+                    <p class="st">«Верныйдың» қадам баспай қаласына,<br>Кемпір, шал жылап жатыр баласына.<br>Ешбір ем табылмады іздесе де,<br>Халықтың жүректегі жарасына.</p>
+                    <p class="st">Пристав келіп қалды бала сұрап,<br>Ел жатыр бермейміз деп қойдай шулап.<br>«Қырсаң да, баламызды бермейміз» деп,<br>Тайсалмай әке-шеше жатыр сұлап.</p>
+                    <p class="st">Пристав ашуланды «аламыз» деп,<br>Жігіттер тұр: «бармаймыз, қаламыз» деп.<br>«Егер де бұл түріңді өзгертпесең,<br>Басыңа бір ойранды саламыз» деп.</p>
+                    <p class="st">Ел-ел боп, жиылды кеп, әрбір сайға,<br>Ал, әлеумет, қараңдар, мына жайға.<br>Сеңдей болып соғылып толқындады,<br>«Бір сая бола ма деп – шыбын жанға?»</p>
+                    <p class="pgmark">76-бет — оқулықтан оқимыз. Кітаптағы кестеде берілген шумақ:</p>
+                    <p class="st">Келді де, алып кетті жақсыны айдап,<br>Барады боздақтардың көзі жайнап.<br>Күн ыстық, қайнап тұрған сарша тамыз,<br>Жөнелді абақтыға соры қайнап.</p>
+                    <p class="pgmark">77-бет</p>
+                    <p class="st">Жақсыдан жақсы қоймай алды санап,<br>Қамалды абақтыға қырғыз, қазақ.<br>Білмеді не болғанын сырттағы ел,<br>Қамалғандар тірідей тартты азап.</p>
+                    <p class="st">Шулайды абақтыға қамалған көп,<br>Сырттағы жүр: «біз енді қайтеміз?» деп,<br>Губернатор жандарал жауапқа алды:<br>«Жайлауда ту көтеріп, шапқан кім?» деп.</p>
+                    <p class="st">Ешқайсысы айтпаған соң айғай сап кеп,<br>Өзі айтты жандаралдың «Бекболат!» деп.<br>Бекболат бола қалса ту көтерген,<br>Бұйрық қылды: «Дарға асып, тарт!» деп.</p>
+                    <p class="st">Қалиқұлды бірге жазды дарасына,<br>Байбосын қоса кетті арасында.<br>Абақтыда қалғандар естен танды,<br>Көзінің қамшы тиіп қарасына.</p>
+                    <p class="st">Әкетті байғұстарды арбаға сап:<br>«Иманыңды айтатын молдаңды тап.<br>Үндеріңді шығарма, өңкей надан,<br>Мұнан былай сөйлеме, аузыңды жап!»</p>
+                    <p class="st">Самсыны<sup>2</sup> алған екен Ботпай<sup>3</sup> қамап,<br>Оларды жігітімен кетті сабап.<br>Тұтқындарды босатып ала алмады,<br>Бір пәлеге екінші пәле жамап.</p>
+                    <p class="st">Пристав та Самсыға барған екен,<br>Жәнібектің мешітін қамап алған екен.<br>Жәнібек қажы жанына ара тұрды,<br>Бір болыс ел жиналып барған екен.</p>
+                    <p class="st">Ала алмай күні бойы әлек болды,<br>Жәнібек приставқа себеп болды.<br>Ертеңінде құтылып Ұзынағашқа,<br>Шаңдатып келе жатты қара жолды.</p>
+                    <p class="pgmark">Өлеңнің жалғасы — оқулықта. Кітаптағы кестеде берілген шумақ:</p>
+                    <p class="st">Аттандық ұлығының қонысына,<br>Елді сорған борсықтай болысына,<br>Көп ерлер қаза тапты жауға аттанып,<br>Көксеген азаттықтың соғысында.</p>
+                    <div class="fn">
+                      <p><sup>1</sup> <b>Верный</b> – Алматы қаласының аты, екі мың жылдық тарихы бар Алматының ескі орнына Ресей империясы Ұлы жүздің бағынған аудандарын басқару үшін 1854 жылы Верный әскери-соғыс бекінісін орнатты, ал 1856 жылы Алатау округі құрылды. Үлкен Орда приставы Қапал бекінісінен Верныйға көшірілді. 1867 жылы Верный бекінісі қала статусын алды. 1918 жылы наурыз айында Верныйда Кеңес өкіметі орнады, соған орай 1921 жылы 5 ақпанда Верный қаласы өзінің ежелгі атымен Алматы қаласы деп аталды.</p>
+                      <p><sup>2</sup> <b>Самсы</b> – жер аты. <sup>3</sup> <b>Ботпай</b> – ру аты.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="tabpane" data-pane="scan">
+                  <div class="scans">
+                    <figure><img src="assets/img/oqulyq_75bet.jpg" alt="Оқулықтың 75-беті: «Зілді бұйрық» өлеңі"><figcaption>75-бет</figcaption></figure>
+                    <figure><img src="assets/img/oqulyq_77bet.jpg" alt="Оқулықтың 77-беті: өлеңнің жалғасы"><figcaption>77-бет</figcaption></figure>
+                  </div>
+                </div>
+              </div>
+              <aside class="side-col">
+                <div class="card-p">
+                  <h3 class="h3">Тарихи дерек</h3>
+                  <p>1916 жылғы 25 маусымда патша жарлығы шықты: 19 бен 31 жас аралығындағы қазақ жігіттерін майдандағы қара жұмысқа алу. Жарлық Жетісуда, Торғайда, бүкіл қазақ даласында көтеріліске ұласты. Өлеңде аталатын <b>Бекболат Әшекеев</b> – Жетісу көтерілісінің басшыларының бірі.</p>
+                </div>
+                <div class="card-p">
+                  <h3 class="h3">Сөздік</h3>
+                  <dl class="gloss">
+                    <dt>зілді</dt><dd>ауыр, салмағы батпан</dd>
+                    <dt>жандарал</dt><dd>генерал</dd>
+                    <dt>пристав</dt><dd>патша әкімшілігінің жергілікті шенеунігі</dd>
+                    <dt>болыс</dt><dd>болыстықты басқарған адам</dd>
+                    <dt>ұлық</dt><dd>бастық, әкім</dd>
+                    <dt>абақты</dt><dd>түрме</dd>
+                    <dt>дар</dt><dd>асып өлтіретін ағаш, өлім жазасы</dd>
+                    <dt>ойран</dt><dd>қырғын, бүлік</dd>
+                    <dt>сең</dt><dd>өзендегі қозғалған мұз</dd>
+                    <dt>шыбын жан</dt><dd>адамның жаны, өмірі</dd>
+                  </dl>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Сюжет теориясы -->
+        <section class="page" data-bg="cards" data-title="Сюжет және оның құрамдас бөліктері" id="p-syuzhet">
+          <div class="pg">
+            <header class="ph"><span class="ph-sec">IV. Мағынаны тану · Теория</span><span class="ph-time">оқулықпен қатар</span></header>
+            <h1 class="h1">Сюжет дегеніміз не?</h1>
+            <p class="lead"><b>Сюжет</b> – шығармадағы оқиғалардың бір-бірімен байланысып, белгілі бір ретпен өрбуі. Оның бес құрамдас бөлігі бар.</p>
+            <div class="arc">
+              <svg viewBox="0 0 1000 300" class="arc-svg" aria-hidden="true">
+                <defs><linearGradient id="arcG" x1="0" x2="1"><stop offset="0" stop-color="#5d9db5"/><stop offset=".62" stop-color="#b8734a"/><stop offset="1" stop-color="#5d9db5"/></linearGradient></defs>
+                <path d="M30 260 L200 260 C300 260 380 170 470 120 C540 80 600 40 640 40 C690 40 740 160 800 220 C840 255 900 260 970 260" fill="none" stroke="url(#arcG)" stroke-width="10" stroke-linecap="round"/>
+                <g class="arc-dots"><circle cx="110" cy="260" r="16"/><circle cx="260" cy="236" r="16"/><circle cx="450" cy="132" r="16"/><circle cx="640" cy="40" r="18"/><circle cx="880" cy="258" r="16"/></g>
+              </svg>
+              <div class="arc-labels">
+                <div><b>Экспозиция</b><span>оқиғаға дейінгі жағдай: мекен, уақыт, кейіпкерлер</span></div>
+                <div><b>Байланыс</b><span>тартысты тудыратын, оқиғаны бастайтын жағдай</span></div>
+                <div><b>Оқиғаның дамуы</b><span>тартыстың күшейіп, оқиғалардың өрбуі</span></div>
+                <div><b>Шарықтау шегі</b><span>тартыстың ең шиеленіскен сәті</span></div>
+                <div><b>Шешім</b><span>тартыстың аяқталуы, нәтижесі</span></div>
+              </div>
+            </div>
+            <p class="lead">Ойлан: өлеңдегі қай оқиға бүкіл тартысты бастап берді? Ол болмаса, оқиға өрбір ме еді?</p>
+          </div>
+        </section>
+
+        <!-- 8. 2-тапсырма: топтық -->
+        <section class="page" data-bg="cards" data-title="2-тапсырма. Топтық жұмыс" data-min="8" id="p-t2">
+          <div class="pg">
+            <header class="ph"><span class="ph-sec">IV. Мағынаны тану · Топтық жұмыс</span><span class="ph-time">8 мин</span><span class="chip">2-тапсырма · 3 балл</span></header>
+            <h1 class="h1">«Оқиға карточкалары»: сюжет бөлігін талда</h1>
+            <p class="lead">Әр топ өз сюжет бөлігін өлеңнен табады, дәлел жолды оқиды, оқиғаның сюжеттегі орнын түсіндіреді. Соңында карточкалар ретімен «сюжет таспасына» тізіледі.</p>
+            <div class="rule"><b>Топ ережесі «Адал азамат»:</b> бір адам сөйлегенде қалғаны бөлмей тыңдайды; толықтыруды «Мен … деп ойлаймын, себебі өлеңде …» деп бастаймыз.</div>
+            <div class="timer" data-timer="420"></div>
+            <div class="gcards">
+              <article class="gcard g1">
+                <h3><span class="gname" data-g="0">1-топ</span> Экспозиция және байланыс</h3>
+                <p class="src">1-шумақ, 75-бет; «Верный» түсініктемесі</p>
+                <div class="book-task"><b>Оқулықтан: 4-тапсырма (79-бет).</b> Сол кезеңдегі қазақ жерінің ахуалына тарихи сипаттама беріңдер.</div>
+                <p>Оқиға қай жерде, қай кезде басталады? Тартысты тудырған хабар қандай?</p>
+                <p class="bridge">Әділет: бұйрық халыққа әділ бе? Неге?</p>
+              </article>
+              <article class="gcard g2">
+                <h3><span class="gname" data-g="1">2-топ</span> Оқиғаның дамуы</h3>
+                <p class="src">2–6-шумақтар, 75-бет</p>
+                <p>Бұйрықтан кейін оқиға қалай өрбиді? Пристав пен ел арасындағы тартыс қай жолдарда күшейеді?</p>
+                <p class="bridge">Ел бірлігі: бірлік қай жолда көрінеді?</p>
+              </article>
+              <article class="gcard g3">
+                <h3><span class="gname" data-g="2">3-топ</span> Шарықтау шегі</h3>
+                <p class="src">77-бет: 1–4-шумақтар</p>
+                <p>Тартыс ең жоғары нүктесіне қай сәтте жетеді? Губернатордың сұрағынан кейін не болды?</p>
+                <p class="bridge">Адалдық: Бекболат неге өз атын өзі айтты?</p>
+              </article>
+              <article class="gcard g4">
+                <h3><span class="gname" data-g="3">4-топ</span> Шешім</h3>
+                <p class="src">77-бет: 6–8-шумақтар; өлең соңындағы «Аттандық ұлығының…» шумағы</p>
+                <p>Оқиға немен аяқталады? Ел тұтқындарды босата алды ма? Пристав қалай құтылды?</p>
+                <p class="bridge">Әділет пен бірлік: азаттық жолындағы ерлердің құрбандығы нені білдіреді?</p>
+              </article>
+            </div>
+            <div class="desc">
+              <h3 class="h3">Дескриптор</h3>
+              <table class="dtab">
+                <tr><td>Өз сюжет бөлігіне қатысты оқиғаны өлеңнен тауып, дәлел жолды оқиды</td><td class="pt">1 балл</td></tr>
+                <tr><td>Оқиғаның сюжеттегі орнын (неге осы бөлікке жататынын) түсіндіреді</td><td class="pt">1 балл</td></tr>
+                <tr><td>Оқиғаны әділет немесе ел бірлігі тақырыбымен байланыстырып, қорытынды жасайды</td><td class="pt">1 балл</td></tr>
+              </table>
+            </div>
+            <div class="key" data-key>
+              <h3 class="h3">Жауап кілті: «сюжет таспасы»</h3>
+              <ol class="ribbon">
+                <li><b>Экспозиция.</b> 1916 жыл, Жетісу; Верныйдағы патша жандаралдары, отарлық билік. Тарихи ахуал: жердің тартып алынуы, салық, 25 маусымдағы жарлық.</li>
+                <li><b>Байланыс.</b> «Отыз бір – он тоғызды алады» деген бұйрық: «Суық хабар халықты бұлқындырды».</li>
+                <li><b>Оқиғаның дамуы.</b> Халық жылайды; пристав бала сұрайды; «Қырсаң да, баламызды бермейміз»; «бармаймыз, қаламыз»; «Ел-ел боп, жиылды кеп» – ел бірлігі.</li>
+                <li><b>Шарықтау шегі.</b> Жақсылар абақтыға қамалады; «Жайлауда ту көтеріп, шапқан кім?»; ешкім айтпайды, Бекболат өзі айтады; «Дарға асып, тарт!»</li>
+                <li><b>Шешім.</b> Ботпай жігіттері Самсыны қамап, тұтқындарды босата алмайды; Жәнібек қажы приставқа араша түседі, пристав Ұзынағашқа құтылып кетеді; «Көп ерлер қаза тапты… Көксеген азаттықтың соғысында».</li>
+              </ol>
+            </div>
+            <div class="row-end"><button class="btn" data-grade="1">Бағалау: 2-тапсырма</button></div>
+          </div>
+        </section>
+
+        <!-- 9. Адал азамат сәті -->
+        <section class="page" data-bg="steppe" data-title="«Адал азамат» сәті" data-min="3" id="p-adal">
+          <div class="pg">
+            <header class="ph"><span class="ph-sec">Құндылық · «Адал азамат»</span><span class="ph-time">3 мин</span></header>
+            <h1 class="h1">Әділет таразысы</h1>
+            <p class="lead">Адал азамат қиын сәтте не істейді? Карточканы ашпас бұрын айтыңдар: бұл әрекетте қандай құндылық бар және ол сюжеттің қай бөлігінде тұр?</p>
+            <div class="scale-cards">
+              <button class="flip"><span class="fr"><q>Ел-ел боп, жиылды кеп, әрбір сайға</q><small>75-бет</small></span><span class="bk"><b>Ел бірлігі</b>Халық жеке-жеке емес, бірігіп қарсы тұрады.<em>Сюжетте: оқиғаның дамуы</em></span></button>
+              <button class="flip"><span class="fr"><q>Өзі айтты жандаралдың «Бекболат!» деп</q><small>77-бет</small></span><span class="bk"><b>Адалдық, жауапкершілік</b>«Ешқайсысы айтпаған соң» – ешкім жолдасын сатпады; Бекболат өзгелерді қорғап, жауапкершілікті өзі алды.<em>Сюжетте: шарықтау шегі</em></span></button>
+              <button class="flip"><span class="fr"><q>«Қырсаң да, баламызды бермейміз» деп, Тайсалмай әке-шеше жатыр сұлап</q><small>75-бет</small></span><span class="bk"><b>Әділет, ар-намыс</b>Әділетсіз бұйрыққа ата-ана қорықпай қарсы тұрады.<em>Сюжетте: оқиғаның дамуы</em></span></button>
+            </div>
+            <div class="rule"><b>Ой түйін:</b> құндылық оқиғаның ішінде тұр. Кейіпкердің адал не батыл әрекеті сюжетті алға жылжытады – сондықтан оның сюжеттегі орнын анықтау арқылы шығарманың идеясын түсінеміз.</div>
+          </div>
+        </section>
+
+        <!-- 10. 3-тапсырма: жұптық -->
+        <section class="page" data-bg="paper" data-title="3-тапсырма. Жұптық жұмыс" data-min="5" id="p-t3">
+          <div class="pg">
+            <header class="ph"><span class="ph-sec">IV. Мағынаны тану · Жұптық жұмыс</span><span class="ph-time">5 мин</span><span class="chip">3-тапсырма · 2 балл</span></header>
+            <div class="book-task big"><b>Оқулықтан: 3-тапсырма (79-бет).</b> <i>Бұйрық</i> сөзіне кластер-сызба құрастырыңдар.</div>
+            <div class="t3-grid">
+              <div class="cluster" id="cluster">
+                <div class="c-core">БҰЙРЫҚ</div>
+                <div class="c-br" style="--a:0"><b>Кім берді?</b><span contenteditable="true" data-ph="…"></span></div>
+                <div class="c-br" style="--a:1"><b>Не талап етті?</b><span contenteditable="true" data-ph="…"></span></div>
+                <div class="c-br" style="--a:2"><b>Халыққа әсері</b><span contenteditable="true" data-ph="…"></span></div>
+                <div class="c-br" style="--a:3"><b>Елдің жауабы</b><span contenteditable="true" data-ph="…"></span></div>
+                <div class="c-br" style="--a:4"><b>Неге себеп болды?</b><span contenteditable="true" data-ph="…"></span></div>
+                <div class="c-br" style="--a:5"><b>Сюжеттегі орны</b><span contenteditable="true" data-ph="…"></span></div>
+              </div>
+              <aside class="pair-side">
+                <div class="rule"><b>Жұп ережесі «Адал азамат»</b>
+                  <ol><li>Серіктесің сөйлеп тұрғанда бөлмей тыңда.</li><li>Келіспесең, сыпайы дәлелде.</li><li>Ортақ жауапқа екеуің де жауаптысыңдар.</li></ol>
+                  <p class="frames">«Сенің ойыңды түсіндім, бірақ өлеңде … деп жазылған».<br>«Мен келісемін, себебі …».</p>
+                </div>
+                <div class="timer" data-timer="300"></div>
+                <button class="btn btn-ghost" id="pairsBtn">Жұптарды көрсету</button>
+                <div class="pairs" id="pairs"></div>
+              </aside>
+            </div>
+            <div class="desc">
+              <h3 class="h3">Дескриптор</h3>
+              <table class="dtab">
+                <tr><td>«Бұйрық» сөзіне кемінде 4 тармақты кластер құрып, әр тармаққа өлеңнен дәлел келтіреді</td><td class="pt">1 балл</td></tr>
+                <tr><td>Бұйрықтың сюжеттегі орнын анықтайды; серіктесін бөлмей тыңдап, пікірін сыпайы дәлелдейді</td><td class="pt">1 балл</td></tr>
+              </table>
+            </div>
+            <div class="key" data-key>
+              <h3 class="h3">Жауап кілті</h3>
+              <ul class="cols2">
+                <li><b>Кім берді?</b> «Верныйдан» жандаралдар</li>
+                <li><b>Не талап етті?</b> «Отыз бір – он тоғызды алады»: жігіттерді алу</li>
+                <li><b>Халыққа әсері:</b> «Суық хабар халықты бұлқындырды», жылады, егілді</li>
+                <li><b>Елдің жауабы:</b> «Қырсаң да, баламызды бермейміз», «бармаймыз, қаламыз»</li>
+                <li><b>Неге себеп болды?</b> ел жиылды, жақсылар абақтыға қамалды, Бекболат дарға асылды</li>
+                <li><b>Сюжеттегі орны:</b> байланыс – бүкіл тартысты бастаған оқиға</li>
+              </ul>
+            </div>
+            <div class="row-end"><button class="btn btn-ghost" id="clusterClear">Кластерді тазалау</button><button class="btn" data-grade="2">Бағалау: 3-тапсырма</button></div>
+          </div>
+        </section>
+
+        <!-- 11. 4-тапсырма: жеке -->
+        <section class="page" data-bg="paper" data-title="4-тапсырма. Жеке жұмыс" data-min="6" id="p-t4">
+          <div class="pg">
+            <header class="ph"><span class="ph-sec">V. Ой толғаныс · Жеке жұмыс</span><span class="ph-time">6 мин</span><span class="chip">4-тапсырма · 3 балл</span></header>
+            <h1 class="h1">«Сюжет баспалдағы»</h1>
+            <p class="lead">Жұмыс парағындағы баспалдақпен жоғары көтеріл: әр сатыға бір оқиғаны жаз, өлеңнен дәлел жол келтір, соңында бұйрықтың сюжеттегі рөлін түсіндір.</p>
+            <div class="stairs">
+              <div class="step s1"><i>1</i><b>Экспозиция</b><span>Оқиға: …<br>Дәлел жол: …</span></div>
+              <div class="step s2"><i>2</i><b>Байланыс</b><span>Оқиға: …<br>Дәлел жол: …</span></div>
+              <div class="step s3"><i>3</i><b>Оқиғаның дамуы</b><span>Оқиға: …<br>Дәлел жол: …</span></div>
+              <div class="step s4"><i>4</i><b>Шарықтау шегі</b><span>Оқиға: …<br>Дәлел жол: …</span></div>
+              <div class="step s5"><i>5</i><b>Шешім</b><span>Оқиға: …<br>Дәлел жол: …</span></div>
+            </div>
+            <div class="rule"><b>Ойлан да жаз (3–4 сөйлем):</b> Егер бұйрық болмағанда, оқиға қалай өрбір еді? «Бұйрық» оқиғасы сюжетте қандай қызмет атқарады?</div>
+            <div class="timer" data-timer="360"></div>
+            <div class="desc">
+              <h3 class="h3">Дескриптор</h3>
+              <table class="dtab">
+                <tr><td>Сюжеттің бес бөлігіне сай оқиғаларды дұрыс ретпен анықтайды</td><td class="pt">1 балл</td></tr>
+                <tr><td>Әр бөлікке өлеңнен сәйкес дәлел жол келтіреді</td><td class="pt">1 балл</td></tr>
+                <tr><td>«Бұйрық» оқиғасының сюжеттегі рөлін 3–4 сөйлеммен түсіндіреді</td><td class="pt">1 балл</td></tr>
+              </table>
+            </div>
+            <div class="key" data-key>
+              <h3 class="h3">Жауап кілті</h3>
+              <p>Баспалдақ: 1) патша билігі, Верныйдағы жандаралдар; 2) «Отыз бір – он тоғызды алады» деген бұйрық; 3) пристав бала сұрайды, ел бермейді, жиылады; 4) Бекболат өз атын айтады, «Дарға асып, тарт!»; 5) тұтқындар босатылмайды, пристав Ұзынағашқа құтылады, ерлер азаттық жолында қаза табады.</p>
+              <p>Үлгі жауап: Бұйрық – сюжеттің байланысы. Бұйрық болмағанда ауыл бейбіт өмірін жалғастырар еді, тартыс та туындамас еді. Бұйрық халықты толқытып, оны қарсылыққа итермеледі. Сондықтан бүкіл оқиға осы бір хабардан басталып, шарықтау шегіне дейін өрбиді.</p>
+            </div>
+            <div class="row-end"><a class="btn btn-ghost" href="pdf/Zildi_buiryq_jumys_paraqtary.pdf" target="_blank" rel="noopener">Жұмыс парағы (PDF)</a><button class="btn" data-grade="3">Бағалау: 4-тапсырма</button></div>
+          </div>
+        </section>
+
+        <!-- 12. 5-тапсырма: бекіту ойыны -->
+        <section class="page" data-bg="map" data-title="5-тапсырма. Бекіту ойыны «Сюжет картасы»" data-min="3" id="p-t5">
+          <div class="pg">
+            <header class="ph"><span class="ph-sec">VI. Бекіту · Ойын</span><span class="ph-time">3 мин</span><span class="chip">5-тапсырма · 1 балл</span></header>
+            <h1 class="h1">«Сюжет картасы»</h1>
+            <p class="lead">Оқушылар кезекпен шығып, оқиға карточкасын картадағы өз бекетіне апарады. Карточканы сүйреп апаруға немесе алдымен карточканы, сосын бекетті басуға болады.</p>
+            <div class="game" id="game">
+              <div class="map" id="map">
+                <svg viewBox="0 0 1000 420" class="map-svg" aria-hidden="true">
+                  <path class="mpath" d="M60 360 C160 360 200 300 280 290 C380 280 380 190 480 160 C560 135 600 60 690 60 C780 60 790 200 860 260 C900 300 930 340 960 350"/>
+                  <g class="mnt"><path d="M600 120 l60 -90 l60 90z"/><path d="M660 120 l40 -60 l50 60z"/><path d="M380 210 l40 -60 l40 60z"/></g>
+                </svg>
+              </div>
+              <div class="deck" id="deck"></div>
+            </div>
+            <div class="row-end">
+              <span class="score" id="gScore"></span>
+              <button class="btn btn-ghost" id="gShuffle">Араластыру</button>
+              <button class="btn" id="gCheck">Тексеру</button>
+            </div>
+            <div class="desc"><h3 class="h3">Дескриптор</h3><table class="dtab"><tr><td>Оқиғаларды сюжеттің құрамдас бөліктеріне дұрыс орналастырады</td><td class="pt">1 балл</td></tr></table></div>
+            <div class="row-end"><button class="btn" data-grade="4">Бағалау: 5-тапсырма</button></div>
+          </div>
+        </section>
+
+        <!-- 13. Рефлексия -->
+        <section class="page" data-bg="steppe" data-title="Рефлексия «Шыңға ту тік»" data-min="2" id="p-refl">
+          <div class="pg">
+            <header class="ph"><span class="ph-sec">VII. Рефлексия</span><span class="ph-time">2 мин</span></header>
+            <h1 class="h1">«Шыңға ту тік»</h1>
+            <p class="lead">Бекболат жайлауда ту көтерді. Сен бүгінгі сабақта қай биікке туыңды тіктің? Өз деңгейіңді таңда.</p>
+            <div class="peak">
+              <button class="tier t-top" data-tier="0"><b>Шың</b><span>Сюжет бөліктерін өлеңнен дәлел келтіріп талдай аламын</span><em class="cnt">0</em></button>
+              <button class="tier t-mid" data-tier="1"><b>Асу</b><span>Бөліктерді ажыратамын, дәлел табу әлі қиындау</span><em class="cnt">0</em></button>
+              <button class="tier t-low" data-tier="2"><b>Етек</b><span>Сюжетті талдауға маған көмек керек</span><em class="cnt">0</em></button>
+            </div>
+            <div class="stems">
+              <p>Бүгін мен сюжеттің … бөлігін анықтауды үйрендім.</p>
+              <p>Өлеңдегі маған ең әсер еткен оқиға – …, себебі …</p>
+              <p>Адал азамат ретінде мен серіктесімді …</p>
+            </div>
+            <div class="row-end"><button class="btn btn-ghost" id="reflReset">Санауышты нөлдеу</button></div>
+          </div>
+        </section>
+
+        <!-- 14. Үй жұмысы -->
+        <section class="page" data-bg="paper" data-title="Үй жұмысы" data-min="1" id="p-uy">
+          <div class="pg">
+            <header class="ph"><span class="ph-sec">VIII. Үй жұмысы</span><span class="ph-time">1 мин</span></header>
+            <h1 class="h1">Үйге тапсырма</h1>
+            <div class="hw">
+              <div class="card-p"><h3 class="h3">1. «Сюжет картасы»</h3><p>«Зілді бұйрық» өлеңінің сюжет желісін 5 бөлікке бөліп, дәптерге карта түрінде сыз. Әр бекетке өлеңнен бір дәлел жол жаз.</p></div>
+              <div class="card-p"><h3 class="h3">2. Шағын жазылым</h3><p>«Адал азамат қиын сәтте…» тақырыбында Бекболаттың немесе «Қырсаң да, баламызды бермейміз» деген әке-шешенің әрекеті туралы 5–6 сөйлем жаз. Бұл оқиғаның сюжеттегі орнын көрсет.</p></div>
+            </div>
+            <p class="lead">Жұмыс парақтары (жұптық, жеке тапсырма және үй жұмысы) түрлі түсті PDF түрінде дайын: оқушы тікелей парақтың өзіне жазады.</p>
+            <div class="row-end"><a class="btn btn-big" href="pdf/Zildi_buiryq_jumys_paraqtary.pdf" target="_blank" rel="noopener">PDF жұмыс парақтарын ашу</a></div>
+          </div>
+        </section>
+
+        <!-- 15. Қорытынды -->
+        <section class="page" data-bg="map" data-title="Бағалау және сабақ қорытындысы" id="p-qor">
+          <div class="pg">
+            <header class="ph"><span class="ph-sec">Бағалау</span><span class="ph-time">сабақ соңында</span></header>
+            <h1 class="h1">Сабақ қорытындысы</h1>
+            <div class="sum" id="sumBox"></div>
+            <table class="dtab scale-t">
+              <tr><th>Тапсырма</th><th>Түрі</th><th class="pt">Балл</th></tr>
+              <tr><td>1-тапсырма</td><td>Үй жұмысын өзектендіру</td><td class="pt">1</td></tr>
+              <tr><td>2-тапсырма</td><td>Топтық</td><td class="pt">3</td></tr>
+              <tr><td>3-тапсырма</td><td>Жұптық</td><td class="pt">2</td></tr>
+              <tr><td>4-тапсырма</td><td>Жеке</td><td class="pt">3</td></tr>
+              <tr><td>5-тапсырма</td><td>Бекіту</td><td class="pt">1</td></tr>
+              <tr><th colspan="2">Барлығы</th><th class="pt">10</th></tr>
+            </table>
+            <p class="muted">Деңгей: 9–10 балл – жоғары, 6–8 балл – орта, 0–5 балл – төмен. Нәтижелерді «Электронды журналдан» көшіріп, Excel не БілімClass-қа қоюға болады.</p>
+            <div class="row-end"><button class="btn btn-big" data-grade="-1">Электронды журналды ашу</button></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Басқару тақтасы -->
+    <nav class="bar" aria-label="Басқару">
+      <button class="bb" id="bToc"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Мазмұны</button>
+      <button class="bb" id="bPrev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Артқа</button>
+      <span class="pno" id="pno">1 / 15</span>
+      <button class="bb" id="bNext">Келесі<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="bb" id="bFull"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>Толық экран</button>
+      <button class="bb" id="bJournal"><svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM6 3v18M9 8h6M9 12h6"/></svg>Электронды журнал</button>
+      <button class="bb bkey" id="bKey" aria-pressed="false" title="Мұғалім режимі: жауап кілттері"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg>Мұғалім</button>
+    </nav>
+  </div>
+
+  <!-- Мазмұны (қалқымалы) -->
+  <div class="modal" id="tocModal" hidden>
+    <div class="m-box m-toc"><button class="m-x" data-close>×</button><h2 class="h2">Мазмұны</h2><ol id="tocList2"></ol></div>
+  </div>
+
+  <!-- Электронды журнал -->
+  <div class="modal" id="jModal" hidden>
+    <div class="m-box m-j">
+      <button class="m-x" data-close>×</button>
+      <div class="j-head">
+        <h2 class="h2">Электронды журнал · 7 «Б»</h2>
+        <div class="j-tools">
+          <button class="btn" id="jCopy">Нәтижелерді көшіру</button>
+          <button class="btn btn-ghost" id="jCsv">CSV жүктеу</button>
+          <button class="btn btn-ghost" id="jClear">Тазалау</button>
+          <span class="j-msg" id="jMsg" aria-live="polite"></span>
+        </div>
+      </div>
+      <p class="muted small">Балды басып қойыңыз; қайта басса – алынып тасталады. Баллдар осы компьютерде сақталады және бетті ауыстырғанда өшпейді.</p>
+      <div class="j-wrap"><table class="jt" id="jt"></table></div>
+    </div>
+  </div>
+
+  <!-- Мұғалім PIN -->
+  <div class="modal" id="pinModal" hidden>
+    <form class="m-box m-pin" id="pinForm">
+      <button type="button" class="m-x" data-close>×</button>
+      <h2 class="h2">Мұғалім режимі</h2>
+      <p>Жауап кілттерін ашу үшін кодты енгізіңіз.</p>
+      <input id="pinIn" type="password" inputmode="numeric" autocomplete="off" aria-label="Код">
+      <p class="j-msg" id="pinMsg"></p>
+      <button class="btn btn-big" type="submit">Ашу</button>
+    </form>
+  </div>
+</div>
+
+<script src="assets/js/three.min.js"></script>
+<script src="assets/js/film.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
