@@ -349,3 +349,10 @@ table.jt td input.fb{font:inherit;font-size:.9em;border:2px solid #efe3c4;border
   table.jt .chip{display:none}
   table.jt .chip.on{display:inline-block;border:0;background:none;box-shadow:none}
 }
+
+/* Оқулық 9-тапсырма кестесі */
+table.cmp.book9 th:nth-child(1){background:#c5505c}
+table.cmp.book9 th:nth-child(2){background:#6aa6cf}
+table.cmp.book9 td.crit{width:14%}
+table.cmp.book9 td.qrow{background:#eef7ee;text-align:center;font-weight:700;color:var(--green-d)}
+table.cmp.book9 td.qrow.fin{background:#fff1c9;color:var(--gold-d)}
