@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Әдебиет және өнер сабағы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday classroom: warm, clear, readable from the back row on a projector
+   IDEA   an old disc-based electronic textbook: a 3D cover that opens, sections turn like pages
+   PICTURE each section's banner carries its own drawn scene (sun and clock, open book and calendar, light and shadow, golden hourglass, theatre hall)
+   COLOUR cream paper ground, gold for the book and highlights, sky blue as the working colour, soft green for success
+   TYPE   Lora for titles (book lettering), Nunito for everything read and pressed
+   LAYOUT top bar of controls; the page fills the screen under it; banner then content; journal slides in from the right */
+:root{color-scheme:light;--bg:#f3e6c6;--paper:#fffaf0;--cream:#fbf4e2;--ink:#24303b;--muted:#5b6570;--gold:#d9a131;--gold-d:#9c6c12;--gold-l:#fbe7ad;--blue:#2f8fc4;--blue-d:#1b628c;--sky:#d6eef8;--green:#4fa96b;--green-d:#2f7d49;--green-l:#dcf0dd;--red:#cf5244;--red-l:#fbe1dc;--line:#e6d6ae}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 clamp(17px,1.15vw,21px)/1.5 Nunito,"Segoe UI",Arial,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px;border-radius:14px;border:2px solid var(--line);background:var(--paper);font-weight:800;font-size:.9em;white-space:nowrap;transition:transform .15s,background .15s}
+.btn:hover{background:#fff;transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.pri{background:var(--blue);border-color:var(--blue-d);color:#fff}
+.btn.pri:hover{background:var(--blue-d)}
+.btn.gold{background:linear-gradient(#f6cf6c,#dba53a);border-color:#b98322;color:#3d2a06}
+.btn.ghost{background:transparent}
+
+/* ---------- cover ---------- */
+#cover{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#fff7df 0,#f3e2b8 55%,#e4cd98 100%);z-index:30;perspective:2200px;transition:opacity .6s}
+#cover.gone{opacity:0;pointer-events:none}
+.cv-wrap{display:grid;grid-template-columns:auto minmax(0,420px);gap:clamp(24px,5vw,80px);align-items:center;padding:24px}
+.book3d{position:relative;width:min(340px,70vw);aspect-ratio:3/4;transform-style:preserve-3d;transform:rotateY(-24deg) rotateX(6deg);transition:transform .9s cubic-bezier(.2,.7,.2,1);animation:hover 6s ease-in-out infinite}
+@keyframes hover{50%{transform:rotateY(-18deg) rotateX(4deg) translateY(-8px)}}
+.book3d .pages{position:absolute;inset:6px 4px 6px 10px;background:repeating-linear-gradient(90deg,#fffaf0 0 3px,#eadfc4 3px 4px);transform:translateZ(-2px);border-radius:4px 10px 10px 4px}
+.book3d .back{position:absolute;inset:0;background:#1b628c;border-radius:6px 14px 14px 6px;transform:translateZ(-44px);box-shadow:0 30px 50px rgba(70,45,0,.35)}
+.book3d .spine{position:absolute;top:0;bottom:0;left:0;width:44px;background:linear-gradient(90deg,#14506f,#1f73a1);transform-origin:left;transform:rotateY(90deg)}
+.book3d .edge{position:absolute;top:4px;bottom:4px;right:0;width:42px;background:repeating-linear-gradient(90deg,#fffaf0 0 2px,#e5d7b6 2px 3px);transform-origin:right;transform:rotateY(90deg) translateX(42px)}
+.book3d .front{position:absolute;inset:0;border-radius:6px 14px 14px 6px;background:linear-gradient(135deg,#43a7d6,#1f6f9a 70%);transform-origin:left;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.5,.05,.3,1);box-shadow:inset 10px 0 18px rgba(0,0,0,.18);color:#fffaf0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;backface-visibility:hidden}
+.book3d .front::before{content:"";position:absolute;inset:14px;border:3px solid #f2c75c;border-radius:6px 10px 10px 6px;pointer-events:none}
+.book3d .front svg.orn{width:120px;height:60px}
+.book3d .front h1{font-size:clamp(22px,2.2vw,30px);color:#fffaf0;margin:10px 0}
+.book3d .front .yr{font-family:Lora,serif;font-weight:700;font-size:clamp(28px,3vw,40px);color:#f6d06e}
+.book3d .front .sub{font-weight:800;font-size:15px;color:#e6f5fc;margin-top:8px}
+.book3d .disc{position:absolute;right:-70px;bottom:-30px;width:150px;height:150px;border-radius:50%;background:conic-gradient(from 20deg,#d8eef9,#fff,#f8e2a6,#d5f0d7,#cde5f8,#fff,#d8eef9);box-shadow:0 10px 30px rgba(60,40,0,.25);transform:translateZ(-60px);display:grid;place-items:center}
+.book3d .disc::after{content:"";width:34px;height:34px;border-radius:50%;background:#f3e2b8;box-shadow:inset 0 0 0 6px #e2cd97}
+#cover.open .book3d{transform:rotateY(-6deg) rotateX(2deg) translateX(60px);animation:none}
+#cover.open .front{transform:rotateY(-165deg)}
+.cv-side h2{font-size:clamp(30px,3.4vw,48px);color:var(--ink)}
+.cv-side p{color:var(--muted);margin:14px 0 22px}
+.cv-side .meta{display:grid;gap:6px;margin-bottom:24px;font-weight:700}
+.cv-side .meta span{color:var(--gold-d)}
+
+/* ---------- app frame ---------- */
+#app{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.top{display:flex;align-items:center;gap:10px;padding:10px max(16px,1.4vw);background:var(--cream);border-bottom:3px solid var(--gold);flex-wrap:wrap;z-index:5}
+.top .ttl{display:flex;align-items:center;gap:10px;font-family:Lora,serif;font-weight:700;font-size:1.02em;margin-right:auto}
+.top .ttl svg{width:34px;height:34px}
+.top .ttl small{display:block;font-family:Nunito,sans-serif;font-weight:700;color:var(--muted);font-size:.78em}
+.top .nav{display:flex;gap:8px;flex-wrap:wrap}
+.dots{display:flex;gap:6px;align-items:center}
+@media (max-width:1560px){.dots{display:none}}
+.dots i{width:12px;height:12px;border-radius:50%;background:#e3d2a4}
+.dots i.on{background:var(--gold);transform:scale(1.35)}
+.dots i.done{background:var(--blue)}
+.desk{position:relative;padding:clamp(10px,1.4vw,22px);display:grid;perspective:2400px}
+.sheet{position:relative;background:var(--paper);border-radius:10px 22px 22px 10px;box-shadow:5px 5px 0 #efe2c2,10px 10px 0 #e7d6ab,15px 14px 0 #dcc792,0 24px 50px rgba(80,55,10,.25);display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.sheet::before{content:"";position:absolute;left:0;top:0;bottom:0;width:16px;background:linear-gradient(90deg,#c99a3e,#f2c75c 40%,#d9a131);z-index:2}
+.leaf{position:absolute;inset:clamp(10px,1.4vw,22px);border-radius:10px 22px 22px 10px;background:linear-gradient(90deg,#fffaf0,#f1e5c8);transform-origin:left center;z-index:8;pointer-events:none;box-shadow:0 10px 40px rgba(80,55,10,.25)}
+.banner{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:clamp(14px,1.6vw,24px) clamp(22px,3vw,48px) clamp(14px,1.6vw,24px) clamp(34px,3.6vw,60px);min-height:clamp(120px,17vh,190px);color:var(--ink)}
+.banner .kick{display:inline-flex;gap:10px;align-items:center;font-weight:800;font-size:.85em;padding:4px 14px;border-radius:999px;background:rgba(255,255,255,.75);margin-bottom:10px}
+.banner h2{font-size:clamp(28px,2.7vw,46px)}
+.banner p{margin:8px 0 0;max-width:62ch;font-weight:600}
+.banner .art{width:clamp(180px,22vw,340px);height:clamp(110px,15vh,170px)}
+.banner .art svg{width:100%;height:100%}
+.body{overflow:auto;padding:clamp(16px,2vw,30px) clamp(22px,3vw,48px) 40px clamp(34px,3.6vw,60px);scroll-behavior:smooth}
+.page-in{animation:pin .45s ease-out}
+@keyframes pin{from{opacity:0;transform:translateX(18px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* section colour fields */
+.bg-sun{background:linear-gradient(120deg,#fff1c4,#ffe08a 60%,#cdebf7)}
+.bg-sci{background:linear-gradient(120deg,#d9f0fa,#bfe4f5 55%,#e3f2df)}
+.bg-film{background:linear-gradient(120deg,#d6eef8,#fbf0cf)}
+.bg-book{background:linear-gradient(120deg,#fbe9b8,#fff6de 55%,#d8efd9)}
+.bg-pair{background:linear-gradient(90deg,#fff0bb 0 50%,#c7d9ea 50% 100%)}
+.bg-port{background:linear-gradient(120deg,#e1f2e2,#fff4d6)}
+.bg-sand{background:linear-gradient(120deg,#fff3cf,#f5d98c 60%,#f9eccb)}
+.bg-hall{background:linear-gradient(120deg,#cfe7f5,#fbeac0)}
+.bg-home{background:linear-gradient(120deg,#e5f4e4,#d6eef8)}
+.bg-toc{background:linear-gradient(120deg,#fbefcd,#d6eef8)}
+
+/* shared blocks */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,26px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:clamp(14px,1.4vw,22px)}
+.card h3{font-size:1.2em;margin-bottom:8px}
+.note{background:var(--cream);border-left:6px solid var(--gold);border-radius:12px;padding:12px 16px;font-weight:600}
+.lbl{font-weight:800;color:var(--blue-d)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:var(--sky);font-weight:800;font-size:.85em;white-space:nowrap}
+.chip.g{background:var(--gold-l)}.chip.gr{background:var(--green-l)}
+.task-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:14px}
+.task-h h3{font-size:1.4em}
+.pts{background:var(--gold);color:#2b1d02;border-radius:999px;padding:4px 14px;font-weight:900;white-space:nowrap}
+.adal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:linear-gradient(90deg,#e6f4e6,#fff8e2);border:2px solid #b9ddb9;border-radius:18px;padding:12px 18px;margin-top:18px}
+.adal svg{width:52px;height:52px}
+.adal b{color:var(--green-d)}
+ul.clean{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.desc{counter-reset:d;list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.desc li{counter-increment:d;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start}
+.desc li::before{content:counter(d);width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.85em}
+.desc li em{font-style:normal;font-weight:900;color:var(--gold-d);white-space:nowrap}
+
+/* quick scoring strip on every task page */
+.score{margin-top:22px;border:2px dashed var(--gold);border-radius:20px;padding:14px 18px;background:#fffdf6}
+.score .row{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:12px;align-items:center;padding:6px 0;border-top:1px solid #f0e4c6}
+.score .row:first-of-type{border-top:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-width:46px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:900}
+.seg button.on{background:var(--green);border-color:var(--green-d);color:#fff}
+.seg button.clr{color:var(--muted);font-weight:700;min-width:auto;padding:0 12px}
+
+/* toc */
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.toc button{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;padding:12px 16px;border-radius:18px;border:2px solid var(--line);background:#fff;min-height:74px}
+.toc button:hover{border-color:var(--gold);background:#fffcf1}
+.toc .n{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-family:Lora,serif;font-weight:700;font-size:1.3em;color:#fff;background:var(--blue)}
+.toc b{display:block}
+.toc small{color:var(--muted);font-weight:700}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-bottom:20px}
+.studs{display:flex;flex-wrap:wrap;gap:8px}
+
+/* yes game */
+.yes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.yq{position:relative;min-height:150px;border:0;padding:0;background:none;perspective:900px}
+.yq .in{position:absolute;inset:0;transition:transform .6s;transform-style:preserve-3d}
+.yq.on .in{transform:rotateY(180deg)}
+.yq .f,.yq .b{position:absolute;inset:0;border-radius:22px;display:grid;place-items:center;padding:16px;backface-visibility:hidden;font-weight:800;text-align:center}
+.yq .f{background:#fff;border:3px solid #f3d27a;box-shadow:0 6px 0 #f0dfae}
+.yq .f span{position:absolute;top:10px;left:14px;font-family:Lora,serif;color:var(--gold-d);font-size:1.3em}
+.yq .b{background:radial-gradient(circle,#fff6c8,#ffd665);transform:rotateY(180deg);font-family:Lora,serif;font-size:2.6em;color:#8a5a08}
+.yes-meter{display:flex;align-items:center;gap:14px;margin-top:18px;font-weight:800}
+.yes-meter .bar{flex:1;height:18px;border-radius:9px;background:#f4e8c6;overflow:hidden}
+.yes-meter .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd665,#e9a92c);transition:width .5s}
+
+/* matching (homework) */
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(14px,2vw,30px)}
+.sci,.ach{display:grid;gap:10px}
+.sci button,.ach button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px 14px;min-height:64px;font-weight:700}
+.sci button .mono{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#9ad8f2,#2f8fc4);color:#fff;display:grid;place-items:center;font-family:Lora,serif;font-weight:700}
+.sci button small{display:block;color:var(--muted);font-weight:700}
+.ach button{grid-template-columns:minmax(0,1fr)}
+.sel{border-color:var(--blue)!important;background:var(--sky)!important}
+.ok{border-color:var(--green)!important;background:var(--green-l)!important}
+.ok .mono{background:var(--green)!important}
+.bad{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* video */
+.vid{border-radius:22px;overflow:hidden;background:#24303b;box-shadow:0 14px 30px rgba(40,30,0,.2)}
+.vid video{display:block;width:100%;aspect-ratio:16/9;background:#24303b}
+.terms{display:flex;flex-wrap:wrap;gap:8px}
+
+/* sorting (group) */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;padding:12px;border-radius:18px;background:var(--cream);border:2px dashed var(--line);margin-bottom:14px}
+.cardx{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 12px;font-weight:700;text-align:left;min-height:44px;font-size:.92em;max-width:100%}
+.cardx small{color:var(--muted);font-weight:700}
+.cardx.picked{border-color:var(--blue);background:var(--sky);transform:translateY(-2px)}
+.cardx.right{border-color:var(--green);background:var(--green-l)}
+.cardx.wrong{border-color:var(--red);background:var(--red-l)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.col{border-radius:18px;padding:10px;min-height:200px;display:flex;flex-direction:column;gap:8px;border:2px solid transparent;cursor:pointer}
+.col.hot{border-color:var(--blue)}
+.col h4{margin:0 0 4px;font-family:Lora,serif;font-size:1.05em;display:flex;justify-content:space-between;gap:8px}
+.col .role{font-size:.8em;font-weight:800;color:var(--muted)}
+.c1{background:#fdf1cd}.c2{background:#dcefff}.c3{background:#e1f3e1}.c4{background:#f3e3e0}
+.calendar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.calendar div{background:#fff;border:2px solid var(--line);border-radius:12px;text-align:center;padding:6px;font-weight:800}
+.calendar div b{display:block;font-family:Lora,serif;font-size:1.3em;color:var(--blue-d)}
+
+/* pair work */
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pcase{border-radius:22px;overflow:hidden;border:2px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.phead{display:grid;grid-template-columns:1fr 1fr}
+.phead div{padding:12px 16px;font-family:Lora,serif;font-weight:700;font-size:1.1em;display:flex;align-items:center;gap:10px}
+.phead .lt{background:linear-gradient(90deg,#fff3c4,#ffe08a)}
+.phead .dk{background:linear-gradient(90deg,#9fb6cc,#6d86a0);color:#fff}
+.phead svg{width:30px;height:30px}
+.pwho{padding:10px 16px;font-weight:800;background:var(--cream);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.stl{display:grid;gap:8px;padding:12px 16px}
+.stl button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 12px;font-weight:700;min-height:48px}
+.stl button .tag{font-size:.8em;font-weight:900;border-radius:999px;padding:2px 10px;background:#eee;white-space:nowrap}
+.stl button.L{background:#fff6d4;border-color:#f0cf6a}.stl button.L .tag{background:#ffd665}
+.stl button.D{background:#e4ecf4;border-color:#8ea6bf}.stl button.D .tag{background:#6d86a0;color:#fff}
+.stl button.right{box-shadow:inset 0 0 0 3px var(--green)}
+.stl button.wrong{box-shadow:inset 0 0 0 3px var(--red)}
+.pfoot{padding:0 16px 16px;margin-top:auto}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fffdf7;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+
+/* portraits */
+.studbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.studbar button.on{background:var(--blue);color:#fff;border-color:var(--blue-d)}
+.port{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:clamp(16px,2vw,30px)}
+.frame{border-radius:24px;padding:18px;background:linear-gradient(135deg,#f6d06e,#c88f22);box-shadow:0 12px 24px rgba(90,60,0,.25)}
+.frame .pic{border-radius:16px;background:var(--paper);aspect-ratio:4/5;display:grid;place-items:center}
+.frame .pic svg{width:80%;height:80%}
+.frame h3{color:#3d2a06;text-align:center;margin-top:12px;font-size:1.3em}
+.frame p{margin:2px 0 0;text-align:center;font-weight:800;color:#5a3d08}
+.steps{display:grid;gap:12px}
+.steps .card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px}
+.steps .num{width:44px;height:44px;border-radius:12px;background:var(--gold-l);display:grid;place-items:center;font-family:Lora,serif;font-weight:700;font-size:1.3em;color:var(--gold-d)}
+.facts{margin:6px 0 0;padding-left:20px;color:var(--muted);font-weight:600}
+
+/* game */
+.game{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,2vw,30px);align-items:start}
+.board{position:relative;aspect-ratio:1;border-radius:24px;overflow:hidden;box-shadow:0 14px 30px rgba(90,60,0,.25)}
+.board>svg{position:absolute;inset:0;width:100%;height:100%}
+.tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:4px;padding:4px;perspective:900px}
+.tile{border:0;border-radius:14px;background:linear-gradient(135deg,#43a7d6,#1f6f9a);color:#fff;font-family:Lora,serif;font-weight:700;font-size:clamp(28px,3.2vw,54px);transition:transform .6s,opacity .6s;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.tile:hover{filter:brightness(1.08)}
+.tile.cur{background:linear-gradient(135deg,#f6d06e,#c88f22);color:#3d2a06}
+.tile.open{transform:rotateY(90deg);opacity:0;pointer-events:none}
+.qbox{display:grid;gap:12px}
+.qbox .who{font-weight:800;color:var(--blue-d)}
+.qbox h3{font-size:1.35em}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 16px;font-weight:800;min-height:52px}
+.opts button.right{background:var(--green-l);border-color:var(--green)}
+.opts button.wrong{background:var(--red-l);border-color:var(--red)}
+.hg{display:flex;align-items:center;gap:14px}
+.hg svg{width:70px;height:100px;flex:none}
+.hg b{font-family:Lora,serif;font-size:2em;color:var(--gold-d);font-variant-numeric:tabular-nums}
+.win{display:none;text-align:center;padding:18px;border-radius:20px;background:linear-gradient(135deg,#fff6c8,#ffd665)}
+.win.show{display:block;animation:pin .5s}
+
+/* reflection */
+.hall{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,2vw,30px)}
+.stage{border-radius:22px;overflow:hidden;background:#24303b;color:#fff;padding:0 0 14px}
+.stage .curt{height:46px;background:repeating-linear-gradient(90deg,#2f8fc4 0 26px,#1b628c 26px 34px);border-bottom:6px solid var(--gold)}
+.stage .scr{margin:14px 18px;padding:14px;border-radius:12px;background:#fffaf0;color:var(--ink);text-align:center;font-family:Lora,serif;font-weight:700;font-size:1.1em}
+.rowx{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;margin:8px 18px;padding:8px;border-radius:14px;cursor:pointer;border:2px solid transparent}
+.rowx:hover{border-color:#ffffff55}
+.rowx .rl{font-weight:800;font-size:.85em;line-height:1.2}
+.seats{display:flex;flex-wrap:wrap;gap:6px}
+.seat{min-width:44px;height:44px;border-radius:12px 12px 6px 6px;display:grid;place-items:center;font-weight:900;font-size:.75em;padding:0 8px;color:#24303b}
+.r1 .seat{background:#ffd665}.r2 .seat{background:#9ad8f2}.r3 .seat{background:#a9dcae}
+.seat.empty{opacity:.25}
+.ticket{position:relative;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 18px;display:grid;gap:10px}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--paper);border:2px solid var(--line);transform:translateY(-50%)}
+.ticket::before{left:-14px}.ticket::after{right:-14px}
+.ticket label{font-weight:800;display:block;margin-bottom:4px}
+
+/* homework */
+.hw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.hw figure{margin:0;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px;text-align:center;font-weight:800}
+.hw img{width:100%;border-radius:10px;display:block;margin-bottom:8px;box-shadow:0 6px 16px rgba(60,40,0,.15)}
+
+/* journal */
+#jr{position:fixed;inset:0;z-index:20;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,980px);pointer-events:none}
+#jr .shade{background:rgba(36,48,59,.35);opacity:0;transition:opacity .3s}
+#jr .pane{background:var(--paper);transform:translateX(100%);transition:transform .35s ease;display:grid;grid-template-rows:auto minmax(0,1fr);border-left:6px solid var(--gold);box-shadow:-20px 0 40px rgba(40,30,0,.2)}
+#jr.open{pointer-events:auto}#jr.open .shade{opacity:1}#jr.open .pane{transform:none}
+.jh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 22px;background:var(--cream);border-bottom:2px solid var(--line)}
+.jh h2{font-size:1.6em;margin-right:auto}
+.jb{overflow:auto;padding:18px 22px 30px}
+.tbl{overflow-x:auto;border-radius:16px;border:2px solid var(--line);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.95em}
+th,td{padding:10px 8px;border-bottom:1px solid #f0e4c6;text-align:center}
+th{background:#fdf3d6;font-weight:800;font-size:.85em;line-height:1.2}
+td:first-child,th:first-child{text-align:left;font-weight:800;white-space:nowrap}
+td select{font:inherit;font-weight:900;font-size:16px;min-height:44px;min-width:64px;border-radius:10px;border:2px solid var(--line);background:#fffdf7;text-align:center}
+td.tot{font-weight:900;color:var(--blue-d);font-variant-numeric:tabular-nums}
+td.mk b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--green-l);color:var(--green-d);font-size:1.1em}
+.jact{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;font-weight:800;z-index:40;transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.menu{position:absolute;top:100%;right:max(16px,1.4vw);width:min(420px,92vw);max-height:70vh;overflow:auto;background:var(--paper);border:2px solid var(--gold);border-radius:18px;padding:10px;box-shadow:0 20px 40px rgba(60,40,0,.25);display:none;z-index:9}
+.menu.show{display:grid;gap:4px}
+.menu button{text-align:left;border:0;background:none;border-radius:12px;padding:10px 12px;font-weight:800;min-height:44px}
+.menu button:hover,.menu button.cur{background:var(--gold-l)}
+.confirm{display:none;gap:10px;align-items:center;flex-wrap:wrap;background:var(--red-l);border-radius:14px;padding:10px 14px;font-weight:800}
+.confirm.show{display:flex}
+
+@media (max-width:1100px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.game,.hall{grid-template-columns:minmax(0,1fr)}.board{max-width:520px}}
+@media (max-width:900px){.match,.pairs,.port,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.banner .art{display:none}.top .ttl small{display:none}.cv-wrap{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}#jr{grid-template-columns:0 minmax(0,1fr)}.btn .t{display:none}.dots{display:none}}
+@media (max-width:600px){.cols{grid-template-columns:minmax(0,1fr)}.score .row{grid-template-columns:minmax(0,1fr)}.rowx{grid-template-columns:minmax(0,1fr)}body{overflow:auto}}
+</style>
+</head>
+<body>
+
+<!-- ===== 3D cover ===== -->
+<section id="cover" aria-label="Мұқаба">
+  <div class="cv-wrap">
+    <div class="book3d" id="bk">
+      <div class="back"></div><div class="disc" aria-hidden="true"></div>
+      <div class="pages"></div><div class="spine"></div><div class="edge"></div>
+      <div class="front">
+        <svg class="orn" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 52 C60 30 40 26 34 34 C28 42 40 48 44 40 M60 52 C60 30 80 26 86 34 C92 42 80 48 76 40 M60 52 V20 M48 14 Q60 2 72 14" fill="none" stroke="#f2c75c" stroke-width="5" stroke-linecap="round"/></svg>
+        <div class="sub">Қазақстан тарихы</div>
+        <h1>Кеңестік Қазақстандағы әдебиет және өнер</h1>
+        <div class="yr">1946–1985</div>
+        <div class="sub">Электронды оқулық-сабақ</div>
+      </div>
+    </div>
+    <div class="cv-side">
+      <h2>Уақыт кітабын ашайық</h2>
+      <p>XX ғасырдың 40–80-жылдарындағы әдебиет, театр, опера және кино: жетістіктер мен идеологияның ізі.</p>
+      <div class="meta">
+        <div><span>Оқулық:</span> §27–28, 76–83-беттер</div>
+        <div><span>Оқушылар:</span> Әнел, Қапар Ерқанат, Серік Ерқанат, Әділхан, Жібек</div>
+      </div>
+      <button class="btn gold" id="openBook" style="font-size:1.1em;min-height:58px;padding:10px 26px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 5c3-1 7-1 10 1 3-2 7-2 10-1v14c-3-1-7-1-10 1-3-2-7-2-10-1z"/><path d="M12 6v14"/></svg>
+        Кітапты ашу</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== app ===== -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="ttl">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="32" height="30" rx="5" fill="#2f8fc4"/><rect x="4" y="5" width="7" height="30" rx="3" fill="#1b628c"/><path d="M15 13h15M15 19h12" stroke="#f6d06e" stroke-width="3" stroke-linecap="round"/></svg>
+      <div>Әдебиет және өнер<small id="secName">Мазмұны</small></div>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <nav class="nav" aria-label="Басқару">
+      <button class="btn" id="bPrev" title="Артқа (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M15 5l-7 7 7 7"/></svg><span class="t">Артқа</span></button>
+      <button class="btn pri" id="bNext" title="Келесі (→)"><span class="t">Келесі</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="btn" id="bHome" title="Басты бет"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span class="t">Басты бет</span></button>
+      <button class="btn" id="bMenu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="t">Мазмұны</span></button>
+      <button class="btn gold" id="bJr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span class="t">Электронды журнал</span></button>
+      <button class="btn" id="bFull" title="Толық экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="t">Толық экран</span></button>
+    </nav>
+    <div class="menu" id="menu" role="menu"></div>
+  </header>
+  <main class="desk">
+    <article class="sheet" id="sheet"></article>
+  </main>
+</div>
+
+<!-- ===== journal ===== -->
+<aside id="jr" aria-label="Электронды журнал">
+  <div class="shade" id="jrShade"></div>
+  <div class="pane">
+    <div class="jh">
+      <h2>Электронды журнал</h2>
+      <button class="btn" id="jrClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 6l12 12M18 6L6 18"/></svg>Жабу</button>
+    </div>
+    <div class="jb">
+      <p style="margin-top:0">Мұғалім әр тапсырманың балын таңдайды. Балдар бөлімдер ауысқанда сақталып тұрады және осы браузерде есте қалады. Ең жоғары балл: <b>10</b>.</p>
+      <div class="tbl"><table id="jt"></table></div>
+      <div class="jact">
+        <button class="btn pri" id="cpTsv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg>Excel үшін көшіру</button>
+        <button class="btn" id="cpTxt">Мәтін ретінде көшіру</button>
+        <button class="btn ghost" id="clr">Журналды тазалау</button>
+      </div>
+      <div class="confirm" id="cfm">Барлық балл мен рефлексия өшірілсін бе? <button class="btn" id="cfY" style="background:var(--red);color:#fff;border-color:var(--red)">Иә, өшіру</button><button class="btn" id="cfN">Жоқ</button></div>
+      <p class="lbl" style="margin-bottom:6px">Көшірілетін мәтін (қажет болса, белгілеп алыңыз):</p>
+      <textarea id="jtxt" readonly style="min-height:150px;font-family:Nunito,sans-serif"></textarea>
+      <h3 style="margin:22px 0 8px">Бағалау шкаласы</h3>
+      <p style="margin:0">9–10 балл — «5», 7–8 балл — «4», 5–6 балл — «3», 4 балл және одан төмен — «2».</p>
+    </div>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ================= data ================= */
+const STUD=['Әнел','Қапар Ерқанат','Серік Ерқанат','Әділхан','Жібек'];
+const TASKS=[
+ {id:'t1',name:'Үй жұмысы',full:'1-тапсырма · Үй жұмысын өзектендіру',max:1},
+ {id:'t2',name:'Топтық',full:'2-тапсырма · Топтық (кітаппен жұмыс)',max:3},
+ {id:'t3',name:'Жұптық',full:'3-тапсырма · Жұптық жұмыс',max:2},
+ {id:'t4',name:'Жеке',full:'4-тапсырма · Жеке жұмыс',max:3},
+ {id:'t5',name:'Бекіту',full:'5-тапсырма · Бекіту ойыны',max:1}];
+const KEY='adebiet-oner-sabak-v1';
+let st={scores:{},refl:{},seats:{},yes:[],game:{open:[],cur:null}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200)};
+const score=(s,t)=>st.scores[s]?.[t];
+const setScore=(s,t,v)=>{st.scores[s]=st.scores[s]||{};if(v===null)delete st.scores[s][t];else st.scores[s][t]=v;save();renderJournal();document.querySelectorAll(`.seg[data-s="${CSS.escape(s)}"][data-t="${t}"]`).forEach(drawSeg)};
+const total=s=>TASKS.reduce((a,t)=>a+(score(s,t.id)||0),0);
+const mark=n=>n>=9?5:n>=7?4:n>=5?3:2;
+const has=s=>TASKS.some(t=>score(s,t.id)!==undefined);
+
+/* small drawings for banners */
+const ART={
+ sun:`<svg viewBox="0 0 340 170"><circle cx="110" cy="95" r="70" fill="#fff6c8" opacity=".7"/><g id="rays" stroke="#f2b632" stroke-width="7" stroke-linecap="round"></g><circle cx="110" cy="95" r="42" fill="#ffd665"/><circle cx="96" cy="88" r="5" fill="#8a5a08"/><circle cx="124" cy="88" r="5" fill="#8a5a08"/><path d="M96 106 Q110 118 124 106" stroke="#8a5a08" stroke-width="4" fill="none" stroke-linecap="round"/><g transform="translate(260 88)"><circle r="62" fill="#fff" stroke="#2f8fc4" stroke-width="8"/>${[...Array(12)].map((_,i)=>`<rect x="-3" y="-54" width="6" height="${i%3?8:14}" rx="3" fill="#24303b" transform="rotate(${i*30})"/>`).join('')}<rect id="hh" x="-4" y="-32" width="8" height="36" rx="4" fill="#24303b"/><rect id="mm" x="-3" y="-46" width="6" height="50" rx="3" fill="#2f8fc4"/><circle r="7" fill="#d9a131"/></g></svg>`,
+ sci:`<svg viewBox="0 0 340 170"><path d="M0 150 L70 60 L120 110 L170 40 L250 150Z" fill="#9ccfe6"/><path d="M170 40 L195 72 L180 70 L165 80 L150 66Z" fill="#fff"/><g transform="translate(270 80)" fill="none" stroke="#2f8fc4" stroke-width="5"><ellipse rx="56" ry="20"/><ellipse rx="56" ry="20" transform="rotate(60)"/><ellipse rx="56" ry="20" transform="rotate(-60)"/><circle r="10" fill="#d9a131" stroke="none"/></g><rect x="40" y="128" width="70" height="30" rx="6" fill="#d9a131"/><path d="M75 128 V96" stroke="#24303b" stroke-width="6"/><circle cx="75" cy="90" r="10" fill="#4fa96b"/></svg>`,
+ film:`<svg viewBox="0 0 340 170"><rect x="0" y="30" width="340" height="70" fill="#24303b"/>${[...Array(9)].map((_,i)=>`<rect x="${8+i*38}" y="36" width="10" height="7" fill="#fbf4e2"/><rect x="${8+i*38}" y="87" width="10" height="7" fill="#fbf4e2"/>`).join('')}${['#ffd665','#9ad8f2','#a9dcae','#f7a8a0','#ffd665','#9ad8f2','#a9dcae','#f7a8a0'].map((c,i)=>`<rect x="${4+i*42}" y="48" width="34" height="34" rx="5" fill="${c}"/>`).join('')}<g transform="translate(270 128)"><circle r="40" fill="#2f8fc4"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${Math.cos(i*1.047)*22}" cy="${Math.sin(i*1.047)*22}" r="9" fill="#d6eef8"/>`).join('')}<circle r="7" fill="#d9a131"/></g></svg>`,
+ book:`<svg viewBox="0 0 340 170"><path d="M20 140 Q90 110 160 135 V45 Q90 20 20 50Z" fill="#fffaf0" stroke="#d9a131" stroke-width="4"/><path d="M300 140 Q230 110 160 135 V45 Q230 20 300 50Z" fill="#fff" stroke="#d9a131" stroke-width="4"/>${[0,1,2,3].map(i=>`<path d="M40 ${66+i*16} Q90 ${50+i*16} 140 ${66+i*16}" stroke="#d6c8a4" stroke-width="4" fill="none"/><path d="M180 ${66+i*16} Q230 ${50+i*16} 280 ${66+i*16}" stroke="#d6c8a4" stroke-width="4" fill="none"/>`).join('')}<g transform="translate(250 6)"><rect width="80" height="76" rx="10" fill="#fff" stroke="#2f8fc4" stroke-width="4"/><rect width="80" height="22" rx="8" fill="#2f8fc4"/><text x="40" y="62" text-anchor="middle" font-family="Lora" font-weight="700" font-size="30" fill="#24303b">1949</text><circle cx="20" cy="2" r="5" fill="#d9a131"/><circle cx="60" cy="2" r="5" fill="#d9a131"/></g></svg>`,
+ pair:`<svg viewBox="0 0 340 170"><circle cx="90" cy="85" r="44" fill="#ffd665"/>${[...Array(10)].map((_,i)=>`<path d="M${90+Math.cos(i*.628)*56} ${85+Math.sin(i*.628)*56} L${90+Math.cos(i*.628)*74} ${85+Math.sin(i*.628)*74}" stroke="#f2b632" stroke-width="7" stroke-linecap="round"/>`).join('')}<path d="M270 40 A48 48 0 1 0 300 128 A40 40 0 1 1 270 40Z" fill="#eef3f8"/><circle cx="220" cy="40" r="4" fill="#fff"/><circle cx="310" cy="30" r="3" fill="#fff"/><circle cx="200" cy="120" r="3" fill="#fff"/></svg>`,
+ port:`<svg viewBox="0 0 340 170">${[0,1,2].map(i=>`<g transform="translate(${30+i*105} ${i===1?10:28})"><rect width="88" height="${i===1?140:118}" rx="10" fill="#d9a131"/><rect x="8" y="8" width="72" height="${i===1?124:102}" rx="6" fill="#fffaf0"/><circle cx="44" cy="${i===1?54:48}" r="18" fill="${['#9ad8f2','#a9dcae','#f7c98a'][i]}"/><path d="M16 ${i===1?124:102} Q44 ${i===1?70:64} 72 ${i===1?124:102}Z" fill="${['#2f8fc4','#4fa96b','#d9a131'][i]}"/></g>`).join('')}</svg>`,
+ sand:`<svg viewBox="0 0 340 170"><g transform="translate(170 0)"><rect x="-50" y="6" width="100" height="14" rx="7" fill="#c88f22"/><rect x="-50" y="150" width="100" height="14" rx="7" fill="#c88f22"/><path d="M-38 20 Q-38 70 -4 85 Q-38 100 -38 150 H38 Q38 100 4 85 Q38 70 38 20Z" fill="#fffaf0" stroke="#c88f22" stroke-width="4"/><path d="M-26 44 H26 Q20 66 0 82 Q-20 66 -26 44Z" fill="#e9b13c"/><path d="M-30 146 Q0 112 30 146Z" fill="#e9b13c"/><rect x="-2" y="82" width="4" height="56" fill="#e9b13c"/></g>${[0,1,2,3,4,5].map(i=>`<circle cx="${40+i*50+(i>2?60:0)}" cy="${40+(i%3)*40}" r="${4+i%3*2}" fill="#f6d06e"/>`).join('')}</svg>`,
+ hall:`<svg viewBox="0 0 340 170"><rect x="40" y="10" width="260" height="100" rx="10" fill="#24303b"/><rect x="40" y="10" width="70" height="100" fill="#2f8fc4"/><rect x="230" y="10" width="70" height="100" fill="#2f8fc4"/><path d="M40 10 H300 V30 Q170 46 40 30Z" fill="#d9a131"/><circle cx="170" cy="74" r="20" fill="#ffd665"/>${[0,1,2].map(r=>[...Array(7)].map((_,i)=>`<rect x="${40+i*38}" y="${118+r*16}" width="30" height="12" rx="4" fill="${['#ffd665','#9ad8f2','#a9dcae'][r]}"/>`).join('')).join('')}</svg>`,
+ home:`<svg viewBox="0 0 340 170"><rect x="30" y="30" width="130" height="130" rx="12" fill="#fff" stroke="#4fa96b" stroke-width="4" transform="rotate(-6 95 95)"/><rect x="150" y="20" width="130" height="130" rx="12" fill="#fff" stroke="#2f8fc4" stroke-width="4" transform="rotate(5 215 85)"/>${[0,1,2,3].map(i=>`<rect x="170" y="${50+i*20}" width="${90-i*10}" height="7" rx="3" fill="#d6eef8" transform="rotate(5 215 85)"/>`).join('')}<path d="M250 150 L310 40 L326 48 L266 158 L246 166Z" fill="#d9a131"/><path d="M310 40 L326 48 L330 38 L316 32Z" fill="#cf5244"/></svg>`,
+ toc:`<svg viewBox="0 0 340 170"><g transform="translate(60 20)"><rect width="110" height="140" rx="10" fill="#2f8fc4"/><rect width="18" height="140" rx="6" fill="#1b628c"/><path d="M34 40h56M34 56h40" stroke="#f6d06e" stroke-width="6" stroke-linecap="round"/></g><circle cx="250" cy="95" r="62" fill="#fff" stroke="#e6d6ae" stroke-width="4"/><circle cx="250" cy="95" r="16" fill="#fbf4e2" stroke="#d9a131" stroke-width="5"/><path d="M200 70 A62 62 0 0 1 250 33" stroke="#9ad8f2" stroke-width="10" fill="none"/></svg>`
+};
+const ADAL=`<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#4fa96b"/><path d="M15 27l7 7 15-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const adal=(v,t)=>`<div class="adal">${ADAL}<div><b>Адал азамат · ${v}.</b> ${t}</div></div>`;
+
+const descr=(items)=>`<ol class="desc">${items.map(([t,p])=>`<li><span>${t}</span><em>${p} балл</em></li>`).join('')}</ol>`;
+const scoreStrip=(tid,list=STUD)=>{const T=TASKS.find(x=>x.id===tid);return `<div class="score"><div class="task-h" style="margin-bottom:6px"><b>Мұғалімнің бағалауы</b><span class="chip g">${esc(T.full)}</span><span style="color:var(--muted);font-weight:700;font-size:.85em">журналға бірден жазылады</span></div>${list.map(s=>`<div class="row"><b>${esc(s)}</b><div class="seg" data-s="${esc(s)}" data-t="${tid}"></div></div>`).join('')}</div>`};
+function drawSeg(el){const s=el.dataset.s,t=el.dataset.t,max=TASKS.find(x=>x.id===t).max,v=score(s,t);
+  el.innerHTML=[...Array(max+1)].map((_,i)=>`<button data-v="${i}" class="${v===i?'on':''}" aria-pressed="${v===i}">${i}</button>`).join('')+`<button data-v="x" class="clr">өшіру</button>`;}
+
+/* homework match data (§26 Кеңестік Қазақстандағы ғылым) */
+const SCI=[
+ {n:'Қаныш Сәтбаев',m:'ҚС',f:'геолог',a:'1946 жылы құрылған ҚазКСР Ғылым академиясының тұңғыш президенті, Жезқазған кен орнын зерттеді'},
+ {n:'Әлкей Марғұлан',m:'ӘМ',f:'археолог, тарихшы',a:'Орталық Қазақстан археологиялық экспедициясын басқарып, ежелгі мәдениет ескерткіштерін ашты'},
+ {n:'Евней Бөкетов',m:'ЕБ',f:'химик-металлург',a:'Қарағандыдағы Химия-металлургия институтын басқарып, металлургия ғылымын дамытты'},
+ {n:'Өмірбек Жолдасбеков',m:'ӨЖ',f:'механик-ғалым',a:'Механика және машиналар теориясы бойынша ғылыми мектеп қалыптастырды, ҚазМУ ректоры болды'},
+ {n:'Шафиқ Шөкин',m:'ШШ',f:'энергетик',a:'Қазақстанның энергетика ғылымы мен энергетикалық жүйесін дамытуға үлес қосты'}];
+const ACH_ORDER=[2,4,0,3,1];
+
+/* group sorting cards: c = column index */
+const COLS=[['Әдебиет','Әнел — әдебиетші'],['Театр, опера, музыка','Жібек — театртанушы'],['Кино, теледидар, радио','Қапар Ерқанат — кинотанушы'],['Идеологияландыру белгілері','Серік Ерқанат — сарапшы']];
+const SORT=[
+ ['«Абай жолы» роман-эпопеясы','М. Әуезов · 76-б.',0],['«Сырдария» романы (1947)','С. Мұқанов · 77-б.',0],['«Қан мен тер» трилогиясы','Ә. Нұрпейісов · 78-б.',0],['«Көшпенділер» трилогиясы','І. Есенберлин · 79-б.',0],['«Артымызда Мәскеу» (1960)','Б. Момышұлы · 78-б.',0],
+ ['«Абай» спектаклі (1949)','Қ. Қуанышбаев, Ә. Өмірзақова · 80-б.',1],['«Назугум» операсы (1956)','К. Қожамияров · 80-б.',1],['Күләш Байсейітова','КСРО Халық әртісі · 80-б.',1],['Симфония, камералық музыка','Е. Брусиловский, М. Төлебаев · 80-б.',1],
+ ['«Кеңестік Қазақстан» киножурналы','Алматы киностудиясы · 81-б.',2],['«Қыз Жібек» фильмі','«Қазақфильм» · 82-б.',2],['Телеорталықтар: Алматы, Қарағанды, Өскемен','83-б.',2],['Радиоторабтар: қазақ, орыс, ұйғыр тілдерінде','82-б.',2],
+ ['«Социалистік реализм» — бір үлгі','77-б.',3],['«Аз и Я» кітабына тыйым салынды','О. Сүлейменов · 79-б.',3],['Партия тарапынан «түзетулер», «кеңестер»','81-б.',3],['Әдебиет пен өнер қатаң бақылауда болды','83-б.',3]];
+
+/* pair work */
+const PAIRS=[
+ {who:'1-жұп: Әнел, Жібек',ttl:'Мұхтар Әуезов және «Абай жолы»',items:[
+  ['«Абай» романы үшін Сталиндік сыйлық берілді (1949)','L'],['«Абай жолы» әлем әдебиетінің кітапханасына енді','L'],['ҚазКСР Ғылым академиясының академигі, абайтанудың негізін қалады','L'],
+  ['1951–1953 жылдары «ұлтшыл» деп айыпталып, Мәскеуге кетуге мәжбүр болды','D'],['Шығармалар «социалистік реализм» үлгісіне бағындырылуы тиіс болды','D']]},
+ {who:'2-жұп: Қапар Ерқанат, Серік Ерқанат, Әділхан',ttl:'Олжас Сүлейменов және «Аз и Я»',items:[
+  ['Гагаринге арналған «Адамға табын, Жер, енді!» өлеңі (1961)','L'],['«Алпысыншы жылдықтардың» жарқын өкілі, жаңа толқын ақыны','L'],['Қазақстан басшылары авторға араша түсті','L'],
+  ['М.А. Суслов кітапты «ұлтшылдық бағытта жазылған» деп айыптады','D'],['«Аз и Я» кітапханалардан алынып, тыйым салынды','D']]}];
+
+/* individual portraits (textbook p.83, task 2) */
+const PORT=[
+ {s:'Әнел',n:'Күләш Байсейітова',r:'опера әншісі',p:'80-бет',col:'#9ad8f2',v:['Кәсібилік','Өз өнерін шыңдаған шебер — ісіне адал маман.'],f:['КСРО Халық әртісі, Сталиндік сыйлықтың иегері','Қазақ опера өнерінің дамуында ерекше рөл атқарды','«Қыз Жібек», «Біржан – Сара» операларындағы рөлдері']},
+ {s:'Жібек',n:'Мұхтар Әуезов',r:'жазушы, драматург, ғалым',p:'76-бет',col:'#a9dcae',v:['Еңбекқорлық','Ұзақ жылғы табанды еңбек «Абай жолын» әлемге танытты.'],f:['«Абай» романы үшін Сталиндік сыйлық (1949)','«Абай жолы» роман-эпопеясы — XIX ғ. қазақ қоғамының бейнесі','«Еңлік – Кебек», «Қаракөз» драмалары']},
+ {s:'Қапар Ерқанат',n:'Бауыржан Момышұлы',r:'Кеңес Одағының Батыры, жазушы',p:'78-бет',col:'#f7c98a',v:['Патриотизм және жауапкершілік','Отанын қорғаған батыр жазғанының бәрін шындыққа негіздеді.'],f:['И.В. Панфиловтың серіктесі, майдангер','«Артымызда Мәскеу» (1960), «Біздің отбасымыз» (1974)','Шығармалары бірнеше тілге аударылды']},
+ {s:'Серік Ерқанат',n:'Ілияс Есенберлин',r:'жазушы, майдангер',p:'78–79-беттер',col:'#f7a8a0',v:['Тарихи жадыны құрметтеу','Халқының тарихын білу — азаматтың парызы.'],f:['1915 жылы туған, офицер-артиллерист болып соғысқан','«Алмас қылыш», «Жанталас», «Қаһар» романдары','Романдар «Көшпенділер» трилогиясына біріктірілді (XV–XIX ғғ.)']},
+ {s:'Әділхан',n:'Олжас Сүлейменов',r:'ақын, ғалым',p:'79-бет',col:'#cfe0f5',v:['Шыншылдық пен батылдық','Ойын ашық айтқан ақын қысымға қарамай өз ұстанымынан айнымады.'],f:['«Адамға табын, Жер, енді!» өлеңі (1961)','«Аз и Я» (1975) — тыйым салынған кітап','«Алпысыншы жылдықтардың» жарқын өкілі']}];
+
+/* consolidation game */
+const GAME=[
+ ['1949 жылы «Абай» романы үшін Сталиндік сыйлық алған жазушы кім?',['Мұхтар Әуезов','Сәбит Мұқанов','Ғабит Мүсірепов'],0],
+ ['«Көшпенділер» трилогиясының авторы кім?',['Әбдіжәміл Нұрпейісов','Ілияс Есенберлин','Олжас Сүлейменов'],1],
+ ['Арал балықшылары туралы «Қан мен тер» трилогиясы 1974 жылы қандай сыйлық алды?',['Нобель сыйлығы','Ленин комсомолы сыйлығы','КСРО Мемлекеттік сыйлығы'],2],
+ ['Қазақ опера өнерінің жұлдызы, КСРО Халық әртісі кім?',['Күләш Байсейітова','Әмина Өмірзақова','Шара Жиенқұлова'],0],
+ ['Олжас Сүлейменовтің тыйым салынған кітабы қалай аталады?',['«Қан мен тер»','«Аз и Я»','«Өмір мектебі»'],1],
+ ['Партияның әдебиет пен өнерді бір бағытқа бағындыруы қалай аталады?',['Жаңғыру','Жылымық','Идеологияландыру'],2],
+ ['60-жылдардағы шығармашыл зиялылардың жаңа толқыны қалай аталды?',['«Алпысыншы жылдықтар»','«Тыңгерлер»','«Алашордашылар»'],0],
+ ['«Қыз Жібек» фильмін қай киностудия түсірді?',['«Мосфильм»','«Қазақфильм»','«Ленфильм»'],1],
+ ['80-жылдардың соңында шығармалары халқына оралған ақын-ойшыл кім?',['Жамбыл Жабаев','Мұхтар Шаханов','Шәкәрім Құдайбердіұлы'],2]];
+
+/* ================= pages ================= */
+const P=[];
+const page=(id,name,bg,art,kick,title,lead,body,after)=>P.push({id,name,bg,art,kick,title,lead,body,after});
+
+page('mazmun','Мазмұны','bg-toc','toc','Сабақ туралы','Кеңестік Қазақстандағы әдебиет және өнер','Бөлімді таңдаңыз немесе «Келесі» батырмасымен парақтаңыз. Электронды журнал кез келген беттен ашылады.',()=>`
+ <div class="info">
+  <div class="card"><div class="lbl">Бөлім</div>XX ғасырдың 40–80 жылдарындағы қазақстандық ғалымдардың ғылымды дамытудағы жетістіктері</div>
+  <div class="card"><div class="lbl">Сабақ тақырыбы</div>Кеңестік Қазақстандағы әдебиет және өнер (§27–28)</div>
+  <div class="card"><div class="lbl">Мақсаты</div>Кеңестік әдебиет пен өнер туындыларындағы қоғамдық өмірдің бейнеленуін талдап, олардың идеялық бағыты мен тарихи маңызын анықтау.</div>
+ </div>
+ <div class="task-h"><h3>Сабақ барысы</h3><span class="chip g">Барлығы 10 балл</span><div class="studs">${STUD.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div></div>
+ <div class="toc">${P.slice(1).map((p,i)=>`<button data-go="${p.id}"><span class="n" style="background:${['#d9a131','#2f8fc4','#4fa96b','#d9a131','#6d86a0','#4fa96b','#c88f22','#2f8fc4','#4fa96b'][i]}">${i+1}</span><span><b>${esc(p.name)}</b><small>${esc(p.kick)}</small></span>${p.pts?`<span class="pts">${p.pts} балл</span>`:''}</button>`).join('')}</div>`);
+
+page('ahual','Психологиялық ахуал','bg-sun','sun','Ұйымдастыру кезеңі · сабақтың басы','«Иә» ойыны','Мұғалім сұрақты оқиды, оқушылар бір дауыстан «Иә!» деп жауап береді. Әр «иә» күнге бір шуақ қосады.',()=>`
+ <div class="yes" id="yes">${['Сабақтың мақсатына жетеміз бе?','Бүгінгі сабаққа белсене қатысамыз ба?','Көңіл-күйіміз жақсы бола ма?','Топтық, жұптық, өздік тапсырмаларды жүйелі орындаймыз ба?','Бір-бірімізге құрмет көрсетеміз бе?'].map((q,i)=>`<button class="yq${st.yes.includes(i)?' on':''}" data-y="${i}"><span class="in"><span class="f"><span>${i+1}</span>${q}</span><span class="b">Иә!</span></span></button>`).join('')}</div>
+ <div class="yes-meter"><span>Сыныптың шуағы</span><div class="bar"><i id="yesBar"></i></div><span id="yesN">0/5</span></div>
+ <div class="grid2" style="margin-top:18px">
+  <div class="note"><b>Сабақ уақыты:</b> <span id="clockTxt"></span>. Бүгін бізде 5 тапсырма бар: үй жұмысы, топтық, жұптық, жеке жұмыс және бекіту ойыны.</div>
+  ${adal('Құрмет','«Бір-бірімізге құрмет көрсетеміз бе?» — иә! Құрмет пен әділдік — адал азаматтың алғашқы белгісі.').replace('class="adal"','class="adal" style="margin-top:0"')}
+ </div>`);
+
+page('uy','Үй жұмысын өзектендіру','bg-sci','sci','1-тапсырма · §26 Кеңестік Қазақстандағы ғылымның дамуы','«Ғалымдар галереясы»','Әр оқушы өз ғалымын оның жетістігімен сәйкестендіріп, бір сөйлеммен түсіндіреді. Алдымен ғалымды, сосын оның жетістігін басыңыз.',()=>`
+ <div class="task-h"><h3>Сәйкестендіру</h3><span class="pts">1 балл</span><span class="chip">әдіс: «Ғалымдар галереясы»</span><span class="chip gr" id="mCount">0/5</span></div>
+ <div class="match">
+  <div class="sci" id="sci">${SCI.map((x,i)=>`<button data-i="${i}"><span class="mono">${x.m}</span><span>${x.n}<small>${x.f} · жауап береді: ${esc(STUD[i])}</small></span></button>`).join('')}</div>
+  <div class="ach" id="ach">${ACH_ORDER.map(i=>`<button data-i="${i}">${SCI[i].a}</button>`).join('')}</div>
+ </div>
+ <div class="grid2" style="margin-top:16px">
+  <div><b>Дескриптор:</b>${descr([['Ғалымды оның жетістігімен дұрыс сәйкестендіріп, ғылымға қосқан үлесін бір сөйлеммен түсіндіреді',1]])}</div>
+  <div class="note"><b>Ғылымнан әдебиетке көпір.</b> Мұхтар Әуезов — әрі жазушы, әрі ҚазКСР Ғылым академиясының академигі. Ғылым мен әдебиет — бір дәуірдің екі қанаты. Бүгін екінші қанатты зерттейміз.</div>
+ </div>
+ ${scoreStrip('t1')}`);
+
+page('zhana','Жаңа сабақ','bg-film','film','Жаңа тақырыпқа кіріспе · бейнесабақ','Уақыт кітабы: 1946–1985','Бейнені бірге көріп, зерттеу сұрағына жауап іздейміз.',()=>`
+ <div class="grid2" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+  <div class="vid"><video id="vid" src="media/video.mp4" poster="media/video_poster.jpg" controls preload="metadata" playsinline></video></div>
+  <div style="display:grid;gap:14px;align-content:start">
+   <div class="card"><div class="lbl">Зерттеу сұрағы</div><h3 style="margin-top:4px">Кеңестік идеология мәдениеттің дамуына қалай әсер етті?</h3></div>
+   <div class="card"><div class="lbl">Тірек сөздер</div><div class="terms">${['әдебиет','жанр','идеологияландыру','декада','өнер','театр','кино','бұқаралық ақпарат құралдары'].map(t=>`<span class="chip">${t}</span>`).join('')}</div></div>
+   <div class="note"><b>Идеологияландыру</b> — қоғамды басқарушы идеологияға бағыттау үдерісі (оқулық, 83-бет).</div>
+  </div>
+ </div>
+ <div class="grid3" style="margin-top:18px">
+  <div class="card"><h3>Үш тақырып</h3>Соғыстан кейін жазушылар кеңес халқының жеңісті еңбегін, Ұлы Отан соғысындағы ерлікті және тарихи өткенді жазды (77-бет).</div>
+  <div class="card"><h3>Жылымық</h3>60-жылдары қысым біраз жұмсарып, «алпысыншы жылдықтар» атты жаңа толқын пайда болды (81-бет).</div>
+  <div class="card"><h3>Бақылау</h3>Үлкен табыстарға қарамастан, әдебиет пен өнер партия мен мемлекеттің қатаң бақылауында болды (83-бет).</div>
+ </div>
+ ${adal('Шыншылдық','Тарихтың жарығын да, көлеңкесін де білу — шындықты құрметтеу. Бүгінгі тұлғалар еңбекқорлық пен батылдықтың үлгісі.')}`);
+
+page('kitap','Кітаппен жұмыс','bg-book','book','2-тапсырма · Топтық жұмыс · оқулық 76–83-беттер','«Мәдениет картасы»','5 оқушы — бір топ. Оқулықтан әр картаның орнын тауып, дұрыс бағанға орналастырыңдар: картаны басып, сосын бағанды басыңдар. Әділхан — топ спикері, картаны қорғайды.',()=>`
+ <div class="task-h"><h3>Кластер толтыру</h3><span class="pts">3 балл</span><span class="chip">топ: 5 оқушы</span><span class="chip g">спикер: Әділхан</span></div>
+ <div class="calendar">${[['1949','«Абай» — Сталиндік сыйлық'],['1956','«Назугум» операсы'],['1958','Алматы теледидары'],['1975','«Аз и Я» тыйымы']].map(([y,t])=>`<div><b>${y}</b>${t}</div>`).join('')}</div>
+ <div class="pool" id="pool"></div>
+ <div class="cols" id="cols">${COLS.map((c,i)=>`<div class="col c${i+1}" data-c="${i}"><h4>${c[0]}<span class="chip" data-cnt="${i}">0</span></h4><div class="role">${esc(c[1])}</div></div>`).join('')}</div>
+ <div class="jact"><button class="btn pri" id="sChk">Тексеру</button><button class="btn" id="sRst">Қайта бастау</button><span id="sRes" style="font-weight:800;align-self:center"></span></div>
+ <div class="grid2">
+  <div class="card"><h3>Оқулықтағы сұрақтар (83-бет)</h3><ol style="margin:0;padding-left:22px;font-weight:600"><li>40–80-жылдары үш әдеби бағыттың қайсысы жазушылар шығармашылығында басым болды?</li><li>1946–1985 жылдары Қазақстанның кеңестік әдебиетінің қандай ерекшеліктері болды?</li><li>Б. Момышұлының қандай шығармаларын оқыдыңдар? Автор қандай оқиғалар туралы жазады?</li></ol></div>
+  <div><b>Дескрипторлар:</b>${descr([['Оқулықтан әдебиет өкілдері мен шығармаларын тауып, дұрыс топтайды',1],['Театр, музыка, кино және БАҚ саласындағы жетістіктерді анықтайды',1],['Идеологияландыру белгілерін тауып, оқулықтан бір мысалмен дәлелдейді',1]])}</div>
+ </div>
+ ${scoreStrip('t2')}`);
+
+page('zhup','Жұптық жұмыс','bg-pair','pair','3-тапсырма · Жұптық жұмыс','«Жарық пен көлеңке»','Әр жұп өз тұлғасы туралы тұжырымдарды бөледі: жарық — жетістік, көлеңке — идеологиялық қысым. Тұжырымды басқан сайын «жарық → көлеңке → бос» болып ауысады. Соңында бір сөйлемдік қорытынды жазыңдар.',()=>`
+ <div class="task-h"><h3>Т-кесте: жетістік пен шектеу</h3><span class="pts">2 балл</span><span class="chip">5 оқушы: 1 жұп + 1 үштік</span></div>
+ <div class="pairs">${PAIRS.map((p,k)=>`<div class="pcase">
+  <div class="phead"><div class="lt"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="7" fill="#e9a92c"/><g stroke="#e9a92c" stroke-width="3" stroke-linecap="round">${[...Array(8)].map((_,i)=>`<path d="M${15+Math.cos(i*.785)*10} ${15+Math.sin(i*.785)*10} L${15+Math.cos(i*.785)*14} ${15+Math.sin(i*.785)*14}"/>`).join('')}</g></svg>Жарық</div><div class="dk"><svg viewBox="0 0 30 30"><path d="M18 4 A11 11 0 1 0 26 22 A9 9 0 1 1 18 4Z" fill="#fff"/></svg>Көлеңке</div></div>
+  <div class="pwho"><span>${esc(p.ttl)}</span><span style="color:var(--blue-d)">${esc(p.who)}</span></div>
+  <div class="stl" data-p="${k}">${p.items.map((it,i)=>`<button data-i="${i}"><span>${it[0]}</span><span class="tag">таңдау</span></button>`).join('')}</div>
+  <div class="pfoot"><label class="lbl" for="pc${k}">Қорытынды: идеология бұл туындыға қалай әсер етті?</label><textarea id="pc${k}" data-refl="pair${k}" placeholder="Бір-екі сөйлем…">${esc(st.refl['pair'+k]||'')}</textarea></div>
+ </div>`).join('')}</div>
+ <div class="jact"><button class="btn pri" id="pChk">Тексеру</button><button class="btn" id="pRst">Қайта бастау</button><span id="pRes" style="font-weight:800;align-self:center"></span></div>
+ <div class="grid2"><div><b>Дескрипторлар:</b>${descr([['Туындының жетістіктері мен оған көрсетілген идеологиялық қысымды ажыратады',1],['Идеологияның мәдениетке әсері туралы дәлелді қорытынды жасайды',1]])}</div>
+ ${adal('Шыншылдық','Олжас Сүлейменов қысымға қарамай өз ойынан таймады. Шындықты айту батылдығы — адал азаматтың қасиеті.').replace('class="adal"','class="adal" style="margin-top:0"')}</div>
+ ${scoreStrip('t3')}`);
+
+page('zheke','Жеке жұмыс','bg-port','port','4-тапсырма · Жеке жұмыс · оқулық, 83-бет, 2-тапсырма','«Тарихи портрет»','Әр оқушы бір тұлғаның тарихи портретін жасайды. Өз атыңды басып, тұлғаңды аш. Үш сұраққа жоспар бойынша жауап бер.',()=>`
+ <div class="task-h"><h3>Тұлғаны таңда</h3><span class="pts">3 балл</span></div>
+ <div class="studbar" id="pBar">${PORT.map((x,i)=>`<button class="btn" data-k="${i}">${esc(x.s)}</button>`).join('')}</div>
+ <div id="pView"></div>
+ <div style="margin-top:16px"><b>Дескрипторлар:</b>${descr([['Тұлғаның өмірі мен қызметі туралы нақты деректер береді',1],['Басты туындысын атап, ондағы қоғамдық өмірдің бейнеленуін сипаттайды',1],['Туындының идеялық бағыты мен тарихи маңызын бағалайды',1]])}</div>
+ ${scoreStrip('t4')}`);
+
+page('bekitu','Бекіту','bg-sand','sand','5-тапсырма · Бекіту ойыны','«Алтын құмсағат: құпия сурет»','Оқушылар кезекпен ұяшық ашады. Құмсағат таусылмай тұрып дұрыс жауап берсең, суреттің бір бөлігі ашылады. 9 ұяшықтың артында не жасырылған?',()=>`
+ <div class="task-h"><h3>Ойын</h3><span class="pts">1 балл</span><span class="chip">әр сұраққа 30 секунд</span><button class="btn" id="gRst" style="margin-left:auto">Ойынды қайта бастау</button></div>
+ <div class="game">
+  <div class="board" id="board">
+   <svg viewBox="0 0 300 300" aria-hidden="true"><rect width="300" height="300" fill="#fbf0cf"/><circle cx="235" cy="62" r="34" fill="#ffd665"/><path d="M0 210 Q80 170 150 200 T300 190 V300 H0Z" fill="#a9dcae"/><path d="M0 240 Q90 215 170 240 T300 232 V300 H0Z" fill="#6fbf86"/><path d="M40 200 Q100 175 150 196 V110 Q100 90 40 112Z" fill="#fffaf0" stroke="#c88f22" stroke-width="4"/><path d="M260 200 Q200 175 150 196 V110 Q200 90 260 112Z" fill="#fff" stroke="#c88f22" stroke-width="4"/><text x="96" y="140" text-anchor="middle" font-family="Lora,serif" font-weight="700" font-size="20" fill="#1b628c">Абай</text><text x="96" y="164" text-anchor="middle" font-family="Lora,serif" font-weight="700" font-size="20" fill="#1b628c">жолы</text><g transform="translate(206 150) rotate(-30)"><ellipse rx="22" ry="14" fill="#c88f22"/><rect x="18" y="-3" width="58" height="6" rx="3" fill="#9c6c12"/></g><text x="150" y="40" text-anchor="middle" font-family="Lora,serif" font-weight="700" font-size="15" fill="#9c6c12">«Ақырын жүріп, анық бас,</text><text x="150" y="62" text-anchor="middle" font-family="Lora,serif" font-weight="700" font-size="15" fill="#9c6c12">Еңбегің кетпес далаға»</text></svg>
+   <div class="tiles" id="tiles"></div>
+  </div>
+  <div class="qbox" id="qbox"></div>
+ </div>
+ <div class="grid2" style="margin-top:16px"><div><b>Дескриптор:</b>${descr([['Ойын сұрақтарына дұрыс жауап беріп, кезеңнің негізгі тұлғалары мен оқиғаларын бекітеді',1]])}</div>
+ ${adal('Еңбекқорлық','Абайдың «Ақырын жүріп, анық бас, еңбегің кетпес далаға» деген сөзі — адал еңбектің мәні.').replace('class="adal"','class="adal" style="margin-top:0"')}</div>
+ ${scoreStrip('t5')}`);
+
+page('refleksiya','Рефлексия','bg-hall','hall','Сабақтың соңы','«Мәдениет сарайы»','Әр оқушы өз атын басып, театрдан орын таңдайды және билетіне үш ойын жазады.',()=>`
+ <div class="hall">
+  <div class="stage"><div class="curt"></div><div class="scr">Кеңестік идеология мәдениеттің дамуына қалай әсер етті?</div>
+   <div class="studbar" id="rBar" style="margin:0 18px 6px">${STUD.map(s=>`<button class="btn" data-s="${esc(s)}" style="background:#ffffff1a;color:#fff;border-color:#ffffff44">${esc(s)}</button>`).join('')}</div>
+   ${[['1-қатар','Бәрін түсіндім, басқаларға түсіндіре аламын'],['2-қатар','Түсіндім, бірақ сұрағым бар'],['3-қатар','Тағы қайталауым керек']].map((r,i)=>`<div class="rowx r${i+1}" data-r="${i+1}" role="button" tabindex="0"><span class="rl">${r[0]}<br><span style="opacity:.8;font-weight:700">${r[1]}</span></span><div class="seats" id="seat${i+1}"></div></div>`).join('')}
+  </div>
+  <div style="display:grid;gap:14px;align-content:start">
+   <div class="lbl" id="rWho">Алдымен атыңды таңда</div>
+   <div class="ticket">
+    <div><label for="r1">Бүгін мен білдім…</label><input type="text" id="r1" data-rk="a"></div>
+    <div><label for="r2">Мені таң қалдырған тұлға немесе туынды…</label><input type="text" id="r2" data-rk="b"></div>
+    <div><label for="r3">Адал азамат ретінде үйренгенім…</label><input type="text" id="r3" data-rk="c"></div>
+   </div>
+   <div class="note">Жауаптар электронды журналдың көшірмесіне қосылады.</div>
+  </div>
+ </div>`);
+
+page('uyge','Үйге тапсырма','bg-home','home','Үй жұмысы','Үйге тапсырма','§27–28 оқу. Жұптық және жеке жұмыс парақтарын толтыру. Парақтар түрлі түсті, оқушыға жазатын орын қалдырылған.',()=>`
+ <div class="grid2" style="margin-bottom:16px">
+  <div class="card"><h3>Жұптық парақ</h3>«Жарық пен көлеңке» кестесін толтыру: тұлғаның жетістігі мен оған көрсетілген идеологиялық қысым, қорытынды ой. Жұп: Әнел – Жібек; үштік: Қапар Ерқанат – Серік Ерқанат – Әділхан.</div>
+  <div class="card"><h3>Жеке парақ</h3>Өз тұлғаңның «Тарихи портретін» аяқтау: өмірі мен қызметі, басты туындысы, идеялық бағыты мен тарихи маңызы, Адал азамат құндылығы.</div>
+ </div>
+ <div class="hw">${[['pair_1','Жұптық · Әнел, Жібек'],['pair_2','Жұптық · Қапар Ерқанат, Серік Ерқанат, Әділхан'],...PORT.map((x,i)=>['zheke_'+(i+1),'Жеке · '+x.s])].map(([f,t])=>`<figure><img src="uy_zhumysy/${f}.png" alt="${esc(t)}" loading="lazy">${esc(t)}</figure>`).join('')}</div>
+ <p class="note" style="margin-top:16px">Басып шығаруға арналған PDF нұсқалары сабақ жинағындағы <b>uy_zhumysy</b> бумасында.</p>`);
+
+const PTS={uy:1,kitap:3,zhup:2,zheke:3,bekitu:1};
+P.forEach(p=>p.pts=PTS[p.id]);
+
+/* ================= navigation ================= */
+let cur=-1;
+const sheet=$('#sheet');
+function show(i,dir=1){
+  if(i<0||i>=P.length)return;
+  const go=()=>{cur=i;const p=P[i];
+    sheet.innerHTML=`<header class="banner ${p.bg}"><div><span class="kick">${esc(p.kick)}</span><h2>${esc(p.title)}</h2><p>${esc(p.lead)}</p></div><div class="art" aria-hidden="true">${ART[p.art]}</div></header><div class="body page-in" id="pb">${p.body()}</div>`;
+    $('#secName').textContent=`${i+1}/${P.length} · ${p.name}`;
+    $('#dots').innerHTML=P.map((_,k)=>`<i class="${k===i?'on':k<i?'done':''}"></i>`).join('');
+    $('#bPrev').disabled=i===0;$('#bNext').disabled=i===P.length-1;
+    if(location.hash!=='#'+p.id)history.replaceState(null,'','#'+p.id);
+    document.querySelectorAll('.seg').forEach(drawSeg);
+    (INIT[p.id]||(()=>{}))();
+    renderMenu();
+  };
+  const leaf=document.createElement('div');leaf.className='leaf';
+  if(cur<0||matchMedia('(prefers-reduced-motion: reduce)').matches||!leaf.animate){go();return}
+  $('.desk').appendChild(leaf);
+  const a=leaf.animate(dir>0?[{transform:'rotateY(0deg)'},{transform:'rotateY(-90deg)',offset:.5},{transform:'rotateY(-180deg)',opacity:.2}]:[{transform:'rotateY(-180deg)',opacity:.2},{transform:'rotateY(-90deg)',offset:.5},{transform:'rotateY(0deg)'}],{duration:620,easing:'ease-in-out'});
+  setTimeout(go,300);a.onfinish=()=>leaf.remove();
+}
+const byId=id=>P.findIndex(p=>p.id===id);
+function renderMenu(){$('#menu').innerHTML=P.map((p,i)=>`<button role="menuitem" data-go="${p.id}" class="${i===cur?'cur':''}">${i?i+'. ':''}${esc(p.name)}${p.pts?` · ${p.pts} балл`:''}</button>`).join('')+`<button data-jr="1">Электронды журнал</button>`}
+
+/* ================= page behaviours ================= */
+let clockT;
+const INIT={
+ ahual(){
+  const upd=()=>{const n=st.yes.length;const b=$('#yesBar');if(!b)return;b.style.width=n*20+'%';$('#yesN').textContent=n+'/5';
+   const r=$('#rays');if(r)r.innerHTML=[...Array(4+n*4)].map((_,i,a)=>{const g=i/a.length*Math.PI*2;return `<path d="M${110+Math.cos(g)*52} ${95+Math.sin(g)*52} L${110+Math.cos(g)*(70+n*3)} ${95+Math.sin(g)*(70+n*3)}"/>`}).join('')};
+  const tick=()=>{const d=new Date();const h=$('#hh'),m=$('#mm');if(!h){clearInterval(clockT);return}
+   h.setAttribute('transform',`rotate(${(d.getHours()%12)*30+d.getMinutes()/2})`);m.setAttribute('transform',`rotate(${d.getMinutes()*6})`);
+   $('#clockTxt').textContent=d.toLocaleTimeString('kk-KZ',{hour:'2-digit',minute:'2-digit'})};
+  clearInterval(clockT);tick();clockT=setInterval(tick,10000);upd();
+  $('#yes').onclick=e=>{const b=e.target.closest('.yq');if(!b)return;const i=+b.dataset.y;
+   if(st.yes.includes(i)){st.yes=st.yes.filter(x=>x!==i);b.classList.remove('on')}else{st.yes.push(i);b.classList.add('on')}save();upd();
+   if(st.yes.length===5)toast('Керемет! Сабақты бастаймыз!')};
+ },
+ uy(){
+  let sel=null,done=0;
+  const sci=$('#sci'),ach=$('#ach');
+  sci.onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('ok'))return;sci.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=+b.dataset.i};
+  ach.onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('ok'))return;
+   if(sel===null){toast('Алдымен ғалымды таңдаңыз');return}
+   const s=sci.querySelector(`[data-i="${sel}"]`);
+   if(+b.dataset.i===sel){s.classList.remove('sel');s.classList.add('ok');b.classList.add('ok');done++;$('#mCount').textContent=done+'/5';toast(STUD[sel]+': дұрыс! Енді бір сөйлеммен түсіндір.');sel=null}
+   else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),450)}};
+ },
+ zhana(){},
+ kitap(){
+  let place={},pick=null;
+  const order=SORT.map((_,i)=>i).sort((a,b)=>((a*7)%17)-((b*7)%17));
+  const draw=()=>{
+   const card=i=>`<button class="cardx${pick===i?' picked':''}" data-k="${i}" draggable="true">${SORT[i][0]}<br><small>${SORT[i][1]}</small></button>`;
+   $('#pool').innerHTML=order.filter(i=>place[i]===undefined).map(card).join('')||'<span style="color:var(--muted);font-weight:700">Барлық карта орналастырылды. «Тексеру» батырмасын басыңдар.</span>';
+   document.querySelectorAll('.col').forEach(c=>{const ci=+c.dataset.c;c.querySelectorAll('.cardx').forEach(x=>x.remove());order.filter(i=>place[i]===ci).forEach(i=>c.insertAdjacentHTML('beforeend',card(i)));c.querySelector(`[data-cnt="${ci}"]`).textContent=c.querySelectorAll('.cardx').length});
+  };
+  const put=(k,ci)=>{if(ci===null)delete place[k];else place[k]=ci;pick=null;$('#sRes').textContent='';draw()};
+  $('#pb').onclick=e=>{const c=e.target.closest('.cardx');if(c){const k=+c.dataset.k;e.stopPropagation();
+     if(pick===k){pick=null}else if(pick===null||place[k]===undefined){pick=k}else{pick=k}draw();return}
+   const col=e.target.closest('.col');if(col&&pick!==null){put(pick,+col.dataset.c);return}
+   if(e.target.closest('#pool')&&pick!==null&&place[pick]!==undefined)put(pick,null)};
+  $('#pb').ondragstart=e=>{const c=e.target.closest('.cardx');if(c)e.dataTransfer.setData('text/plain',c.dataset.k)};
+  document.querySelectorAll('.col').forEach(c=>{c.ondragover=e=>{e.preventDefault();c.classList.add('hot')};c.ondragleave=()=>c.classList.remove('hot');c.ondrop=e=>{e.preventDefault();c.classList.remove('hot');put(+e.dataTransfer.getData('text/plain'),+c.dataset.c)}});
+  $('#sChk').onclick=()=>{let ok=0,n=0;document.querySelectorAll('.col .cardx').forEach(x=>{const k=+x.dataset.k;n++;const r=SORT[k][2]===place[k];if(r)ok++;x.classList.add(r?'right':'wrong')});
+   $('#sRes').textContent=`${SORT.length} картаның ${ok}-і дұрыс${n<SORT.length?`, ${SORT.length-n} карта әлі орналастырылмаған`:''}.`};
+  $('#sRst').onclick=()=>{place={};pick=null;$('#sRes').textContent='';draw()};
+  draw();
+ },
+ zhup(){
+  const lab={L:'жарық',D:'көлеңке'};
+  document.querySelectorAll('.stl button').forEach(b=>b.onclick=()=>{const v=b.dataset.v==='L'?'D':b.dataset.v==='D'?'':'L';b.dataset.v=v;b.className=v;b.querySelector('.tag').textContent=lab[v]||'таңдау';$('#pRes').textContent=''});
+  $('#pChk').onclick=()=>{let ok=0,n=0;document.querySelectorAll('.stl').forEach(g=>{const p=PAIRS[+g.dataset.p];g.querySelectorAll('button').forEach(b=>{n++;const r=b.dataset.v===p.items[+b.dataset.i][1];if(r)ok++;b.classList.add(r?'right':'wrong')})});$('#pRes').textContent=`${n} тұжырымның ${ok}-і дұрыс бөлінді.`};
+  $('#pRst').onclick=()=>{document.querySelectorAll('.stl button').forEach(b=>{b.dataset.v='';b.className='';b.querySelector('.tag').textContent='таңдау'});$('#pRes').textContent=''};
+ },
+ zheke(){
+  const view=k=>{const x=PORT[k];document.querySelectorAll('#pBar button').forEach((b,i)=>b.classList.toggle('on',i===k));
+   $('#pView').innerHTML=`<div class="port"><div class="frame"><div class="pic"><svg viewBox="0 0 100 120"><circle cx="50" cy="42" r="24" fill="${x.col}"/><path d="M10 118 Q50 50 90 118Z" fill="${x.col}"/><text x="50" y="50" text-anchor="middle" font-family="Lora,serif" font-weight="700" font-size="20" fill="#24303b">${x.n.split(' ').map(w=>w[0]).join('')}</text></svg></div><h3>${esc(x.n)}</h3><p>${esc(x.r)}</p><p style="font-weight:700">Оқушы: ${esc(x.s)} · ${esc(x.p)}</p></div>
+    <div class="steps">
+     <div class="card"><span class="num">1</span><div><b>Кім? Өмірі мен қызметі</b><ul class="facts">${x.f.slice(0,1).map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div></div>
+     <div class="card"><span class="num">2</span><div><b>Басты туындысы. Онда қоғамдық өмір қалай бейнеленген?</b><ul class="facts">${x.f.slice(1).map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div></div>
+     <div class="card"><span class="num">3</span><div><b>Идеялық бағыты және тарихи маңызы</b><div style="color:var(--muted);font-weight:600">Туынды қандай идеяны ұстанды? Кеңестік идеология оған қалай әсер етті? Бүгін біз үшін неге маңызды?</div></div></div>
+     ${adal(x.v[0],x.v[1]).replace('class="adal"','class="adal" style="margin-top:0"')}
+    </div></div>`};
+  $('#pBar').onclick=e=>{const b=e.target.closest('button');if(b)view(+b.dataset.k)};view(0);
+ },
+ bekitu(){
+  let timer=null,left=30;
+  const g=st.game;
+  const tiles=()=>{$('#tiles').innerHTML=GAME.map((_,i)=>`<button class="tile${g.open.includes(i)?' open':''}${g.cur===i?' cur':''}" data-q="${i}" aria-label="${i+1}-ұяшық">${i+1}</button>`).join('')};
+  const hg=u=>`<svg viewBox="0 0 70 100" aria-hidden="true"><rect x="5" y="2" width="60" height="9" rx="4" fill="#c88f22"/><rect x="5" y="89" width="60" height="9" rx="4" fill="#c88f22"/><path d="M12 11 Q12 40 33 50 Q12 60 12 89 H58 Q58 60 37 50 Q58 40 58 11Z" fill="#fffaf0" stroke="#c88f22" stroke-width="3"/><path d="M${16+u*14} ${18+u*28} H${54-u*14} Q50 38 35 48 Q20 38 ${16+u*14} ${18+u*28}Z" fill="#e9b13c"/><path d="M16 87 Q35 ${86-u*26} 54 87Z" fill="#e9b13c"/>${u<1?'<rect x="34" y="49" width="2" height="36" fill="#e9b13c"/>':''}</svg>`;
+  const idle=()=>{clearInterval(timer);const all=g.open.length===GAME.length;
+   $('#qbox').innerHTML=all?`<div class="win show"><h3 style="font-size:1.6em">Құпия сурет ашылды!</h3><p style="font-weight:800;margin:.5em 0 0">«Абай жолы» — әлем әдебиетінің кітапханасына енген қазақ әдебиетінің жауһары. Абайдың «Ақырын жүріп, анық бас, еңбегің кетпес далаға» сөзі — бүгінгі сабақтың түйіні.</p></div>`
+   :`<div class="card"><h3>Ұяшықты таңда</h3><p style="margin:.4em 0 0">Ашылды: <b>${g.open.length}/9</b>. Кезек: <b>${esc(STUD[g.open.length%5])}</b>. Суретте не жасырылғанын болжап көр!</p></div><div class="hg">${hg(0)}<b>30</b><span style="font-weight:700">секунд әр сұраққа</span></div>`};
+  const ask=i=>{g.cur=i;save();tiles();left=30;const q=GAME[i];
+   $('#qbox').innerHTML=`<div class="who">${i+1}-сұрақ · жауап береді: ${esc(STUD[g.open.length%5])}</div><h3>${esc(q[0])}</h3><div class="opts">${q[1].map((o,k)=>`<button data-o="${k}">${esc(o)}</button>`).join('')}</div><div class="hg" id="hg">${hg(0)}<b id="sec">30</b><span style="font-weight:700">секунд қалды</span></div>`;
+   clearInterval(timer);timer=setInterval(()=>{left--;const h=$('#hg');if(!h){clearInterval(timer);return}h.innerHTML=`${hg((30-left)/30)}<b id="sec">${left}</b><span style="font-weight:700">${left>0?'секунд қалды':'уақыт бітті! Сыныптан көмек сұра'}</span>`;if(left<=0)clearInterval(timer)},1000);
+   $('#qbox').querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.o;
+    if(k===q[2]){b.classList.add('right');clearInterval(timer);g.open.push(i);g.cur=null;save();toast('Дұрыс! Ұяшық ашылды');setTimeout(()=>{tiles();idle()},900)}
+    else{b.classList.add('wrong');b.disabled=true}}};
+  $('#tiles').onclick=e=>{const b=e.target.closest('.tile');if(b)ask(+b.dataset.q)};
+  $('#gRst').onclick=()=>{g.open=[];g.cur=null;save();tiles();idle()};
+  tiles();idle();
+ },
+ refleksiya(){
+  let who=null;
+  const seats=()=>{for(let r=1;r<=3;r++){const ss=STUD.filter(s=>st.seats[s]===r);$('#seat'+r).innerHTML=ss.map(s=>`<span class="seat">${esc(s)}</span>`).join('')+[...Array(Math.max(0,5-ss.length))].map(()=>'<span class="seat empty"></span>').join('')}};
+  const fill=()=>{['a','b','c'].forEach((k,i)=>{const el=$('#r'+(i+1));el.value=who?(st.refl[who]?.[k]||''):'';el.disabled=!who})};
+  $('#rBar').onclick=e=>{const b=e.target.closest('button');if(!b)return;who=b.dataset.s;document.querySelectorAll('#rBar button').forEach(x=>x.style.background=x===b?'#d9a131':'#ffffff1a');$('#rWho').textContent=who+': орныңды таңда және билетіңді толтыр';fill()};
+  document.querySelectorAll('.rowx').forEach(r=>{const f=()=>{if(!who){toast('Алдымен атыңды таңда');return}st.seats[who]=+r.dataset.r;save();seats();renderJournal()};r.onclick=f;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+  document.querySelectorAll('[data-rk]').forEach(inp=>inp.oninput=()=>{if(!who)return;st.refl[who]=st.refl[who]||{};st.refl[who][inp.dataset.rk]=inp.value;save();renderJournal()});
+  seats();fill();
+ },
+ uyge(){}
+};
+
+/* ================= journal ================= */
+const ROWN=['','1-қатар: бәрін түсіндім','2-қатар: сұрағым бар','3-қатар: қайталау керек'];
+function tsv(){
+ const head=['Оқушы',...TASKS.map(t=>`${t.name} (${t.max})`),'Барлығы (10)','Баға','Рефлексия: орын','Білдім','Таң қалдырған','Адал азамат'];
+ const rows=STUD.map(s=>{const r=st.refl[s]||{};const n=total(s);return [s,...TASKS.map(t=>score(s,t.id)??''),has(s)?n:'',has(s)?mark(n):'',ROWN[st.seats[s]||0]||'',r.a||'',r.b||'',r.c||'']});
+ return [head,...rows].map(r=>r.map(c=>String(c).replace(/[\t\n]/g,' ')).join('\t')).join('\n');
+}
+function txt(){
+ const d=new Date();
+ return `Электронды журнал · Кеңестік Қазақстандағы әдебиет және өнер · ${d.toLocaleDateString('kk-KZ')}\n`+STUD.map(s=>{const n=total(s);const r=st.refl[s]||{};return `${s}: ${TASKS.map(t=>`${t.name} ${score(s,t.id)??'–'}/${t.max}`).join(', ')}; барлығы ${n}/10${has(s)?`, баға «${mark(n)}»`:''}${st.seats[s]?'; '+ROWN[st.seats[s]]:''}${r.a?'; білдім: '+r.a:''}`}).join('\n')+
+ (st.refl.pair0||st.refl.pair1?`\nЖұптық қорытындылар:\n1-жұп: ${st.refl.pair0||'–'}\n2-жұп: ${st.refl.pair1||'–'}`:'');
+}
+function renderJournal(){
+ const t=$('#jt');
+ t.innerHTML=`<thead><tr><th>Оқушы</th>${TASKS.map(x=>`<th>${x.full.split(' · ')[0]}<br>${x.name}<br><span style="color:var(--gold-d)">${x.max} балл</span></th>`).join('')}<th>Барлығы</th><th>Баға</th></tr></thead><tbody>${STUD.map(s=>`<tr><td>${esc(s)}</td>${TASKS.map(x=>`<td><select data-s="${esc(s)}" data-t="${x.id}" aria-label="${esc(s)} ${x.name}"><option value="">–</option>${[...Array(x.max+1)].map((_,i)=>`<option ${score(s,x.id)===i?'selected':''}>${i}</option>`).join('')}</select></td>`).join('')}<td class="tot">${total(s)}/10</td><td class="mk">${has(s)?`<b>${mark(total(s))}</b>`:'–'}</td></tr>`).join('')}</tbody>`;
+ $('#jtxt').value=tsv();
+}
+$('#jt').onchange=e=>{const s=e.target.closest('select');if(!s)return;setScore(s.dataset.s,s.dataset.t,s.value===''?null:+s.value)};
+const openJr=v=>{$('#jr').classList.toggle('open',v);if(v){renderJournal();$('#jrClose').focus()}};
+const copy=async(text,ok)=>{try{await navigator.clipboard.writeText(text);toast(ok)}catch(e){const a=$('#jtxt');a.value=text;a.focus();a.select();toast('Мәтін белгіленді: Ctrl+C басыңыз')}};
+$('#cpTsv').onclick=()=>copy(tsv(),'Көшірілді: Excel-ге қойыңыз (Ctrl+V)');
+$('#cpTxt').onclick=()=>copy(txt(),'Нәтижелер мәтін ретінде көшірілді');
+$('#clr').onclick=()=>$('#cfm').classList.add('show');
+$('#cfN').onclick=()=>$('#cfm').classList.remove('show');
+$('#cfY').onclick=()=>{st.scores={};st.refl={};st.seats={};save();$('#cfm').classList.remove('show');renderJournal();document.querySelectorAll('.seg').forEach(drawSeg);toast('Журнал тазаланды')};
+$('#jrClose').onclick=()=>openJr(false);$('#jrShade').onclick=()=>openJr(false);
+
+/* ================= global events ================= */
+document.addEventListener('click',e=>{
+ const sg=e.target.closest('.seg button');if(sg){const seg=sg.parentElement;setScore(seg.dataset.s,seg.dataset.t,sg.dataset.v==='x'?null:+sg.dataset.v);toast(`${seg.dataset.s}: ${sg.dataset.v==='x'?'балл өшірілді':sg.dataset.v+' балл жазылды'}`);return}
+ const g=e.target.closest('[data-go]');if(g){$('#menu').classList.remove('show');const i=byId(g.dataset.go);show(i,i>=cur?1:-1);return}
+ if(e.target.closest('[data-jr]')){$('#menu').classList.remove('show');openJr(true);return}
+ if(!e.target.closest('#menu,#bMenu'))$('#menu').classList.remove('show');
+});
+document.addEventListener('input',e=>{const k=e.target.dataset?.refl;if(k){st.refl[k]=e.target.value;save()}});
+$('#bPrev').onclick=()=>show(cur-1,-1);$('#bNext').onclick=()=>show(cur+1,1);$('#bHome').onclick=()=>show(0,-1);
+$('#bMenu').onclick=()=>{const m=$('#menu');m.classList.toggle('show');$('#bMenu').setAttribute('aria-expanded',m.classList.contains('show'))};
+$('#bJr').onclick=()=>openJr(true);
+$('#bFull').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){toast('Бұл терезеде толық экран рұқсат етілмеген: F11 басыңыз')}};
+document.addEventListener('keydown',e=>{if($('#app').hidden||e.target.closest('input,textarea,select'))return;
+ if(e.key==='ArrowRight'||e.key==='PageDown')show(cur+1,1);if(e.key==='ArrowLeft'||e.key==='PageUp')show(cur-1,-1);if(e.key==='Escape'){openJr(false);$('#menu').classList.remove('show')}});
+addEventListener('hashchange',()=>{const i=byId(location.hash.slice(1));if(i>=0&&i!==cur)show(i,i>cur?1:-1)});
+
+function enter(startId){const c=$('#cover');$('#app').hidden=false;c.classList.add('gone');const i=byId(startId);show(i>=0?i:0);setTimeout(()=>c.hidden=true,700)}
+$('#openBook').onclick=()=>{$('#cover').classList.add('open');setTimeout(()=>enter('mazmun'),matchMedia('(prefers-reduced-motion: reduce)').matches?0:1100)};
+$('#bk').onclick=()=>$('#openBook').click();
+const h=location.hash.slice(1);if(h&&byId(h)>=0)enter(h);
+renderJournal();renderMenu();
+}
+</script>
+</body>
+</html>
