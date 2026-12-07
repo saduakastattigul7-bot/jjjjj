@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Еңлік-Кебек — анимациялық бейне сахналары</title>
+<style>
+  @font-face{font-family:"PT Sans";font-weight:400;src:url(../../fonts/pt-sans-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+  @font-face{font-family:"PT Sans";font-weight:400;src:url(../../fonts/pt-sans-cyrillic-ext-400-normal.woff2) format("woff2");unicode-range:U+0460-052F}
+  @font-face{font-family:"PT Sans";font-weight:400;src:url(../../fonts/pt-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+  @font-face{font-family:"PT Sans";font-weight:700;src:url(../../fonts/pt-sans-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+  @font-face{font-family:"PT Sans";font-weight:700;src:url(../../fonts/pt-sans-cyrillic-ext-700-normal.woff2) format("woff2");unicode-range:U+0460-052F}
+  @font-face{font-family:"PT Sans";font-weight:700;src:url(../../fonts/pt-sans-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+  @font-face{font-family:"PT Serif";font-weight:700;src:url(../../fonts/pt-serif-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+  @font-face{font-family:"PT Serif";font-weight:700;src:url(../../fonts/pt-serif-cyrillic-ext-700-normal.woff2) format("woff2");unicode-range:U+0460-052F}
+  @font-face{font-family:"PT Serif";font-weight:700;src:url(../../fonts/pt-serif-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+  html,body{margin:0;padding:0;background:#000;overflow:hidden}
+  #stage{position:relative;width:1280px;height:720px;overflow:hidden;font-family:"PT Sans",sans-serif}
+  svg{position:absolute;inset:0}
+  #cap{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);max-width:1080px;padding:12px 26px;
+       background:rgba(255,250,236,.92);border:3px solid #d6a93a;border-radius:18px;color:#2b2416;font-size:30px;line-height:1.25;
+       font-weight:700;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+  #cap:empty{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="svg" width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="cap"></div>
+</div>
+<script src="../../js/art.js"></script>
+<script>
+"use strict";
+/* ---------- уақыт сызығы ---------- */
+let NARR = null;
+const FPS = 25;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const easeOut=t=>1-Math.pow(1-clamp(t),3);
+const back=t=>{t=clamp(t);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const $=id=>document.getElementById(id);
+const setT=(id,tr)=>{const e=$(id);if(e)e.setAttribute("transform",tr)};
+const setO=(id,o)=>{const e=$(id);if(e)e.setAttribute("opacity",clamp(o).toFixed(3))};
+
+function durFor(text){return Math.max(9, text.length/12.5 + 3);}
+
+/* ---------- ортақ көркем элементтер (js/art.js) ---------- */
+const {DEFS,person,animPerson,place,wrap,yurt,cloud,heart,bird,hills,ornamentCorner,stars,twinkle}=window.ART;
+
+/* ---------- сахналар ---------- */
+const SCENES = {};
+
+SCENES.title = {
+  svg(){return `
+   <rect width="1280" height="720" fill="url(#skyTitle)"/>
+   <defs><linearGradient id="skyTitle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3f0"/><stop offset=".7" stop-color="#fff1cf"/><stop offset="1" stop-color="#ffe2a8"/></linearGradient></defs>
+   <g id="t-sun"><circle r="230" fill="url(#gSunGlow)"/><g id="t-rays">${Array.from({length:16},(_,i)=>`<path d="M0,-150 L12,-230 L-12,-230 Z" fill="#ffe38a" opacity=".55" transform="rotate(${i*22.5})"/>`).join("")}</g><circle r="105" fill="url(#gSun)"/></g>
+   ${cloud("t-c1",200,140,1)}${cloud("t-c2",1000,110,.8)}${cloud("t-c3",640,80,.6)}
+   ${bird("t-b1")}${bird("t-b2")}${bird("t-b3")}
+   ${hills("#a8d08d","#7fb771","#5f9e5a")}
+   ${yurt(170,560,1.05)}${yurt(330,585,.8,"#2f7fc8")}${yurt(1080,575,1)}
+   <g id="t-card" filter="url(#fSoft)">
+     <rect x="-430" y="-150" width="860" height="300" rx="34" fill="url(#gCard)" stroke="url(#gGoldH)" stroke-width="8"/>
+     ${ornamentCorner(-395,-115,.9,0)}${ornamentCorner(395,-115,.9,90)}${ornamentCorner(395,115,.9,180)}${ornamentCorner(-395,115,.9,270)}
+     <text x="0" y="-62" text-anchor="middle" font-family="PT Sans" font-weight="700" font-size="34" fill="#2f6f8f">Шәкәрім Құдайбердіұлы</text>
+     <text x="0" y="22" text-anchor="middle" font-family="PT Serif" font-weight="700" font-size="84" fill="#8e1b2a">«Еңлік-Кебек»</text>
+     <text x="0" y="92" text-anchor="middle" font-family="PT Sans" font-weight="700" font-size="40" fill="#3c6b3f">дастанының жаңашылдығы</text>
+   </g>`},
+  update(t,d){
+    const k=easeOut(prog(t,0,3));
+    setT("t-sun",`translate(640,${lerp(560,250,k)})`);
+    setT("t-rays",`rotate(${t*8})`);
+    setT("t-c1",`translate(${200+t*14},140)`);setT("t-c2",`translate(${1000-t*10},110) scale(.8)`);setT("t-c3",`translate(${640+t*6},80) scale(.6)`);
+    [["t-b1",0],["t-b2",.6],["t-b3",1.1]].forEach(([id,o],i)=>{const x=-60+(t-o)*120;const y=210+i*22+Math.sin(t*3+i)*8;const f=1+0.25*Math.sin(t*12+i);setT(id,`translate(${x},${y}) scale(1,${f})`)});
+    const c=back(prog(t,1.2,2.4));
+    setT("t-card",`translate(640,330) scale(${(0.2+0.8*c).toFixed(3)})`);
+    setO("t-card",prog(t,1.2,1.8));
+  }
+};
+
+SCENES.shakarim = {
+  svg(){return `
+   <defs><radialGradient id="gRoom" cx=".55" cy=".55" r=".75"><stop offset="0" stop-color="#ffe9b8"/><stop offset=".55" stop-color="#e9b979"/><stop offset="1" stop-color="#8a5a35"/></radialGradient></defs>
+   <rect width="1280" height="720" fill="url(#gRoom)"/>
+   <g stroke="#a06c3c" stroke-width="7" opacity=".45">${Array.from({length:22},(_,i)=>`<line x1="${i*70-200}" y1="160" x2="${i*70+100}" y2="560"/><line x1="${i*70+100}" y1="160" x2="${i*70-200}" y2="560"/>`).join("")}</g>
+   <path d="M0,150 Q640,60 1280,150 L1280,170 Q640,80 0,170 Z" fill="#b9333d"/>
+   <path d="M0,560 L1280,560 L1280,720 L0,720 Z" fill="#9b3a2a"/>
+   <g opacity=".55" stroke="#ffd76a" stroke-width="4" fill="none">${Array.from({length:9},(_,i)=>`<path d="M${i*150},640 c20,-30 50,-30 70,0 c20,30 50,30 70,0"/>`).join("")}</g>
+   <g id="s-glow"><circle cx="860" cy="420" r="260" fill="url(#gGlow)" opacity=".7"/></g>
+   ${wrap("shak",person("shak",{robe:"url(#gDark)",hat:"dark",beard:"dark",hair:"none",mood:"smile",belt:"#7a5a2a",trim:"#e6b53e",
+       holds:`<path d="M0,84 L40,40" stroke="#f6f1e2" stroke-width="5"/><path d="M40,40 Q70,0 60,-20 Q48,10 34,44 Z" fill="#fffdf6" stroke="#cfc8b8"/>`}))}
+   <g transform="translate(560,560)">
+     <rect x="-20" y="-60" width="560" height="60" rx="10" fill="#7a4a24"/><rect x="0" y="0" width="30" height="80" fill="#5e3818"/><rect x="490" y="0" width="30" height="80" fill="#5e3818"/>
+     <g id="s-paper"><path d="M150,-64 L420,-64 L440,-90 L170,-90 Z" fill="#fffaf0" stroke="#d8cdb0" stroke-width="2"/>
+       ${Array.from({length:4},(_,i)=>`<path id="s-ln${i}" d="M${185+i*4},${-84+i*6} q30,-4 60,0 t60,0 t60,0 t60,0" stroke="#3a2f2a" stroke-width="2" fill="none" stroke-dasharray="260" stroke-dashoffset="260"/>`).join("")}
+     </g>
+     <g transform="translate(470,-64)"><rect x="-10" y="-40" width="20" height="40" rx="4" fill="#fff6e0"/><g id="s-flame"><ellipse cx="0" cy="-54" rx="9" ry="18" fill="#ffb93b"/><ellipse cx="0" cy="-50" rx="5" ry="10" fill="#fff6c8"/></g></g>
+   </g>
+   <g id="s-bubbles">${["ел аузы","шынайы оқиға","Еңлік","Кебек"].map((w,i)=>`<g id="s-bb${i}"><rect x="-90" y="-28" width="180" height="56" rx="28" fill="#fffdf6" stroke="#2f7fc8" stroke-width="4" filter="url(#fSoft)"/><text x="0" y="10" text-anchor="middle" font-family="PT Sans" font-weight="700" font-size="28" fill="#1d4f86">${w}</text></g>`).join("")}</g>
+  `},
+  update(t,d){
+    place("shak",700,560,1.15);
+    animPerson("shak",t,{armR:-58+Math.sin(t*5)*8,seed:.3,tilt:2});
+    setT("s-flame",`translate(0,0) scale(${1+Math.sin(t*13)*.06},${1+Math.sin(t*9)*.1})`);
+    setO("s-glow",.75+Math.sin(t*7)*.1);
+    for(let i=0;i<4;i++){const k=prog(t,2+i*1.6,3.6+i*1.6);document.getElementById("s-ln"+i).setAttribute("stroke-dashoffset",(260*(1-k)).toFixed(1));}
+    for(let i=0;i<4;i++){
+      const a=0.5+i*1.3, k=easeOut(prog(t,a,a+2.4));
+      const x=lerp(120,560+i*30,k), y=lerp(160+i*95,330+i*14,k)-Math.sin(k*Math.PI)*60;
+      setT("s-bb"+i,`translate(${x},${y}) scale(${lerp(1,.35,prog(t,a+1.8,a+2.6))})`);
+      setO("s-bb"+i,prog(t,a,a+.4)*(1-prog(t,a+2.2,a+2.6)));
+    }
+  }
+};
+
+SCENES.meet = {
+  svg(){return `
+   <defs><linearGradient id="skyMeet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0f2"/><stop offset="1" stop-color="#e8f6ee"/></linearGradient></defs>
+   <rect width="1280" height="720" fill="url(#skyMeet)"/>
+   <circle cx="1100" cy="110" r="60" fill="url(#gSun)"/>
+   ${cloud("m-c1",300,120,.9)}${cloud("m-c2",900,90,.7)}
+   ${hills("#b5d99a","#8cc47b","#69ab61")}
+   <path d="M600,720 Q640,600 620,470 Q660,600 700,720 Z" fill="#8ccbea" opacity=".9"/>
+   ${yurt(120,560,1)}${yurt(280,590,.85)}${yurt(1000,570,1,"#2f7fc8")}${yurt(1160,595,.85,"#2f7fc8")}
+   <g transform="translate(200,420)"><rect x="-4" y="0" width="8" height="120" fill="#6b4a2a"/><path d="M4,4 L120,20 L4,40 Z" fill="#d83a4a"/><text x="44" y="30" font-family="PT Sans" font-weight="700" font-size="22" fill="#fff">Найман</text></g>
+   <g transform="translate(1080,420)"><rect x="-4" y="0" width="8" height="120" fill="#6b4a2a"/><path d="M-4,4 L-130,20 L-4,40 Z" fill="#2f7fc8"/><text x="-120" y="30" font-family="PT Sans" font-weight="700" font-size="22" fill="#fff">Тобықты</text></g>
+   ${wrap("enl",person("enl",{robe:"url(#gRed)",hat:"takiya",hair:"braids",lashes:true,trim:"#ffd76a",collar:"#fffaf0"}))}
+   ${wrap("keb",person("keb",{robe:"url(#gBlue)",hat:"kalpak",hair:"short",trim:"#ffd76a",belt:"#5a3a1a"}))}
+   ${heart("m-heart",1.6)}
+   <g id="m-cloud" opacity="0"><ellipse cx="0" cy="0" rx="220" ry="58" fill="#5b6475"/><circle cx="-90" cy="-30" r="56" fill="#5b6475"/><circle cx="40" cy="-46" r="66" fill="#5b6475"/><circle cx="140" cy="-18" r="48" fill="#5b6475"/>
+     <text x="0" y="16" text-anchor="middle" font-family="PT Sans" font-weight="700" font-size="34" fill="#fff">Атастырылған қыз</text></g>
+  `},
+  update(t,d){
+    setT("m-c1",`translate(${300+t*10},120) scale(.9)`);setT("m-c2",`translate(${900-t*8},90) scale(.7)`);
+    const k=easeOut(prog(t,0,4.2));
+    const walking=t<4.2;
+    place("enl",lerp(-120,470,k),585+(walking?-Math.abs(Math.sin(t*8))*8:0),.95);
+    place("keb",lerp(1400,810,k),585+(walking?-Math.abs(Math.sin(t*8+1))*8:0),.95,true);
+    animPerson("enl",t,{walk:walking,seed:.1});
+    animPerson("keb",t,{walk:walking,seed:.6});
+    const h=back(prog(t,4.4,5.4));
+    const sad=prog(t,d-5.5,d-4.5);
+    setT("m-heart",`translate(640,${330-Math.sin(t*2)*8}) scale(${(h*(1+Math.sin(t*6)*.05)*(1-sad*.35)).toFixed(3)})`);
+    setO("m-heart",prog(t,4.4,4.8)*(1-sad*.5));
+    setO("m-cloud",sad*.95);
+    setT("m-cloud",`translate(${lerp(400,470,sad)},${lerp(140,170,sad)})`);
+  }
+};
+
+SCENES.escape = {
+  svg(){return `
+   <defs><linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a55"/><stop offset=".7" stop-color="#4b5a92"/><stop offset="1" stop-color="#8a7fb0"/></linearGradient></defs>
+   <rect width="1280" height="720" fill="url(#skyNight)"/>
+   ${stars("e-s",70,7)}
+   <g id="e-moon"><circle r="140" fill="url(#gSunGlow)" opacity=".35"/><circle r="70" fill="url(#gMoon)"/><circle cx="-20" cy="-14" r="10" fill="#e3ddc2"/><circle cx="18" cy="20" r="14" fill="#e3ddc2"/></g>
+   <path d="M0,470 L160,300 L260,380 L420,220 L560,360 L700,250 L860,390 L1000,240 L1140,350 L1280,280 L1280,720 L0,720 Z" fill="#3a4378"/>
+   <path d="M420,220 L460,262 L440,262 L420,248 L398,264 L384,252 Z M1000,240 L1040,284 L1018,280 L1000,266 L980,282 L966,272 Z" fill="#e8ecff"/>
+   <path d="M0,560 L220,440 L380,520 L560,420 L760,520 L960,430 L1280,540 L1280,720 L0,720 Z" fill="#2c335f"/>
+   <path d="M0,640 Q320,580 640,630 T1280,620 L1280,720 L0,720 Z" fill="#1f2547"/>
+   <text x="560" y="200" text-anchor="middle" font-family="PT Serif" font-weight="700" font-size="40" fill="#fff6c8" opacity=".9">Шыңғыстау</text>
+   <g transform="translate(1080,600)"><path d="M-70,0 Q-60,-90 0,-100 Q60,-90 70,0 Z" fill="#14182f"/><g id="e-fire"><circle cx="0" cy="-26" r="60" fill="url(#gGlow)" opacity=".8"/><path d="M-12,-8 Q-14,-34 0,-50 Q14,-34 12,-8 Z" fill="#ffb93b"/><path d="M-6,-8 Q-6,-24 0,-34 Q6,-24 6,-8 Z" fill="#fff6c8"/></g></g>
+   ${wrap("enl2",person("enl2",{robe:"url(#gRed)",hat:"takiya",hair:"braids",lashes:true,trim:"#ffd76a",collar:"#fffaf0"}))}
+   ${wrap("keb2",person("keb2",{robe:"url(#gBlue)",hat:"kalpak",hair:"short",trim:"#ffd76a",belt:"#5a3a1a"}))}
+   <g id="e-ff">${Array.from({length:14},(_,i)=>`<circle id="e-f${i}" r="4" fill="#fff59a"/>`).join("")}</g>
+  `},
+  update(t,d){
+    twinkle("e-s",70,t);
+    setT("e-moon",`translate(${lerp(180,260,t/d)},${lerp(150,120,t/d)})`);
+    const k=prog(t,0,d*.8);
+    const x=lerp(-80,900,k);
+    const walking=k<1;
+    const bob=walking?-Math.abs(Math.sin(t*7))*6:0;
+    place("keb2",x+70,592+bob,.68);
+    place("enl2",x-20,592-Math.abs(Math.sin(t*7+1))*(walking?6:0),.6);
+    animPerson("keb2",t,{armL:30,seed:.2});
+    animPerson("enl2",t,{armR:-30,seed:.7});
+    setT("e-fire",`scale(${1+Math.sin(t*11)*.06},${1+Math.sin(t*8)*.1})`);
+    for(let i=0;i<14;i++){const fx=100+((i*97+t*30)%1080);const fy=520+Math.sin(t*1.5+i)*60+(i%3)*30;setT("e-f"+i,`translate(${fx},${fy})`);setO("e-f"+i,.3+.7*Math.abs(Math.sin(t*2+i)))}
+  }
+};
+
+SCENES.verdict = {
+  svg(){return `
+   <defs><linearGradient id="skyGrey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa6b8"/><stop offset="1" stop-color="#e4dccb"/></linearGradient></defs>
+   <rect width="1280" height="720" fill="url(#skyGrey)"/>
+   <g id="v-dark"><rect width="1280" height="720" fill="#2a2f45"/></g>
+   <path d="M140,600 L140,330 Q160,170 640,130 Q1120,170 1140,330 L1140,600 Z" fill="url(#gYurt)" opacity=".85"/>
+   <path d="M140,340 Q640,280 1140,340 L1140,362 Q640,302 140,362 Z" fill="#b9333d"/>
+   <path d="M0,600 L1280,600 L1280,720 L0,720 Z" fill="#7a5a3a"/>
+   ${[170,1150,1040].map((x,i)=>`<g transform="translate(${x},600) scale(.62)" opacity=".55">${person("eld"+i,{robe:"url(#gDark)",hat:"borik",beard:"white",old:true,mood:"stern"})}</g>`).join("")}
+   ${wrap("bi",person("bi",{robe:"url(#gGreen)",hat:"borik",beard:"white",old:true,mood:"stern",trim:"#e6b53e",belt:"#7a5a2a",
+        holds:`<rect x="-6" y="-120" width="12" height="230" rx="6" fill="#8a5a2a"/><circle cx="0" cy="-124" r="12" fill="url(#gGold)"/>`}))}
+   <g id="v-scale" transform="translate(760,200)">
+     <rect x="-10" y="0" width="20" height="360" fill="url(#gGoldH)"/><path d="M-90,360 L90,360 L60,330 L-60,330 Z" fill="url(#gGold)"/>
+     <circle cx="0" cy="0" r="18" fill="url(#gGold)"/>
+     <g id="v-beam"><rect x="-300" y="-8" width="600" height="16" rx="8" fill="url(#gGold)"/></g>
+     <g id="v-panL"><path d="M0,0 L-80,140 M0,0 L80,140" stroke="#a8741a" stroke-width="3"/><path d="M-110,140 Q0,200 110,140 Z" fill="url(#gGold)"/>
+        <rect x="-105" y="186" width="210" height="44" rx="22" fill="#fffaf0" stroke="#a8741a" stroke-width="3"/><text x="0" y="217" text-anchor="middle" font-family="PT Sans" font-weight="700" font-size="25" fill="#5a2a0a">Мал · Ру намысы</text>
+        <g transform="translate(-40,105)"><ellipse rx="22" ry="15" fill="#fff"/><circle cx="20" cy="-8" r="9" fill="#3a2f2a"/></g><g transform="translate(36,108)"><circle r="12" fill="url(#gGold)"/><circle cx="16" cy="4" r="12" fill="url(#gGold)"/></g></g>
+     <g id="v-panR"><path d="M0,0 L-80,140 M0,0 L80,140" stroke="#a8741a" stroke-width="3"/><path d="M-110,140 Q0,200 110,140 Z" fill="url(#gGold)"/>
+        <rect x="-125" y="186" width="250" height="44" rx="22" fill="#fffaf0" stroke="#d83a4a" stroke-width="3"/><text x="0" y="217" text-anchor="middle" font-family="PT Sans" font-weight="700" font-size="25" fill="#8e1b2a">Махаббат · Адалдық</text>
+        <g transform="translate(0,90)">${heart("v-h",.8)}</g></g>
+   </g>
+  `},
+  update(t,d){
+    const dk=prog(t,2,6)*.35;setO("v-dark",dk);
+    const k=ease(prog(t,4,8));
+    const ang=lerp(0,-14,k)+Math.sin(t*2)*0.8*(1-k*.6);
+    setT("v-beam",`rotate(${ang})`);
+    const rad=ang*Math.PI/180;
+    const lx=-290*Math.cos(rad), ly=-290*Math.sin(rad), rx=290*Math.cos(rad), ry=290*Math.sin(rad);
+    setT("v-panL",`translate(${lx.toFixed(1)},${ly.toFixed(1)})`);
+    setT("v-panR",`translate(${rx.toFixed(1)},${ry.toFixed(1)})`);
+    place("bi",330,600,.95);
+    const raise=ease(prog(t,3,4.5));
+    animPerson("bi",t,{armR:lerp(-20,-150,raise)+Math.sin(t*3)*3,seed:.4,tilt:1.5});
+    for(let i=0;i<3;i++) animPerson("eld"+i,t,{seed:i*.23,tilt:2});
+    setO("v-scale",prog(t,.5,1.5));
+  }
+};
+
+SCENES.stars = {
+  svg(){return `
+   <defs><linearGradient id="skyDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14204a"/><stop offset=".6" stop-color="#5a4f8c"/><stop offset="1" stop-color="#f0a98a"/></linearGradient></defs>
+   <rect width="1280" height="720" fill="url(#skyDusk)"/>
+   ${stars("st-s",90,3,460)}
+   <path d="M0,560 Q320,500 640,540 T1280,520 L1280,720 L0,720 Z" fill="#2a2445"/>
+   <g transform="translate(1040,540) scale(.8)" fill="#1c1833"><rect x="-70" y="-90" width="140" height="90"/><path d="M-80,-90 Q0,-190 80,-90 Z"/><rect x="-4" y="-215" width="8" height="40"/><path d="M0,-226 a10,10 0 1,0 8,14 a8,8 0 1,1 -8,-14 Z"/><rect x="-18" y="-50" width="36" height="50" rx="18" fill="#3a3466"/></g>
+   <path d="M0,640 Q320,610 640,650 T1280,630 L1280,720 L0,720 Z" fill="#191530"/>
+   <path id="st-line" d="M560,230 C520,150 600,120 640,180 C680,120 760,150 720,230 L640,320 Z" stroke="#ffe9a8" stroke-width="3" fill="none" stroke-dasharray="620" stroke-dashoffset="620" opacity=".85"/>
+   <g id="st-a"><circle r="40" fill="url(#gGlow)"/><path d="M0,-18 L5,-5 L18,0 L5,5 L0,18 L-5,5 L-18,0 L-5,-5 Z" fill="#fffbe6"/></g>
+   <g id="st-b"><circle r="40" fill="url(#gGlow)"/><path d="M0,-18 L5,-5 L18,0 L5,5 L0,18 L-5,5 L-18,0 L-5,-5 Z" fill="#fffbe6"/></g>
+   <text id="st-txt" x="640" y="430" text-anchor="middle" font-family="PT Serif" font-weight="700" font-size="46" fill="#fff6c8" opacity="0">Халық жадында — мәңгі</text>
+  `},
+  update(t,d){
+    twinkle("st-s",90,t);
+    const a=easeOut(prog(t,.5,4)), b=easeOut(prog(t,1,4.5));
+    setT("st-a",`translate(${lerp(560,590,a)},${lerp(560,200,a)}) scale(${1+Math.sin(t*3)*.12}) rotate(${t*20})`);
+    setT("st-b",`translate(${lerp(720,690,b)},${lerp(560,200,b)}) scale(${1+Math.sin(t*3+1)*.12}) rotate(${-t*20})`);
+    setO("st-a",prog(t,.5,1.5));setO("st-b",prog(t,1,2));
+    $("st-line").setAttribute("stroke-dashoffset",(620*(1-ease(prog(t,4.5,8)))).toFixed(1));
+    setO("st-txt",prog(t,7,8.5));
+  }
+};
+
+const NOV = [
+  {t:"Шынайы оқиға",s:"аңыз емес — өмір шындығы",c:"#2f7fc8",icon:`<path d="M-34,-40 h52 l16,16 v64 h-68 Z" fill="#fffaf0" stroke="#2f7fc8" stroke-width="5"/><path d="M-22,-14 h40 M-22,0 h40 M-22,14 h28" stroke="#2f7fc8" stroke-width="4"/><path d="M8,22 l10,10 l22,-26" stroke="#3c9a4f" stroke-width="7" fill="none" stroke-linecap="round"/>`},
+  {t:"Ішкі жан дүние",s:"психологиялық терең бейне",c:"#d83a4a",icon:`<g transform="translate(0,-4)">${'<path d="M0,30 C-50,-5 -40,-45 -12,-42 C-3,-41 0,-34 0,-30 C0,-34 3,-41 12,-42 C40,-45 50,-5 0,30 Z" fill="url(#gHeart)"/>'}</g><circle cx="0" cy="-10" r="10" fill="#fff"/><circle cx="0" cy="-10" r="5" fill="#3a2a20"/>`},
+  {t:"Әділетсіздікке сын",s:"ескі салтқа автор үні",c:"#a8741a",icon:`<rect x="-4" y="-40" width="8" height="70" fill="#a8741a"/><rect x="-42" y="-38" width="84" height="8" rx="4" fill="url(#gGold)" transform="rotate(-12)"/><path d="M-50,-12 Q-38,4 -26,-12 Z M26,-28 Q38,-12 50,-28 Z" fill="url(#gGold)"/><path d="M-28,30 h56" stroke="#a8741a" stroke-width="8" stroke-linecap="round"/>`},
+  {t:"Таңдау құқығы",s:"адам еркі — қымбат",c:"#3c9a4f",icon:`<path d="M-40,10 Q-20,-30 0,-6 Q20,-30 40,10 Q20,-6 0,16 Q-20,-6 -40,10 Z" fill="#7fc98a" stroke="#2d5e3a" stroke-width="3"/><circle cx="0" cy="-12" r="10" fill="#2d5e3a"/><path d="M0,-2 L0,34" stroke="#2d5e3a" stroke-width="4"/>`}
+];
+SCENES.novelty = {
+  svg(){return `
+   <rect width="1280" height="720" fill="#fbf4e2"/>
+   <g opacity=".22">${Array.from({length:14},(_,i)=>ornamentCorner((i%7)*200+60,i<7?60:660,1,i*40)).join("")}</g>
+   <text x="640" y="110" text-anchor="middle" font-family="PT Serif" font-weight="700" font-size="54" fill="#8e1b2a">Дастанның жаңашылдығы</text>
+   <rect x="440" y="128" width="400" height="6" rx="3" fill="url(#gGoldH)"/>
+   ${NOV.map((n,i)=>`<g id="nv${i}" filter="url(#fSoft)"><rect x="-135" y="-170" width="270" height="340" rx="30" fill="url(#gCard)" stroke="${n.c}" stroke-width="6"/>
+      <circle cx="0" cy="-70" r="66" fill="#fff" stroke="${n.c}" stroke-width="5"/><g transform="translate(0,-70) scale(1.15)">${n.icon}</g>
+      <text x="0" y="42" text-anchor="middle" font-family="PT Sans" font-weight="700" font-size="30" fill="${n.c}">${n.t}</text>
+      <text x="0" y="84" text-anchor="middle" font-family="PT Sans" font-weight="700" font-size="21" fill="#4a3f2c">${n.s}</text>
+      <circle cx="0" cy="134" r="22" fill="${n.c}"/><text x="0" y="143" text-anchor="middle" font-family="PT Sans" font-weight="700" font-size="26" fill="#fff">${i+1}</text></g>`).join("")}
+  `},
+  update(t,d){
+    const text=NARR.scenes.find(s=>s.id==="novelty").text;
+    const keys=["Біріншіден","Екіншіден","Үшіншіден","Төртіншіден"];
+    keys.forEach((k,i)=>{
+      const at=(text.indexOf(k)/text.length)*(d-1.5)+0.3;
+      const p=back(prog(t,at,at+.8));
+      setT("nv"+i,`translate(${190+i*300},${380+Math.sin(t*1.5+i)*5}) scale(${(0.3+0.7*p).toFixed(3)}) rotate(${(1-p)*-10})`);
+      setO("nv"+i,prog(t,at,at+.35));
+    });
+  }
+};
+
+SCENES.today = {
+  svg(){return `
+   <defs><linearGradient id="skyToday" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6f7"/><stop offset="1" stop-color="#fff6dc"/></linearGradient></defs>
+   <rect width="1280" height="720" fill="url(#skyToday)"/>
+   <g fill="#a9cbe0" opacity=".8">${[[60,260,90],[170,200,70],[260,290,80],[960,230,80],[1060,180,90],[1170,250,80]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${560-y}" rx="6"/>`).join("")}</g>
+   <g fill="#fff" opacity=".7">${Array.from({length:30},(_,i)=>`<rect x="${[75,185,275,975,1075,1185][i%6]+((i/6|0)%2)*30}" y="${[280,220,310,250,200,270][i%6]+(i/12|0)*60}" width="18" height="24" rx="3"/>`).join("")}</g>
+   <path d="M0,560 L1280,560 L1280,720 L0,720 Z" fill="#9fd08a"/><path d="M0,600 Q640,570 1280,600 L1280,720 L0,720 Z" fill="#7fbf6f"/>
+   ${wrap("girl",person("girl",{robe:"url(#gNavy)",short:true,hair:"pony",lashes:true,collar:"#ffffff",legs:"#1e2a4a",sleeve:"url(#gNavy)",
+      holds:`<g transform="translate(-6,70) rotate(10)"><rect x="-40" y="-26" width="80" height="54" rx="6" fill="#d83a4a"/><rect x="-36" y="-22" width="72" height="46" rx="4" fill="#fffaf0"/><text x="0" y="6" text-anchor="middle" font-family="PT Sans" font-weight="700" font-size="13" fill="#8e1b2a">Еңлік-Кебек</text></g>`}))}
+   ${wrap("boy",person("boy",{robe:"url(#gTeal)",short:true,hair:"boy",collar:"#ffffff",legs:"#24314f"}))}
+   <g id="td-q" filter="url(#fSoft)">
+     <rect x="-300" y="-130" width="600" height="260" rx="30" fill="url(#gCard)" stroke="url(#gGoldH)" stroke-width="7"/>
+     <text x="-150" y="-60" text-anchor="middle" font-family="PT Sans" font-weight="700" font-size="30" fill="#a8741a">Мал-мүлік</text>
+     <text x="150" y="-60" text-anchor="middle" font-family="PT Sans" font-weight="700" font-size="30" fill="#8e1b2a">Адалдық, махаббат</text>
+     <g transform="translate(-150,10)"><circle r="34" fill="url(#gGold)"/><circle cx="26" cy="12" r="30" fill="url(#gGold)"/><text x="12" y="16" text-anchor="middle" font-family="PT Serif" font-weight="700" font-size="30" fill="#8a5a10">₸</text></g>
+     <g transform="translate(150,14)">${heart("td-h",1.2)}</g>
+     <text id="td-qm" x="0" y="30" text-anchor="middle" font-family="PT Serif" font-weight="700" font-size="96" fill="#2f7fc8">?</text>
+     <text x="0" y="104" text-anchor="middle" font-family="PT Sans" font-weight="700" font-size="28" fill="#3c6b3f">Қайсысы қымбат?</text>
+   </g>
+   <g transform="translate(640,105)" filter="url(#fSoft)"><rect x="-200" y="-42" width="440" height="84" rx="42" fill="#fffdf6" stroke="#3c9a4f" stroke-width="5"/>
+     <path d="M-170,-22 L-140,-30 L-110,-22 L-110,4 Q-112,24 -140,34 Q-168,24 -170,4 Z" fill="#7fc98a" stroke="#2d5e3a" stroke-width="3"/><path d="M-152,0 l8,8 l16,-18" stroke="#fff" stroke-width="5" fill="none"/>
+     <text x="35" y="11" text-anchor="middle" font-family="PT Sans" font-weight="700" font-size="29" fill="#2d5e3a">Заң адам еркін қорғайды</text></g>
+  `},
+  update(t,d){
+    const k=easeOut(prog(t,0,2.5));
+    place("girl",lerp(-100,200,k),600-(t<2.5?Math.abs(Math.sin(t*8))*8:0),1);
+    place("boy",lerp(1380,1080,k),600-(t<2.5?Math.abs(Math.sin(t*8+1))*8:0),1,true);
+    animPerson("girl",t,{walk:t<2.5,seed:.15,armR:t<2.5?undefined:-40});
+    animPerson("boy",t,{walk:t<2.5,seed:.55,armR:t<2.5?undefined:-150+Math.sin(t*4)*10});
+    const q=back(prog(t,2.6,3.6));
+    setT("td-q",`translate(640,380) scale(${(0.3+0.7*q).toFixed(3)})`);setO("td-q",prog(t,2.6,3));
+    setT("td-qm",`translate(0,${Math.sin(t*3)*6}) rotate(${Math.sin(t*2)*8},0,0)`);
+    setT("td-h",`scale(${1+Math.sin(t*5)*.06})`);
+  }
+};
+
+/* ---------- құрастыру ---------- */
+let TL=[];
+async function init(){
+  NARR = await (await fetch("narration.json")).json();
+  let start=0;
+  TL = NARR.scenes.map(s=>{const d=durFor(s.text);const o={id:s.id,start,dur:d,text:s.text};start+=d;return o});
+  const svg=$("svg");
+  svg.innerHTML = DEFS + TL.map(s=>`<g id="scene-${s.id}" opacity="0">${SCENES[s.id].svg()}</g>`).join("");
+  await document.fonts.ready;
+  window.TIMELINE = TL;
+  window.TOTAL = start;
+  window.READY = true;
+}
+function captionFor(sc,lt){
+  const parts = sc.text.match(/[^.!?]+[.!?]+/g) || [sc.text];
+  const total = sc.text.length; const usable = sc.dur-0.8;
+  let acc=0;
+  for(const p of parts){const st=acc/total*usable+0.2; acc+=p.length; const en=acc/total*usable+0.2; if(lt<en) return p.trim();}
+  return parts[parts.length-1].trim();
+}
+window.render = function(t){
+  const FADE=.6;
+  let capTxt="";
+  TL.forEach((s,i)=>{
+    const lt=t-s.start;
+    let o=0;
+    if(lt>=-FADE && lt<=s.dur){
+      o = i===0 ? 1 : clamp((lt+FADE)/FADE);
+      if(lt>s.dur-FADE && i<TL.length-1) o = Math.min(o,1);
+      if(i===TL.length-1 && lt>s.dur-1.2) o=clamp((s.dur-lt)/1.2);
+    }
+    const g=$("scene-"+s.id);
+    g.setAttribute("opacity",o.toFixed(3));
+    g.style.display = o>0 ? "" : "none";
+    if(o>0) SCENES[s.id].update(Math.max(0,lt),s.dur);
+    if(lt>=0 && lt<s.dur) capTxt = captionFor(s,lt);
+  });
+  const c=$("cap"); if(c.textContent!==capTxt) c.textContent=capTxt;
+};
+init();
+</script>
+</body>
+</html>

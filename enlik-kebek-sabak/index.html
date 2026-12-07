@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«Еңлік-Кебек» дастанының жаңашылдығы — электронды оқулық</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="svgdefs" class="svgdefs" aria-hidden="true"></div>
+
+<!-- ===== Жоғарғы басқару панелі ===== -->
+<header class="topbar">
+  <div class="brand"><div class="disk" aria-hidden="true"></div><span>Э-оқулық · 8 сынып</span></div>
+  <button class="tb" id="btnToc" title="Мазмұны (M)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span class="lbl">Мазмұны</span></button>
+  <div class="pagetitle" id="pageTitle"></div>
+  <button class="tb" id="btnPrev" title="Артқа (←)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Артқа</span></button>
+  <button class="tb primary" id="btnNext" title="Келесі (→)"><span class="lbl">Келесі</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="tb" id="btnHome" title="Басты бет (Home)"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="currentColor"/></svg><span class="lbl">Басты бет</span></button>
+  <button class="tb" id="btnFull" title="Толық экран (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><span class="lbl">Толық экран</span></button>
+  <button class="tb gold" id="btnJournal" title="Электронды журнал (J)"><svg viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 012 2v16H7a2 2 0 01-2-2V4a1 1 0 011-1z" fill="#fff8e3" stroke="currentColor" stroke-width="2"/><path d="M9 8h7M9 12h7M9 16h4" stroke="currentColor" stroke-width="2"/></svg><span class="lbl">Э-журнал</span></button>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="Мазмұны"><h2>Мазмұны</h2><div class="toc" id="tocDrawer"></div></nav>
+
+<main class="stage" id="stage">
+
+<!-- ===================== 0. МҰҚАБА ===================== -->
+<section class="page cover-page" data-title="Басты бет" data-toc="Мұқаба">
+  <div class="cover-wrap">
+    <div class="book3d-scene">
+      <div class="book3d" id="book3d">
+        <div class="pages"></div>
+        <div class="inside">
+          <h3>Сабақ жоспары</h3>
+          <p>1. «Иә» ойыны</p><p>2. Үй жұмысы: «Ыстық орындық»</p><p>3. Бейнеролик</p><p>4. Кітаппен жұмыс</p>
+          <p>5. Адал азамат сәті</p><p>6. Жұптық, жеке жұмыс</p><p>7. «Алтын құмсағат»</p><p>8. «Мәңгілік тас»</p>
+        </div>
+        <div class="front">
+          <div class="face out">
+            <svg class="cover-art" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" id="coverArt"></svg>
+            <div class="cover-title">
+              <div class="sub">ШӘКӘРІМ ҚҰДАЙБЕРДІҰЛЫ</div>
+              <div class="t">«Еңлік-Кебек»</div>
+              <div class="t2">дастанының жаңашылдығы</div>
+            </div>
+          </div>
+          <div class="face back"></div>
+          <div class="spine"></div>
+        </div>
+      </div>
+    </div>
+    <div class="cover-info">
+      <div class="kicker">Қазақ әдебиеті · 8-сынып · II тоқсан · №17 сабақ</div>
+      <h1>«Еңлік-Кебек» дастанының жаңашылдығы</h1>
+      <div class="meta">
+        <b>Оқу мақсаты:</b><span>8.3.2.1 шығармадағы материалдық және рухани құндылықтарды заманауи тұрғыда салыстырып, жаңашылдығына баға беру</span>
+        <b>Мұғалім:</b><span><span contenteditable="true" data-store="teacher" spellcheck="false">аты-жөнін жазыңыз</span></span>
+        <b>Күні:</b><span><span contenteditable="true" data-store="date" spellcheck="false" id="lessonDate"></span></span>
+        <b>Оқушылар:</b><span id="coverStudents"></span>
+      </div>
+      <div class="row">
+        <button class="tb primary cta" id="openBook">📖 Кітапты ашу</button>
+        <button class="tb cta" data-go="toc">Мазмұны</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 1. МАЗМҰНЫ ===================== -->
+<section class="page theme-book" data-id="toc" data-title="Мазмұны" data-toc="Мазмұны">
+  <div class="inner">
+    <span class="stagebadge">Электронды оқулық</span>
+    <h2>Мазмұны</h2>
+    <p class="muted">Кез келген бөлімге басып өтуге болады. Пернетақта: ← → — парақ аудару, F — толық экран, J — журнал.</p>
+    <div class="toc" id="tocPage"></div>
+  </div>
+</section>
+
+<!-- ===================== 2. «ИӘ» ОЙЫНЫ ===================== -->
+<section class="page theme-start" data-id="ahual" data-theme="start" data-title="Ұйымдастыру. Психологиялық ахуал" data-toc="Психологиялық ахуал: «Иә» ойыны" data-time="3 мин">
+  <div class="inner">
+    <span class="stagebadge">Сабақтың басы</span> <span class="stagebadge time">3 мин</span>
+    <h2>«Иә» ойыны</h2>
+    <p class="lead" style="max-width:74%">Мұғалім сұрақты оқиды — сынып бір дауыспен <b>«Иә!»</b> деп жауап беріп, қол шапалақтайды. Әр «иә» — күннің бір сәулесі!</p>
+    <div class="yes-wrap">
+      <svg class="yes-sun" id="yesSun" viewBox="0 0 440 440" aria-label="Күн"></svg>
+      <div>
+        <div class="qcard" id="yesCard">
+          <div class="qn" id="yesNum">1 / 5</div>
+          <div class="q" id="yesQ"></div>
+          <div class="row"><button class="yesbtn" id="yesBtn">Иә! 👏</button><button class="tb" id="yesReset">Қайта бастау</button></div>
+          <div class="qdots" id="yesDots"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 3. МАҚСАТ ===================== -->
+<section class="page theme-start" data-id="maqsat" data-theme="start" data-title="Сабақтың мақсаты" data-toc="Сабақтың мақсаты мен бағалау" data-time="2 мин">
+  <div class="inner">
+    <span class="stagebadge">Сабақтың басы</span> <span class="stagebadge time">2 мин</span>
+    <h2>Бүгінгі сабақтың мақсаты</h2>
+    <div class="grid g2">
+      <div class="card sky">
+        <h3>Оқу мақсаты (ҚТЖ, №17)</h3>
+        <p class="big"><b>8.3.2.1</b> — шығармадағы материалдық және рухани құндылықтарды заманауи тұрғыда салыстырып, жаңашылдығына баға беру.</p>
+      </div>
+      <div class="card green">
+        <h3>Сабақ мақсаты</h3>
+        <ul class="clean">
+          <li><b>Барлығы:</b> дастандағы материалдық және рухани құндылықтарды ажыратады.</li>
+          <li><b>Көпшілігі:</b> оларды бүгінгі заманмен салыстырады.</li>
+          <li><b>Кейбірі:</b> дастанның жаңашылдығына дәлелді баға береді.</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <h3>Бағалау критерийі</h3>
+        <p>Шығармадағы материалдық және рухани құндылықтарды заманауи тұрғыда салыстырады, дастанның жаңашылдығына баға береді.</p>
+        <p class="muted">Барлығы — <b>10 балл</b>: 1 + 3 + 2 + 3 + 1</p>
+      </div>
+      <div class="card">
+        <h3>Сабақ арқауы — «Адал азамат» құндылықтары</h3>
+        <div class="row" style="gap:8px">
+          <span class="adal"><svg class="shield" viewBox="0 0 30 34"><path d="M15 2l12 4v10c0 8-6 13-12 16C9 29 3 24 3 16V6z" fill="#7fc98a" stroke="#2f6b3c" stroke-width="2"/><path d="M9 17l4 4 8-9" stroke="#fff" stroke-width="3" fill="none"/></svg>Әділдік және жауапкершілік</span>
+          <span class="adal"><svg class="shield" viewBox="0 0 30 34"><path d="M15 2l12 4v10c0 8-6 13-12 16C9 29 3 24 3 16V6z" fill="#7fc98a" stroke="#2f6b3c" stroke-width="2"/><path d="M9 17l4 4 8-9" stroke="#fff" stroke-width="3" fill="none"/></svg>Заң және тәртіп</span>
+          <span class="adal"><svg class="shield" viewBox="0 0 30 34"><path d="M15 2l12 4v10c0 8-6 13-12 16C9 29 3 24 3 16V6z" fill="#7fc98a" stroke="#2f6b3c" stroke-width="2"/><path d="M9 17l4 4 8-9" stroke="#fff" stroke-width="3" fill="none"/></svg>Жасампаздық және жаңашылдық</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 4. 1-ТАПСЫРМА: ҮЙ ЖҰМЫСЫ ===================== -->
+<section class="page theme-start" data-id="t1" data-theme="start" data-title="1-тапсырма. Үй жұмысын өзектендіру" data-toc="1-тапсырма: «Ыстық орындық» (үй жұмысы)" data-time="5 мин">
+  <div class="inner">
+    <span class="stagebadge">Үй жұмысын өзектендіру</span> <span class="stagebadge time">5 мин</span> <span class="stagebadge pts">1 балл</span>
+    <h2>1-тапсырма. «Ыстық орындық»</h2>
+    <div class="grid g2">
+      <div>
+        <div class="note"><b>Алдыңғы тапсырма (ҚТЖ, №16 сабақ, 8.3.4.1):</b> «Еңлік-Кебек» дастаны туралы әдеби сын-пікірлерге сүйеніп, <b>өзіндік сыни пікір жазу</b>.</div>
+        <h3 style="margin-top:14px">Әдістің шарты</h3>
+        <ol class="steps">
+          <li>Оқушы «ыстық орындыққа» отырып, үйде жазған сыни пікірін оқиды (1 минут).</li>
+          <li>Мұғалім «Сұрақ дөңгелегін» айналдырады — түскен сұраққа оқушы дәлелмен жауап береді.</li>
+          <li>Сыныптастар бір сөйлеммен қолдау айтады: «Маған ұнағаны...»</li>
+        </ol>
+        <div class="hotseat" style="margin-top:10px">
+          <span style="font-size:1.6em">🪑🔥</span>
+          <div><div class="muted">Ыстық орындықта:</div><div class="who" id="hotWho">—</div></div>
+          <span class="spacer"></span>
+          <button class="tb gold" id="hotPick">Оқушыны таңдау</button>
+        </div>
+      </div>
+      <div style="text-align:center">
+        <div class="wheel-box"><div class="wheel-pin"></div><svg class="wheel" id="wheel" viewBox="0 0 400 400"></svg></div>
+        <button class="tb primary" id="spinBtn" style="margin:12px auto">Дөңгелекті айналдыру</button>
+        <div class="qout" id="wheelQ">Сұрақ осында шығады</div>
+      </div>
+    </div>
+    <table class="desc" style="margin-top:12px"><tr><th>Дескриптор</th><th>Балл</th></tr>
+      <tr><td>Өзіндік сыни пікірін оқиды және дөңгелектен түскен сұраққа мәтінге сүйеніп дәлелді жауап береді.</td><td class="p">1</td></tr></table>
+    <div class="grader" data-task="t1"></div>
+  </div>
+</section>
+
+<!-- ===================== 5. БЕЙНЕРОЛИК ===================== -->
+<section class="page theme-video" data-id="video" data-title="Бейнеролик" data-toc="Бейнеролик: «Еңлік-Кебек» — жаңашыл дастан" data-time="5 мин">
+  <div class="inner">
+    <span class="stagebadge">Жаңа тақырыпқа кіріспе</span> <span class="stagebadge time">5 мин</span>
+    <h2>Анимациялық бейнеролик</h2>
+    <div class="grid" style="grid-template-columns:1.6fr 1fr;align-items:start">
+      <div class="video-frame"><video id="lessonVideo" controls preload="metadata" poster="media/video-poster.jpg" src="media/enlik-kebek-video.mp4"></video></div>
+      <div class="card sky">
+        <h3>Көргеннен кейін — ауызша</h3>
+        <ol class="steps">
+          <li>Дастан неге негізделген? Бұл несімен жаңа?</li>
+          <li>Таразының қай басы ауыр тартты? Неге?</li>
+          <li>Бейнедегі жаңашылдықтың қай белгісі сені таңғалдырды?</li>
+        </ol>
+        <p class="muted" style="font-size:.85em">Бейне ұзақтығы — 2 минут. Субтитр қазақша.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 6. ЖАҢА САБАҚ ===================== -->
+<section class="page theme-book" data-id="jana" data-theme="book" data-title="Жаңа сабақ: жаңашылдық деген не?" data-toc="Жаңа сабақ: жаңашылдық және құндылықтар" data-time="3 мин">
+  <div class="inner">
+    <span class="stagebadge">Жаңа сабақ</span> <span class="stagebadge time">3 мин</span>
+    <h2>Жаңашылдық деген не?</h2>
+    <div class="card gold" style="max-width:74%"><p class="big"><b>Жаңашылдық</b> — әдебиетке бұрын болмаған жаңа тақырыпты, жаңа идеяны немесе жаңа көркемдік тәсілді алғаш енгізу.</p></div>
+    <h3 style="margin-top:16px">Дастанның күнтізбесі</h3>
+    <div class="timeline" style="max-width:76%">
+      <div class="tl-item"><div class="cal"><div class="m">жазылды</div><div class="y">1892</div></div><div class="tx">Шәкәрім ел аузындағы шынайы оқиғаны дастанға айналдырды</div></div>
+      <div class="tl-item"><div class="cal"><div class="m">кітап</div><div class="y">1912</div></div><div class="tx">Семейде жеке кітап болып басылды</div></div>
+      <div class="tl-item"><div class="cal"><div class="m">пьеса</div><div class="y">1917</div></div><div class="tx">М.Әуезов осы оқиға желісімен «Еңлік-Кебек» пьесасын жазды</div></div>
+      <div class="tl-item"><div class="cal"><div class="m">опера</div><div class="y">1975</div></div><div class="tx">Ғ.Жұбанова «Еңлік-Кебек» операсын жазды</div></div>
+      <div class="tl-item"><div class="cal" style="border-color:#9fd09f"><div class="m" style="background:var(--green)">бүгін</div><div class="y" id="yearNow">2026</div></div><div class="tx">Біз оқимыз, ойланамыз, баға береміз</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px;max-width:76%">
+      <div class="card gold"><h3>Материалдық құндылық</h3><p>Қолмен ұстауға, санауға болатын байлық: <span class="tag">мал-мүлік</span><span class="tag">қалың мал</span><span class="tag">жер, жайылым</span><span class="tag">дәулет</span></p></div>
+      <div class="card red"><h3>Рухани құндылық</h3><p>Адамның жан дүниесіндегі байлық: <span class="tag">махаббат</span><span class="tag">адалдық</span><span class="tag">ар-ождан</span><span class="tag">ерік</span><span class="tag">әділдік</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 7. 2-ТАПСЫРМА: КІТАППЕН ЖҰМЫС ===================== -->
+<section class="page theme-book" data-id="t2" data-theme="booklite" data-title="2-тапсырма. Кітаппен жұмыс (топтық)" data-toc="2-тапсырма: «Жаңашылдық іздері» — кітаппен жұмыс" data-time="7 мин">
+  <div class="inner">
+    <span class="stagebadge">Кітаппен жұмыс · топтық</span> <span class="stagebadge time">7 мин</span> <span class="stagebadge pts">3 балл</span>
+    <h2>2-тапсырма. «Жаңашылдық іздері»</h2>
+    <p class="lead" style="max-width:82%">Сыныптағы барлық оқушы — <b>бір топ</b>. Оқулықтағы дастан мәтінімен жұмыс істеп, кестені бірге толтырыңдар. Оқулық, <span contenteditable="true" data-store="bookpage" spellcheck="false">___</span> бет.</p>
+    <div class="roles">
+      <div class="role"><b>📖 Оқырман</b>Мәтіннен дәлел жолдарды тауып, мәнерлеп оқиды.</div>
+      <div class="role"><b>✍️ Хатшы</b>Топтың ойын кестеге жазады.</div>
+      <div class="role"><b>🎤 Спикер</b>Топ атынан қорғайды.</div>
+    </div>
+    <div class="card sky" style="margin-top:12px">
+      <h3>Оқулықпен жұмыс</h3>
+      <ol class="steps">
+        <li>Дастаннан Еңлік пен Кебектің бір-біріне деген сезімі суреттелген жолдарды және Кеңгірбай бидің үкім айтқан тұсын тауып, мәнерлеп оқыңдар.</li>
+        <li>Оқулықтағы мәтінге сүйеніп кестені толтырыңдар: дәстүрлі ғашықтық жырлардан («Қозы Көрпеш – Баян сұлу», «Қыз Жібек») «Еңлік-Кебектің» айырмашылығы неде?</li>
+      </ol>
+    </div>
+    <table class="cmp" id="cmpTable" style="margin-top:12px">
+      <tr><th>Критерий</th><th>Дәстүрлі ғашықтық жырлар</th><th>«Еңлік-Кебек» — жаңашылдығы</th><th>Оқулықтан дәлел (жол)</th></tr>
+      <tr><td class="crit">1. Оқиғаның негізі</td><td>Аңыз-әпсанаға негізделген, ауыздан-ауызға тараған халық жыры; авторы белгісіз.</td>
+          <td><span class="ed" contenteditable="true" data-store="cmp1"></span><span class="ans">Өмірде болған нақты оқиға; нақты тарихи тұлға (Кеңгірбай би) бар; авторы белгілі — Шәкәрім.</span></td>
+          <td><span class="ed" contenteditable="true" data-store="cmp1q"></span></td></tr>
+      <tr><td class="crit">2. Қақтығыс пен кейіпкер</td><td>Ғашықтарға жеке жауыз кедергі жасайды (Бекежан, Қодар); кейіпкерлер — идеал батыр, ғажайып сұлу.</td>
+          <td><span class="ed" contenteditable="true" data-store="cmp2"></span><span class="ans">Қақтығыс — адам мен ескі ру заңы арасында; кейіпкерлер — қарапайым жандар, ішкі сезімі терең ашылады.</span></td>
+          <td><span class="ed" contenteditable="true" data-store="cmp2q"></span></td></tr>
+      <tr><td class="crit">3. Автордың ұстанымы</td><td>Жыршы оқиғаны баяндайды, өз бағасын ашық айтпайды.</td>
+          <td><span class="ed" contenteditable="true" data-store="cmp3"></span><span class="ans">Автор әділетсіз үкімге, ескі салтқа ашық сын айтады; оқырманды адам еркі мен әділдік туралы ойлануға шақырады (реализм).</span></td>
+          <td><span class="ed" contenteditable="true" data-store="cmp3q"></span></td></tr>
+    </table>
+    <div class="row" style="margin-top:10px"><button class="tb green" id="showAns">Үлгі жауапты көрсету / жасыру</button></div>
+    <table class="desc" style="margin-top:12px"><tr><th>Дескриптор</th><th>Балл</th></tr>
+      <tr><td>Оқиғаның шынайы негізін дәстүрлі жырлармен салыстырып көрсетеді.</td><td class="p">1</td></tr>
+      <tr><td>Қақтығыс пен кейіпкер бейнесіндегі жаңалықты оқулықтағы мәтіннен дәлелмен табады.</td><td class="p">1</td></tr>
+      <tr><td>Автордың ұстанымын анықтап, топ атынан қорғайды.</td><td class="p">1</td></tr></table>
+    <div class="grader" data-task="t2"></div>
+  </div>
+</section>
+
+<!-- ===================== 8. АДАЛ АЗАМАТ СӘТІ ===================== -->
+<section class="page theme-values" data-id="adal" data-theme="values" data-title="«Адал азамат» сәті: Әділ таразы" data-toc="«Адал азамат» сәті: «Әділ таразы»" data-time="2 мин">
+  <div class="inner">
+    <span class="stagebadge">Құндылыққа баулу</span> <span class="stagebadge time">2 мин</span>
+    <span class="adal"><svg class="shield" viewBox="0 0 30 34"><path d="M15 2l12 4v10c0 8-6 13-12 16C9 29 3 24 3 16V6z" fill="#7fc98a" stroke="#2f6b3c" stroke-width="2"/><path d="M9 17l4 4 8-9" stroke="#fff" stroke-width="3" fill="none"/></svg>Адал азамат: Әділдік және жауапкершілік · Заң және тәртіп</span>
+    <h2>«Әділ таразы»</h2>
+    <p class="lead" style="max-width:72%">Кеңгірбай би «екі ел соғыспасын» деп, ел тыныштығын ойлап үкім шығарды. Ал адам өмірі мен еркі ше?</p>
+    <div class="card" style="max-width:72%"><p class="big"><b>Сұрақ:</b> Кеңгірбай бидің үкімі әділ ме?</p>
+      <div class="vote" id="vote">
+        <button class="v1" data-v="0"><span class="c">0</span>Әділ — ел тыныштығы үшін</button>
+        <button class="v2" data-v="1"><span class="c">0</span>Әділетсіз — адам өмірі қымбат</button>
+        <button class="v3" data-v="2"><span class="c">0</span>Ойланамын...</button>
+      </div>
+      <div class="row" style="margin-top:8px"><span class="muted">Әр оқушы бір рет басады, кейін пікірін бір сөйлеммен дәлелдейді.</span><span class="spacer"></span><button class="tb" id="voteReset">Нөлдеу</button></div>
+    </div>
+    <div class="law" style="max-width:72%;margin-top:14px">
+      <p><b>Бүгінгі заң не дейді?</b></p>
+      <p><q>Қазақстан Республикасының ең қымбат қазынасы — адам және адамның өмірі, құқықтары мен бостандықтары.</q> <span class="muted">— ҚР Конституциясы, 1-бап</span></p>
+      <p>Бүгін неке тек екі жақтың <b>өз еркімен</b> қиылады. Адал азамат заңды құрметтейді, әділ болуға, сөзі мен ісіне жауап беруге тырысады.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 9. 3-ТАПСЫРМА: ЖҰПТЫҚ ===================== -->
+<section class="page theme-pair" data-id="t3" data-theme="pair" data-title="3-тапсырма. Жұптық жұмыс" data-toc="3-тапсырма: «Екі заман — екі көзқарас» (жұптық)" data-time="6 мин">
+  <div class="inner">
+    <span class="stagebadge">Жұптық жұмыс</span> <span class="stagebadge time">6 мин</span> <span class="stagebadge pts">2 балл</span>
+    <h2>3-тапсырма. «Екі заман — екі көзқарас»</h2>
+    <div class="row" style="margin-bottom:8px"><button class="tb gold" id="makePairs">Жұптарды құру</button><div class="pairs" id="pairsOut"></div></div>
+    <div class="two-sides">
+      <div class="yday"><h3>🏕 А — «Кеше»</h3>Дастан заманындағы адамның көзімен: ру заңы, қалың мал, ел намысы не деп ойлатады?</div>
+      <div class="tday"><h3>🏙 Б — «Бүгін»</h3>XXI ғасыр жасөспірімінің көзімен: заң, адам құқығы, ерік не дейді?</div>
+    </div>
+    <div class="grid" style="grid-template-columns:1.25fr 1fr;margin-top:12px;align-items:start">
+      <div class="scale-box">
+        <svg class="scale-svg" id="valScale" viewBox="0 0 800 300"></svg>
+        <div class="vchips" id="vchips"></div>
+        <div class="row" style="justify-content:center;margin-top:8px"><button class="tb green" id="checkVals">Тексеру</button><button class="tb" id="resetVals">Қайта бастау</button></div>
+      </div>
+      <div class="card">
+        <h3>Жұптың жұмыс реті</h3>
+        <ol class="steps">
+          <li>Дастандағы құндылықтарды таразының екі басына орналастырыңдар: <b style="color:var(--gold-d)">материалдық</b> ◀ / ▶ <b style="color:var(--red)">рухани</b>.</li>
+          <li>А: «Сол заманда басым болғаны — ..., себебі ...». Б: «Бүгін басым болуы тиіс — ..., себебі ...».</li>
+          <li>Ортақ қорытынды: «Біз ... деп ойлаймыз».</li>
+        </ol>
+        <p class="muted">Жұмыс парағы: <a href="pdf/Zhuptyk_zhumys_paragy.pdf" target="_blank">PDF (басып шығару)</a></p>
+      </div>
+    </div>
+    <table class="desc" style="margin-top:12px"><tr><th>Дескриптор</th><th>Балл</th></tr>
+      <tr><td>Дастандағы материалдық және рухани құндылықтарды ажыратып, мәтіннен мысал келтіреді.</td><td class="p">1</td></tr>
+      <tr><td>Құндылықтарды бүгінгі заманмен салыстырып, жұп болып ортақ қорытынды жасайды.</td><td class="p">1</td></tr></table>
+    <div class="grader" data-task="t3"></div>
+  </div>
+</section>
+
+<!-- ===================== 10. 4-ТАПСЫРМА: ЖЕКЕ ===================== -->
+<section class="page theme-solo" data-id="t4" data-theme="solo" data-title="4-тапсырма. Жеке жұмыс" data-toc="4-тапсырма: ПОПС — «Шәкәрім — жаңашыл ақын» (жеке)" data-time="6 мин">
+  <div class="inner">
+    <span class="stagebadge">Жеке жұмыс</span> <span class="stagebadge time">6 мин</span> <span class="stagebadge pts">3 балл</span>
+    <span class="adal"><svg class="shield" viewBox="0 0 30 34"><path d="M15 2l12 4v10c0 8-6 13-12 16C9 29 3 24 3 16V6z" fill="#7fc98a" stroke="#2f6b3c" stroke-width="2"/><path d="M9 17l4 4 8-9" stroke="#fff" stroke-width="3" fill="none"/></svg>Жасампаздық және жаңашылдық</span>
+    <h2>4-тапсырма. ПОПС формуласы</h2>
+    <p class="lead">Тақырып: <b>«Шәкәрімнің «Еңлік-Кебек» дастаны — жаңашыл туынды»</b>. Дәптерге немесе жұмыс парағына 5–6 сөйлем жаз.</p>
+    <div class="pops" id="pops">
+      <div class="pc"><div class="L">П</div><b>Позиция</b><div>Өз ойыңды айт.</div><div class="starter">«Менің ойымша, «Еңлік-Кебек» — жаңашыл дастан, себебі...»</div></div>
+      <div class="pc"><div class="L">О</div><b>Негіздеме</b><div>Неге олай ойлайсың?</div><div class="starter">«Мұны мен ... деп түсіндіремін.»</div></div>
+      <div class="pc"><div class="L">П</div><b>Мысал</b><div>Мәтіннен дәлел келтір.</div><div class="starter">«Мысалы, дастанда ... делінген.»</div></div>
+      <div class="pc"><div class="L">С</div><b>Салдар</b><div>Бүгінгі өмірмен байланыстыр.</div><div class="starter">«Сондықтан бүгін біз үшін ... маңызды.»</div></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="tb" id="popsHelp">💡 Сөйлем бастамалары</button>
+      <div class="wordbank"><b>Сөз қоры:</b> <span>шынайы оқиға</span><span>реализм</span><span>ескі салт</span><span>ерік</span><span>адалдық</span><span>әділетсіздік</span><span>рухани құндылық</span></div>
+      <span class="spacer"></span>
+      <div class="timer" id="soloTimer">05:00</div>
+      <button class="tb primary" id="soloStart">▶ Бастау</button><button class="tb" id="soloReset">↺</button>
+    </div>
+    <p class="muted" style="margin-top:6px">Жұмыс парағы: <a href="pdf/Zheke_zhumys_paragy.pdf" target="_blank">PDF (басып шығару)</a></p>
+    <table class="desc" style="margin-top:8px"><tr><th>Дескриптор</th><th>Балл</th></tr>
+      <tr><td>Дастанның жаңашылдығы туралы позициясын нақты білдіріп, негіздейді.</td><td class="p">1</td></tr>
+      <tr><td>Оқулықтағы мәтіннен кемінде бір дәлел-мысал келтіреді.</td><td class="p">1</td></tr>
+      <tr><td>Материалдық және рухани құндылықтарды бүгінгі өмірмен байланыстырып, қорытынды жасайды.</td><td class="p">1</td></tr></table>
+    <div class="grader" data-task="t4"></div>
+  </div>
+</section>
+
+<!-- ===================== 11. 5-ТАПСЫРМА: БЕКІТУ ===================== -->
+<section class="page theme-fix" data-id="t5" data-theme="fix" data-title="5-тапсырма. Бекіту: «Алтын құмсағат»" data-toc="5-тапсырма: «Алтын құмсағат» ойыны (бекіту)" data-time="3 мин">
+  <div class="inner">
+    <span class="stagebadge">Бекіту</span> <span class="stagebadge time">3 мин</span> <span class="stagebadge pts">1 балл</span>
+    <h2>5-тапсырма. «Алтын құмсағат»</h2>
+    <p class="lead">Құм біткенше тұжырымды сұрыпта: бұл <b style="color:var(--green-d)">Шәкәрімнің жаңашылдығы</b> ма, әлде <b style="color:var(--sky-d)">дәстүрлі жырларға тән</b> бе? Әр оқушыға — 4 карта, 40 секунд.</p>
+    <div class="game">
+      <div>
+        <div class="row" style="margin-bottom:10px"><b>Ойыншы:</b><select class="sel" id="gPlayer"></select><button class="tb gold" id="gStart">⏳ Құмсағатты аудару</button></div>
+        <div class="gcard" id="gameCard"><div class="st" id="gSt">Ойыншыны таңдап, құмсағатты аудар!</div>
+          <div class="gbtns" id="gBtns" style="display:none"><button class="gb-new" data-a="new">✨ Жаңашылдық</button><button class="gb-old" data-a="old">📜 Дәстүрлі жыр</button></div></div>
+        <div class="score-dots" id="gDots"></div>
+        <div class="gres" id="gRes" style="text-align:center"></div>
+      </div>
+      <svg class="hourglass" id="hourglass" viewBox="0 0 200 320"></svg>
+    </div>
+    <table class="desc" style="margin-top:12px"><tr><th>Дескриптор</th><th>Балл</th></tr>
+      <tr><td>Құмсағат біткенше кемінде 3 тұжырымды дұрыс сұрыптайды.</td><td class="p">1</td></tr></table>
+    <div class="grader" data-task="t5"></div>
+  </div>
+</section>
+
+<!-- ===================== 12. РЕФЛЕКСИЯ ===================== -->
+<section class="page theme-reflect" data-id="refl" data-theme="reflect" data-title="Рефлексия: «Мәңгілік тас»" data-toc="Рефлексия: «Мәңгілік тас»" data-time="2 мин">
+  <div class="inner">
+    <span class="stagebadge">Рефлексия</span> <span class="stagebadge time">2 мин</span>
+    <h2>«Мәңгілік тас»</h2>
+    <p class="lead">Еңлік пен Кебектің есімі тасқа қашалып, халық жадында қалды. Сен де бүгінгі сабақтан есте қалатын бір ойыңды «тасқа қаша».</p>
+    <div class="stone-wrap">
+      <div class="stone"><h3>Бүгін тасқа жазылғандар</h3><div id="stoneList"></div></div>
+      <div class="card">
+        <div class="row"><b>Оқушы:</b><select class="sel" id="rPlayer"></select></div>
+        <p style="margin:10px 0 4px"><b>Бір сөйлемді таңда да, аяқта:</b></p>
+        <ul class="clean stems">
+          <li>Бүгін мен Шәкәрімнің жаңашылдығы ... екенін түсіндім.</li>
+          <li>Еңлік пен Кебектен үйренгенім — ...</li>
+          <li>Мен үшін ең қымбат рухани құндылық — ..., себебі ...</li>
+        </ul>
+        <textarea class="inp" id="rText" rows="2" placeholder="Сөйлеміңді осында жаз..."></textarea>
+        <p style="margin:10px 0 4px"><b>Шырағыңды жақ:</b></p>
+        <div class="lamps" id="lamps">
+          <button data-l="g"><span class="lamp" style="background:#5aa469;color:#5aa469"></span>Бәрін түсіндім, басқаға түсіндіре аламын</button>
+          <button data-l="y"><span class="lamp" style="background:#e2b34a;color:#e2b34a"></span>Түсіндім, бірақ сұрағым бар</button>
+          <button data-l="b"><span class="lamp" style="background:#4d9fd6;color:#4d9fd6"></span>Тағы бір қайталау керек</button>
+        </div>
+        <div class="row" style="margin-top:12px"><button class="tb primary" id="rAdd">🪨 Тасқа қашау</button><button class="tb" id="rClear">Тасты тазалау</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 13. ҮЙ ЖҰМЫСЫ ===================== -->
+<section class="page theme-book" data-id="home" data-theme="book" data-title="Үй жұмысы. Сабақ қорытындысы" data-toc="Үй жұмысы және сабақ қорытындысы" data-time="1 мин">
+  <div class="inner">
+    <span class="stagebadge">Үй жұмысы</span> <span class="stagebadge time">1 мин</span>
+    <h2>Үй жұмысы</h2>
+    <div class="grid g2" style="max-width:78%">
+      <div class="card gold"><h3>1. Шағын эссе</h3><p>«Еңлік пен Кебек бүгін өмір сүрсе...» тақырыбында 8–10 сөйлем жаз. Материалдық және рухани құндылықтарды салыстыр.</p></div>
+      <div class="card sky"><h3>2. Келесі сабаққа</h3><p>Ш.Құдайбердіұлының «Жастарға» өлеңін мәнерлеп оқып кел (ҚТЖ, №18 сабақ).</p></div>
+    </div>
+    <h3 style="margin-top:18px">Сабақ материалдары</h3>
+    <div class="row">
+      <a class="tb" href="pdf/Zhuptyk_zhumys_paragy.pdf" target="_blank">📄 Жұптық жұмыс парағы (PDF)</a>
+      <a class="tb" href="pdf/Zheke_zhumys_paragy.pdf" target="_blank">📄 Жеке жұмыс парағы (PDF)</a>
+      <a class="tb" href="media/enlik-kebek-video.mp4" download>🎬 Бейнеролик (MP4)</a>
+    </div>
+    <div class="card green" style="max-width:78%;margin-top:18px">
+      <h3>Сабақ соңында — журналды сақтаңыз</h3>
+      <p>Электронды журналдағы барлық балл компьютерде сақталып тұрады. Нәтижені Excel/Word-қа көшіру үшін:</p>
+      <div class="row"><button class="tb gold" data-jaction="copy">📋 Кестені көшіру</button><button class="tb" data-jaction="csv">⬇ Excel (CSV) жүктеу</button><button class="tb" data-jaction="open">📒 Журналды ашу</button></div>
+    </div>
+    <p class="big" style="margin-top:20px;font-family:'PT Serif';color:#8e1b2a"><b>Рақмет! Адал болайық, әділ болайық!</b></p>
+  </div>
+</section>
+
+</main>
+
+
+<!-- ===================== ЭЛЕКТРОНДЫ ЖУРНАЛ ===================== -->
+<div class="modal" id="journal" role="dialog" aria-label="Электронды журнал">
+  <div class="jpanel">
+    <div class="jhead">
+      <h2>📒 Электронды журнал — бағалау парағы</h2>
+      <span class="saved" id="jSaved">✓ сақталды</span>
+      <span class="spacer"></span>
+      <button class="tb" id="jClose">✕ Жабу</button>
+    </div>
+    <div class="jmeta"><span><b>Пән:</b> Қазақ әдебиеті</span><span><b>Сынып:</b> 8</span><span><b>Тақырып:</b> «Еңлік-Кебек» дастанының жаңашылдығы</span><span><b>Күні:</b> <span id="jDate"></span></span></div>
+    <div style="overflow:auto"><table class="jt" id="jTable"></table></div>
+    <div class="jfoot">
+      <button class="tb" id="jAdd">＋ Оқушы қосу</button>
+      <span class="spacer"></span>
+      <button class="tb gold" data-jaction="copy">📋 Кестені көшіру (Excel/Word)</button>
+      <button class="tb" data-jaction="csv">⬇ CSV жүктеу</button>
+      <button class="tb" data-jaction="print">🖨 Басып шығару</button>
+      <button class="tb" id="jClear">Бағаларды тазалау</button>
+    </div>
+    <p class="scale-note">Баға шкаласы: 9–10 балл — «5», 7–8 балл — «4», 5–6 балл — «3», 0–4 балл — «2». Балл басқан сәтте компьютер жадында сақталады: басқа бетке өтсеңіз де, браузерді жапсаңыз да өшпейді.</p>
+  </div>
+</div>
+<div class="modal" id="askBox" role="alertdialog" aria-modal="true"><div class="jpanel" style="width:min(560px,92vw);text-align:center"><p class="big" id="askMsg"></p><div class="row" style="justify-content:center"><button class="tb primary" id="askYes">Иә</button><button class="tb" id="askNo">Жоқ</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="js/art.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

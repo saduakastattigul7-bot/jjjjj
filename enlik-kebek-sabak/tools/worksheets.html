@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Жұмыс парақтары — «Еңлік-Кебек»</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  @page{size:A4;margin:0}
+  html,body{overflow:visible;background:#ddd;font-size:15px;height:auto}
+  .sheet{width:210mm;height:297mm;margin:0 auto;position:relative;overflow:hidden;page-break-after:always;
+    background:radial-gradient(circle at 12% 8%,#fff3c9 0,transparent 32%),radial-gradient(circle at 92% 30%,#d9efff 0,transparent 30%),radial-gradient(circle at 15% 85%,#dcf3d6 0,transparent 30%),linear-gradient(180deg,#fffaf0,#fff6e6);
+    padding:10mm 12mm 10mm 12mm;color:#2a2418}
+  .bokeh{position:absolute;border-radius:50%;opacity:.35;pointer-events:none}
+  .hero{position:relative;height:52mm;border-radius:9mm;padding:6mm 8mm;color:#fff;overflow:hidden;
+    box-shadow:0 2.2mm 0 rgba(0,0,0,.18),0 5mm 9mm rgba(0,0,0,.18), inset 0 -3mm 6mm rgba(0,0,0,.12), inset 0 2mm 4mm rgba(255,255,255,.5)}
+  .hero.pair{background:linear-gradient(90deg,#ffb54a 0%,#ffcf6e 48%,#7cc4f2 52%,#3f97d8 100%)}
+  .hero.solo{background:linear-gradient(120deg,#62c27a 0%,#4db3d6 55%,#7a8ef0 100%)}
+  .hero .shine{position:absolute;left:-10%;top:-60%;width:120%;height:90%;background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.55),transparent 60%)}
+  .hero h1{position:relative;font-family:"PT Serif";font-size:27px;margin:2mm 0 1mm;line-height:1.1;color:#fff;
+    text-shadow:0 1px 0 #c98a1a,0 2px 0 #b97a10,0 3px 0 #a86c08,0 4px 0 #965f05,0 6px 8px rgba(0,0,0,.35)}
+  .hero.solo h1{text-shadow:0 1px 0 #2d7f9a,0 2px 0 #276f88,0 3px 0 #215f76,0 4px 0 #1b5064,0 6px 8px rgba(0,0,0,.35)}
+  .hero .k{position:relative;font-weight:700;font-size:13px;letter-spacing:.06em;background:rgba(255,255,255,.3);display:inline-block;padding:1mm 3mm;border-radius:3mm}
+  .hero .pts{position:absolute;right:6mm;top:5mm;width:22mm;height:22mm;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7d0,#f2c14e 60%,#c98a1a);
+    color:#5a3a06;display:grid;place-items:center;text-align:center;font-weight:700;font-size:12px;line-height:1.05;box-shadow:0 1.5mm 0 #9a6a10,0 3mm 5mm rgba(0,0,0,.25)}
+  .hero .pts b{font-size:22px;font-family:"PT Serif"}
+  .hero svg.char{position:absolute;bottom:-2mm}
+  .who{display:flex;gap:4mm;margin:5mm 0 4mm;font-weight:700}
+  .who div{flex:1;background:#fff;border-radius:4mm;padding:2.5mm 4mm;box-shadow:0 1mm 0 #e3cf9b,0 2mm 4mm rgba(0,0,0,.08);border:.4mm solid #f0e2bd}
+  .who span{display:inline-block;border-bottom:.4mm dashed #c9b68a;min-width:40mm;height:5mm}
+  .box{position:relative;background:#fff;border-radius:6mm;padding:4mm 5mm;margin-bottom:4.5mm;border:.5mm solid;
+    box-shadow:0 1.6mm 0 var(--sh),0 4mm 7mm rgba(60,40,10,.12), inset 0 1.2mm 0 rgba(255,255,255,.9)}
+  .box h3{margin:0 0 2mm;font-size:17px;display:flex;align-items:center;gap:3mm;color:var(--c)}
+  .num{width:9mm;height:9mm;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-family:"PT Serif";font-size:17px;background:radial-gradient(circle at 35% 30%,#fff8,transparent 45%),var(--c);box-shadow:0 1mm 0 var(--sh)}
+  .c-gold{--c:#b8861f;--sh:#e3c47a;border-color:#f1d48a}
+  .c-red{--c:#c5404f;--sh:#efb1b8;border-color:#f6c9cd}
+  .c-sky{--c:#2f84c4;--sh:#a9d2ef;border-color:#c6e2f6}
+  .c-green{--c:#3f9351;--sh:#a9d9b0;border-color:#c8e8cc}
+  .c-violet{--c:#6b5fd0;--sh:#c3bcf3;border-color:#d9d4f8}
+  .lines{background:repeating-linear-gradient(180deg,transparent 0,transparent calc(8.5mm - .35mm),#cbb98f calc(8.5mm - .35mm),#cbb98f 8.5mm);min-height:17mm}
+  .l1{height:8.5mm}.l5{height:42.5mm}.l2{height:17mm}.l3{height:25.5mm}.l4{height:34mm}
+  .starter{font-style:italic;color:#6b5d40;font-size:13.5px}
+  .bank{display:flex;flex-wrap:wrap;gap:2mm;margin:1mm 0 2mm}
+  .bank span{background:linear-gradient(180deg,#fff,#fff4d6);border:.4mm solid #e3cf9b;border-radius:3mm;padding:.6mm 3mm;font-weight:700;font-size:13px;box-shadow:0 .8mm 0 #e3cf9b}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+  .pan{border-radius:5mm;padding:3mm 4mm}
+  .pan.L{background:linear-gradient(180deg,#fff6dc,#fff)}
+  .pan.R{background:linear-gradient(180deg,#fde6e8,#fff)}
+  .pan h4{margin:0 0 1mm;font-size:15px}
+  table.d{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;border-radius:4mm;overflow:hidden;box-shadow:0 1mm 0 #e3cf9b}
+  table.d th{background:linear-gradient(180deg,#f8dd96,#ecc566);text-align:left;padding:2mm 3mm;color:#4a3208}
+  table.d td{background:#fff;padding:2mm 3mm;border-top:.3mm solid #f1e6c8;vertical-align:middle}
+  .cb{display:inline-block;width:5.5mm;height:5.5mm;border:.5mm solid #b8861f;border-radius:1.5mm;background:#fff;box-shadow:inset 0 .6mm 0 #f3e6c4}
+  .score{display:flex;align-items:center;gap:3mm;justify-content:flex-end;margin-top:3mm;font-weight:700}
+  .score .bub{width:24mm;height:13mm;border-radius:7mm;border:.6mm solid #b8861f;background:#fff;display:grid;place-items:center;font-family:"PT Serif";font-size:18px;color:#8f6614;box-shadow:0 1mm 0 #e3c47a}
+  .adalb{display:inline-flex;align-items:center;gap:2mm;background:linear-gradient(90deg,#e7f5e4,#fff);border:.4mm solid #9fd09f;color:#2f6b3c;border-radius:4mm;padding:1mm 3mm;font-weight:700;font-size:13px}
+  .foot{position:absolute;left:12mm;right:12mm;bottom:5mm;font-size:11px;color:#a8916a;display:flex;justify-content:space-between}
+  .pops4{display:grid;grid-template-columns:1fr;gap:3.6mm}
+  .pcard{display:grid;grid-template-columns:20mm 1fr;gap:3mm;align-items:start}
+  .letter{width:18mm;height:18mm;border-radius:5mm;display:grid;place-items:center;font-family:"PT Serif";font-weight:700;font-size:34px;color:#fff;
+    background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.65),transparent 40%),var(--c);box-shadow:0 1.6mm 0 var(--sh),0 3mm 5mm rgba(0,0,0,.18);text-shadow:0 2px 0 rgba(0,0,0,.2)}
+  .stars{font-size:26px;letter-spacing:2mm;color:#e2b34a}
+  @media print{html,body{background:none}.sheet{margin:0}}
+</style>
+</head>
+<body>
+<div id="svgdefs" class="svgdefs"></div>
+<div id="root"></div>
+<script src="../js/art.js"></script>
+<script>
+const A = window.ART;
+document.getElementById("svgdefs").innerHTML = `<svg width="0" height="0">${A.DEFS}</svg>`;
+const kind = new URLSearchParams(location.search).get("k") || "pair";
+const bokeh = () => [[20,120,40,"#ffd36e"],[170,60,30,"#9fd3f5"],[180,240,46,"#b7e3b0"],[10,250,26,"#f7b4bd"],[120,280,20,"#c9c1f5"]]
+  .map(([x,y,s,c]) => `<div class="bokeh" style="left:${x}mm;top:${y}mm;width:${s}mm;height:${s}mm;background:radial-gradient(circle,${c},transparent 70%)"></div>`).join("");
+const who = `<div class="who"><div>Аты-жөні: <span></span></div><div style="flex:.45">Сынып: <b>8</b></div><div style="flex:.6">Күні: <span style="min-width:25mm"></span></div></div>`;
+const foot = (n) => `<div class="foot"><span>Ш.Құдайбердіұлы. «Еңлік-Кебек» дастанының жаңашылдығы · Қазақ әдебиеті, 8-сынып</span><span>${n}</span></div>`;
+const charSVG = (id, opt, flip, h) => `<svg class="char" style="${flip ? "right" : "left"}:${flip ? 30 : 4}mm;height:${h}mm" viewBox="-110 -370 220 380">${flip ? `<g transform="scale(-1,1)">` : "<g>"}${A.person(id, opt)}</g></svg>`;
+const ENL = { robe: "url(#gRed)", hat: "takiya", hair: "braids", lashes: true, trim: "#ffd76a", collar: "#fffaf0" };
+const KEB = { robe: "url(#gBlue)", hat: "kalpak", hair: "short", trim: "#ffd76a", belt: "#5a3a1a" };
+const GIRL = { robe: "url(#gNavy)", short: true, hair: "pony", lashes: true, collar: "#fff", legs: "#1e2a4a" };
+const BOY = { robe: "url(#gTeal)", short: true, hair: "boy", collar: "#fff", legs: "#24314f" };
+const shield = `<svg width="16" height="18" viewBox="0 0 30 34"><path d="M15 2l12 4v10c0 8-6 13-12 16C9 29 3 24 3 16V6z" fill="#7fc98a" stroke="#2f6b3c" stroke-width="2"/><path d="M9 17l4 4 8-9" stroke="#fff" stroke-width="3" fill="none"/></svg>`;
+
+const PAIR = `
+<section class="sheet">${bokeh()}
+  <div class="hero pair"><div class="shine"></div>
+    <span class="k">3-ТАПСЫРМА · ЖҰПТЫҚ ЖҰМЫС</span>
+    <h1 style="margin-left:40mm;margin-right:52mm;text-align:center">«Екі заман —<br>екі көзқарас»</h1>
+    <div class="pts"><div><b>2</b><br>балл</div></div>
+    ${charSVG("wsK", KEB, false, 46)}${charSVG("wsG", GIRL, true, 40)}
+  </div>
+  ${who}
+  <div class="cols" style="margin-bottom:4mm">
+    <div class="box c-gold" style="margin:0"><h3><span class="num">А</span>«Кеше»</h3>Дастан заманындағы адамның көзімен ойла: ру заңы, қалың мал, ел намысы.</div>
+    <div class="box c-sky" style="margin:0"><h3><span class="num">Б</span>«Бүгін»</h3>XXI ғасыр жасөспірімінің көзімен ойла: заң, адам құқығы, ерік.</div>
+  </div>
+  <div class="box c-red">
+    <h3><span class="num">1</span>Құндылықтар таразысы</h3>
+    <div>Сөздерді таразының екі басына бөліп жазыңдар.</div>
+    <div class="bank"><span>қалың мал</span><span>махаббат</span><span>мал-мүлік</span><span>адалдық</span><span>жер-жайылым</span><span>ар-ождан</span><span>байлық</span><span>ерік</span><span>әділдік</span><span>ру намысы ?</span></div>
+    <svg viewBox="0 0 600 70" style="width:100%;height:16mm"><rect x="294" y="10" width="12" height="60" fill="url(#gGoldH)"/><rect x="60" y="6" width="480" height="10" rx="5" fill="url(#gGold)"/><circle cx="300" cy="11" r="10" fill="url(#gGold)"/>
+      <path d="M90,16 L60,60 M90,16 L120,60 M510,16 L480,60 M510,16 L540,60" stroke="#a8741a" stroke-width="2"/><path d="M40,60 Q90,80 140,60 Z M460,60 Q510,80 560,60 Z" fill="url(#gGold)"/></svg>
+    <div class="cols">
+      <div class="pan L"><h4 style="color:#8f6614">◀ Материалдық</h4><div class="lines l3"></div></div>
+      <div class="pan R"><h4 style="color:#a3283a">Рухани ▶</h4><div class="lines l3"></div></div>
+    </div>
+  </div>
+  <div class="box c-green">
+    <h3><span class="num">2</span>Мәтіннен мысал (оқулықтан)</h3>
+    <div class="starter">Материалдық құндылық көрінетін жол / оқиға:</div><div class="lines l2"></div>
+    <div class="starter">Рухани құндылық көрінетін жол / оқиға:</div><div class="lines l2"></div>
+  </div>
+  ${foot("1")}
+</section>
+<section class="sheet">${bokeh()}
+  <div class="box c-violet">
+    <h3><span class="num">3</span>Екі заман сөйлейді</h3>
+    <div class="cols">
+      <div class="pan L"><h4 style="color:#8f6614">А — «Кеше»</h4><div class="starter">«Сол заманда басым болғаны — ..., себебі ...»</div><div class="lines l5"></div></div>
+      <div class="pan" style="background:linear-gradient(180deg,#e6f2fb,#fff)"><h4 style="color:#1f5e8c">Б — «Бүгін»</h4><div class="starter">«Бүгін басым болуы тиіс — ..., себебі ...»</div><div class="lines l5"></div></div>
+    </div>
+  </div>
+  <div class="box c-gold">
+    <h3><span class="num">4</span>Жұптың ортақ қорытындысы</h3>
+    <div class="starter">«Біз ... деп ойлаймыз. Себебі Шәкәрім дастанда ...»</div>
+    <div class="lines l4"></div>
+  </div>
+  <div class="box c-green" style="display:flex;gap:5mm;align-items:center">
+    <svg viewBox="-110 -370 220 380" style="height:34mm;flex:none">${A.person("wsB", BOY)}</svg>
+    <div><span class="adalb">${shield} Адал азамат: Әділдік және жауапкершілік</span>
+      <p style="margin:2mm 0 1mm"><b>Ойлан:</b> Кеңгірбай бидің үкімі бүгінгі заң тұрғысынан қалай бағаланар еді?</p><div class="lines l2" style="min-width:120mm"></div></div>
+  </div>
+  <table class="d"><tr><th>Дескриптор</th><th style="width:22mm">Өзім</th><th style="width:22mm">Балл</th></tr>
+    <tr><td>Дастандағы материалдық және рухани құндылықтарды ажыратып, мәтіннен мысал келтіреді.</td><td><span class="cb"></span></td><td>1</td></tr>
+    <tr><td>Құндылықтарды бүгінгі заманмен салыстырып, жұп болып ортақ қорытынды жасайды.</td><td><span class="cb"></span></td><td>1</td></tr></table>
+  <div class="score">Мұғалімнің бағасы: <span class="bub">___ / 2</span></div>
+  ${foot("2")}
+</section>`;
+
+const P = [["П", "Позиция", "c-sky", "Өз ойыңды айт.", "«Менің ойымша, «Еңлік-Кебек» — жаңашыл дастан, себебі ...»"],
+           ["О", "Негіздеме", "c-gold", "Неге олай ойлайсың?", "«Мұны мен ... деп түсіндіремін.»"],
+           ["П", "Мысал", "c-red", "Оқулықтағы мәтіннен дәлел келтір.", "«Мысалы, дастанда ... делінген.»"],
+           ["С", "Салдар", "c-green", "Бүгінгі өмірмен байланыстыр.", "«Сондықтан бүгін біз үшін ... маңызды.»"]];
+const SOLO = `
+<section class="sheet">${bokeh()}
+  <div class="hero solo"><div class="shine"></div>
+    <span class="k">4-ТАПСЫРМА · ЖЕКЕ ЖҰМЫС</span>
+    <h1 style="margin-left:40mm;margin-right:52mm;text-align:center">ПОПС: «Шәкәрім —<br>жаңашыл ақын»</h1>
+    <div class="pts"><div><b>3</b><br>балл</div></div>
+    ${charSVG("wsG2", GIRL, false, 42)}${charSVG("wsE", ENL, true, 46)}
+  </div>
+  ${who}
+  <div class="box c-violet" style="padding:3mm 5mm"><b>Тақырып:</b> «Шәкәрімнің «Еңлік-Кебек» дастаны — жаңашыл туынды». Әр бөлікке 1–2 сөйлем жаз.
+    <div class="bank" style="margin-top:2mm"><b style="font-size:13px">Сөз қоры:</b><span>шынайы оқиға</span><span>реализм</span><span>ескі салт</span><span>ерік</span><span>адалдық</span><span>әділетсіздік</span><span>рухани құндылық</span><span>материалдық құндылық</span></div></div>
+  <div class="pops4">
+    ${P.map(([L, t, c, q, s]) => `<div class="box ${c} pcard" style="margin:0"><div class="letter">${L}</div><div><h3 style="margin-bottom:1mm">${t} <span style="font-weight:400;font-size:14px;color:#6b5d40">— ${q}</span></h3><div class="starter">${s}</div><div class="lines l2"></div></div></div>`).join("")}
+  </div>
+  ${foot("1")}
+</section>
+<section class="sheet">${bokeh()}
+  <div class="box c-gold">
+    <h3><span class="num">★</span>Таза көшірме: менің ПОПС жауабым</h3>
+    <div class="lines" style="height:76.5mm"></div>
+  </div>
+  <div class="box c-sky" style="display:flex;gap:5mm;align-items:center">
+    <svg viewBox="-110 -370 220 380" style="height:40mm;flex:none">${A.person("wsS", { robe: "url(#gDark)", hat: "dark", beard: "dark", belt: "#7a5a2a", trim: "#e6b53e" })}</svg>
+    <div style="flex:1"><h3 style="margin-bottom:1mm">Дастанның жаңашылдығын бағала</h3>
+      <div class="stars">☆ ☆ ☆ ☆ ☆</div><div class="starter">Неше жұлдыз бердің? Неге?</div><div class="lines l2"></div></div>
+  </div>
+  <div class="box c-green" style="padding:3mm 5mm"><span class="adalb">${shield} Адал азамат: Жасампаздық және жаңашылдық</span>
+    <p style="margin:2mm 0 1mm">Сен өз өміріңде қандай жаңашылдық жасағың келеді? Бір сөйлеммен жаз.</p><div class="lines l1"></div></div>
+  <table class="d"><tr><th>Дескриптор</th><th style="width:22mm">Өзім</th><th style="width:22mm">Балл</th></tr>
+    <tr><td>Дастанның жаңашылдығы туралы позициясын нақты білдіріп, негіздейді.</td><td><span class="cb"></span></td><td>1</td></tr>
+    <tr><td>Оқулықтағы мәтіннен кемінде бір дәлел-мысал келтіреді.</td><td><span class="cb"></span></td><td>1</td></tr>
+    <tr><td>Материалдық және рухани құндылықтарды бүгінгі өмірмен байланыстырып, қорытынды жасайды.</td><td><span class="cb"></span></td><td>1</td></tr></table>
+  <div class="score">Мұғалімнің бағасы: <span class="bub">___ / 3</span></div>
+  ${foot("2")}
+</section>`;
+document.getElementById("root").innerHTML = kind === "solo" ? SOLO : PAIR;
+document.fonts.ready.then(() => (window.READY = true));
+</script>
+</body>
+</html>
