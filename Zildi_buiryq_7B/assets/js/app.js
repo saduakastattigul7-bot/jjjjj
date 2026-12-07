@@ -396,53 +396,28 @@
 
   /* ---------------- Бейне ойнатқыш ---------------- */
   var player = (function () {
-    var F = window.BuiryqFilm, film = null, playing = false, t = 0, t0 = 0, p0 = 0, raf = 0, actx = null, stopA = null;
-    var pv = $('#pv'), D = F ? F.DURATION : 58;
-    $('#narr').innerHTML = (F ? F.SUBS : []).map(function (s) { return '<li><span>' + fmt(s[0]) + '</span>' + esc(s[2]) + '</li>'; }).join('');
-    function fmt(x) { x = Math.max(0, Math.floor(x)); return Math.floor(x / 60) + ':' + ('0' + x % 60).slice(-2); }
-    function ensure() {
-      if (film || !F || !window.THREE) return !!film;
-      try { film = F.create(pv, { pixelRatio: 1.5 }); film.canvas.style.zIndex = 1; pv.querySelector('.poster').style.display = 'none'; new ResizeObserver(function () { film.resize(); }).observe(pv); }
-      catch (e) { toast('3D бейнені бұл компьютер көрсете алмады — MP4 нұсқасын ашыңыз'); return false; }
-      return true;
+    var v = $('#vid'), pv = $('#pv'), q = $('#ovQ');
+    function fmt(x) { x = Math.max(0, Math.floor(x || 0)); return Math.floor(x / 60) + ':' + ('0' + x % 60).slice(-2); }
+    function D() { return isFinite(v.duration) && v.duration > 0 ? v.duration : 90; }
+    function ui() {
+      $('#pSeek').max = D(); $('#pSeek').value = v.currentTime;
+      $('#pTime').textContent = fmt(v.currentTime) + ' / ' + fmt(D());
+      $('#pPlay').textContent = v.paused ? 'Ойнату' : 'Кідірту';
+      $('#bigPlay').hidden = !v.paused || v.ended;
     }
-    function overlay() {
-      var o = F.overlayAt(t);
-      $('#ovTitle').style.opacity = o.title; $('#ovQ').style.opacity = o.question; $('#ovQ i').style.opacity = o.question2;
-      $('#ovSub').textContent = o.sub; $('#ovFade').style.opacity = o.fade;
-      $('#pSeek').value = t; $('#pTime').textContent = fmt(t) + ' / ' + fmt(D);
-    }
-    function frame() {
-      if (!playing) return;
-      t = Math.min(D, t0 + (performance.now() - p0) / 1000);
-      film.renderAt(t); overlay();
-      if (t >= D) { pause(); $('#pPlay').textContent = 'Ойнату'; return; }
-      raf = requestAnimationFrame(frame);
-    }
-    function startAudio() {
-      if (stopA) { stopA(); stopA = null; }
-      if (!$('#pSound').checked) return;
-      try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); stopA = F.scheduleAudio(actx, actx.destination, t); } catch (e) {}
-    }
-    function play() {
-      if (!ensure()) return;
-      if (t >= D - 0.05) t = 0;
-      playing = true; t0 = t; p0 = performance.now(); $('#bigPlay').hidden = true; $('#pPlay').textContent = 'Кідірту';
-      startAudio(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
-    }
-    function pause() {
-      playing = false; cancelAnimationFrame(raf); if (stopA) { stopA(); stopA = null; }
-      $('#pPlay').textContent = 'Ойнату'; if (t < D) $('#bigPlay').hidden = false;
-    }
-    function seek(x) { t = Math.max(0, Math.min(D, x)); if (film) { film.renderAt(t); overlay(); } if (playing) { t0 = t; p0 = performance.now(); startAudio(); } }
+    function play() { q.style.opacity = 0; if (v.ended) v.currentTime = 0; var r = v.play(); if (r && r.catch) r.catch(function () { toast('Бейнені ашу мүмкін болмады'); }); }
+    function pause() { v.pause(); }
+    ['play', 'pause', 'timeupdate', 'loadedmetadata', 'seeked'].forEach(function (e) { v.addEventListener(e, ui); });
+    v.addEventListener('ended', function () { q.style.opacity = 1; ui(); });
+    v.addEventListener('error', function () { toast('Бейне файлы табылмады: video/buiryq_zhetken_sat.mp4'); });
+    v.onclick = function () { v.paused ? play() : pause(); };
     $('#bigPlay').onclick = play;
-    $('#pPlay').onclick = function () { playing ? pause() : play(); };
-    $('#pReplay').onclick = function () { t = 0; if (!playing) play(); else seek(0); };
-    $('#pSeek').addEventListener('input', function () { if (!ensure()) return; seek(+this.value); });
-    $('#pSubs').onchange = function () { pv.classList.toggle('nosubs', !this.checked); };
-    $('#pSound').onchange = function () { if (playing) startAudio(); };
+    $('#pPlay').onclick = function () { v.paused ? play() : pause(); };
+    $('#pReplay').onclick = function () { v.currentTime = 0; play(); };
+    $('#pSeek').addEventListener('input', function () { v.currentTime = +this.value; if (+this.value < D() - 0.5) q.style.opacity = 0; });
+    $('#pSound').onchange = function () { v.muted = !this.checked; };
     $('#pFull').onclick = function () { try { if (document.fullscreenElement) document.exitFullscreen(); else pv.requestFullscreen(); } catch (e) {} };
-    overlay(); $('#ovTitle').style.opacity = 1; $('#ovFade').style.opacity = 0;
+    ui();
     return { pause: pause };
   })();
 

@@ -209,22 +209,15 @@ body.teacher .key{display:block}
 .cols2 li{break-inside:avoid;margin-bottom:.3rem}
 
 /* бейне ойнатқыш */
-.player{background:#11181d;border-radius:1rem;overflow:hidden;box-shadow:0 18px 40px rgba(20,30,40,.35)}
-.pv{position:relative;aspect-ratio:16/9;max-height:62vh;margin:0 auto;background:#000;overflow:hidden}
-.pv canvas,.pv .poster{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;display:block}
-.lb{position:absolute;left:0;right:0;height:7.2%;background:#000;z-index:3}.lb-t{top:0}.lb-b{bottom:0}
-.ov-q{position:absolute;inset:7% 0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;opacity:0;padding:0 6%}
-.ov-title{position:absolute;left:0;right:0;top:12%;z-index:4;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none;opacity:0;padding:0 6%}
-.ov-title b{font:700 3.4rem/1 var(--serif);color:#fff8ea;text-shadow:0 3px 24px rgba(0,0,0,.6)}
-.ov-title i,.ov-q i{font:700 1.15rem/1.3 var(--sans);font-style:normal;color:#f3d9b6;margin-top:.8rem;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.player{max-width:calc(62vh * 1280 / 694);margin:0 auto;background:#11181d;border-radius:1rem;overflow:hidden;box-shadow:0 18px 40px rgba(20,30,40,.35)}
+.pv{position:relative;aspect-ratio:1280/694;max-height:62vh;margin:0 auto;background:#000;overflow:hidden}
+.pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#000;cursor:pointer}
+.ov-q{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;opacity:0;transition:opacity .8s;padding:0 6%}
+.ov-q i{font:700 1.15rem/1.3 var(--sans);font-style:normal;color:#f3d9b6;margin-top:.8rem;text-shadow:0 2px 14px rgba(0,0,0,.7)}
 .ov-q{background:radial-gradient(ellipse at center,rgba(20,24,32,.55),rgba(20,24,32,.15))}
 .ov-q b{font:700 2.5rem/1.15 var(--serif);color:#fff8ea;text-shadow:0 3px 20px rgba(0,0,0,.6)}
 .ov-q i{font-size:1.4rem;color:#f5cfa3;margin-top:1.2rem}
-.ov-sub{position:absolute;left:50%;bottom:10%;transform:translateX(-50%);z-index:4;max-width:88%;text-align:center;font:700 1.35rem/1.3 var(--sans);color:#fff;background:rgba(20,14,10,.62);padding:.35rem 1rem;border-radius:.6rem;pointer-events:none}
-.ov-sub:empty{display:none}
-.pv.nosubs .ov-sub{display:none}
-.ov-fade{position:absolute;inset:0;background:#000;opacity:0;z-index:5;pointer-events:none}
-.bigplay{position:absolute;z-index:6;left:50%;top:62%;transform:translate(-50%,-50%);width:6rem;height:6rem;border-radius:50%;border:0;background:rgba(180,105,63,.92);box-shadow:0 0 0 .5rem rgba(255,255,255,.25),0 14px 30px rgba(0,0,0,.4)}
+.bigplay{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);width:6rem;height:6rem;border-radius:50%;border:0;background:rgba(180,105,63,.92);box-shadow:0 0 0 .5rem rgba(255,255,255,.25),0 14px 30px rgba(0,0,0,.4)}
 .bigplay svg{width:3rem;height:3rem;fill:#fff;margin-left:.3rem}
 .pc{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.6rem .9rem;background:#1b2a33;color:#e8eef1}
 .pc .btn-ghost{background:transparent;color:#f3d9b6;box-shadow:inset 0 0 0 2px rgba(223,164,122,.6)}

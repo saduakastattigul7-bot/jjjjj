@@ -159,31 +159,22 @@
             <h1 class="h1">«Бұйрық жеткен сәт»</h1>
             <div class="player" id="player">
               <div class="pv" id="pv">
-                <img class="poster" src="assets/img/kadr_auyl.jpg" alt="Тау бөктеріндегі ауыл">
-                <div class="lb lb-t"></div><div class="lb lb-b"></div>
-                <div class="ov-title" id="ovTitle"><b>Бұйрық жеткен сәт</b><i>Ж. Жабаев «Зілді бұйрық» өлеңі бойынша</i></div>
-                <div class="ov-sub" id="ovSub"></div>
+                <video id="vid" src="video/buiryq_zhetken_sat.mp4" poster="assets/img/video_poster.jpg" playsinline preload="metadata"></video>
                 <div class="ov-q" id="ovQ"><b>Бір хабар елдің көңіл күйін қалай өзгертті?</b><i>Одан кейін не болғанын өлеңнен бірге анықтайық.</i></div>
-                <div class="ov-fade" id="ovFade"></div>
                 <button class="bigplay" id="bigPlay" aria-label="Ойнату"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
               </div>
               <div class="pc">
                 <button class="btn" id="pPlay">Ойнату</button>
                 <button class="btn btn-ghost" id="pReplay">Қайта көру</button>
-                <input type="range" id="pSeek" min="0" max="58" step="0.1" value="0" aria-label="Уақыт">
-                <span class="ptime" id="pTime">0:00 / 0:58</span>
-                <label class="tog"><input type="checkbox" id="pSubs" checked> Субтитр</label>
+                <input type="range" id="pSeek" min="0" max="90" step="0.1" value="0" aria-label="Уақыт">
+                <span class="ptime" id="pTime">0:00 / 1:30</span>
                 <label class="tog"><input type="checkbox" id="pSound" checked> Дыбыс</label>
                 <button class="btn btn-ghost" id="pFull">Кең экран</button>
               </div>
             </div>
             <div class="vid-after">
               <p class="q-big">Бір хабар елдің көңіл күйін қалай өзгертті? Одан кейін не болғанын өлеңнен бірге анықтайық.</p>
-              <details class="note">
-                <summary>Диктор мәтіні және файлдар</summary>
-                <ol class="narr" id="narr"></ol>
-                <p class="small">Файлдар: <a href="video/buiryq_zhetken_sat.mp4">MP4 бейне</a> · <a href="assets/subtitles/buiryq_zhetken_sat.srt">субтитр (.srt)</a> · <a href="assets/subtitles/buiryq_zhetken_sat.vtt">субтитр (.vtt)</a> · <a href="assets/subtitles/diktor_matini.txt">диктор мәтіні (.txt)</a>. Бейненің фондық дыбысы (жел, домбыра, тұяқ дүбірі) браузерде синтезделеді; диктор мәтінін мұғалім субтитрмен қатар оқи алады.</p>
-              </details>
+              <p class="small muted">Бейне файлы: <a href="video/buiryq_zhetken_sat.mp4">video/buiryq_zhetken_sat.mp4</a> (1 мин 30 с). Бейне біткенде сұрақ экранға шығады.</p>
             </div>
             <div class="goal" id="goalCard">
               <button class="btn btn-big" id="goalBtn">Сабақтың мақсатын ашу</button>
@@ -573,8 +564,6 @@
   </div>
 </div>
 
-<script src="assets/js/three.min.js"></script>
-<script src="assets/js/film.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>
