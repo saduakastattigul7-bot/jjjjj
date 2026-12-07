@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path'),{chromium}=require('playwright');
 (async()=>{
   const idx=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-  const face=idx.slice(idx.indexOf('function face('),idx.indexOf("$('#chars')"));
+  const face=idx.slice(idx.indexOf('function face('),idx.indexOf('/* ---------- жұптар ---------- */'));
   const stud=idx.slice(idx.indexOf('const STUD='),idx.indexOf('\n',idx.indexOf('const STUD=')));
   const br=await chromium.launch();
   for(const [src,out] of [['worksheets.html','Enlik-Kebek_jumys_paraktary.pdf'],['cards.html','Enlik-Kebek_kompozitsiya_kartochkalary.pdf'],['selfcheck.html','Enlik-Kebek_ozin-ozi_bagalau.pdf']]){
