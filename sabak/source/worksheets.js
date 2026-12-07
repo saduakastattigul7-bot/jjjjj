@@ -2,6 +2,7 @@
 // usage: node worksheets.js <outDir>
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
+const photo = f => 'data:image/jpeg;base64,' + fs.readFileSync(path.join(__dirname, '..', 'media', 'portret', f + '.jpg')).toString('base64');
 const out = process.argv[2] || path.join(__dirname, '..', 'uy_zhumysy');
 
 /* ---------- 3D cartoon characters (SVG) ---------- */
@@ -56,13 +57,13 @@ const pencil = (w = 120) => `<svg width="${w}" height="${w * 1.3}" viewBox="0 0 
  <path d="M34 114 L60 150 L86 114Z" fill="#f6d7a7"/><path d="M52 138 L60 150 L68 138Z" fill="#3a2a1e"/>
  <rect x="40" y="34" width="8" height="76" rx="4" fill="#fff" opacity=".4"/>
  ${eyes(50, 72, 60, 8, 1)}<path d="M52 82 Q61 92 70 82" stroke="#8a2f1f" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>`;
-const frame = () => `<svg width="170" height="206" viewBox="0 0 190 230">${DEFS}
+const frame = (img) => `<svg width="170" height="206" viewBox="0 0 190 230">${DEFS}
  <ellipse cx="95" cy="222" rx="70" ry="7" fill="url(#shadow)"/>
  <rect x="4" y="4" width="182" height="210" rx="22" fill="url(#goldF)"/>
  <rect x="10" y="8" width="170" height="16" rx="8" fill="#fff" opacity=".35"/>
  <rect x="20" y="20" width="150" height="178" rx="14" fill="#fffdf6" stroke="#a86d12" stroke-width="2"/>
- <text x="95" y="104" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="14" fill="#b89a5a">Портретін сал</text>
- <text x="95" y="124" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="14" fill="#b89a5a">немесе жапсыр</text></svg>`;
+ <clipPath id="ph"><rect x="22" y="22" width="146" height="174" rx="12"/></clipPath>
+ <image href="${img}" x="22" y="22" width="146" height="174" preserveAspectRatio="xMidYMin slice" clip-path="url(#ph)"/></svg>`;
 
 /* ---------- page template ---------- */
 const CSS = `
@@ -115,11 +116,11 @@ const PAIRS = [
   { f: 'pair_1', who: 'Әнел, Жібек', label: 'Жұп', person: 'Мұхтар Әуезов', work: '«Абай жолы»', page: '76–77, 80-беттер' },
   { f: 'pair_2', who: 'Қапар Ерқанат, Серік Ерқанат, Әділхан', label: 'Үштік', person: 'Олжас Сүлейменов', work: '«Аз и Я»', page: '79, 81-беттер' }];
 const PORT = [
-  { s: 'Әнел', n: 'Күләш Байсейітова', p: '80-бет', c: ['#5cc0ea', '#2f8fc4', '#1b628c'] },
-  { s: 'Жібек', n: 'Мұхтар Әуезов', p: '76-бет', c: ['#7bd08f', '#3f9d5c', '#2a6e40'] },
-  { s: 'Қапар Ерқанат', n: 'Бауыржан Момышұлы', p: '78-бет', c: ['#ffb36b', '#ef7f3a', '#b95818'] },
-  { s: 'Серік Ерқанат', n: 'Ілияс Есенберлин', p: '78–79-беттер', c: ['#f59a9a', '#de5f5f', '#a63a3a'] },
-  { s: 'Әділхан', n: 'Олжас Сүлейменов', p: '79-бет', c: ['#a8a2f0', '#7469d8', '#4d43a8'] }];
+  { s: 'Әнел', n: 'Күләш Байсейітова', img: 'baiseitova', p: '80-бет', c: ['#5cc0ea', '#2f8fc4', '#1b628c'] },
+  { s: 'Жібек', n: 'Мұхтар Әуезов', img: 'auezov', p: '76-бет', c: ['#7bd08f', '#3f9d5c', '#2a6e40'] },
+  { s: 'Қапар Ерқанат', n: 'Бауыржан Момышұлы', img: 'momyshuly', p: '78-бет', c: ['#ffb36b', '#ef7f3a', '#b95818'] },
+  { s: 'Серік Ерқанат', n: 'Ілияс Есенберлин', img: 'esenberlin', p: '78–79-беттер', c: ['#f59a9a', '#de5f5f', '#a63a3a'] },
+  { s: 'Әділхан', n: 'Олжас Сүлейменов', img: 'suleimenov', p: '79-бет', c: ['#a8a2f0', '#7469d8', '#4d43a8'] }];
 
 const pairHtml = x => sheet({ kick: 'Жұптық жұмыс · 2 балл', title: 'Жарық пен көлеңке', sub: `${x.person} және ${x.work}: жетістік пен идеологиялық қысым · оқулық, ${x.page}`, c1: '#ffcf4d', c2: '#7d93b8', c3: '#5a6c8c', chars: sun(132) + moon(118) }, `
  <div class="plate"><span>${x.label}: <b>${x.who}</b></span><span>Тұлға: <b>${x.person}</b></span></div>
@@ -138,7 +139,7 @@ const pairHtml = x => sheet({ kick: 'Жұптық жұмыс · 2 балл', tit
 
 const portHtml = x => sheet({ kick: 'Жеке жұмыс · 3 балл', title: 'Тарихи портрет', sub: `${x.n}: өмірі, туындысы, идеясы және тарихи маңызы`, c1: x.c[0], c2: x.c[1], c3: x.c[2], chars: book(150) + pencil(92) }, `
  <div class="plate"><span>Оқушы: <b>${x.s}</b></span><span>Тұлға: <b>${x.n}</b></span><span>Оқулық: <b>${x.p}</b> · 83-б., 2-тапсырма</span></div>
- <div class="row"><div>${frame()}</div>
+ <div class="row"><div>${frame(photo(x.img))}</div>
   <div class="card" style="margin:0"><h3><i>1</i>Кім? Өмірі мен қызметі</h3>
    <div class="fld">Өмір жылдары:<span class="u"></span></div>
    <div class="fld">Туған жері:<span class="u"></span></div>

@@ -205,10 +205,11 @@ textarea{min-height:70px;resize:vertical}
 /* portraits */
 .studbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .studbar button.on{background:var(--blue);color:#fff;border-color:var(--blue-d)}
-.port{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:clamp(16px,2vw,30px)}
+.port{display:grid;grid-template-columns:minmax(200px,250px) minmax(0,1fr);gap:clamp(16px,2vw,30px)}
 .frame{border-radius:24px;padding:18px;background:linear-gradient(135deg,#f6d06e,#c88f22);box-shadow:0 12px 24px rgba(90,60,0,.25)}
 .frame .pic{border-radius:16px;background:var(--paper);aspect-ratio:4/5;display:grid;place-items:center}
-.frame .pic svg{width:80%;height:80%}
+.frame .pic{overflow:hidden;box-shadow:inset 0 0 0 4px #fff6dc}
+.frame .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .frame h3{color:#3d2a06;text-align:center;margin-top:12px;font-size:1.3em}
 .frame p{margin:2px 0 0;text-align:center;font-weight:800;color:#5a3d08}
 .steps{display:grid;gap:12px}
@@ -442,11 +443,11 @@ const PAIRS=[
 
 /* individual portraits (textbook p.83, task 2) */
 const PORT=[
- {s:'Әнел',n:'Күләш Байсейітова',r:'опера әншісі',p:'80-бет',col:'#9ad8f2',v:['Кәсібилік','Өз өнерін шыңдаған шебер — ісіне адал маман.'],f:['КСРО Халық әртісі, Сталиндік сыйлықтың иегері','Қазақ опера өнерінің дамуында ерекше рөл атқарды','«Қыз Жібек», «Біржан – Сара» операларындағы рөлдері']},
- {s:'Жібек',n:'Мұхтар Әуезов',r:'жазушы, драматург, ғалым',p:'76-бет',col:'#a9dcae',v:['Еңбекқорлық','Ұзақ жылғы табанды еңбек «Абай жолын» әлемге танытты.'],f:['«Абай» романы үшін Сталиндік сыйлық (1949)','«Абай жолы» роман-эпопеясы — XIX ғ. қазақ қоғамының бейнесі','«Еңлік – Кебек», «Қаракөз» драмалары']},
- {s:'Қапар Ерқанат',n:'Бауыржан Момышұлы',r:'Кеңес Одағының Батыры, жазушы',p:'78-бет',col:'#f7c98a',v:['Патриотизм және жауапкершілік','Отанын қорғаған батыр жазғанының бәрін шындыққа негіздеді.'],f:['И.В. Панфиловтың серіктесі, майдангер','«Артымызда Мәскеу» (1960), «Біздің отбасымыз» (1974)','Шығармалары бірнеше тілге аударылды']},
- {s:'Серік Ерқанат',n:'Ілияс Есенберлин',r:'жазушы, майдангер',p:'78–79-беттер',col:'#f7a8a0',v:['Тарихи жадыны құрметтеу','Халқының тарихын білу — азаматтың парызы.'],f:['1915 жылы туған, офицер-артиллерист болып соғысқан','«Алмас қылыш», «Жанталас», «Қаһар» романдары','Романдар «Көшпенділер» трилогиясына біріктірілді (XV–XIX ғғ.)']},
- {s:'Әділхан',n:'Олжас Сүлейменов',r:'ақын, ғалым',p:'79-бет',col:'#cfe0f5',v:['Шыншылдық пен батылдық','Ойын ашық айтқан ақын қысымға қарамай өз ұстанымынан айнымады.'],f:['«Адамға табын, Жер, енді!» өлеңі (1961)','«Аз и Я» (1975) — тыйым салынған кітап','«Алпысыншы жылдықтардың» жарқын өкілі']}];
+ {s:'Әнел',n:'Күләш Байсейітова',img:'media/portret/baiseitova.jpg',r:'опера әншісі',p:'80-бет',col:'#9ad8f2',v:['Кәсібилік','Өз өнерін шыңдаған шебер — ісіне адал маман.'],f:['КСРО Халық әртісі, Сталиндік сыйлықтың иегері','Қазақ опера өнерінің дамуында ерекше рөл атқарды','«Қыз Жібек», «Біржан – Сара» операларындағы рөлдері']},
+ {s:'Жібек',n:'Мұхтар Әуезов',img:'media/portret/auezov.jpg',r:'жазушы, драматург, ғалым',p:'76-бет',col:'#a9dcae',v:['Еңбекқорлық','Ұзақ жылғы табанды еңбек «Абай жолын» әлемге танытты.'],f:['«Абай» романы үшін Сталиндік сыйлық (1949)','«Абай жолы» роман-эпопеясы — XIX ғ. қазақ қоғамының бейнесі','«Еңлік – Кебек», «Қаракөз» драмалары']},
+ {s:'Қапар Ерқанат',n:'Бауыржан Момышұлы',img:'media/portret/momyshuly.jpg',r:'Кеңес Одағының Батыры, жазушы',p:'78-бет',col:'#f7c98a',v:['Патриотизм және жауапкершілік','Отанын қорғаған батыр жазғанының бәрін шындыққа негіздеді.'],f:['И.В. Панфиловтың серіктесі, майдангер','«Артымызда Мәскеу» (1960), «Біздің отбасымыз» (1974)','Шығармалары бірнеше тілге аударылды']},
+ {s:'Серік Ерқанат',n:'Ілияс Есенберлин',img:'media/portret/esenberlin.jpg',r:'жазушы, майдангер',p:'78–79-беттер',col:'#f7a8a0',v:['Тарихи жадыны құрметтеу','Халқының тарихын білу — азаматтың парызы.'],f:['1915 жылы туған, офицер-артиллерист болып соғысқан','«Алмас қылыш», «Жанталас», «Қаһар» романдары','Романдар «Көшпенділер» трилогиясына біріктірілді (XV–XIX ғғ.)']},
+ {s:'Әділхан',n:'Олжас Сүлейменов',img:'media/portret/suleimenov.jpg',r:'ақын, ғалым',p:'79-бет',col:'#cfe0f5',v:['Шыншылдық пен батылдық','Ойын ашық айтқан ақын қысымға қарамай өз ұстанымынан айнымады.'],f:['«Адамға табын, Жер, енді!» өлеңі (1961)','«Аз и Я» (1975) — тыйым салынған кітап','«Алпысыншы жылдықтардың» жарқын өкілі']}];
 
 /* consolidation game */
 const GAME=[
@@ -536,7 +537,7 @@ page('zhup','Жұптық жұмыс','bg-pair','pair','3-тапсырма · Ж
 
 page('zheke','Жеке жұмыс','bg-port','port','4-тапсырма · Жеке жұмыс · оқулық, 83-бет, 2-тапсырма','«Тарихи портрет»','Әр оқушы бір тұлғаның тарихи портретін жасайды. Өз атыңды басып, тұлғаңды аш. Үш сұраққа жоспар бойынша жауап бер.',()=>`
  <div class="task-h"><h3>Тұлғаны таңда</h3><span class="pts">3 балл</span></div>
- <div class="studbar" id="pBar">${PORT.map((x,i)=>`<button class="btn" data-k="${i}">${esc(x.s)}</button>`).join('')}</div>
+ <div class="studbar" id="pBar">${PORT.map((x,i)=>`<button class="btn" data-k="${i}"><img src="${x.img}" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:top">${esc(x.s)} · ${esc(x.n.split(' ')[1])}</button>`).join('')}</div>
  <div id="pView"></div>
  <div style="margin-top:16px"><b>Дескрипторлар:</b>${descr([['Тұлғаның өмірі мен қызметі туралы нақты деректер береді',1],['Басты туындысын атап, ондағы қоғамдық өмірдің бейнеленуін сипаттайды',1],['Туындының идеялық бағыты мен тарихи маңызын бағалайды',1]])}</div>
  ${scoreStrip('t4')}`);
@@ -659,7 +660,7 @@ const INIT={
  },
  zheke(){
   const view=k=>{const x=PORT[k];document.querySelectorAll('#pBar button').forEach((b,i)=>b.classList.toggle('on',i===k));
-   $('#pView').innerHTML=`<div class="port"><div class="frame"><div class="pic"><svg viewBox="0 0 100 120"><circle cx="50" cy="42" r="24" fill="${x.col}"/><path d="M10 118 Q50 50 90 118Z" fill="${x.col}"/><text x="50" y="50" text-anchor="middle" font-family="Lora,serif" font-weight="700" font-size="20" fill="#24303b">${x.n.split(' ').map(w=>w[0]).join('')}</text></svg></div><h3>${esc(x.n)}</h3><p>${esc(x.r)}</p><p style="font-weight:700">Оқушы: ${esc(x.s)} · ${esc(x.p)}</p></div>
+   $('#pView').innerHTML=`<div class="port"><div class="frame"><div class="pic"><img src="${x.img}" alt="${esc(x.n)}"></div><h3>${esc(x.n)}</h3><p>${esc(x.r)}</p><p style="font-weight:700">Оқушы: ${esc(x.s)} · ${esc(x.p)}</p></div>
     <div class="steps">
      <div class="card"><span class="num">1</span><div><b>Кім? Өмірі мен қызметі</b><ul class="facts">${x.f.slice(0,1).map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div></div>
      <div class="card"><span class="num">2</span><div><b>Басты туындысы. Онда қоғамдық өмір қалай бейнеленген?</b><ul class="facts">${x.f.slice(1).map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div></div>
