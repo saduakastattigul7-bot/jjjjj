@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="__SEARCH__">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;800&family=Noto+Sans:wght@400;600;700&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<style>
+/* VOICE everyday learning: calm school e-textbook, one lesson, clear tasks and fair marks
+   IDEA a turquoise-covered textbook chapter whose cover shows the whole poem as one strip of 89 strophes
+   PICTURE seismograph of the poem: each strophe a bar, gold up = words of virtue, deep down = words of vice; parts overlay on demand
+   COLOUR white page, deep turquoise cover band, gold accent, deep teal ink; seven part colours as soft tags
+   TYPE Noto Serif 800 titles + Noto Sans text (full Kazakh Cyrillic)
+   LAYOUT band: title + lead across, strip full width, reader under it; sticky bar with sections, student and score; one-column sections, two columns where it helps; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1618);--ink:light-dark(#12211f,#e6eeed);--mut:light-dark(#4c605d,#a8bbb8);--line:light-dark(#d5e2e0,#28393c);--pan:light-dark(#f1f7f6,#152326);--teal:light-dark(#0b6b73,#0a5960);--deep:#05343a;--gold:#f2b705;--acc:light-dark(#0b6b73,#5fd0d7);--ok:light-dark(#0a7a5c,#53d1a6);--no:light-dark(#c0392b,#ff7b6b);--mk:light-dark(#fde9a6,#5a4a10)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif",Georgia,serif;line-height:1.1;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:800}
+h3{font-size:19px;font-weight:600;font-family:"Noto Sans",sans-serif;letter-spacing:0}
+p{margin:.4em 0}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.hero{background:var(--teal);color:#fff}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero .lead{color:#dff3f3;max-width:62ch}
+.hero .who-line{color:#bfe7e8;font-size:15px;margin-top:10px}
+.fig{position:relative;height:clamp(230px,30vw,300px);margin-top:26px;border-radius:12px;background:rgba(0,0,0,.14);outline:none}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.fig text{font:13px "Noto Sans",sans-serif;fill:#d6eeee}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:12px;font-size:15px;color:#dff3f3}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.legend .sp{flex:1}
+.hbtn{background:#fff;color:var(--deep);border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700}
+.hbtn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.reader{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--deep);border-radius:12px;padding:16px 18px}
+.reader .num{font:800 40px/1 "Noto Serif",serif;color:var(--gold);min-width:2ch;text-align:center}
+.reader .txt{font-size:17px;line-height:1.55}
+.reader .meta{font-size:14px;color:#a9d6d8;margin-top:6px}
+.nav2{display:flex;gap:8px}
+.nav2 button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px}
+.hero mark.lt{background:rgba(242,183,5,.32);color:#fff}
+.hero mark.dk{background:transparent;color:#fff;text-decoration:underline 2px #ff9f8f;text-underline-offset:3px}
+mark{border-radius:3px;padding:0 2px;color:inherit}
+mark.lt{background:var(--mk)}
+mark.dk{background:transparent;text-decoration:underline 2px var(--no);text-underline-offset:3px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1240px;margin:auto;padding:8px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.links{display:flex;gap:4px;overflow-x:auto;flex:1 1 420px;scrollbar-width:thin}
+.links a{flex:none;color:var(--ink);text-decoration:none;padding:9px 11px;border-radius:8px;font-size:15px;white-space:nowrap}
+.links a:hover{background:var(--pan)}
+.links a b{color:var(--acc);font-weight:700}
+.who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
+.tot{font:800 22px/1 "Noto Serif",serif;white-space:nowrap;color:var(--acc)}
+.tot small{font:600 14px "Noto Sans",sans-serif;color:var(--mut)}
+#who-name{border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;width:15em;background:var(--bg)}
+section.band{border-bottom:1px solid var(--line)}
+.sh{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.badge{font-weight:700;color:var(--acc);white-space:nowrap;font-size:17px}
+.kind{color:var(--mut);font-size:15px}
+.intro{max-width:70ch;color:var(--mut)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px;margin-top:20px}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+ul.clean{margin:.5em 0;padding-left:1.2em}
+ul.clean li{margin:.3em 0}
+.plan{display:grid;gap:0;margin-top:8px}
+.plan div{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.plan .m{font-weight:700;color:var(--acc);white-space:nowrap}
+.plan .p{color:var(--mut);white-space:nowrap;font-size:15px}
+.ladder{display:grid;gap:8px;margin-top:12px}
+.rung{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:12px;align-items:center;padding:10px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.rung i{font-style:normal;font:800 18px "Noto Serif",serif;color:var(--acc);text-align:center}
+.rung small{display:block;color:var(--mut);font-size:14px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:24px}
+.feat div{border-top:3px solid var(--acc);padding-top:10px}
+.poem{columns:3 260px;column-gap:36px;margin-top:20px}
+.st{break-inside:avoid;padding:6px 10px 10px 12px;margin-bottom:8px;border-left:4px solid var(--line);border-radius:2px;cursor:pointer}
+.st.cur{background:var(--pan)}
+.st b{display:block;font-size:13px;color:var(--mut)}
+.ptag{display:inline-block;color:#0c2a2d;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700;white-space:nowrap}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px;background:var(--bg)}
+.q legend,.q .ql{font-weight:600;padding:0 4px;display:flex;gap:10px;align-items:baseline}
+.qn{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pan);border:1px solid var(--line);font-size:14px;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-top:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:8px;cursor:pointer;min-height:44px}
+.opt:hover{background:var(--pan)}
+.opt input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--acc)}
+.q.ok{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.q.no{border-color:var(--no);box-shadow:inset 4px 0 0 var(--no)}
+.fb{margin:6px 0 0;font-size:15px}
+.q.ok .fb{color:var(--ok)}
+.q.no .fb{color:var(--no)}
+.fb:empty{display:none}
+select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;background:var(--bg);margin-top:8px}
+textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);resize:vertical;margin-top:6px}
+.quote{font-family:"Noto Serif",serif;font-size:17px;font-weight:600;border-left:3px solid var(--gold);padding-left:12px;margin:2px 0 0}
+.go{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.btn{background:var(--acc);color:var(--bg);border:0;border-radius:10px;padding:11px 20px;min-height:44px;font-weight:700}
+.btn.sec{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.res{font-weight:700}
+.tasklay{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;margin-top:18px;align-items:start}
+.side{position:sticky;top:130px}
+.motif{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.2em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.motif .tr{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.motif .tr span{display:block;height:100%;border-radius:7px}
+.motif .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.ord{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.ord li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 8px 6px 12px;background:var(--bg)}
+.ord li.ok{border-color:var(--ok)}
+.ord li.no{border-color:var(--no)}
+.ord .k{font-weight:800;color:var(--acc)}
+.ord .ud{display:flex;gap:4px}
+.ord .ud button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--pan)}
+.tf{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tf .opt{border:1px solid var(--line)}
+.mood{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.mood label{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center;cursor:pointer;min-height:56px}
+.mood input{accent-color:var(--acc);width:20px;height:20px}
+.dot{width:16px;height:16px;border-radius:50%;flex:none}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:14px;font-size:15.5px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.big{font:800 20px "Noto Serif",serif;color:var(--acc)}
+tr.cur td{background:var(--pan)}
+.scale{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--mut);font-size:15px;margin-top:12px}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px}
+.muted{color:var(--mut)}
+.hidden{display:none!important}
+@media(max-width:900px){.tasklay{grid-template-columns:minmax(0,1fr)}.side{position:static}.hero .top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cols{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}.reader{grid-template-columns:auto minmax(0,1fr)}.reader .nav2{grid-column:1/-1;justify-content:flex-end}.mood{grid-template-columns:minmax(0,1fr)}html{scroll-padding-top:170px}table{font-size:13px}th,td{padding:7px 4px}#who-name{width:100%}.links{flex-basis:100%}}
+@media(prefers-reduced-motion:no-preference){.st,.q,.ord li{transition:background .2s,border-color .2s}}
+</style>
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Шәкәрім, «Жастарға»: өлең композициясы</h1>
+    <p class="who-line">Қазақ әдебиеті, 8-сынып · Оқу мақсаты 8.2.1.1 · Электронды оқулық</p>
+   </div>
+   <p class="lead">Композицияны екі жолмен талдаймыз: тұтастан бөлшекке (идеядан бөлімге, шумаққа, сөзге) және бөлшектен тұтасқа (сөз-деталь арқылы бүкіл идеяға). Төмендегі жолақ — бүкіл өлең: әр баған бір шумақ. Баған басыңыз, шумақ ашылады.</p>
+  </div>
+  <div class="fig" id="strip" tabindex="0" aria-label="Өлеңнің 89 шумағы, сөз-детальдар жолағы"><svg role="img"></svg></div>
+  <div class="legend">
+   <span><i class="sw" style="background:var(--gold)"></i>Ізгілік сөздері: ақыл, білім, адал, шын, ар, өнер</span>
+   <span><i class="sw" style="background:var(--deep)"></i>Кесел сөздері: надан, айла, арам, өтірік, қу</span>
+   <span class="sp"></span>
+   <button class="hbtn ghost" id="parts-btn" type="button" aria-pressed="false">Бөлімдерді көрсету</button>
+  </div>
+  <div class="reader" aria-live="polite">
+   <div class="num" id="r-num">81</div>
+   <div><div class="txt" id="r-txt"></div><div class="meta" id="r-meta"></div></div>
+   <div class="nav2"><button type="button" id="r-prev" aria-label="Алдыңғы шумақ">‹</button><button type="button" id="r-next" aria-label="Келесі шумақ">›</button></div>
+  </div>
+ </div>
+</header>
+
+<nav class="bar"><div class="in">
+ <div class="links">
+  <a href="#maqsat">Мақсат</a><a href="#uy-zhumysy">Үй жұмысы <b id="n-hw"></b></a><a href="#teoriya">Теория</a><a href="#matin">Мәтін</a><a href="#toptyq">Топтық <b id="n-grp"></b></a><a href="#zhuptyq">Жұптық <b id="n-pair"></b></a><a href="#zheke">Жеке <b id="n-ind"></b></a><a href="#bekitu">Бекіту <b id="n-bek"></b></a><a href="#refleksiya">Рефлексия</a><a href="#bagalau">Бағалау</a>
+ </div>
+ <div class="who" id="who"></div>
+ <div class="tot" id="tot"></div>
+</div></nav>
+
+<main>
+<section class="band" id="maqsat"><div class="wrap">
+ <div class="sh"><h2>Сабақтың мақсаты</h2><span class="kind">45 минут · жалпы 10 балл</span></div>
+ <div class="cols">
+  <div>
+   <p><b>Оқу мақсаты 8.2.1.1.</b> Көркем шығармадағы композицияны тұтастан бөлшекке, бөлшектен тұтасқа қарай талдау.</p>
+   <h3 style="margin-top:16px">Сабақ соңында</h3>
+   <ul class="clean">
+    <li><b>Барлық оқушы</b> өлеңнің бөліктерін ажыратып, шекарасын шумақпен көрсетеді.</li>
+    <li><b>Көпшілігі</b> әр бөліктің тұтас идеяға қызметін түсіндіреді.</li>
+    <li><b>Кейбірі</b> бір деталь (сөз, қайталау, метафора) арқылы бүкіл өлеңнің идеясына дейін дәлелдеп шығады.</li>
+   </ul>
+   <h3 style="margin-top:16px">Бағалау критерийі</h3>
+   <ul class="clean">
+    <li>Өлеңнің композициялық бөліктерін анықтайды (тұтастан бөлшекке).</li>
+    <li>Көркемдік детальдың тұтас идеядағы қызметін ашады (бөлшектен тұтасқа).</li>
+    <li>Бастама мен шешімнің байланысын мәтінмен дәлелдейді.</li>
+   </ul>
+   <div class="panel" style="margin-top:18px">
+    <h3>Автор туралы</h3>
+    <p>Шәкәрім Құдайбердіұлы (1858–1931) — ақын, ойшыл, Абайдың інісі әрі шәкірті. Өлеңде ол жастарды «ақыл сатқан саудагер» Абайдан білім алуға шақырады.</p>
+   </div>
+  </div>
+  <div>
+   <h3>Сабақ барысы</h3>
+   <div class="plan" id="plan"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="uy-zhumysy"><div class="wrap">
+ <div class="sh"><h2>Үй жұмысын тексеру: «Еңлік–Кебек»</h2><span class="badge" id="b-hw"></span></div>
+ <p class="intro">Шәкәрімнің «Еңлік–Кебек» дастаны бойынша төрт сұрақ, әрқайсысы 0,5 балл. Соңғы сұрақ — екі шығарманы жалғайтын көпір, ол бағаланбайды, бірақ сабақтың тақырыбына кіріспе болады.</p>
+ <div class="tasklay">
+  <div><div id="q-hw"></div>
+   <div class="q"><label class="ql" for="hw-open"><span class="qn">5</span>«Еңлік–Кебек» пен «Жастарға» өлеңін не жалғастырады? Екі шығарма да кімге, неге арналған?</label><textarea id="hw-open" data-k="hw-open" placeholder="Өз ойыңызды 2–3 сөйлеммен жазыңыз"></textarea></div>
+   <div class="go"><button class="btn" type="button" data-check="hw">Тексеру</button><span class="res" id="res-hw"></span></div>
+  </div>
+  <div class="panel side"><h3>Еске түсірейік</h3><p>«Еңлік–Кебек» — ескі салттың құрбаны болған екі жастың махаббаты туралы дастан. Ал «Жастарға» — сол ескі, надан ортадан шығудың жолын білім мен ақылдан іздейтін үндеу. Екеуінің де кейіпкері — жастар.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="teoriya"><div class="wrap">
+ <div class="sh"><h2>Композицияны екі бағытта оқимыз</h2><span class="kind">Жаңа сабақ</span></div>
+ <p class="intro"><b>Композиция</b> — шығарма бөліктерінің орналасу тәртібі және олардың өзара байланысы. Лирикалық өлеңде де бастама, даму, шарықтау шегі және шешім болады.</p>
+ <div class="cols">
+  <div class="panel"><h3>Тұтастан бөлшекке</h3><p class="muted">Алдымен идеяны айтамыз, сосын оны құрайтын бөліктерге тереңдейміз.</p><div class="ladder" id="lad-a"></div></div>
+  <div class="panel"><h3>Бөлшектен тұтасқа</h3><p class="muted">Бір ғана сөзден бастап, оның бүкіл өлеңдегі мағынасына көтерілеміз.</p><div class="ladder" id="lad-b"></div></div>
+ </div>
+ <div class="feat">
+  <div><h3>Үндеу-монолог</h3><p>«Кел, жастар» — лирикалық кейіпкер жастардың атынан сөйлейді. Өлеңнің бәрі бір ұзақ үндеу.</p></div>
+  <div><h3>Қайталау жүйесі</h3><p>«табалық, алалық, делік, -салық, -балық» жалғаулары бір бөлімнің ішінде ырғақ пен ойды біріктіреді.</p></div>
+  <div><h3>Антитеза</h3><p>Ақыл мен айла, адал мен арам, шын мен өтірік. Жоғарыдағы жолақтың жоғары-төмен бағандары осы қарсылықты көрсетеді.</p></div>
+  <div><h3>«Біз»-ден «мен»-ге</h3><p>Басында ұжымдық «біз» (табалық, алалық), соңында жеке шешім: «Байладым белді бекем буайын деп».</p></div>
+  <div><h3>Сақиналы құрылым</h3><p>Бастамадағы «жол табалық» соңғы тармақта «Адамдық ғылым жолын қуайын деп» болып тұйықталады.</p></div>
+  <div><h3>Абай — өзек</h3><p>Абай бейнесі басында (3-шумақ), ортасында (7–16) және шарықтау шегінде (76–82) қайта оралып, бөлімдерді байлайды.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="matin"><div class="wrap">
+ <div class="sh"><h2>Өлең мәтіні</h2><span class="kind" id="poem-count"></span></div>
+ <p class="intro">Ізгілік сөздері сары түспен, кесел сөздері қызыл астын сызумен белгіленген. Шумақты басса, ол жоғарыдағы жолақта ашылады.</p>
+ <div class="poem" id="poem"></div>
+</div></section>
+
+<section class="band" id="toptyq"><div class="wrap">
+ <div class="sh"><h2>Топтық жұмыс: тұтастан бөлшекке</h2><span class="badge" id="b-grp"></span></div>
+ <p class="intro">Өлеңді жеті бөлікке бөлдік. Әр бөліктің мазмұнын оқып, ол қай шумақтарды қамтитынын таңдаңыз. Дұрыс жауап саны бойынша 2 балл. Тексерген соң жоғарыдағы жолақта бөлімдер ашылады.</p>
+ <div class="tasklay">
+  <div>
+   <div class="q" id="grp-who-box"><label class="ql" for="grp-who">Жауап беретін топ</label><select id="grp-who"></select></div>
+   <div id="q-grp"></div>
+   <div class="go"><button class="btn" type="button" data-check="grp">Тексеру</button><span class="res" id="res-grp"></span></div>
+  </div>
+  <div class="panel side"><h3>Топқа кеңес</h3><ul class="clean"><li>Алдымен үндеу қайда басталып, қайда аяқталатынын табыңыз.</li><li>Абай аты қай шумақтарда жиі кездеседі?</li><li>«Біз» қай жерде «мен» болады?</li><li>Жолақтағы сары бағандар көбейген жерде өсиет басталады.</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="zhuptyq"><div class="wrap">
+ <div class="sh"><h2>Жұптық жұмыс: бөлшектен тұтасқа</h2><span class="badge" id="b-pair"></span></div>
+ <p class="intro">Төрт деталь берілген. Әрқайсысы бүкіл өлеңде қандай қызмет атқарады? Әр дұрыс жауап 0,5 балл.</p>
+ <div class="tasklay">
+  <div>
+   <div class="q" id="pair-who-box"><label class="ql" for="pair-who">Жауап беретін жұп</label><select id="pair-who"></select></div>
+   <div id="q-pair"></div>
+   <div class="go"><button class="btn" type="button" data-check="pair">Тексеру</button><span class="res" id="res-pair"></span></div>
+  </div>
+  <div class="panel side"><h3>Сөз-детальдар қанша рет қайталанады?</h3><p class="muted" style="font-size:15px">Бүкіл мәтін бойынша санадық. Бір сөздің қайталануы — бөлшектің тұтасқа айналуы.</p><div id="motifs"></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="zheke"><div class="wrap">
+ <div class="sh"><h2>Жеке жұмыс</h2><span class="badge" id="b-ind"></span></div>
+ <p class="intro">Төрт сұрақ, әрқайсысы 0,5 балл. Жауап беру үшін жоғарыдағы жолақ пен мәтінге сүйеніңіз.</p>
+ <div id="q-ind" style="margin-top:18px"></div>
+ <div class="go"><button class="btn" type="button" data-check="ind">Тексеру</button><span class="res" id="res-ind"></span></div>
+</div></section>
+
+<section class="band" id="bekitu"><div class="wrap">
+ <div class="sh"><h2>Бекіту</h2><span class="badge" id="b-bek"></span></div>
+ <div class="cols">
+  <div><h3>Бөлімдерді ретімен қойыңыз <span class="muted">(1 балл)</span></h3><p class="muted">Жебелермен жылжытып, өлеңдегі ретін құрыңыз.</p><ol class="ord" id="ord"></ol></div>
+  <div><h3>Дұрыс па, бұрыс па? <span class="muted">(1 балл)</span></h3><div id="q-tf"></div></div>
+ </div>
+ <div class="go"><button class="btn" type="button" data-check="bek">Тексеру</button><span class="res" id="res-bek"></span></div>
+</div></section>
+
+<section class="band" id="refleksiya"><div class="wrap">
+ <div class="sh"><h2>Рефлексия</h2><span class="kind">Бағаланбайды</span></div>
+ <h3>Сабақ сізге қалай болды?</h3>
+ <div class="mood" id="mood"></div>
+ <div class="cols">
+  <div><label for="rf-1"><b>Бүгін мен білдім:</b> композицияны талдаудың екі жолы…</label><textarea id="rf-1" data-k="rf-1"></textarea></div>
+  <div><label for="rf-2"><b>Маған қиын болды:</b></label><textarea id="rf-2" data-k="rf-2"></textarea></div>
+  <div><label for="rf-3"><b>Шәкәрімнің қай кеңесін өзіме аламын:</b></label><textarea id="rf-3" data-k="rf-3"></textarea></div>
+  <div><label for="rf-4"><b>Мұғалімге сұрағым:</b></label><textarea id="rf-4" data-k="rf-4"></textarea></div>
+ </div>
+</div></section>
+
+<section class="band" id="bagalau"><div class="wrap">
+ <div class="sh"><h2>Электрондық бағалау парағы</h2><span class="kind">10 балдық жүйе</span></div>
+ <div class="scroll"><table id="tbl"></table></div>
+ <div class="scale"><span><b>9–10</b> «5» өте жақсы</span><span><b>7–8,5</b> «4» жақсы</span><span><b>5–6,5</b> «3» орташа</span><span><b>0–4,5</b> «2» қайталау керек</span></div>
+ <div class="go"><button class="btn" type="button" id="copy">Нәтижені көшіру</button><button class="btn sec" type="button" id="reset">Осы оқушының жауаптарын тазалау</button><span class="res" id="copy-msg"></span></div>
+ <p class="note" id="store-note">Жауаптар мен балдар осы құрылғының браузерінде сақталады. Мұғалімге жіберу үшін «Нәтижені көшіру» батырмасын басып, мәтінді хатқа не чатқа қойыңыз.</p>
+</div></section>
+</main>
+<footer><div class="wrap">Шәкәрім Құдайбердіұлы, «Жастарға». Сөз санағы түбір бойынша шамамен есептелген. Бөлімдерге бөлу — оқулыққа арналған бір талдау нұсқасы, сыныпта басқа дәлелді бөлу де қабылданады.</div></footer>
+
+<script type="text/plain" id="poem-src">__POEM__</script>
+<script>
+{
+const NAMED = __NAMED__;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = n => String(Math.round(n * 100) / 100).replace('.', ',');
+
+const STUDENTS = NAMED ? ['Айзере','Аяулым','Әбунәсір','Елдос','Бақытжан'] : ['me'];
+const GROUPS = NAMED ? [{n:'«Ақыл» тобы: Айзере, Әбунәсір, Бақытжан',m:['Айзере','Әбунәсір','Бақытжан']},{n:'«Білім» тобы: Аяулым, Елдос',m:['Аяулым','Елдос']}] : [{n:'Менің тобым',m:['me']}];
+const PAIRS = NAMED ? [{n:'Айзере мен Аяулым',m:['Айзере','Аяулым']},{n:'Әбунәсір, Елдос, Бақытжан (үштік)',m:['Әбунәсір','Елдос','Бақытжан']}] : [{n:'Менің жұбым',m:['me']}];
+const KEY = NAMED ? 'zhastarga-class-v1' : 'zhastarga-solo-v1';
+const MAX = {hw:2,grp:2,pair:2,ind:2,bek:2};
+const SEC_NAME = {hw:'Үй жұмысы',grp:'Топтық',pair:'Жұптық',ind:'Жеке',bek:'Бекіту'};
+
+/* poem */
+const ST = $('#poem-src').textContent.trim().split(/\n\s*\n/).map(b => ({lines:b.split('\n').map(l => l.trim()).filter(Boolean)}));
+const L = ['ақыл','білім','ғалым','ғылым','адал','халал','шын','өнер','ынсап','рахым','ұят','талап','әдеп','асыл','қанағат','ғадалат'];
+const LX = ['ар','ақ','ақты','ақтан','алал','алалға'];
+const D = ['надан','айла','арам','өтірік','жалған','арсыз','ұрлық','өсек','мақтан','пәле','алдам','алдау','алдаған','алдан','қулық','залым','жалқау','айуан','ғайбат'];
+const DX = ['қу'];
+const cls = w => {
+ const x = w.toLowerCase();
+ if (LX.includes(x)) return 'lt';
+ if (DX.includes(x)) return 'dk';
+ let k = '', st = '';
+ for (const s of D) if (x.startsWith(s)) { k = 'dk'; st = s; break; }
+ if (!k) for (const s of L) if (x.startsWith(s)) { k = 'lt'; st = s; break; }
+ if (!k) return '';
+ if (/^(сыз|сіз)/.test(x.slice(st.length))) return k === 'lt' ? 'dk' : 'lt';
+ return k;
+};
+const WRE = /[A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі]+/g;
+ST.forEach(s => { s.l = 0; s.d = 0; s.lines.forEach(line => (line.match(WRE) || []).forEach(w => { const c = cls(w); if (c === 'lt') s.l++; else if (c === 'dk') s.d++; })); });
+const hl = line => esc(line).replace(WRE, w => { const c = cls(w); return c ? `<mark class="${c}">${w}</mark>` : w; });
+
+const PARTS = [
+ {r:[1,6],t:'«Кел, жастар!» — ұстаз іздеуге үндеу',role:'Бастама',s:'Кейіпкер жастарды адал жол мен білімді ұстаз табуға шақырады, Абайды таңдап, оған айтар өтінішін құрастырады.'},
+ {r:[7,16],t:'Абай — «ақыл сатқан саудагер»',role:'Даму',s:'Кеңейтілген метафора: Абайдың асылы көп, бірақ замандастары ұқпайды. «Алмасақ, үміт үзер» — жауапкершілік жастарға жүктеледі.'},
+ {r:[17,30],t:'Надан орта және «біздің» қателігіміз',role:'Даму',s:'Ақылсыздық, айла, өтірік сыналады; 26–30-шумақтарда жастар өз кінәсін мойындайды: «Елірдік, ерегістік, елді жардық».'},
+ {r:[31,67],t:'Жастарға өсиет: адамдық бағдарлама',role:'Даму',s:'«-салық, -балық, -елік» үндеулер тізбегі: адал бол, білім ізде, өтірік пен өсектен без, ар мен ажалды ұмытпа.'},
+ {r:[68,75],t:'Айлакер ел мінезінің суреті',role:'Даму',s:'Өтірікті өнер санаған ортаның портреті: «Кескектеген түлкідей», «Қарта ойнаған кісідей».'},
+ {r:[76,82],t:'Абайдың сыны және кейіпкердің бетбұрысы',role:'Шарықтау шегі',s:'Алдымен ашу («Бұлқындым шу асаудай»), кейін түсіну: «Өлеңінің сырты ащы, іші тәтті!»'},
+ {r:[83,89],t:'«Байладым белді бекем» — жеке шешім',role:'Шешім',s:'«Біз» «мен»-ге ауысады: кейіпкер білім мен адалдық жолына ант береді. «Жол табалық» осында тұйықталады.'}
+];
+const PC = ['#ffd166','#f4a259','#f07a7a','#e3a6f0','#b9b6ff','#8fe0f2','#b6f2c4'];
+const ROMAN = ['I','II','III','IV','V','VI','VII'];
+const partOf = i => PARTS.findIndex(p => i + 1 >= p.r[0] && i + 1 <= p.r[1]);
+
+/* tasks */
+const HW = [
+ {q:'Шәкәрімнің «Еңлік–Кебек» шығармасының жанры қандай?',o:['Әңгіме','Поэма (дастан)','Драма','Мысал'],a:1,e:'Шәкәрімнің «Еңлік–Кебегі» — өлеңмен жазылған дастан. Драманы кейін М. Әуезов жазған.'},
+ {q:'Еңлік пен Кебек қай рулардан шыққан?',o:['Екеуі де Тобықтыдан','Еңлік — Тобықтыдан, Кебек — Найманнан','Еңлік — Найман (Матай), Кебек — Тобықты','Екеуі де Арғыннан'],a:2,e:'Еңлік — Найманның Матай руынан, Кебек — Тобықтыдан. Екі ру арасындағы дау жастарды құрбан етті.'},
+ {q:'Ғашықтарға өлім үкімін айтқан би кім?',o:['Әйтеке би','Төле би','Қазыбек би','Кеңгірбай би'],a:3,e:'Үкімді Тобықтының биі Кеңгірбай айтады.'},
+ {q:'Шығармадағы негізгі тартыс қандай?',o:['Ескі әдет-ғұрып пен махаббат бостандығы','Хан мен халық арасындағы соғыс','Жер дауы мен барымта','Ұстаз бен шәкірт'],a:0,e:'Жастардың махаббаты ескі салттың қатал заңымен қақтығысады.'}
+];
+const GRP_ORDER = [3,0,5,1,6,2,4];
+const ROLES = [
+ 'Абайдың қадірін ашатын кеңейтілген метафора: ұстаз бар, бірақ «алушы» жоқ',
+ 'Қатал сынның тәрбиелік мәнін ашып, кейіпкердің ішкі бетбұрысын көрсетеді',
+ 'Ұжымдық үндеудің ырғағын жасап, бөлімдерді біртұтас «біздің» сөзге біріктіреді',
+ 'Шығарманың түйіні: бастамадағы «жол табалық» үндеуіне жауап береді'
+];
+const PAIR = [
+ {q:'«табалық… алалық… баралық… ізденелік… делік» — 1–5-шумақтардағы қайталанатын жалғаулар',a:2},
+ {q:'«Бұл Абай саудагер ғой ақыл сатқан, Әртүрлі асылы көп өтпей жатқан» (7-шумақ)',a:0},
+ {q:'«Талпынған мақсат іздеп мақрұм қалмас, Адамдық ғылым жолын қуайын деп» (89-шумақ)',a:3},
+ {q:'«“Неге мұндай қатты айтты?” – деп ойласам, Өлеңінің сырты ащы, іші тәтті!» (81-шумақ)',a:1}
+];
+const IND = [
+ {q:'Өлеңдегі лирикалық кейіпкер кімнің атынан сөйлейді?',o:['Абайдың','Үлкендердің','Жастардың','Ел билеушілердің'],a:2,e:'«Кел, жастар, біз…» — кейіпкер жастардың бірі әрі солардың атынан сөйлейді.'},
+ {q:'Өлеңнің шарықтау шегі қай сәт?',o:['«Кел, жастар» үндеуі','Надандарды малға теңеу','Абайдың сынынан кейінгі ішкі бетбұрыс: «сырты ащы, іші тәтті»','Ажал туралы ой'],a:2,e:'76–82-шумақтарда кейіпкер ашудан түсінікке ауысады: бұл — ең күшті ішкі шиеленіс.'},
+ {q:'Басында «біз» деп сөйлеген кейіпкер соңғы бөлімде қалай сөйлейді?',o:['«Сен» деп','«Мен» деп','«Олар» деп','«Біз» күйінде қалады'],a:1,e:'«Енді ойладым… Байладым белді» — жеке шешім, бірінші жақ жекеше.'},
+ {q:'Бастама мен соңның «жол» бейнесі арқылы байланысуы — композицияның қай түрі?',o:['Хронологиялық','Ретроспективті','Параллель','Сақиналы'],a:3,e:'«Жол табалық» → «ғылым жолын қуайын»: шығарма бастаған бейнесімен тұйықталады.'}
+];
+const ORD0 = [4,0,6,1,5,2,3];
+const TF = [
+ {q:'Лирикалық кейіпкер жастарды Абайдан ақыл алуға шақырады.',a:1},
+ {q:'Өлеңнің соңында кейіпкер Абайдың сынына өкпелеп, одан бас тартады.',a:0},
+ {q:'Өлеңнің бастамасы мен соңы «жол» бейнесі арқылы байланысады.',a:1},
+ {q:'Бөлшектен тұтасқа талдау — алдымен идеяны айтып, сосын сөзге көшу.',a:0}
+];
+const MOODS = [{v:'a',t:'Түсіндім, басқаға түсіндіре аламын',c:'#0a9a6e'},{v:'b',t:'Түсіндім, бірақ сұрағым бар',c:'#f2b705'},{v:'c',t:'Қиын болды, қайталау керек',c:'#e0533f'}];
+
+/* state */
+let state = {active: STUDENTS[0], name: '', parts: false, sel: 80, data: {}};
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.data) state = Object.assign(state, s); } catch (e) {}
+if (!STUDENTS.includes(state.active)) state.active = STUDENTS[0];
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const rec = st => (state.data[st] ||= {ans: {}, sc: {}});
+const cur = () => rec(state.active);
+const disp = st => NAMED ? st : (state.name || 'Оқушы');
+const total = st => Object.keys(MAX).reduce((t, k) => t + (rec(st).sc[k] || 0), 0);
+const grade = t => t >= 9 ? '5' : t >= 7 ? '4' : t >= 5 ? '3' : '2';
+
+/* static renders */
+$('#plan').innerHTML = [['2 мин','Ұйымдастыру, мақсатпен танысу',''],['7 мин','Үй жұмысы: «Еңлік–Кебек»','2 балл'],['8 мин','Жаңа сабақ: композицияның екі бағыты',''],['8 мин','Топтық жұмыс: тұтастан бөлшекке','2 балл'],['7 мин','Жұптық жұмыс: бөлшектен тұтасқа','2 балл'],['5 мин','Жеке жұмыс: тест','2 балл'],['4 мин','Бекіту: рет пен ойлану','2 балл'],['4 мин','Рефлексия, бағалау','']].map(r => `<div><span class="m">${r[0]}</span><span>${r[1]}</span><span class="p">${r[2]}</span></div>`).join('');
+const nLines = ST.reduce((t, s) => t + s.lines.length, 0);
+$('#poem-count').textContent = `${ST.length} шумақ · ${nLines} тармақ`;
+$('#lad-a').innerHTML = [['Идея','Жастар надандықтан арылып, білім мен адалдық жолын таңдауы керек'],['Бөлімдер','7 бөлік: бастама, төрт даму, шарықтау, шешім'],['Шумақтар',`${ST.length} шумақ, көбі 4 тармақтан`],['Тармақ, ұйқас','«табалық / мал табалық / жан табалық»: қара өлең ұйқасы'],['Сөз-деталь','«асыл», «пұл», «саудагер», «жол»']].map((r, i) => `<div class="rung"><i>${i + 1}</i><div><b>${r[0]}</b><small>${r[1]}</small></div></div>`).join('');
+$('#lad-b').innerHTML = [['Сөз-деталь','«саудагер ғой ақыл сатқан»'],['Образ','Абай — асыл тауарын ұсынған, бірақ алушы таппаған саудагер'],['Бөлім мәні','Ұстаздың қадірін білмеген ел; жауапкершілік жастарда'],['Композиция','Абай бейнесі басында, ортасында, шарықтау шегінде қайта оралады'],['Идея','Білімді ұстаздан ақыл алу — адамдыққа апаратын жол']].map((r, i) => `<div class="rung"><i>${i + 1}</i><div><b>${r[0]}</b><small>${r[1]}</small></div></div>`).join('');
+
+const mcq = (sec, qs) => qs.map((q, i) => `<fieldset class="q" id="${sec}-${i}"><legend><span class="qn">${i + 1}</span><span>${esc(q.q)}</span></legend><div class="opts">${q.o.map((o, j) => `<label class="opt"><input type="radio" name="${sec}-${i}" value="${j}"><span>${esc(o)}</span></label>`).join('')}</div><p class="fb"></p></fieldset>`).join('');
+$('#q-hw').innerHTML = mcq('hw', HW);
+$('#q-ind').innerHTML = mcq('ind', IND);
+const rangeOpts = PARTS.map((p, j) => `<option value="${j}">${p.r[0]}–${p.r[1]}-шумақтар</option>`).join('');
+$('#q-grp').innerHTML = GRP_ORDER.map((pi, i) => `<div class="q" id="grp-${i}"><label class="ql" for="grp-s${i}"><span class="qn">${i + 1}</span><span><b>${esc(PARTS[pi].t)}.</b> <span class="muted">${esc(PARTS[pi].s)}</span></span></label><select id="grp-s${i}" data-k="grp-${i}"><option value="">Шумақтарды таңдаңыз</option>${rangeOpts}</select><p class="fb"></p></div>`).join('');
+const roleOpts = ROLES.map((r, j) => `<option value="${j}">${esc(r)}</option>`).join('');
+$('#q-pair').innerHTML = PAIR.map((q, i) => `<div class="q" id="pair-${i}"><label class="ql" for="pair-s${i}"><span class="qn">${i + 1}</span><span class="quote">${esc(q.q)}</span></label><select id="pair-s${i}" data-k="pair-${i}"><option value="">Қызметін таңдаңыз</option>${roleOpts}</select><p class="fb"></p></div>`).join('');
+$('#q-tf').innerHTML = TF.map((q, i) => `<fieldset class="q" id="tf-${i}"><legend><span class="qn">${i + 1}</span><span>${esc(q.q)}</span></legend><div class="tf"><label class="opt"><input type="radio" name="tf-${i}" value="1"><span>Дұрыс</span></label><label class="opt"><input type="radio" name="tf-${i}" value="0"><span>Бұрыс</span></label></div><p class="fb"></p></fieldset>`).join('');
+$('#mood').innerHTML = MOODS.map(m => `<label><input type="radio" name="mood" value="${m.v}"><i class="dot" style="background:${m.c}"></i><span>${m.t}</span></label>`).join('');
+$('#grp-who').innerHTML = GROUPS.map((g, i) => `<option value="${i}">${esc(g.n)}</option>`).join('');
+$('#pair-who').innerHTML = PAIRS.map((g, i) => `<option value="${i}">${esc(g.n)}</option>`).join('');
+if (!NAMED) { $('#grp-who-box').classList.add('hidden'); $('#pair-who-box').classList.add('hidden'); }
+
+const MOT = [['ақыл','ақыл'],['білім','білім'],['шын','шын'],['надан','надан'],['айла','айла'],['арам','арам'],['өтірік','өтірік'],['Абай','абай']];
+const words = ST.flatMap(s => s.lines.flatMap(l => (l.match(WRE) || []).map(w => w.toLowerCase())));
+const mc = MOT.map(m => ({t: m[0], n: words.filter(w => w.startsWith(m[1])).length, dk: ['надан','айла','арам','өтірік'].includes(m[0])}));
+const mmax = Math.max(...mc.map(m => m.n));
+$('#motifs').innerHTML = mc.map(m => `<div class="motif"><span>${m.t}</span><span class="tr"><span style="width:${m.n / mmax * 100}%;background:${m.dk ? 'var(--no)' : m.t === 'Абай' ? 'var(--acc)' : 'var(--gold)'}"></span></span><span class="v">${m.n}</span></div>`).join('');
+
+/* strip + reader + poem */
+const svg = $('#strip svg');
+const draw = () => {
+ const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+ const n = ST.length, ml = 10, mr = 10, mt = 12, mb = state.parts ? 54 : 28;
+ const cw = (W - ml - mr) / n, bw = Math.max(1.5, cw * .7);
+ const maxL = Math.max(...ST.map(s => s.l)), maxD = Math.max(...ST.map(s => s.d));
+ const ih = H - mt - mb, k = ih / (maxL + maxD), y0 = mt + maxL * k;
+ const x = i => ml + i * cw;
+ let g = `<rect x="${x(state.sel)}" y="${mt - 6}" width="${cw}" height="${ih + 12}" rx="3" fill="rgba(255,255,255,.22)"/>`;
+ ST.forEach((s, i) => {
+  const bx = x(i) + (cw - bw) / 2;
+  if (s.l) g += `<rect x="${bx}" y="${y0 - s.l * k}" width="${bw}" height="${s.l * k}" rx="1" fill="#f2b705"/>`;
+  if (s.d) g += `<rect x="${bx}" y="${y0}" width="${bw}" height="${s.d * k}" rx="1" fill="#05343a"/>`;
+ });
+ g += `<line x1="${ml}" x2="${W - mr}" y1="${y0}" y2="${y0}" stroke="rgba(255,255,255,.55)"/>`;
+ const ticks = W < 520 ? [1,20,40,60,89] : [1,10,20,30,40,50,60,70,80,89];
+ ticks.forEach(t => g += `<text x="${x(t - 1) + cw / 2}" y="${H - 8}" text-anchor="middle">${t}</text>`);
+ if (state.parts) PARTS.forEach((p, j) => {
+  const a = x(p.r[0] - 1), b = x(p.r[1]);
+  g += `<rect x="${a + 1}" y="${H - 50}" width="${b - a - 2}" height="20" rx="4" fill="${PC[j]}"/>`;
+  if (b - a > 26) g += `<text x="${(a + b) / 2}" y="${H - 35}" text-anchor="middle" style="fill:#0c2a2d;font-weight:700">${ROMAN[j]}</text>`;
+ });
+ ST.forEach((s, i) => g += `<rect data-i="${i}" x="${x(i)}" y="0" width="${cw}" height="${H}" fill="transparent"><title>${i + 1}-шумақ</title></rect>`);
+ svg.innerHTML = g;
+};
+const ro = new ResizeObserver(draw); ro.observe(svg);
+const renderReader = () => {
+ const i = state.sel, s = ST[i], p = partOf(i);
+ $('#r-num').textContent = i + 1;
+ $('#r-txt').innerHTML = s.lines.map(hl).join('<br>');
+ $('#r-meta').innerHTML = `Ізгілік сөзі: ${s.l} · Кесел сөзі: ${s.d}` + (state.parts ? ` · <span class="ptag" style="background:${PC[p]}">${ROMAN[p]}. ${esc(PARTS[p].role)}</span> ${esc(PARTS[p].t)}` : '');
+ document.querySelectorAll('.st.cur').forEach(e => e.classList.remove('cur'));
+ $('#s' + (i + 1))?.classList.add('cur');
+};
+const renderPoem = () => {
+ $('#poem').innerHTML = ST.map((s, i) => { const p = partOf(i); const first = state.parts && PARTS[p].r[0] === i + 1; return `<div class="st" id="s${i + 1}" data-i="${i}" style="${state.parts ? 'border-left-color:' + PC[p] : ''}">${first ? `<span class="ptag" style="background:${PC[p]}">${ROMAN[p]}. ${esc(PARTS[p].role)}: ${esc(PARTS[p].t)}</span>` : ''}<b>${i + 1}</b>${s.lines.map(hl).join('<br>')}</div>`; }).join('');
+};
+const select = i => { state.sel = Math.max(0, Math.min(ST.length - 1, i)); save(); draw(); renderReader(); };
+svg.addEventListener('click', e => { const i = e.target.dataset?.i; if (i != null) select(+i); });
+$('#strip').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { select(state.sel - 1); e.preventDefault(); } if (e.key === 'ArrowRight') { select(state.sel + 1); e.preventDefault(); } });
+$('#r-prev').onclick = () => select(state.sel - 1);
+$('#r-next').onclick = () => select(state.sel + 1);
+$('#poem').addEventListener('click', e => { const el = e.target.closest('.st'); if (el) select(+el.dataset.i); });
+const setParts = v => { state.parts = v; save(); $('#parts-btn').setAttribute('aria-pressed', v); $('#parts-btn').textContent = v ? 'Бөлімдерді жасыру' : 'Бөлімдерді көрсету'; draw(); renderReader(); renderPoem(); renderReader(); };
+$('#parts-btn').onclick = () => setParts(!state.parts);
+
+/* who bar */
+const renderWho = () => {
+ $('#who').innerHTML = NAMED ? STUDENTS.map(s => `<button type="button" class="chip" data-st="${esc(s)}" aria-pressed="${s === state.active}">${esc(s)}</button>`).join('')
+  : `<label for="who-name" class="muted" style="font-size:15px">Оқушы</label><input id="who-name" placeholder="Аты-жөніңіз" value="${esc(state.name)}">`;
+};
+$('#who').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) { state.active = b.dataset.st; save(); renderWho(); restore(); } });
+$('#who').addEventListener('input', e => { if (e.target.id === 'who-name') { state.name = e.target.value; save(); renderTable(); } });
+
+/* answers */
+document.querySelector('main').addEventListener('change', e => {
+ const t = e.target, a = cur().ans;
+ if (t.type === 'radio') a[t.name] = t.value;
+ else if (t.dataset.k) a[t.dataset.k] = t.value;
+ else return;
+ save(); if (t.name === 'mood') renderTable();
+});
+document.querySelector('main').addEventListener('input', e => { const t = e.target; if (t.tagName === 'TEXTAREA' && t.dataset.k) { cur().ans[t.dataset.k] = t.value; save(); } });
+
+const mark = (id, ok, txt) => { const el = $('#' + id); el.classList.toggle('ok', ok === true); el.classList.toggle('no', ok === false); el.querySelector('.fb').textContent = txt || ''; };
+const renderOrd = () => {
+ const a = cur().ans, ord = a.ord || ORD0.slice(), chk = cur().sc.bek != null;
+ $('#ord').innerHTML = ord.map((pi, i) => `<li class="${chk ? (pi === i ? 'ok' : 'no') : ''}"><span class="k">${i + 1}</span><span>${esc(PARTS[pi].t)}</span><span class="ud"><button type="button" data-mv="${i}" data-d="-1" aria-label="Жоғары">↑</button><button type="button" data-mv="${i}" data-d="1" aria-label="Төмен">↓</button></span></li>`).join('');
+};
+$('#ord').addEventListener('click', e => {
+ const b = e.target.closest('[data-mv]'); if (!b) return;
+ const a = cur().ans, ord = a.ord || ORD0.slice(), i = +b.dataset.mv, j = i + +b.dataset.d;
+ if (j < 0 || j >= ord.length) return;
+ [ord[i], ord[j]] = [ord[j], ord[i]]; a.ord = ord; save(); renderOrd();
+ $('#ord').querySelectorAll('[data-mv]')[j * 2 + (+b.dataset.d > 0 ? 1 : 0)]?.focus();
+});
+
+const feedback = () => {
+ const r = cur(), a = r.ans, sc = r.sc;
+ HW.forEach((q, i) => sc.hw != null ? mark('hw-' + i, +a['hw-' + i] === q.a, (+a['hw-' + i] === q.a ? 'Дұрыс. ' : 'Дұрыс жауап: ' + q.o[q.a] + '. ') + q.e) : mark('hw-' + i));
+ IND.forEach((q, i) => sc.ind != null ? mark('ind-' + i, +a['ind-' + i] === q.a, (+a['ind-' + i] === q.a ? 'Дұрыс. ' : 'Дұрыс жауап: ' + q.o[q.a] + '. ') + q.e) : mark('ind-' + i));
+ GRP_ORDER.forEach((pi, i) => { const ok = a['grp-' + i] !== undefined && +a['grp-' + i] === pi && a['grp-' + i] !== ''; sc.grp != null ? mark('grp-' + i, ok, ok ? 'Дұрыс.' : `Дұрыс жауап: ${PARTS[pi].r[0]}–${PARTS[pi].r[1]}-шумақтар (${PARTS[pi].role.toLowerCase()}).`) : mark('grp-' + i); });
+ PAIR.forEach((q, i) => { const ok = a['pair-' + i] !== undefined && a['pair-' + i] !== '' && +a['pair-' + i] === q.a; sc.pair != null ? mark('pair-' + i, ok, ok ? 'Дұрыс.' : 'Дұрыс жауап: ' + ROLES[q.a] + '.') : mark('pair-' + i); });
+ TF.forEach((q, i) => { const ok = a['tf-' + i] !== undefined && +a['tf-' + i] === q.a; sc.bek != null ? mark('tf-' + i, ok, ok ? 'Дұрыс.' : 'Жауап: ' + (q.a ? 'дұрыс' : 'бұрыс') + '.') : mark('tf-' + i); });
+ Object.keys(MAX).forEach(k => {
+  const v = sc[k], t = v == null ? `0 / ${MAX[k]} балл` : `${num(v)} / ${MAX[k]} балл`;
+  $('#b-' + k).textContent = t; $('#n-' + k).textContent = v == null ? '' : num(v);
+  $('#res-' + k).textContent = v == null ? '' : `Нәтиже: ${num(v)} балл` + (NAMED && (k === 'grp' || k === 'pair') ? ' (топ мүшелерінің бәріне қойылды)' : '');
+ });
+ $('#tot').innerHTML = `${num(total(state.active))}<small> / 10 · ${esc(disp(state.active))}</small>`;
+};
+const restore = () => {
+ const a = cur().ans;
+ const gi = GROUPS.findIndex(g => g.m.includes(state.active)), pi = PAIRS.findIndex(g => g.m.includes(state.active));
+ if (gi >= 0) $('#grp-who').value = gi; if (pi >= 0) $('#pair-who').value = pi;
+ document.querySelectorAll('main input[type=radio]').forEach(r => r.checked = a[r.name] === r.value);
+ document.querySelectorAll('main select[data-k], main textarea[data-k]').forEach(s => s.value = a[s.dataset.k] ?? '');
+ renderOrd(); feedback(); renderTable();
+};
+
+const CHECK = {
+ hw: a => HW.reduce((t, q, i) => t + (+a['hw-' + i] === q.a && a['hw-' + i] != null ? .5 : 0), 0),
+ ind: a => IND.reduce((t, q, i) => t + (+a['ind-' + i] === q.a && a['ind-' + i] != null ? .5 : 0), 0),
+ grp: a => Math.round(GRP_ORDER.filter((pi, i) => a['grp-' + i] != null && a['grp-' + i] !== '' && +a['grp-' + i] === pi).length / 7 * 4) / 2,
+ pair: a => PAIR.reduce((t, q, i) => t + (a['pair-' + i] != null && a['pair-' + i] !== '' && +a['pair-' + i] === q.a ? .5 : 0), 0),
+ bek: a => { const ord = a.ord || ORD0; const p = ord.filter((pi, i) => pi === i).length; return Math.round(p / 7 * 2) / 2 + TF.reduce((t, q, i) => t + (a['tf-' + i] != null && +a['tf-' + i] === q.a ? .25 : 0), 0); }
+};
+document.addEventListener('click', e => {
+ const b = e.target.closest('[data-check]'); if (!b) return;
+ const k = b.dataset.check, a = cur().ans, v = CHECK[k](a);
+ if (k === 'grp' || k === 'pair') {
+  const team = (k === 'grp' ? GROUPS[+$('#grp-who').value] : PAIRS[+$('#pair-who').value]).m;
+  const keys = Object.keys(a).filter(x => x.startsWith(k + '-'));
+  team.forEach(st => { const r = rec(st); keys.forEach(x => r.ans[x] = a[x]); r.sc[k] = v; });
+  if (!team.includes(state.active)) { state.active = team[0]; renderWho(); restore(); }
+ } else cur().sc[k] = v;
+ if (k === 'grp' && !state.parts) setParts(true);
+ save(); renderOrd(); feedback(); renderTable();
+});
+
+/* table */
+const renderTable = () => {
+ const ks = Object.keys(MAX), moodT = v => (MOODS.find(m => m.v === v) || {}).t || '';
+ $('#tbl').innerHTML = `<thead><tr><th>Оқушы</th>${ks.map(k => `<th>${SEC_NAME[k]}<br>${MAX[k]} б.</th>`).join('')}<th>Барлығы</th><th>Баға</th><th style="text-align:left">Рефлексия</th></tr></thead><tbody>` +
+  STUDENTS.map(st => { const r = rec(st), t = total(st), any = ks.some(k => r.sc[k] != null); const m = MOODS.find(x => x.v === r.ans.mood);
+   return `<tr class="${st === state.active ? 'cur' : ''}"><td><b>${esc(disp(st))}</b></td>${ks.map(k => `<td>${r.sc[k] == null ? '–' : num(r.sc[k])}</td>`).join('')}<td class="big">${num(t)}</td><td class="big">${any ? '«' + grade(t) + '»' : '–'}</td><td style="text-align:left;white-space:normal;min-width:12em">${m ? `<i class="dot" style="display:inline-block;vertical-align:-2px;background:${m.c}"></i> ${esc(moodT(m.v))}` : '–'}</td></tr>`; }).join('') + '</tbody>';
+};
+$('#copy').onclick = async () => {
+ const ks = Object.keys(MAX);
+ const txt = '«Жастарға» сабағы, электрондық бағалау (10 балл)\n' + STUDENTS.map(st => { const r = rec(st), t = total(st); return `${disp(st)}: ` + ks.map(k => `${SEC_NAME[k]} ${r.sc[k] == null ? '–' : num(r.sc[k])}`).join(', ') + ` | Барлығы ${num(t)}/10, баға «${grade(t)}»` + (r.ans['rf-1'] ? ` | Білдім: ${r.ans['rf-1']}` : ''); }).join('\n');
+ try { await navigator.clipboard.writeText(txt); $('#copy-msg').textContent = 'Көшірілді.'; } catch (e) { $('#copy-msg').textContent = 'Көшіру мүмкін болмады: кестені белгілеп көшіріңіз.'; }
+};
+let armed = 0;
+$('#reset').onclick = () => {
+ if (!armed) { armed = setTimeout(() => { armed = 0; $('#reset').textContent = 'Осы оқушының жауаптарын тазалау'; }, 4000); $('#reset').textContent = `Иә, ${disp(state.active)} жауаптарын тазалау`; return; }
+ clearTimeout(armed); armed = 0; state.data[state.active] = {ans: {}, sc: {}}; save(); $('#reset').textContent = 'Осы оқушының жауаптарын тазалау'; restore();
+};
+
+const start = d => {
+ if (d && d.data) state = Object.assign(state, d);
+ renderWho(); renderPoem(); setParts(!!state.parts); restore();
+};
+window.claude?.hot?.snapshot?.(() => state);
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? null);
+}
+</script>
+</body>
+</html>
