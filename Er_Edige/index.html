@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ер Едіге — Мәшһүр Жүсіп жазбаларында</title>
+<meta name="claude:search" content="Мәшһүр Жүсіп Көпейұлының фольклорлық жазбаларындағы Ер Едіге батыр туралы ғылыми жобаны қорғауға арналған слайд-сайт. Көрсеткі пернелерімен ауысатын 13 слайд, әр слайдқа сөз мәтіні, уақыт өлшегіш және кітап беттерінен алынған үзінділер бар. Мектеп байқауына арналған таныстырылым, презентация.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;700&family=Noto+Sans:wght@400;600&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<style>
+/* VOICE: салмақты, эпостық, бірақ ғылыми — жыр мен деректің тоғысы.
+   IDEA: кигіз үйдің іші сияқты түсті жиек ішіндегі қолжазба парағы; әр слайд — бір парақ.
+   PICTURE: Ұлытау қырларының үстінен ұшқан аққу (Едігенің пері шешесі) және жер-су сызбасы.
+   COLOUR and TYPE: қою көкшіл-жасыл кигіз #0f3a3b, алтын ою #d8a845, көгілдір #5cc8bb; Noto Serif тақырып, Noto Sans мәтін.
+   LAYOUT: көлденең жылжитын парақтар, төменде басқару жолағы, сөз мәтіні — шығып келетін панель. */
+:root{color-scheme:light dark;
+--bg:light-dark(#0f3a3b,#0a2627);--panel:light-dark(#f6f3ea,#13302f);--ink:light-dark(#1d2a2a,#e8efe9);
+--soft:light-dark(#4b5c5b,#a9bdb8);--gold:#d8a845;--turq:light-dark(#1f8f84,#5cc8bb);--line:light-dark(#d9d2bf,#2c4b49);
+--onbg:#eef3ee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Noto Serif",Georgia,serif;margin:0;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,42px);margin-bottom:.5em}
+h3{font-size:19px;margin:.2em 0 .35em;color:var(--turq)}
+p{margin:.35em 0 .7em;max-width:68ch}
+.deck{display:flex;height:calc(100dvh - 60px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;padding:clamp(10px,2vw,26px);display:flex}
+.page{flex:1;background:var(--panel);border-radius:6px;position:relative;overflow-y:auto;
+padding:clamp(22px,3.6vw,56px) clamp(20px,4.4vw,72px);box-shadow:0 0 0 2px var(--gold),0 0 0 9px var(--bg),0 0 0 11px color-mix(in srgb,var(--gold) 55%,transparent)}
+.page::after{content:attr(data-n);position:absolute;right:20px;bottom:12px;font:600 13px "Noto Sans";color:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:start}
+.src{font-size:14px;color:var(--soft);margin-top:.4em}
+.pg{display:inline-block;font:600 13px "Noto Sans";color:var(--turq);white-space:nowrap}
+ul,ol{margin:.2em 0 .8em;padding-inline-start:1.2em}li{margin:.25em 0}
+blockquote{margin:.6em 0 1em;padding:.2em 0 .2em 1em;border-inline-start:3px solid var(--gold);font-family:"Noto Serif",serif;font-size:19px}
+.verse{font-family:"Noto Serif",serif;font-size:19px;line-height:1.5;white-space:pre-line;margin:.4em 0 .8em}
+figure{margin:0}figure img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:3px}
+figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.tag{display:inline-block;background:color-mix(in srgb,var(--turq) 14%,transparent);color:var(--turq);border-radius:99px;padding:2px 12px;font:600 14px "Noto Sans";margin-bottom:12px}
+/* титул */
+.title .page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,3vw,40px);align-items:center;background:var(--bg);color:var(--onbg)}
+.title h1{font-size:clamp(32px,4.4vw,56px);color:#fff}
+.title h1 span{display:block;font-size:.5em;font-weight:500;color:var(--gold);margin-bottom:.5em;line-height:1.3}
+.title .page::after{color:#9fb9b4}
+.meta{margin-top:26px;display:grid;gap:8px;font-size:16px;color:#cfe0db}
+.meta label{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:baseline;gap:8px}
+.meta input{font:16px "Noto Sans";color:#fff;background:transparent;border:0;border-bottom:1px dashed #6f9590;padding:6px 2px;min-height:40px}
+.meta input:focus{outline:2px solid var(--gold);outline-offset:2px}
+.meta input::placeholder{color:#7fa29d}
+.scene{width:100%;aspect-ratio:5/4;border-radius:4px;overflow:hidden}
+.scene svg{width:100%;height:100%;display:block}
+/* кесте */
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:start;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:600 14px "Noto Sans";color:var(--soft)}
+td:first-child{font-weight:600;white-space:nowrap}
+.map{width:100%;aspect-ratio:16/10}.map svg{width:100%;height:100%;display:block}
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px 28px;margin-top:6px}
+.find div{border-top:2px solid var(--gold);padding-top:8px}
+.find b{display:block;font-family:"Noto Serif",serif;font-size:18px;margin-bottom:3px}
+/* басқару */
+.bar{height:60px;display:flex;align-items:center;gap:8px;padding:0 max(2vw,10px);color:var(--onbg)}
+.bar button{font:600 15px "Noto Sans";color:var(--onbg);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:8px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.bar button:hover{background:rgba(255,255,255,.16)}
+.bar button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bar button[aria-pressed=true]{background:var(--gold);color:#1d2a2a;border-color:var(--gold)}
+.count{font:600 15px "Noto Sans";min-width:4.5em;text-align:center;white-space:nowrap}
+.sp{flex:1}
+#tm{font-variant-numeric:tabular-nums;min-width:5.2em}
+#tm.warn{background:#d8a845;color:#1d2a2a}#tm.over{background:#c2452f;color:#fff;border-color:#c2452f}
+.notes{position:fixed;left:max(2vw,10px);right:max(2vw,10px);bottom:68px;max-height:42dvh;overflow:auto;background:#fffdf6;color:#1d2a2a;border:2px solid var(--gold);border-radius:8px;padding:16px 20px;font-size:17px;box-shadow:0 10px 40px rgba(0,0,0,.45);display:none}
+.notes.on{display:block}
+.notes h4{margin:0 0 6px;font:600 14px "Noto Sans";color:#1f8f84}
+.notes p{max-width:none}
+@media(max-width:820px){.cols,.title .page{grid-template-columns:minmax(0,1fr)}.scene{aspect-ratio:16/9}}
+@media(max-width:600px){body{font-size:16px}.lbl{display:none}.bar{gap:5px}.bar button{padding:0 10px}.page::after{display:none}table{font-size:14px}td:first-child{white-space:normal}.meta label{grid-template-columns:minmax(0,1fr)}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-weight:400}.stack td:empty{display:none}}
+.scroll{overflow-x:auto}
+@media(prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}.swan{animation:fly 9s ease-in-out infinite alternate}@keyframes fly{to{transform:translate(18px,-10px)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide title" data-note="Құрметті қазылар алқасы! Менің жобамның тақырыбы — «Мәшһүр Жүсіп жазбаларындағы Ер Едіге бейнесі». Мен IV бағыт бойынша Мәшһүр Жүсіп Көпейұлының хандар мен батырлар туралы фольклорлық жазбаларынан Ер Едігені таңдадым. Себебі Мәшһүр Жүсіп Едіге туралы бірнеше нұсқа жазып қалдырған, ал оларда тарих пен аңыз қатар өрілген.">
+<div class="page" data-n="1 / 13">
+<div>
+<h1><span>«Мәшһүр Жүсіп оқулары» · IV бағыт: «Мәшһүр Жүсіп Көпейұлының фольклорлық мұрасы. Хандар, батырлар»</span>Мәшһүр Жүсіп жазбаларындағы Ер Едіге бейнесі</h1>
+<div class="meta">
+<label>Орындаған <input id="f-name" placeholder="аты-жөні, сыныбы" autocomplete="off"></label>
+<label>Мектебі <input id="f-school" placeholder="білім беру ұйымы" autocomplete="off"></label>
+<label>Жетекшісі <input id="f-sup" placeholder="аты-жөні" autocomplete="off"></label>
+</div>
+</div>
+<div class="scene" aria-label="Ұлытау қырлары үстінен ұшқан аққу">
+<svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123f45"/><stop offset=".55" stop-color="#2f6f6a"/><stop offset=".85" stop-color="#d8a845"/><stop offset="1" stop-color="#e9c77a"/></linearGradient>
+<linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b5d55"/><stop offset="1" stop-color="#1c3a37"/></linearGradient>
+<linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22433f"/><stop offset="1" stop-color="#0f2a28"/></linearGradient>
+<linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfe0db"/></linearGradient>
+<pattern id="orn" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M4 18c0-8 6-12 12-8 4 3 1 8-3 6M36 18c0-8-6-12-12-8-4 3-1 8 3 6" fill="none" stroke="#d8a845" stroke-width="1.6"/></pattern>
+</defs>
+<rect width="500" height="400" fill="url(#sky)"/>
+<circle cx="392" cy="86" r="26" fill="#f4e3b0"/><circle cx="403" cy="80" r="23" fill="#1d4d50"/>
+<g fill="#f4e9c6" opacity=".8"><circle cx="70" cy="50" r="1.6"/><circle cx="150" cy="30" r="1.2"/><circle cx="260" cy="60" r="1.4"/><circle cx="320" cy="28" r="1.1"/><circle cx="460" cy="40" r="1.3"/><circle cx="30" cy="110" r="1"/></g>
+<path d="M0 290 L60 250 L105 262 L170 205 L215 240 L262 214 L318 252 L372 226 L430 260 L500 238 V400 H0Z" fill="url(#h1)"/>
+<path d="M170 205 L190 222 L178 228 L215 240 L190 236Z" fill="#567a70" opacity=".6"/>
+<path d="M0 330 L80 300 L150 318 L230 288 L310 320 L390 298 L500 326 V400 H0Z" fill="url(#h2)"/>
+<rect y="374" width="500" height="26" fill="#0f3a3b"/><rect y="378" width="500" height="22" fill="url(#orn)" opacity=".9"/>
+<g class="swan" transform="translate(150 120)">
+<ellipse cx="30" cy="98" rx="70" ry="10" fill="#0f2a28" opacity=".0"/>
+<path d="M0 60 C40 48 70 52 96 64 C80 74 40 78 0 60Z" fill="url(#wing)"/>
+<path d="M30 56 C20 20 40 -6 90 -18 C70 10 66 34 70 56Z" fill="#fff"/>
+<path d="M56 60 C80 30 120 14 170 18 C140 34 116 52 90 64Z" fill="#e7efea"/>
+<path d="M94 62 C112 58 124 46 128 30 C130 20 138 16 146 20 C140 22 137 26 136 32 C134 50 120 64 100 70Z" fill="#fff"/>
+<path d="M146 20 L156 23 L146 25Z" fill="#d8a845"/><circle cx="141" cy="22" r="1.4" fill="#1d2a2a"/>
+<path d="M0 60 L-22 56 L-14 64Z" fill="#fff"/>
+</g>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-note="Жобаның мақсаты — Мәшһүр Жүсіп жазып қалдырған Ер Едіге туралы деректерді жинап, оларды тарихи деректермен салыстыра отырып, батыр бейнесінің ерекшелігін ашу. Ол үшін мен төрт міндет қойдым: мәтіндерді табу, жүйелеу, салыстыру және Мәшһүр Жүсіптің өз көзқарасын анықтау. Өзектілігі: Мәшһүр Жүсіптің өзі «Едігенің әңгімесі қазақта бір үлкен кітап еді, бүгінде тыңдаушы жоқтығынан айтушы азайды» деп жазған. Демек, бұл мұраны жас ұрпаққа жеткізу — біздің міндетіміз.">
+<div class="page" data-n="2 / 13">
+<h2>Зерттеудің мақсаты мен міндеттері</h2>
+<div class="cols">
+<div>
+<h3>Мақсаты</h3>
+<p>Мәшһүр Жүсіп жазып қалдырған Ер Едіге туралы деректерді жинап, оларды тарихи деректермен салыстыра отырып, батыр бейнесінің ерекшелігін ашу.</p>
+<h3>Міндеттері</h3>
+<ol>
+<li>Мәшһүр Жүсіптің 20 томдық жинағынан Едігеге қатысты мәтіндерді табу.</li>
+<li>Батырдың шығу тегі, ерліктері мен өлімі туралы деректерді жүйелеу.</li>
+<li>Мәшһүр деректерін тарихи деректермен салыстыру.</li>
+<li>Мәшһүр Жүсіптің Едігеге өз көзқарасын анықтау.</li>
+</ol>
+<h3>Әдістері</h3>
+<p>Мәтінді талдау, салыстыру, жүйелеу, жинақтау.</p>
+</div>
+<div>
+<h3>Өзектілігі</h3>
+<blockquote>«Мұның әңгімесі қазақта бір үлкен кітап еді. Бұл күнде ескі сөзді жұрт ұмытып, тыңдаушы жоқтығынан айтушы азайып кетті.»</blockquote>
+<p class="src">Мәшһүр Жүсіп, 8-том, <span class="pg">103-бет</span></p>
+<p>Мәшһүр Жүсіп бұл сөзді өткен ғасырдың басында жазған. Едіге туралы аңыздарды ұмыттырмау — бүгін де өзекті міндет.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-note="Негізгі дереккөзім — Мәшһүр Жүсіптің 20 томдық шығармалар жинағының 8-томы. Ол 2013 жылы Павлодарда шыққан, мен оны Қазақстандық ұлттық электронды кітапхананың сайтынан, kazneb.kz-тен оқыдым. Бұл томда Едіге туралы үш мәтін бар: «Қазақ түбі» еңбегінің ішіндегі 2.4 мәтін, 27-мәтін — бірінші нұсқа және 28-мәтін — екінші нұсқа. Слайдта 102-беттің суреті көрсетілген. Томның соңындағы түсініктемелерде бұл қолжазбалардың Ғылым академиясының Орталық ғылыми кітапханасы қорында және әулет мұрағатында сақталғаны айтылады.">
+<div class="page" data-n="3 / 13">
+<h2>Дереккөз: Мәшһүр Жүсіптің 8-томы</h2>
+<div class="cols">
+<div>
+<p><b>Мәшһүр Жүсіп Көпейұлы. Шығармалары.</b> 20 томдық. 8-том. Павлодар: ЭКО, 2013. 455 бет. Электрондық нұсқасы: kazneb.kz.</p>
+<h3>Едіге туралы мәтіндер</h3>
+<ul>
+<li><b>2.4 мәтін «Ер Едіге»</b>: «Қазақ түбі» еңбегінің ішінде, Едігенің шежіресі мен туу аңызы <span class="pg">40–42 б.</span></li>
+<li><b>27 мәтін «Ер Едіге» (бірінші нұсқа)</b>: толғау, бала Едігенің төрелігі, Кейқуат оқиғасы, батырдың өсиеті <span class="pg">102–107 б.</span></li>
+<li><b>28 мәтін «Ер Едіге» (екінші нұсқа)</b>: толығырақ нұсқа, Сатемір хан, Тоқтамыстың өлімі, Мәшһүрдің өз пікірі <span class="pg">107–114 б.</span></li>
+</ul>
+<h3>Қолжазбалар қайда сақталған</h3>
+<p>28 мәтін ҰҒА Орталық ғылыми кітапханасының қолжазба қорындағы <b>№1177 папкадан</b> (4–12 б.) алынған. 27 мәтін Мәшһүрдің 2-томы деп аталатын қолжазбадан (149–154 б.) аударылған.</p>
+<p class="src">8-томның түсініктемелері, <span class="pg">413, 424 б.</span></p>
+</div>
+<figure><img src="img/bet102.png" alt="8-том, 102-бет: 27 мәтін Ер Едіге (бірінші нұсқа), толғаудың басы" loading="lazy"><figcaption>8-том, 102-бет. Мәтін «Едіге деген ер екен, елдің қамын жер екен» деп басталады.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-note="Алдымен тарихи Едіге туралы қысқаша. Тарихта Едіге — шамамен 1352–1419 жылдары өмір сүрген Алтын Орданың ықпалды әмірі, маңғыт руынан шыққан. Ол алғашында Тоқтамыс ханның қол астында болып, кейін Әмір Темірге барған және 1391 жылы Темірдің Тоқтамысқа қарсы жорығына қатысқан. 1399 жылы Ворскла өзенінде Литва князі Витовт пен Тоқтамыстың әскерін жеңген. Ноғай Ордасының негізін қалаушы саналады. Едіге туралы жыр қазақ, ноғай, қарақалпақ, татар халықтарына ортақ. Қазақ нұсқаларының бірін Шоқан Уәлиханов жазып алған.">
+<div class="page" data-n="4 / 13">
+<span class="tag">Тарихи деректер</span>
+<h2>Тарихтағы Едіге</h2>
+<div class="cols">
+<div>
+<ul>
+<li><b>Шамамен 1352–1419 жж.</b> Алтын Орданың ықпалды әмірі, маңғыт руынан.</li>
+<li>Алғашында <b>Тоқтамыс ханның</b> қол астында болған, кейін одан бөлініп, <b>Әмір Темірге</b> барған.</li>
+<li>1391 жылы Темірдің Тоқтамысқа қарсы жорығына қатысқан.</li>
+<li>1399 жылы <b>Ворскла өзеніндегі шайқаста</b> Литва князі Витовт пен Тоқтамыстың біріккен әскерін жеңген.</li>
+<li><b>Ноғай Ордасының</b> негізін қалаушы саналады.</li>
+<li>1419 жылы Тоқтамыстың ұлдарымен соғыста қаза тапқан.</li>
+</ul>
+</div>
+<div>
+<h3>Халық жадында</h3>
+<p>«Едіге» жыры қазақ, ноғай, қарақалпақ, татар, башқұрт халықтарына ортақ мұра. Қазақ нұсқаларының бірін <b>Шоқан Уәлиханов</b> жазып алған.</p>
+<p>Мәшһүр Жүсіп те Едігені «тарихта болған адам» деп қана емес, халық аузындағы аңыз-толғаулар арқылы береді. Сондықтан оның жазбаларын тарихпен салыстыру қызық.</p>
+<p class="src">Жылдарды Қазақстан тарихы оқулығының Алтын Орда тарауымен тексеріп отыру ұсынылады.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-note="Мәшһүр Жүсіп бойынша Едігенің шығу тегі ерекше. «Қазақ түбі» еңбегінде шежіре Әбубәкір Сыддықтан басталып, Бабай түкті шашты Әзизге жетеді, ал «мұның ұлы — ер Едіге Тоқтамыс ханға нөкер болған» делінеді. Аңыз бойынша Бабай түкті шашты Әзиз Қаратаудағы Мыңжылқы тауының баурында бұлақ басында намаз оқитын диуана болған. Оған пері патшасының қызы қосылады. Пері қыз аққу болып ұшып кетерде «туған баланы бесікке бөлеп, осы бұлақ басына тастап кетем, белгісі — алтыннан шүмек, күмістен түбек» дейді. Баланы Түркістандағы Тоқтамыс хан асырап алады. Бұл — батырдың тегі қарапайым емес екенін көрсететін мифтік мотив.">
+<div class="page" data-n="5 / 13">
+<span class="tag">Мәшһүр Жүсіп бойынша</span>
+<h2>Шығу тегі: диуана әке мен пері шеше</h2>
+<div class="cols">
+<div>
+<h3>Шежіре</h3>
+<p>Әбубәкір Сыддық → … → Шылайқыбаби → <b>Бабай түкті шашты Әзиз</b> → <b>ер Едіге</b>. «Мұның ұлы — ер Едіге Тоқтамыс ханға нөкер болған» <span class="pg">40 б.</span></p>
+<h3>Туу аңызы</h3>
+<ul>
+<li>Бабай түкті шашты Әзиз — Қаратаудағы <b>Мыңжылқы</b> тауының баурында, бұлақ басында намаз оқитын диуана.</li>
+<li>Оған <b>пері патшасының қызы</b> қосылады; ол кейін <b>аққу болып</b> ұшып кетеді.</li>
+<li>Белгісі: <b>«алтыннан шүмек, күмістен түбек»</b> бесік.</li>
+<li>Баланы Түркістандағы <b>Тоқтамыс хан</b> асырап алады <span class="pg">41, 108–109 б.</span></li>
+</ul>
+<p><b>Талдау:</b> пері-аққу шеше мен әулие әке — батырдың киелі тегін көрсететін эпостық мотив.</p>
+</div>
+<figure><img src="img/bet40.png" alt="8-том, 40-бет: 2.4 мәтін Ер Едіге, шежіре" loading="lazy"><figcaption>8-том, 40-бет. «Қазақ түбі» еңбегіндегі Едігенің шежіресі.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-note="Бала Едігенің даналығын көрсететін әңгіме бар. Тоқтамыс заманында жеті баласы бар адам өліп, мұраға бір ешкі қалады. Ағайынды жетеуі ешкіні бөліп алады: басын біреуі, екі көзін біреуі, төрт аяғын төртеуі, денесін біреуі. Кенжесіне ақсақ аяқ тиеді. Ол аяққа шүберек орап қойғанда, шүберекке от тиіп, ешкі қашып барып біреудің егінін өртейді. Тоқтамыс хан кенжені кінәлі деп табады. Сонда асық ойнап жүрген бала Едіге: «Бас бастамаса, көз көрмесе, сау үш аяқ жүрмесе, ақсақ аяқ қайда барады? Кінәлі — солар» дейді. Жұрт бұл сөзді құптап, Тоқтамыстың төресі бұзылады. Бұл әңгіме Едігенің әділ, тапқыр болғанын көрсетеді.">
+<div class="page" data-n="6 / 13">
+<span class="tag">27 мәтін</span>
+<h2>Бала Едігенің төрелігі</h2>
+<div class="cols">
+<div>
+<p>Тоқтамыс заманында жеті баласы бар адам өліп, мұраға <b>бір ешкі</b> қалады. Жетеуі бөліп алады: басын біреуі, екі көзін біреуі, төрт аяғын төртеуі, денесін біреуі. Кенжесіне <b>ақсақ аяқ</b> тиеді.</p>
+<p>Кенже сол аяққа шүберек орайды, шүберекке от тиіп, ешкі біреудің егінін өртейді. Тоқтамыс хан кенжені кінәлайды.</p>
+<p>Асық ойнап жүрген <b>бала Едіге</b> төрені басқаша шешеді.</p>
+<p class="src"><span class="pg">8-том, 103–104 б.</span></p>
+</div>
+<div>
+<blockquote>«Бас бастамаса, көз көрмесе, сау үш аяқ жүрмесе, өзі жүруге жарамай қалған, көтеріп жүрген ақсақ аяқ қайда барады? …Бастайтұғын бас иесі, көретұғын көз иесі, жүретұғын сау үш аяқ иесі — солар кінәлі.»</blockquote>
+<p><b>Мағынасы:</b> Едіге баладан әділ, тапқыр. Халық оның сөзін құптап, Тоқтамыстың төресі бұзылады. Хан мен батырдың арасындағы алғашқы қайшылық осыдан басталады.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-note="Тоқтамыс хан «өзіңнен туған ұл болмас, сатып алмай құл болмас» деп, Едігені жоюды ойлайды. Едіге қашып кетеді. Артынан шақырып келуге жіберілген Кенестің ұлы Кеңжанбайға толғау айтып, «Сатемір ханға барармын» дейді. Жолда қалмақтан шыққан Қаратобын алыпты өлтіріп, Сатемір ханның қызын құтқарады. Сатемір хан қол беріп, Түркістан шабылады, Тоқтамыс қашады. Мәшһүрдегі Сатемір хан — тарихтағы Әмір Темір екені анық. Едігенің ұлы Нұралы Тоқтамысты Ертістің арғы бетіне дейін қуып, бір қопада өлтіреді. Мәшһүр ол жерді «Баян қопасы», басындағы обаны «Тоқтамыстың қара обасы» дейді, ол Керекуден, яғни Павлодардан жүз елу шақырым жердегі «Шот» қаласына жақын. Яғни бұл оқиға біздің өңірге байланысты!">
+<div class="page" data-n="7 / 13">
+<span class="tag">28 мәтін</span>
+<h2>Тоқтамыспен қақтығыс</h2>
+<div class="cols">
+<div>
+<ul>
+<li>Тоқтамыс: «Өзіңнен туған ұл болмас, сатып алмай құл болмас!» деп, Едігені жоюды ойлайды; Едіге қашады <span class="pg">109 б.</span></li>
+<li>Кенестің ұлы Кеңжанбайға толғауы:</li>
+</ul>
+<div class="verse">Бұ барғаннан барармын,
+Сатемір ханға барармын…
+Қылышымды суарып,
+Жосадай қанға малармын!  <span class="pg">110 б.</span></div>
+<ul>
+<li>Қалмақтан шыққан <b>Қаратобын алыпты</b> өлтіріп, Сатемір ханның қызын құтқарады; Сатемір хан қол беріп, Түркістан шабылады.</li>
+<li>Ұлы <b>Нұралы</b> Тоқтамысты Ертістен әрі қуып, бір қопада өлтіреді.</li>
+</ul>
+</div>
+<figure><img src="img/bet111.png" alt="8-том, 111-бет: Тоқтамыстың өлімі, Баян қопасы, Кереку" loading="lazy"><figcaption>8-том, 111-бет. «Баян қопасы», «Тоқтамыстың қара обасы»: Керекуге (Павлодарға) 150 шақырым жердегі «Шот» қаласы маңы.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-note="Едігенің соңы да аңыз түрінде берілген. Тоқтамыстың елін шапқанда, Едіге жаңа туған нәрестені аяп, «баланды өлтіріп алма» деп бір құла бие беріп кетеді. Ол бала ер жетіп, Кейқуат атанады да, әкесінің кегін іздеп келеді. Сонда қартайған Едіге: «Құлықтан туған құлаша ат боларын білгенде, күннен туған Кейқуат жат боларын білгенде, ноқтада басын кеспес пе ем, жөргекте көзін теспес пе ем» дейді. Кейқуат оған қару жұмсамайды: «Қатын болсаң, күле-күле жүрерсің. Ер болсаң, шабыныңнан жарылып өлерсің» дейді. Едіге құса болып, жарылып өледі. Мәшһүр Жүсіп Едігенің тұрағы Ұлытау мен Кішітау болғанын, ал өсиеті бойынша оны Қаратаудағы Бабай түкті шашты Әзиз атасының қасына жерлегенін жазады.">
+<div class="page" data-n="8 / 13">
+<span class="tag">27–28 мәтіндер</span>
+<h2>Кейқуат және батырдың соңы</h2>
+<div class="cols">
+<div>
+<p>Тоқтамыстың елін шапқанда, Едіге жаңа туған нәрестені аяп, оған <b>құла бие</b> беріп кетеді. Ол бала <b>Кейқуат</b> атанып, кейін Тоқтамыстың кегін іздеп келеді. Қартайған Едігенің толғауы:</p>
+<div class="verse">Құлықтан туған құлаша
+Ат боларын білгенде,
+Күннен туған Кейқуат
+Жат боларын білгенде,
+Ноқтада басын кеспес пе ем,
+Жөргекте көзін теспес пе ем?!  <span class="pg">111–112 б.</span></div>
+</div>
+<div>
+<blockquote>«Қатын болсаң, күле-күле жүрерсің. Ер болсаң, шабыныңнан жарылып өлерсің!» (Кейқуат)</blockquote>
+<p>Едіге құса болып, жарылып өледі <span class="pg">105, 112 б.</span></p>
+<h3>Өсиеті мен зираты</h3>
+<p>Тұрағы — <b>Ұлытау, Кішітау</b>. Өсиеті бойынша Қаратаудағы Мыңжылқы тауының түбіне, Созақтың күнбатысына, атасы Бабай түкті шашты Әзиздің қасына жерленген <span class="pg">105–106, 113 б.</span></p>
+<blockquote>«Еділ тоңса, кім өтпес? Едіге өлсе, кім қайтпас?» (Еділ бойындағы жұрттың мәтелі, <span class="pg">113 б.</span>)</blockquote>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-note="Мәшһүр жазбаларында көп жер-су атауы бар. Оларды сызбаға түсірдім. Едіге Түркістанда өседі, Қаратау мен Созақ маңында туып, сонда жерленеді. Тұрағы — Ұлытау. Тоқтамыс Ертістен әрі қашып, Кереку, яғни Павлодар маңында өледі. Ал Тоқтамыстың сегіз ұлы Еділден өтіп кетеді. Сонда Едіге туралы аңыз бүкіл қазақ даласын қамтиды: оңтүстіктен солтүстікке, Еділден Ертіске дейін. Бұл — Мәшһүр Жүсіптің батыр тарихын қазақ жерімен байланыстыра жазғанының дәлелі.">
+<div class="page" data-n="9 / 13">
+<h2>Мәтіндегі жер-су атаулары</h2>
+<div class="cols">
+<div class="map" aria-label="Едіге аңызындағы жерлердің сызбасы">
+<svg viewBox="0 0 640 400">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#d8a845"/></marker></defs>
+<rect width="640" height="400" rx="6" fill="rgba(92,200,187,.12)"/>
+<path d="M90 40 C110 120 70 200 110 300 L100 360" fill="none" stroke="#5c9fc0" stroke-width="4" stroke-linecap="round"/>
+<path d="M520 40 C545 90 560 120 600 160" fill="none" stroke="#5c9fc0" stroke-width="4" stroke-linecap="round"/>
+<g font-family="Noto Sans" font-size="15" fill="currentColor">
+<text x="58" y="30">Еділ</text><text x="532" y="30">Ертіс</text>
+</g>
+<path d="M372 306 C380 260 384 200 368 152" fill="none" stroke="#d8a845" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ar)"/>
+<path d="M384 310 C470 260 520 160 540 102" fill="none" stroke="#d8a845" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ar)"/>
+<g font-family="Noto Sans" font-size="15" fill="currentColor" font-weight="600">
+<circle cx="336" cy="346" r="7" fill="#c2452f"/><text x="250" y="372">Түркістан</text>
+<circle cx="372" cy="318" r="7" fill="#1f8f84"/><text x="388" y="336">Қаратау, Созақ</text>
+<circle cx="366" cy="140" r="7" fill="#1f8f84"/><text x="380" y="138">Ұлытау, Кішітау</text>
+<circle cx="546" cy="90" r="7" fill="#c2452f"/><text x="560" y="82">Кереку</text><text x="560" y="100" font-weight="400" font-size="13">(Павлодар)</text>
+<circle cx="102" cy="250" r="7" fill="#c2452f"/><text x="118" y="254">Еділ бойы</text>
+</g>
+<text x="20" y="390" font-family="Noto Sans" font-size="12" fill="currentColor" opacity=".7">Сызба, масштабсыз</text>
+</svg>
+</div>
+<div>
+<ul>
+<li><b>Қаратау, Созақ, Мыңжылқы тауы</b> — Едігенің туған және жерленген жері.</li>
+<li><b>Түркістан</b> — Тоқтамыс ханның ордасы, Едіге осында өседі.</li>
+<li><b>Ұлытау, Кішітау</b> — Едігенің тұрағы.</li>
+<li><b>Ертіс, Кереку</b> — Тоқтамыстың қаза тапқан жері («Баян қопасы»).</li>
+<li><b>Еділ</b> — Тоқтамыстың сегіз ұлы қашып өткен өзен.</li>
+</ul>
+<p><b>Қорытынды:</b> аңыз бүкіл қазақ даласын қамтиды, ал Мәшһүр батыр тарихын нақты жерлермен байланыстырады.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-note="Мәшһүр Жүсіп аңызды жай ғана жазып алмайды, оған өз пікірін білдіреді. 28-мәтінде ол: «Мен өзім Едігені ер деп, батыр деп әбден білемін. Билік айтты дегенге нанбаймын» дейді. Яғни бала Едігенің төрелігі туралы әңгімеге күмәнмен қарайды. Сондай-ақ ол «Үш Едіге өткен екен: әуелі ер Едіге, онан соңы аз Едіге, ең ақыры би Едіге» деп, халық аузындағы Едігелерді ажыратады. Тағы бір жерде «Ер Едігенің ертегісін сөйлеймін деушіге бір қап жан керек болса керек» дейді, яғни бұл жыр өте көлемді. Бұл Мәшһүр Жүсіптің сыни көзбен қарайтын зерттеуші болғанын көрсетеді.">
+<div class="page" data-n="10 / 13">
+<h2>Мәшһүр Жүсіптің өз көзқарасы</h2>
+<div class="cols">
+<div>
+<blockquote>«Мен өзім Едігені ер деп, батыр деп әбден білемін. «Билік айтты» дегенге нанбаймын.»</blockquote>
+<p class="src"><span class="pg">8-том, 109 б.</span></p>
+<blockquote>«Үш Едіге өткен екен: әуелі — ер Едіге, онан соңы — аз Едіге, ең ақыры — би Едіге.»</blockquote>
+<p class="src"><span class="pg">107 б.</span></p>
+<blockquote>«Ер Едігенің ертегісін сөйлеймін деушіге бір қап жан керек болса керек.»</blockquote>
+<p class="src"><span class="pg">42 б.</span></p>
+</div>
+<div>
+<figure><img src="img/bet109.png" alt="8-том, 109-бет: Мәшһүр Жүсіптің Едіге туралы пікірі" loading="lazy"><figcaption>8-том, 109-бет.</figcaption></figure>
+<p style="margin-top:14px"><b>Талдау:</b> Мәшһүр Жүсіп — тек жинаушы емес, сыни зерттеуші. Ол нұсқаларды салыстырады, аттас тұлғаларды ажыратады, күмәнді деректі ашық айтады.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-note="Енді Мәшһүр деректерін тарихи деректермен салыстырайын. Мәшһүрде Едігенің ұлы — Нұралы, тарихта — Нұраддин. Мәшһүрдегі Сатемір хан — тарихтағы Әмір Темір. Мәшһүрде Тоқтамыс Ертістің арғы бетінде өледі, тарихта да ол 1406 жылы Сібірде, Түмен маңында қаза тапқан. Яғни аңыздың тарихи негізі бар. Ал айырмашылықтар да бар: тарихта Едігенің әкесі — маңғыт бегі Балтышақ, ал Мәшһүрде — Бабай түкті шашты Әзиз әулие. Тарихта Едіге соғыста қаза тапса, аңызда ол Кейқуаттың сөзінен құса болып өледі. Аңыз тарихи оқиғаға мифтік бояу береді.">
+<div class="page" data-n="11 / 13">
+<h2>Салыстыру: Мәшһүр жазбасы және тарих</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Белгі</th><th>Мәшһүр Жүсіп бойынша</th><th>Тарихи деректер бойынша</th><th>Қорытынды</th></tr></thead>
+<tbody>
+<tr><td>Әкесі</td><td>Бабай түкті шашты Әзиз, әулие диуана</td><td>Балтышақ, маңғыт бегі</td><td>аңыздық</td></tr>
+<tr><td>Шешесі</td><td>Пері патшасының қызы, аққу</td><td>Нақты дерек аз</td><td>мифтік мотив</td></tr>
+<tr><td>Тоқтамыс</td><td>Асыраушы, кейін жауы</td><td>Алдымен әміршісі, кейін қас жауы</td><td>сәйкес</td></tr>
+<tr><td>Темір</td><td>«Сатемір хан» қол береді</td><td>Әмір Темір, 1391 жылғы жорық</td><td>сәйкес</td></tr>
+<tr><td>Ұлы</td><td>Нұралы</td><td>Нұраддин</td><td>сәйкес</td></tr>
+<tr><td>Тоқтамыстың өлімі</td><td>Ертістің арғы бетінде, «Баян қопасында»</td><td>1406 ж., Сібірде (Түмен маңы)</td><td>жақын</td></tr>
+<tr><td>Едігенің өлімі</td><td>Кейқуаттың сөзінен құса болып өледі</td><td>1419 ж., Тоқтамыс ұлдарымен соғыста</td><td>өзгеше</td></tr>
+</tbody>
+</table>
+</div>
+<p class="src">Тарихи деректер бағанын мектеп оқулығымен тексеріп отыру ұсынылады.</p>
+</div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-note="Қорытындылай келе: Мәшһүр Жүсіп Ер Едігені тарихи тұлға мен аңыз кейіпкерінің тоғысы ретінде береді. Мәтіндерде Тоқтамыс, Темір, Нұраддин сияқты тарихи арқау бар. Сонымен қатар пері шеше, алтын бесік, бала би сияқты аңыздық қабат бар. Мәшһүр Жүсіп нұсқаларды салыстырып, сын көзбен қарайды. Ал жер-су атаулары батыр тарихын қазақ жеріне байлайды. Едігенің бейнесі бүгін де өнеге: «Елдің қамын жер екен, ел шетіне жау келсе, мен шығайын дер екен». Ел қорғау, әділдік, үлкенді сыйлау — осы жыр жолдарының тәрбиелік мәні. Назар қойып тыңдағандарыңызға рахмет!">
+<div class="page" data-n="12 / 13">
+<h2>Қорытынды</h2>
+<div class="find">
+<div><b>Тарих пен аңыздың тоғысы</b>Мәшһүр Жүсіп Едігені тарихи тұлға әрі эпос кейіпкері ретінде береді.</div>
+<div><b>Тарихи арқау</b>Тоқтамыс, Сатемір (Әмір Темір), Нұралы (Нұраддин), Тоқтамыстың Ертістен әрі өлуі тарихпен үндеседі.</div>
+<div><b>Аңыздық қабат</b>Пері шеше, «алтыннан шүмек, күмістен түбек», бала бидің төрелігі — эпостық мотивтер.</div>
+<div><b>Сыни көзқарас</b>Мәшһүр нұсқаларды салыстырады, «билік айтты» дегенге сенбейтінін ашық айтады.</div>
+<div><b>Қазақ жерімен байланыс</b>Қаратау, Созақ, Түркістан, Ұлытау, Ертіс, Кереку — аңыз бүкіл даланы қамтиды.</div>
+<div><b>Тәрбиелік мәні</b>Ел қорғау, әділдік, үлкенді сыйлау, кішіге қамқорлық.</div>
+</div>
+<div class="verse" style="margin-top:22px">Едіге деген ер екен,
+Елдің қамын жер екен.
+Ел шетіне жау келсе,
+«Мен шығайын!» — дер екен.  <span class="pg">102 б.</span></div>
+</div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-note="Пайдаланылған әдебиеттер тізімі слайдта көрсетілген. Негізгі дереккөз — Мәшһүр Жүсіптің 20 томдық жинағының 8-томы. Сұрақтарыңызға жауап беруге дайынмын.">
+<div class="page" data-n="13 / 13">
+<h2>Пайдаланылған әдебиеттер</h2>
+<ol>
+<li>Мәшһүр Жүсіп Көпейұлы. Шығармалары: 20 томдық. 8-том. Павлодар: ЭКО, 2013. 455 б. (kazneb.kz электрондық кітапханасы)</li>
+<li>Көпеев М.Ж. Таңдамалы. 2-том. Алматы, 1992. 77–83 б. (28 мәтіннің С. Дәуітов аударған нұсқасы)</li>
+<li>Ер Едіге: Қазақтың батырлық эпосы. Алматы: Рауан, 1992. 14–19, 99 б.</li>
+<li>Көпейұлы М.Ж. Қазақ билері // Жұлдыз. 1992. №8. 187–188 б. (27 мәтіннің Н.Қ. Жүсіпов аударған нұсқасы)</li>
+<li>Қазақстан тарихы: мектеп оқулығы (Алтын Орда тарауы).</li>
+</ol>
+<p class="src">2–4 дереккөздердің деректері 8-томның түсініктемелерінен алынды (413, 424 б.).</p>
+<p style="margin-top:28px;font-family:'Noto Serif',serif;font-size:24px">Назар қойып тыңдағандарыңызға рахмет!</p>
+</div>
+</section>
+
+</main>
+
+<aside class="notes" id="notes" aria-live="polite"><h4 id="nh">Сөз мәтіні</h4><p id="nt"></p></aside>
+
+<nav class="bar" aria-label="Слайдтарды басқару">
+<button id="prev" aria-label="Алдыңғы слайд">←</button>
+<span class="count" id="count">1 / 13</span>
+<button id="next" aria-label="Келесі слайд">→</button>
+<span class="sp"></span>
+<button id="nb" aria-pressed="false" title="N пернесі"><span aria-hidden="true">✎</span><span class="lbl"> Сөз мәтіні</span></button>
+<button id="tm" title="Қорғау уақыты: 5–7 минут">0:00</button>
+<button id="fs" aria-label="Толық экран" title="F пернесі">⛶</button>
+</nav>
+
+<script>
+{
+const deck=document.getElementById('deck'),slides=[...deck.children],N=slides.length;
+const count=document.getElementById('count'),notes=document.getElementById('notes'),nt=document.getElementById('nt'),nh=document.getElementById('nh'),nb=document.getElementById('nb');
+let cur=0;
+const go=i=>{i=Math.max(0,Math.min(N-1,i));slides[i].scrollIntoView({inline:'start',block:'nearest'});};
+const show=i=>{cur=i;count.textContent=(i+1)+' / '+N;nt.textContent=slides[i].dataset.note||'';nh.textContent='Сөз мәтіні · '+(i+1)+'-слайд';if(location.hash!=='#s'+(i+1))history.replaceState(null,'','#s'+(i+1));};
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6)show(slides.indexOf(e.target));},{root:deck,threshold:[.6]});
+slides.forEach(s=>io.observe(s));
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+const toggleNotes=()=>{const on=notes.classList.toggle('on');nb.setAttribute('aria-pressed',on);};
+nb.onclick=toggleNotes;
+const fsBtn=document.getElementById('fs');
+const fs=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}};
+fsBtn.onclick=fs;
+// таймер
+const tm=document.getElementById('tm');let t0=null,acc=0,iv=null;
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const tick=()=>{const s=Math.floor((acc+(t0?Date.now()-t0:0))/1000);tm.textContent=fmt(s);tm.classList.toggle('warn',s>=300&&s<420);tm.classList.toggle('over',s>=420);};
+tm.onclick=()=>{if(t0){acc+=Date.now()-t0;t0=null;clearInterval(iv);}else{t0=Date.now();iv=setInterval(tick,500);}tick();};
+tm.ondblclick=()=>{t0=null;acc=0;clearInterval(iv);tick();};
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1);}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1);}
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);
+ else if(e.key==='n'||e.key==='N'||e.key==='т'||e.key==='Т')toggleNotes();
+ else if(e.key==='f'||e.key==='F'||e.key==='а'||e.key==='А')fs();
+});
+// титул өрістері
+for(const id of ['f-name','f-school','f-sup']){const el=document.getElementById(id);try{el.value=localStorage.getItem('edige-'+id)||'';}catch(e){}el.addEventListener('input',()=>{try{localStorage.setItem('edige-'+id,el.value);}catch(e){}});}
+const h=location.hash.match(/^#s(\d+)$/);
+if(h){const i=+h[1]-1;requestAnimationFrame(()=>{slides[Math.max(0,Math.min(N-1,i))].scrollIntoView({inline:'start',block:'nearest',behavior:'instant'});});}
+show(h?Math.max(0,Math.min(N-1,+h[1]-1)):0);
+addEventListener('resize',()=>slides[cur].scrollIntoView({inline:'start',block:'nearest',behavior:'instant'}));
+}
+</script>
+</body>
+</html>
