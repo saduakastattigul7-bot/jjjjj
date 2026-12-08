@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шоқан Уәлиханов өмірі мен шығармашылығы — электронды оқулық</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- ============ ДИСК ЖҮКТЕЛУ ЭКРАНЫ ============ -->
+<div id="boot">
+  <div class="boot-inner">
+    <div class="disc3d"><div class="disc"><div class="disc-label"><b>ШОҚАН</b><span>Электронды оқулық · Диск 1</span></div></div></div>
+    <div class="boot-title">Қазақ әдебиеті</div>
+    <div class="boot-sub">Интерактивті электронды оқулық · 1 сабақ · 60 минут</div>
+    <div class="boot-bar"><i id="bootFill"></i></div>
+    <div class="boot-status" id="bootStatus">Диск оқылуда…</div>
+    <button class="btn3d gold big" id="bootStart" hidden>▶ Сабақты бастау</button>
+  </div>
+</div>
+
+<!-- ============ ОҚУЛЫҚ ҚАБЫҒЫ ============ -->
+<div id="viewport">
+<div id="stage">
+  <div class="scenery" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+    <svg class="mount" viewBox="0 0 1600 300" preserveAspectRatio="none">
+      <path d="M0 300 L0 170 L140 90 L230 140 L360 40 L470 130 L560 80 L700 160 L820 60 L930 120 L1050 30 L1180 130 L1290 70 L1420 150 L1520 100 L1600 140 L1600 300Z" fill="#cfe9f5"/>
+      <path d="M360 40 L400 75 L380 72 L360 90 L340 70Z M1050 30 L1090 64 L1066 62 L1050 80 L1032 60Z M820 60 L850 86 L832 84 L820 98 L806 84Z" fill="#fff"/>
+      <path d="M0 300 L0 220 L180 150 L320 210 L480 140 L640 220 L800 160 L980 230 L1140 160 L1300 220 L1460 170 L1600 210 L1600 300Z" fill="#b6e0c4"/>
+      <path d="M0 300 L0 260 Q400 215 800 255 T1600 245 L1600 300Z" fill="#8fd0a5"/>
+    </svg>
+  </div>
+
+  <header id="top">
+    <div class="brand"><span class="mini-disc"></span><div><b>Қазақ әдебиеті</b><small>Электронды оқулық · Шоқан Уәлиханов</small></div></div>
+    <div class="ptitle" id="ptitle">Мұқаба</div>
+    <div class="hud">
+      <button class="chip timer" id="stageTimer" title="Кезең таймері: басу — бастау/тоқтату">⏱ <span id="stageTime">00:00</span></button>
+      <div class="chip clock" title="Сабақтың жалпы уақыты">🕰 <span id="lessonClock">00:00</span></div>
+      <div class="chip teach-flag">🔑 Мұғалім режимі</div>
+    </div>
+  </header>
+
+  <main id="book">
+<!-- ===================== 0. МҰҚАБА ===================== -->
+<section class="page" data-title="Мұқаба" data-min="0" data-icon="📘">
+  <div class="cover">
+    <div class="cover-left">
+      <div class="badge-hist">Қазақ әдебиеті · Интерактивті сабақ</div>
+      <h1 class="h-hero">Шоқан Уәлиханов<br><span>өмірі мен шығармашылығы</span></h1>
+      <p class="lead">«Ыстықкөл сапарының күнделігі» (1856) · Автор бейнесі — шығарманың идеялық-стилистикалық тұтастырушысы</p>
+      <div class="cover-tags">
+        <span class="tag t1">⏳ 60 минут</span><span class="tag t2">👥 20 оқушы · 4 топ</span><span class="tag t3"><i class="kz"></i> «Адал азамат» құндылықтары</span>
+      </div>
+      <div class="cover-btns">
+        <button class="btn3d gold big" onclick="App.go(1)">▶ Сабақты бастау</button>
+        <button class="btn3d sky" onclick="App.toc(true)">☰ Мазмұны</button>
+      </div>
+    </div>
+    <div class="cover-right">
+      <div class="book3d" id="book3d">
+        <div class="b-front"><img src="assets/img/shokan_portret.jpg" alt="Шоқан Уәлиханов портреті"><div class="b-front-t">Ш. УӘЛИХАНОВ<small>1835 — 1865</small></div></div>
+        <div class="b-pages"></div>
+        <div class="b-spine">ЫСТЫҚКӨЛ САПАРЫНЫҢ КҮНДЕЛІГІ · 1856</div>
+        <div class="b-back"></div>
+      </div>
+      <div class="book-shadow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 1. ПСИХОЛОГИЯЛЫҚ АХУАЛ ===================== -->
+<section class="page" data-title="Ұйымдастыру. Психологиялық ахуал" data-min="3" data-icon="🧭">
+  <div class="page-head">
+    <div><div class="kicker">I кезең · Ұйымдастыру · 3 минут</div><h2>«Адалдық компасы» — психологиялық ахуал</h2></div>
+    <div class="value-badge"><i class="kz"></i> Адал азамат: <b>Бірлік және ынтымақ</b></div>
+  </div>
+  <div class="grid-2" style="grid-template-columns: 560px 1fr">
+    <div class="compass-wrap">
+      <div class="compass tilt" id="compass">
+        <div class="c-ring">
+          <span class="dir n">ШЫНДЫҚ</span><span class="dir e">БІЛІМ</span><span class="dir s">ЫНТЫМАҚ</span><span class="dir w">ЖАУАПКЕРШІЛІК</span>
+        </div>
+        <div class="needle" id="needle"><i></i></div>
+        <div class="c-cap"></div>
+      </div>
+      <button class="btn3d gold" onclick="Climate.spin()">🧭 Компасты айналдыру</button>
+    </div>
+    <div class="stack">
+      <div class="card glass">
+        <p class="big-p">Шоқан сапарға шыққанда жолды компаспен тапқан. Біз бүгін сабақ жолын <b>адалдық компасымен</b> бастаймыз. Компас тоқтаған бағыт бойынша оқушы бір сөйлем айтады.</p>
+      </div>
+      <div class="card prompt-card" id="climateOut">
+        <div class="pc-icon">🧭</div>
+        <div><b id="climateDir">Компасты айналдырыңыз</b><p id="climateTxt">Компас тілі тоқтаған бағытқа сай тапсырма шығады.</p></div>
+      </div>
+      <div class="card pledge">
+        <h4>🤝 Сабақтағы адалдық уәдеміз</h4>
+        <ul class="ticks">
+          <li>Тапсырманы <b>өз ойыммен</b>, адал орындаймын.</li>
+          <li>Топта әркімнің пікірін <b>тыңдаймын</b>, құрметтеймін.</li>
+          <li>Өзімді және досымды <b>әділ</b> бағалаймын.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 2. ТОПҚА БӨЛУ ===================== -->
+<section class="page" data-title="Топқа бөлу" data-min="2" data-icon="👥">
+  <div class="page-head">
+    <div><div class="kicker">I кезең · Топқа бөлу · 2 минут</div><h2>Сапар топтары: Шоқан жүрген жерлер</h2></div>
+    <div class="row-btns">
+      <button class="btn3d sky" onclick="Groups.shuffle()">🔀 Кездейсоқ араластыру</button>
+      <button class="btn3d ghost" onclick="Groups.reset()">↺ Бастапқы бөлу</button>
+    </div>
+  </div>
+  <div class="groups" id="groupsBox"></div>
+  <p class="note">Әр топта 5 оқушы. Аттас оқушылар (Жасмин, Айару) әртүрлі топқа түседі. Топтар электронды журналға автоматты түрде жазылады.</p>
+</section>
+
+<!-- ===================== 3. 1-ТАПСЫРМА: ҮЙ ЖҰМЫСЫ ===================== -->
+<section class="page" data-title="1-тапсырма. Үй жұмысын өзектендіру" data-min="5" data-icon="🦅">
+  <div class="page-head">
+    <div><div class="kicker">II кезең · 1-тапсырма · Үй жұмысын өзектендіру · 5 минут</div><h2>Махамбет: «Мен, мен, мен едім» — «Мен» кім?</h2></div>
+    <div class="score-badge">1 балл</div>
+  </div>
+  <div class="grid-2" style="grid-template-columns: 1fr 380px">
+    <div>
+      <p class="instr">«Ойлан — аудар — дәлелде» әдісі. Картаны басып сұрақты ашыңыз. Оқушы жауап береді, <b>мәтіннен мысал</b> келтіреді.</p>
+      <div class="flip-grid">
+        <div class="flip" onclick="this.classList.toggle('on')"><div class="f-in"><div class="f-front"><span>1</span>Өлеңдегі <b>«мен»</b> — кім?</div><div class="f-back">Оқушылар жауабын тыңдаңыз.<div class="key">Лирикалық қаһарман — ақынның өз бейнесі: батыр, күрескер Махамбет.</div></div></div></div>
+        <div class="flip" onclick="this.classList.toggle('on')"><div class="f-in"><div class="f-front"><span>2</span>«Мен» сөзінің қайталануы — қандай <b>көркемдік тәсіл</b>?</div><div class="f-back">Оқушылар жауабын тыңдаңыз.<div class="key">Анафора (қайталау). Ақынның өз-өзіне сенімін, намысын, ішкі күшін арттырады.</div></div></div></div>
+        <div class="flip" onclick="this.classList.toggle('on')"><div class="f-in"><div class="f-front"><span>3</span>Ақын өз бейнесін қандай <b>бейнелер</b> арқылы береді?</div><div class="f-back">Мәтіннен мысал келтіріңдер.<div class="key">Ерлікті, күш-қуатты, еркіндікті білдіретін теңеу, метафора, әсірелеу арқылы. Оқушы өлең жолынан дәлел айтуы керек.</div></div></div></div>
+        <div class="flip" onclick="this.classList.toggle('on')"><div class="f-in"><div class="f-front"><span>4</span>Өлеңнің негізгі <b>идеясы</b> қандай?</div><div class="f-back">Оқушылар жауабын тыңдаңыз.<div class="key">Өткен ерлік күндерін еске алу, азаттық пен ел намысы үшін күрес; бүгінгі жағдайына күйіну.</div></div></div></div>
+        <div class="flip wide" onclick="this.classList.toggle('on')"><div class="f-in"><div class="f-front"><span>5</span>Махамбеттің «мені» бүгінгі сабаққа қалай <b>көпір</b> болады?</div><div class="f-back">Ойды жинақтаймыз.<div class="key">Ақынның «мені» өлеңнің идеясы мен стилін біріктіреді. Бүгін Шоқанның «мені» — автор бейнесі — деректі прозада (күнделікте) қалай көрінетінін зерттейміз.</div></div></div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card descr">
+        <h4>Дескриптор · 1 балл</h4>
+        <ul class="ticks"><li>Лирикалық «мен» бейнесін анықтайды, мәтіннен мысал келтіреді.</li></ul>
+      </div>
+      <div class="card value-card">
+        <div class="vc-top"><i class="kz"></i> Адал азамат</div>
+        <b>Тәуелсіздік және отаншылдық</b>
+        <p>Махамбеттің «мені» — еліне, жеріне адал азамат үні. Сенің «меніңнің» ең басты қасиеті қандай?</p>
+      </div>
+      <div class="card key-card key">
+        <b>🔑 Мұғалімге:</b> Жауап кілттері карталардың артқы бетінде. Оқушы экранында көрінбейді.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 4. МАҚСАТ ===================== -->
+<section class="page" data-title="Тақырып, мақсат, бағалау критерийі" data-min="2" data-icon="🎯">
+  <div class="page-head">
+    <div><div class="kicker">II кезең · Мақсат қою · 2 минут</div><h2>Сабақтың тақырыбы мен мақсаты</h2></div>
+  </div>
+  <div class="grid-2" style="grid-template-columns: 1fr 470px">
+    <div class="stack">
+      <div class="card topic-card">
+        <small>Тақырып</small>
+        <h3>Шоқан Уәлиханов өмірі мен шығармашылығы. «Ыстықкөл сапарының күнделігі»</h3>
+        <small>Оқу мақсаты</small>
+        <p class="goal">Автор бейнесінің <b>идеялық-стилистикалық тұтастырушы</b> ретіндегі рөліне талдау жасау.</p>
+      </div>
+      <div class="levels">
+        <div class="lvl l1 tilt"><div class="lvl-h">БАРЛЫҒЫ</div><p>Шоқанның өмір жолы мен «Ыстықкөл сапарының күнделігінің» негізгі мазмұнын біледі, күнделік жанрының белгілерін атайды.</p></div>
+        <div class="lvl l2 tilt"><div class="lvl-h">КӨПШІЛІГІ</div><p>Күнделіктегі автор бейнесін (ғалым, саяхатшы, этнограф, азамат) бейнежазба мен мәтіннен дәлел келтіріп сипаттайды.</p></div>
+        <div class="lvl l3 tilt"><div class="lvl-h">КЕЙБІРІ</div><p>Автор бейнесінің шығарманың идеясы мен стилін біріктіретін рөлін талдап, Махамбеттің лирикалық «менімен» салыстырып, баға береді.</p></div>
+      </div>
+    </div>
+    <div class="portrait-pair">
+      <figure class="pp a tilt"><img src="assets/img/shokan_portret.jpg" alt="Шоқан портреті"><figcaption>Шоқан Уәлиханов (1835–1865)</figcaption></figure>
+      <figure class="pp b tilt"><img src="assets/img/shokan_multfilm.jpg" alt="Шоқан күнделік жазып отыр"><figcaption>Сапардағы күнделік</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5. ӨМІР ЖОЛЫ ===================== -->
+<section class="page" data-title="Жаңа сабақ. Шоқанның өмір жолы" data-min="6" data-icon="🕰">
+  <div class="page-head">
+    <div><div class="kicker">III кезең · Жаңа сабақ · 6 минут</div><h2>Шоқанның өмір жолы — 3D уақыт шеңбері</h2></div>
+    <div class="value-badge"><i class="kz"></i> Адал азамат: <b>Еңбекқорлық және кәсіби біліктілік</b></div>
+  </div>
+  <div class="grid-2" style="grid-template-columns: 400px 1fr">
+    <div class="stack">
+      <figure class="frame3d tilt"><img src="assets/img/shokan_portret.jpg" alt="Шоқан Уәлиханов"></figure>
+      <blockquote class="quote">«Өз халқыңның ішінен шыққан тұңғыш адам болып, Ресейге дала деген не, оның маңызы қандай екенін түсіндіріп беру — ғажап іс болар еді ғой!»<cite>Ф. М. Достоевскийдің Шоқанға хатынан, 1856</cite></blockquote>
+    </div>
+    <div class="carousel-zone">
+      <div class="carousel" id="carousel"></div>
+      <div class="car-ctrl">
+        <button class="btn3d sky" onclick="Carousel.step(-1)">◀</button>
+        <span id="carYear">1835</span>
+        <button class="btn3d sky" onclick="Carousel.step(1)">▶</button>
+      </div>
+      <p class="instr center">Әр жылды «оқып — түйін жасау»: оқушылар әр кезеңнен Шоқанның қандай қасиетін көреді? <span class="mark">29 жыл — бір ғасырлық еңбек.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 6. БЕЙНЕЖАЗБА ===================== -->
+<section class="page" data-title="Бейнежазба: «Ыстықкөл сапарының күнделігі»" data-min="4" data-icon="🎬">
+  <div class="page-head">
+    <div><div class="kicker">III кезең · Көру және тыңдау · 4 минут</div><h2>«Ыстықкөл сапарының күнделігі», 1856 — бейнежазба</h2></div>
+    <div class="value-badge"><i class="kz"></i> Адал азамат: <b>Жасампаздық және жаңашылдық</b></div>
+  </div>
+  <div class="grid-2" style="grid-template-columns: 900px 1fr">
+    <div class="video-frame">
+      <video id="vid" controls preload="metadata" poster="assets/img/kadr12.jpg" src="assets/video/ystyqkol_kundelik.mp4"></video>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <h4>👁 Көру кезіндегі сұрақтар</h4>
+        <ol class="qlist">
+          <li>Күнделік қай жылы, қай күндері жазылған?<div class="key">1856 жыл; 18 сәуір, 29 мамыр жазбалары.</div></li>
+          <li>Автор қандай жерлерді аралайды?<div class="key">Дала, Алатау асулары, тау ауылдары, Ыстықкөл жағасы.</div></li>
+          <li>Автор кімдермен кездеседі, нені жазып алады?<div class="key">Ауыл адамдарымен, ақсақал-жыршымен; табиғатты, салт-дәстүрді, ел аңыздары мен жырын (Манас), тарихи ескерткіштерді.</div></li>
+          <li>Бейнежазбадағы Шоқан қандай адам? Үш сөзбен сипаттаңдар.<div class="key">Байқағыш, білімқұмар, табанды, елін сүйетін, шыншыл зерттеуші.</div></li>
+        </ol>
+      </div>
+      <div class="card mini-note">
+        <b>Мазмұн желісі.</b> 1856 жылы Шоқан Верныйдан Ыстықкөлге аттанған әскери-ғылыми экспедицияға қатысты. Ол асулар мен өзендерді, көлдің табиғатын, жергілікті халықтың тұрмысы мен салтын, аңыздары мен тарихын күн сайын күнделікке түсірді. Осы сапарда «Манас» жырының «Көкетайдың асы» бөлімін алғаш рет қағазға жазып алды.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 7. ТЕОРИЯ ===================== -->
+<section class="page" data-title="Теориялық тірек: автор бейнесі" data-min="3" data-icon="💡">
+  <div class="page-head">
+    <div><div class="kicker">III кезең · Теориялық тірек · 3 минут</div><h2>Автор бейнесі — идеялық-стилистикалық тұтастырушы</h2></div>
+  </div>
+  <div class="grid-2" style="grid-template-columns: 1fr 640px">
+    <div class="orbit-zone">
+      <div class="orbit-ring"></div>
+      <div class="orbit-core">АВТОР<br>«МЕН»</div>
+      <div id="orbitSats"></div>
+    </div>
+    <div class="stack">
+      <div class="card def">
+        <h4>📖 Түсінік</h4>
+        <p><b>Автор бейнесі</b> — шығармадағы автордың көзқарасы, бағасы, сезімі арқылы көрінетін бейнесі. Ол шығарманың <b>идеясын</b> (не айтады?), <b>құрылымын</b> (қалай құрылды?) және <b>стилін</b> (қалай айтады?) бір арнаға тоғыстырады. Сондықтан ол — <b>идеялық-стилистикалық тұтастырушы</b>.</p>
+      </div>
+      <div class="card">
+        <h4>📔 Күнделік жанрының белгілері</h4>
+        <div class="pills">
+          <span>📅 Күні, айы көрсетіледі</span><span>🙋 Бірінші жақтан баяндалады</span><span>📌 Деректі, нақты</span><span>💭 Автордың жеке әсері</span><span>🧩 Үзік-үзік жазбалар</span><span>🗺 Жер-су атаулары</span>
+        </div>
+      </div>
+      <div class="card hl">
+        <b>Шоқанның күнделігінде</b> автор — әрі оқиғаның куәгері, әрі баяндаушы, әрі ғалым. Әр түрлі жазбаларды (табиғат, ел, тарих, жыр) осы <b>«мен»</b> біріктіріп тұр.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 8. 2-ТАПСЫРМА: ТОПТЫҚ ===================== -->
+<section class="page" data-title="2-тапсырма. Топтық жұмыс" data-min="10" data-icon="🏔">
+  <div class="page-head">
+    <div><div class="kicker">IV кезең · 2-тапсырма · Топтық жұмыс · 10 минут</div><h2>«Шоқанның көзімен»: автор бейнесінің төрт қыры</h2></div>
+    <div class="score-badge">3 балл</div>
+  </div>
+  <p class="instr">Әр топ өз кадрлары мен мазмұн желісі бойынша автор бейнесінің бір қырын ашып, <b>кластер-постер</b> қорғайды: <b>1)</b> автордың әрекеті мен көзқарасына 2 дәлел; <b>2)</b> бұл қыр шығарма идеясына қалай қызмет етеді; <b>3)</b> автор стилінің бір белгісі.</p>
+  <div class="gtasks">
+    <div class="gt g1 tilt">
+      <div class="gt-h">1-топ · «Ыстықкөл»</div>
+      <div class="gt-imgs"><img src="assets/img/kadr11.jpg" alt=""><img src="assets/img/kadr10.jpg" alt=""></div>
+      <b>Табиғатты зерттеуші ғалым</b>
+      <p>Автор көл, тау, асу, өзенді қалай сипаттайды? Ғалымның дәлдігі мен суреткердің сезімі қалай ұштасады?</p>
+      <div class="key">Дәлел: асулар мен көлдің орны, табиғаты нақты, жер атауларымен жазылады; көлге таудан қарап таңданады. Идея: туған өлкені ғылымға таныту. Стиль: нақты сипаттау + бейнелі әсер.</div>
+    </div>
+    <div class="gt g2 tilt">
+      <div class="gt-h">2-топ · «Алатау»</div>
+      <div class="gt-imgs"><img src="assets/img/kadr5.jpg" alt=""><img src="assets/img/kadr9.jpg" alt=""></div>
+      <b>Ел салтын жазған этнограф</b>
+      <p>Автор халықтың тұрмысы, ойыны, салты туралы не жазады? Оларға көзқарасы қандай?</p>
+      <div class="key">Дәлел: ауыл адамдарымен әңгімелеседі, киіз үй, ат ойындары, салт-дәстүр жазылады. Идея: халықтың мәдениетін құрметтеу, сақтау. Стиль: бақылау, суреттеу, бейтарап әрі жылы баяндау.</div>
+    </div>
+    <div class="gt g3 tilt">
+      <div class="gt-h">3-топ · «Жетісу»</div>
+      <div class="gt-imgs"><img src="assets/img/kadr7.jpg" alt=""><img src="assets/img/kadr6.jpg" alt=""></div>
+      <b>Жыр мен аңыз жинаушы</b>
+      <p>Ақсақал-жыршыны тыңдаған автор неге бәрін жазып алады? Ауыз әдебиетінің мұрасы не үшін маңызды?</p>
+      <div class="key">Дәлел: жыршыны тыңдап, «Манас» жырының «Көкетайдың асы» бөлімін алғаш қағазға түсірді. Идея: халық жадын, рухани мұраны сақтау. Стиль: ауызша сөзді нақты жеткізу, дерек ретінде жазу.</div>
+    </div>
+    <div class="gt g4 tilt">
+      <div class="gt-h">4-топ · «Қашғар»</div>
+      <div class="gt-imgs"><img src="assets/img/kadr1.jpg" alt=""><img src="assets/img/kadr3.jpg" alt=""></div>
+      <b>Күнделік авторы — суреткер әрі азамат</b>
+      <p>Нақты күн, бірінші жақ, жеке әсер — автор бейнесін қалай ашады? Тарихи ескерткішке қарағанда автор не ойлайды?</p>
+      <div class="key">Дәлел: «18 сәуір, 1856» сияқты күн-айы бар жазбалар, «мен» тұлғасы; ескі мазарлар мен ескерткіштерді байқайды. Идея: тарихты шыншыл жазу, ел тағдырына алаңдау. Стиль: қысқа, нақты, деректі, бірінші жақ.</div>
+    </div>
+  </div>
+  <div class="descr-row">
+    <div class="d-item"><b>1 балл</b> Мәтін/кадрдан 2 дәлел келтіреді</div>
+    <div class="d-item"><b>1 балл</b> Автор бейнесін шығарма идеясымен байланыстырады</div>
+    <div class="d-item"><b>1 балл</b> Стиль белгісін атап, постерді қорғайды</div>
+    <div class="d-item v"><i class="kz"></i> <b>Әділдік және жауапкершілік:</b> топта әркімнің үлесі бар</div>
+  </div>
+</section>
+
+<!-- ===================== 9. 3-ТАПСЫРМА: ЖҰПТЫҚ ===================== -->
+<section class="page" data-title="3-тапсырма. Жұптық жұмыс" data-min="7" data-icon="🤝">
+  <div class="page-head">
+    <div><div class="kicker">IV кезең · 3-тапсырма · Жұптық жұмыс · 7 минут · жұмыс парағы (PDF)</div><h2>«Екі МЕН»: Махамбет пен Шоқан — Венн диаграммасы</h2></div>
+    <div class="row-btns" style="align-items:center"><a class="btn3d ghost wsbtn" href="jumys_paraqtary/3-tapsyrma_Juptyq_jumys.pdf" target="_blank"><img src="assets/img/ws3.jpg" alt="">📄 Жұмыс парағы (PDF)</a><div class="score-badge">2 балл</div></div>
+  </div>
+  <p class="instr">Жұптар жұмыс парағын толтырады, содан кейін тақтада карталарды сүйреп (немесе басып, сосын шеңберді басып) дұрыс орынға қояды.</p>
+  <div class="venn-zone">
+    <div class="pool" id="vennPool" data-zone="pool"></div>
+    <div class="venn">
+      <div class="vz vm" data-zone="m"><div class="vz-h">Махамбеттің «мені»<small>лирика, толғау</small></div><div class="vz-body"></div></div>
+      <div class="vz vc" data-zone="c"><div class="vz-h">Ортақ</div><div class="vz-body"></div></div>
+      <div class="vz vs" data-zone="s"><div class="vz-h">Шоқанның «мені»<small>деректі проза, күнделік</small></div><div class="vz-body"></div></div>
+    </div>
+  </div>
+  <div class="descr-row">
+    <div class="d-item"><b>1 балл</b> Венн диаграммасында 3 айырмашылық, 2 ұқсастық табады</div>
+    <div class="d-item"><b>1 балл</b> Автор бейнесінің тұтастырушы рөлі туралы қорытынды жазады</div>
+    <div class="d-item v"><i class="kz"></i> <b>Бірлік және ынтымақ:</b> бір-бірін тыңдайды, ортақ шешім қабылдайды</div>
+    <div class="d-item tools"><button class="btn3d ghost sm" onclick="Venn.reset()">↺ Қайта</button><button class="btn3d green sm key-inline" onclick="Venn.check()">✔ Тексеру</button></div>
+  </div>
+</section>
+
+<!-- ===================== 10. 4-ТАПСЫРМА: ЖЕКЕ ===================== -->
+<section class="page" data-title="4-тапсырма. Жеке жұмыс" data-min="8" data-icon="✍️">
+  <div class="page-head">
+    <div><div class="kicker">IV кезең · 4-тапсырма · Жеке жұмыс · 8 минут · жұмыс парағы (PDF)</div><h2>«Менің Шоқан күнделігім» — жеке жұмыс парағы</h2></div>
+    <div class="row-btns" style="align-items:center"><a class="btn3d ghost wsbtn" href="jumys_paraqtary/4-tapsyrma_Jeke_jumys.pdf" target="_blank"><img src="assets/img/ws4.jpg" alt="">📄 Жұмыс парағы (PDF)</a><div class="score-badge">3 балл</div></div>
+  </div>
+  <div class="ind-grid">
+    <div class="it tilt"><div class="it-n">A</div><h4>Сәйкестендір</h4><p>Жылдар мен оқиғаларды сәйкестендір: 1835 · 1853 · 1856 · 1858–1859 · 1865.</p>
+      <div class="key"><b>Кілт:</b> 1835 — Құсмұрында туды; 1853 — Омбы кадет корпусын бітірді; 1856 — Ыстықкөл сапары, «Манас» үзіндісін жазып алды; 1858–1859 — Қашғар сапары; 1865 — 29 жасында қайтыс болды. <br><b>Жұмыс парағында:</b> 1–В, 2–Г, 3–А, 4–Д, 5–Б.</div>
+      <div class="it-d">1 балл · 5 сәйкестіктің кемі 4-і дұрыс</div></div>
+    <div class="it tilt"><div class="it-n">B</div><h4>Автор бейнесінің қырлары</h4><p>Кестені толтыр: бейнежазбадағы эпизод → автор не істейді? → автор бейнесінің қай қыры көрінеді?</p>
+      <div class="key"><b>Үлгі:</b> Жыршыны тыңдап жазады → фольклор жинаушы; көлге таудан қарайды → табиғатты зерттеуші; ауыл адамдарымен сөйлеседі → этнограф; күн-айын жазады → күнделік авторы, деректілік.</div>
+      <div class="it-d">1 балл · 3 жол дұрыс толтырылған</div></div>
+    <div class="it tilt"><div class="it-n">C</div><h4>Шығармашылық: «Менің күнделігім»</h4><p>Шоқан стилінде 5–6 сөйлемнен тұратын күнделік жазбасын жаз. Тақырып: <b>«Бүгін мен адалдықты көрдім…»</b></p>
+      <div class="key"><b>Тексеру белгілері:</b> күні мен орны бар; бірінші жақтан; нақты бақылау бар; автордың өз көзқарасы мен бағасы бар; «адал азамат» құндылығы ашылған.</div>
+      <div class="it-d">1 балл · жанр белгілері + өз көзқарасы</div></div>
+  </div>
+  <div class="ws-preview"><a href="jumys_paraqtary/4-tapsyrma_Jeke_jumys.pdf" target="_blank" class="tilt"><img src="assets/img/ws4.jpg" alt="4-тапсырма жұмыс парағы"></a><a href="jumys_paraqtary/3-tapsyrma_Juptyq_jumys.pdf" target="_blank" class="tilt"><img src="assets/img/ws3.jpg" alt="3-тапсырма жұмыс парағы"></a><p>Жұмыс парақтарын басып шығарып, тапсырма басталар алдында таратыңыз. Оқушы жауабын <b>парақтағы бос орынға</b> жазады.</p></div>
+  <div class="honesty">
+    <div class="hn-icon">🛡</div>
+    <div><b><i class="kz"></i> Адал азамат: Заң және тәртіп · Академиялық адалдық.</b> Жеке жұмысты көшірмей, өз бетіңмен орында. Шоқан көргенін ғана жазды — сен де ойыңды шынайы жаз.</div>
+  </div>
+</section>
+
+<!-- ===================== 11. 5-ТАПСЫРМА: БЕКІТУ ===================== -->
+<section class="page" data-title="5-тапсырма. Бекіту" data-min="4" data-icon="✅">
+  <div class="page-head">
+    <div><div class="kicker">V кезең · 5-тапсырма · Бекіту · 4 минут</div><h2>«Ақиқат па, жалған ба?» — жедел тест</h2></div>
+    <div class="score-badge">1 балл</div>
+  </div>
+  <p class="instr">Әр оқушы дәптерге «А» (ақиқат) немесе «Ж» (жалған) деп жазады. Сынып бірге таңдайды. <b>8 сұрақтың 6-уы дұрыс — 1 балл.</b></p>
+  <div class="quiz" id="quiz"></div>
+  <div class="row-btns end">
+    <button class="btn3d ghost" onclick="Quiz.reset()">↺ Тазалау</button>
+    <button class="btn3d green key-inline" onclick="Quiz.check()">🔑 Жауапты көрсету</button>
+  </div>
+</section>
+
+<!-- ===================== 12. БАҒАЛАУ ===================== -->
+<section class="page" data-title="Бағалау" data-min="2" data-icon="🏆">
+  <div class="page-head">
+    <div><div class="kicker">VI кезең · Бағалау · 2 минут</div><h2>Бағалау: «Сапар ұпайлары»</h2></div>
+    <div class="row-btns"><button class="btn3d gold" onclick="Journal.open()">📒 Электронды журнал</button></div>
+  </div>
+  <div class="grid-2" style="grid-template-columns: 1fr 520px">
+    <div class="card">
+      <h4>Топтардың орташа балы (журналдан автоматты)</h4>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="stack">
+      <table class="crit">
+        <tr><th>Тапсырма</th><th>Түрі</th><th>Балл</th></tr>
+        <tr><td>1-тапсырма</td><td>Үй жұмысын өзектендіру</td><td>1</td></tr>
+        <tr><td>2-тапсырма</td><td>Топтық</td><td>3</td></tr>
+        <tr><td>3-тапсырма</td><td>Жұптық</td><td>2</td></tr>
+        <tr><td>4-тапсырма</td><td>Жеке</td><td>3</td></tr>
+        <tr><td>5-тапсырма</td><td>Бекіту</td><td>1</td></tr>
+        <tr class="tot"><td colspan="2">Барлығы</td><td>10</td></tr>
+      </table>
+      <div class="card scale"><b>Балдан бағаға:</b> 9–10 балл → «5» · 7–8 балл → «4» · 5–6 балл → «3» · 0–4 балл → «2»</div>
+      <div class="card value-card"><div class="vc-top"><i class="kz"></i> Адал азамат</div><b>Әділдік және жауапкершілік</b><p>Мұғалім бағалайды. Оқушы өз жұмысына шынайы көзбен қарап, қай жерде ұпай жоғалтқанын айта алады.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 13. РЕФЛЕКСИЯ ===================== -->
+<section class="page" data-title="Рефлексия" data-min="3" data-icon="🗺">
+  <div class="page-head">
+    <div><div class="kicker">VII кезең · Рефлексия · 3 минут</div><h2>«Сапар картасы»: мен қай жерге жеттім?</h2></div>
+    <div class="value-badge"><i class="kz"></i> Адал азамат: <b>өзіңе адал бол</b></div>
+  </div>
+  <div class="route">
+    <svg class="route-line" viewBox="0 0 1500 260" preserveAspectRatio="none"><path d="M120 210 C 400 40, 600 260, 760 130 S 1150 30, 1380 120" fill="none" stroke="#c98b2b" stroke-width="8" stroke-dasharray="6 18" stroke-linecap="round"/></svg>
+    <div class="station s1" onclick="Refl.add(0)"><div class="st-pin">🏕</div><b>Құсмұрын</b><p>Жолдың басындамын — көп сұрағым бар.</p><div class="st-count" id="rc0">0</div></div>
+    <div class="station s2" onclick="Refl.add(1)"><div class="st-pin">⛰</div><b>Алатау асуы</b><p>Қиын болды, бірақ асудан өттім.</p><div class="st-count" id="rc1">0</div></div>
+    <div class="station s3" onclick="Refl.add(2)"><div class="st-pin">🌊</div><b>Ыстықкөл</b><p>Мақсатқа жеттім — бәрін түсіндім!</p><div class="st-count" id="rc2">0</div></div>
+  </div>
+  <div class="refl-row">
+    <div class="card"><b>📝 Бүгін мен білдім…</b></div>
+    <div class="card"><b>🤔 Маған қиын болды…</b></div>
+    <div class="card"><b><i class="kz"></i> Шоқаннан үйренгенім — адал азамат ретінде мен…</b></div>
+    <div class="card tools"><button class="btn3d ghost sm" onclick="Refl.reset()">↺ Нөлдеу</button><small>Станцияны басу: +1 (қол көтергендер саны)</small></div>
+  </div>
+</section>
+
+<!-- ===================== 14. ҮЙ ЖҰМЫСЫ ===================== -->
+<section class="page" data-title="Үй жұмысы" data-min="1" data-icon="🏠">
+  <div class="page-head">
+    <div><div class="kicker">VIII кезең · Үй жұмысы · 1 минут</div><h2>Үй жұмысы — деңгейлеп таңда</h2></div>
+    <div class="value-badge"><i class="kz"></i> Адал азамат: <b>Еңбекқорлық</b></div>
+  </div>
+  <div class="hw">
+    <div class="hw-c a tilt"><div class="hw-l">A деңгей · барлығы</div><h4>«Шоқанның өмір жолы»</h4><p>Шоқанның өмір жолы бойынша 6–8 кезеңнен тұратын суретті уақыт таспасын жаса.</p></div>
+    <div class="hw-c b tilt"><div class="hw-l">B деңгей · көпшілігі</div><h4>Эпизодты талдау</h4><p>«Ыстықкөл сапарының күнделігінен» бір эпизодты таңдап, автор бейнесін кесте бойынша талда: эпизод → автордың әрекеті → бейне қыры → стиль белгісі.</p></div>
+    <div class="hw-c c tilt"><div class="hw-l">C деңгей · кейбірі</div><h4>Эссе</h4><p>«Автор бейнесі — шығарманың жаны» тақырыбында Махамбет пен Шоқан мысалында 120–150 сөзден тұратын эссе жаз.</p></div>
+  </div>
+</section>
+
+<!-- ===================== 15. ҚОРЫТЫНДЫ ===================== -->
+<section class="page" data-title="Қорытынды" data-min="0" data-icon="🌟">
+  <div class="finale">
+    <img class="fin-img tilt" src="assets/img/kadr12.jpg" alt="Шоқан Уәлиханов">
+    <div class="fin-txt">
+      <h1 class="h-hero">Рақмет, сабаққа<br><span>белсене қатысқандарыңызға!</span></h1>
+      <p class="lead">Шоқан 29 жыл ғұмырында ғылымға, еліне адал қызмет етті. Адал азамат — ісі мен сөзі бір адам.</p>
+      <div class="cover-btns">
+        <button class="btn3d gold big" onclick="Journal.open()">📒 Журналды ашу</button>
+        <button class="btn3d sky big" onclick="Journal.copy()">📋 Нәтижелерді көшіру</button>
+        <button class="btn3d green big" onclick="Journal.csv()">⬇ Excel (CSV) жүктеу</button>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <footer id="bottom">
+    <div class="nav-left">
+      <button class="btn3d sky" onclick="App.toc()">☰ Мазмұны</button>
+      <button class="btn3d" id="btnBack" onclick="App.prev()">◀ Артқа</button>
+    </div>
+    <div class="pager"><div class="pdots" id="pdots"></div><span id="pnum">1 / 16</span></div>
+    <div class="nav-right">
+      <button class="btn3d" id="btnNext" onclick="App.next()">Келесі ▶</button>
+      <button class="btn3d gold" onclick="Journal.open()">📒 Электронды журнал</button>
+      <button class="btn3d ghost" onclick="App.fs()" title="Толық экран">⛶ Толық экран</button>
+      <button class="btn3d ghost keybtn" onclick="Teacher.toggle()" title="Мұғалім режимі (жауап кілті)">🔑</button>
+    </div>
+  </footer>
+
+  <!-- МАЗМҰНЫ -->
+  <aside id="toc"><div class="toc-head"><b>☰ Мазмұны</b><button class="x" onclick="App.toc(false)">✕</button></div><ol id="tocList"></ol><div class="toc-foot">Жалпы уақыт: 60 минут</div></aside>
+</div>
+</div>
+
+<!-- ЭЛЕКТРОНДЫ ЖУРНАЛ -->
+<div id="journal" class="modal">
+  <div class="modal-box jr">
+    <div class="jr-head">
+      <div><h3>📒 Электронды журнал · Бағалау парағы</h3><small>Балдар автоматты түрде сақталады — басқа беттерді ашқанда, тіпті браузерді жапқанда да өшпейді.</small></div>
+      <button class="x" onclick="Journal.close()">✕</button>
+    </div>
+    <div class="jr-meta">
+      <label>Сынып: <input id="jClass" placeholder="мысалы, 10 «А»"></label>
+      <label>Күні: <input id="jDate" type="date"></label>
+      <label>Пән: <input id="jSubj" value="Қазақ әдебиеті"></label>
+      <div class="jr-group-fill" id="jGroupFill"></div>
+    </div>
+    <div class="jr-table-wrap"><table class="jr-table" id="jTable"></table></div>
+    <div class="jr-foot">
+      <button class="btn3d sky" onclick="Journal.copy()">📋 Нәтижелерді көшіру</button>
+      <button class="btn3d green" onclick="Journal.csv()">⬇ Excel (CSV) жүктеу</button>
+      <button class="btn3d ghost" onclick="Journal.print()">🖨 Басып шығару</button>
+      <button class="btn3d ghost" onclick="Journal.text()">📄 Мәтін түрінде</button>
+      <span class="sp"></span>
+      <button class="btn3d red" onclick="Journal.clear()">🗑 Тазалау</button>
+    </div>
+    <textarea id="jText" readonly hidden></textarea>
+  </div>
+</div>
+
+<!-- PIN -->
+<div id="pin" class="modal">
+  <div class="modal-box pinbox">
+    <h3>🔑 Мұғалім режимі</h3>
+    <p>Жауап кілттерін ашу үшін кодты енгізіңіз.</p>
+    <input id="pinIn" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
+    <div class="pin-err" id="pinErr"></div>
+    <div class="row-btns center"><button class="btn3d ghost" onclick="Teacher.close()">Болдырмау</button><button class="btn3d gold" onclick="Teacher.submit()">Ашу</button></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
