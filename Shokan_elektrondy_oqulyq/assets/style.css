@@ -460,3 +460,4 @@ body.teacher .qi.checked .qk{display:inline-block}
 .ws-preview a{display:block;border-radius:8px;box-shadow:0 8px 0 #e9cf98,0 14px 24px rgba(0,0,0,.2)}
 .ws-preview img{width:120px;height:170px;object-fit:cover;object-position:top;border-radius:8px;border:4px solid #fff}
 .ws-preview p{font-size:18px;color:var(--ink2);max-width:700px}
+.finale .h-hero span{font-size:64px;margin-top:6px}
