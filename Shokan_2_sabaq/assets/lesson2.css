@@ -1,0 +1,114 @@
+/* ===== 2-сабаққа арналған қосымша стильдер ===== */
+.grp.g5{background:linear-gradient(160deg,#b08cf0,#6a3fc0)}
+.f-front .src{display:block;margin-top:8px;font:800 12.5px Inter;color:#b0521f;letter-spacing:.02em}
+
+/* Оқулық беті */
+.tbook{margin:0;background:#fff;padding:10px 10px 6px;border-radius:14px;box-shadow:0 8px 0 #e3cf9f,0 18px 30px rgba(60,40,10,.2);transform:rotate(2deg)}
+.tbook img{width:100%;height:360px;object-fit:cover;object-position:50% 78%;border-radius:8px}
+.tbook figcaption{font:800 14px Inter;text-align:center;padding-top:6px;color:#7a4a12}
+
+/* Көңіл-күй */
+.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;perspective:1200px}
+.mood{position:relative;border:0;border-radius:22px;padding:18px 12px 16px;cursor:pointer;color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;
+  box-shadow:0 9px 0 rgba(0,0,0,.16),0 18px 28px rgba(30,40,80,.18);transition:transform .15s}
+.mood:active{transform:translateY(4px)}
+.mood .me{font-size:58px;line-height:1;filter:drop-shadow(0 5px 3px rgba(0,0,0,.25))}
+.mood b{font:900 22px InterD}
+.mood small{font-size:14px;opacity:.95}
+.mood i{position:absolute;top:-12px;right:-8px;min-width:42px;height:42px;padding:0 8px;border-radius:21px;background:#fff;color:var(--ink);font:900 20px/42px InterD;font-style:normal;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.mood i.bump{animation:pop .4s}
+.mood.m0{background:linear-gradient(160deg,#ffd45c,#f39a1c)}.mood.m1{background:linear-gradient(160deg,#8fd0ff,#3d8fd6)}
+.mood.m2{background:linear-gradient(160deg,#8ca3c4,#52627f)}.mood.m3{background:linear-gradient(160deg,#ff8fb1,#9b6cf0)}
+.mood.m4{background:linear-gradient(160deg,#6fdcc4,#1c9a8c)}
+
+/* Топтар: 5 × 5, пазл */
+.groups5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;perspective:1200px}
+.groups5 .grp{padding:12px}
+.groups5 .grp-h{margin:8px 0 4px}
+.groups5 .grp-h .emb{font-size:30px}
+.groups5 .grp-h b{font-size:22px}
+.groups5 .mem{padding:5px 8px;margin-top:6px;font-size:16px;cursor:text}
+.groups5 .mem .av{width:30px;height:30px;font-size:14px}
+.nmi{width:100%;min-width:0;border:0;background:transparent;font:800 17px Inter;color:var(--ink);padding:4px 2px;outline:none;border-bottom:2px dashed #d6c7a4}
+.nmi:focus{border-bottom-color:var(--sky);background:#eef8ff;border-radius:6px}
+.nmi::placeholder{color:#a9a29a;font-weight:600}
+.pz{position:relative;height:104px;border-radius:12px;overflow:visible;cursor:pointer;display:flex;gap:6px;transition:gap .5s}
+.pz i{flex:1;background-size:500% 100%;background-position:calc(var(--k) * 25%) 50%;border-radius:8px;box-shadow:0 4px 0 rgba(0,0,0,.2);
+  transform:translateY(calc((var(--k) - 2) * 5px)) rotate(calc((var(--k) - 2) * 4deg));transition:transform .5s,border-radius .5s}
+.pz.done{gap:0}
+.pz.done i{transform:none;border-radius:0}
+.pz.done i:first-child{border-radius:10px 0 0 10px}.pz.done i:last-child{border-radius:0 10px 10px 0}
+.pz::after{content:"🧩 басу";position:absolute;right:6px;bottom:6px;font:800 11px Inter;background:rgba(255,255,255,.9);color:#333;padding:2px 7px;border-radius:8px}
+.pz.done::after{content:"✔ құралды"}
+
+/* Теория: формула */
+.formula{display:flex;align-items:stretch;gap:12px;perspective:1200px}
+.fs{flex:1;border-radius:20px;padding:16px 18px;color:#fff;position:relative;box-shadow:0 8px 0 rgba(0,0,0,.15),0 16px 24px rgba(30,40,80,.16)}
+.fs b{font:900 24px InterD;display:block;margin-bottom:4px}
+.fs p{margin:0;font-size:16.5px;line-height:1.4}
+.fs-n{position:absolute;right:14px;top:10px;font:900 40px InterD;opacity:.35}
+.f1{background:linear-gradient(160deg,#5cc0f5,#1f7fc4)}.f2{background:linear-gradient(160deg,#ffcf4d,#f0941c)}.f3{background:linear-gradient(160deg,#7fd36f,#3a8f2f)}
+.fs-arrow{display:grid;place-items:center;font-size:34px;color:#c98a1a}
+.model{margin-top:14px;background:#fff;border-radius:18px;padding:14px 20px;border:2px dashed #e6cf98;font-size:19px;line-height:1.55;box-shadow:0 6px 0 #efdcb5}
+.model span{padding:2px 6px;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.model .m1{background:#e3f3ff}.model .m2{background:#fff0c7;font:italic 700 19px Hist}.model .m3{background:#e6f8e1}
+.model small{display:block;margin-top:6px;color:var(--ink2);font-size:13.5px}
+.punct{display:flex;flex-direction:column;gap:6px}
+.punct code{font:800 17px Inter;background:#f6f1e4;border-radius:10px;padding:6px 12px;color:#5a3a0c}
+
+/* Үзінділер банкі */
+.bank{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;perspective:1300px}
+.bk{position:relative;background:#fff;border-radius:18px;padding:14px 16px 12px;border-top:8px solid var(--bc);cursor:zoom-in;
+  box-shadow:0 7px 0 #e9d6ad,0 14px 24px rgba(60,40,10,.14);display:flex;flex-direction:column}
+.bk.b0{--bc:#14b3a6}.bk.b1{--bc:#2b7fe0}.bk.b2{--bc:#e2843a}.bk.b3{--bc:#8a5bd6}
+.bk-n{position:absolute;top:-18px;right:12px;font:900 18px InterD;color:#fff;background:var(--bc);border-radius:12px;padding:5px 10px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.bk-tag{font:800 12.5px Inter;text-transform:uppercase;letter-spacing:.05em;color:var(--bc);margin-bottom:6px}
+.bk blockquote{margin:0;flex:1;font:italic 400 16.5px/1.38 Hist;color:#3d2a10;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.bk cite{display:block;margin-top:8px;font:800 13px Inter;font-style:normal;color:var(--ink2)}
+.zoombox{background:transparent!important;box-shadow:none!important;border:0!important;width:auto;max-width:1100px;padding:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.bk.big{cursor:default;padding:34px 44px 28px;border-top-width:14px;width:1000px}
+.bk.big .bk-n{font-size:28px;top:-26px;padding:8px 16px}
+.bk.big .bk-tag{font-size:17px}
+.bk.big blockquote{font-size:34px;line-height:1.4;-webkit-line-clamp:unset;display:block}
+.bk.big cite{font-size:20px;margin-top:16px}
+.zhint{color:#fff;font:600 15px Inter;opacity:.85}
+
+/* Бейне беті */
+.scenes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.scenes figure{margin:0;position:relative}
+.scenes img{width:100%;height:112px;object-fit:cover;border-radius:10px}
+.scenes figcaption{position:absolute;left:6px;bottom:6px;font:800 13px Inter;background:rgba(255,255,255,.92);padding:2px 8px;border-radius:8px}
+
+/* 2-тапсырма */
+.gt5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;perspective:1300px}
+.gtc{background:#fff;border-radius:18px;padding:8px 10px 10px;border:3px solid var(--c);box-shadow:0 7px 0 rgba(0,0,0,.1),0 14px 22px rgba(0,0,0,.1);font-size:14.5px;line-height:1.35}
+.gtc-img{position:relative}
+.gtc-img img{width:100%;height:96px;object-fit:cover;border-radius:10px}
+.gtc-img span{position:absolute;left:6px;bottom:6px;background:var(--c);color:#fff;font:900 14px InterD;padding:3px 9px;border-radius:9px}
+.gtc b{font-family:Hist;font-size:17.5px;display:block;margin:6px 0 3px;color:#3a2a14;line-height:1.2}
+.gtc p{margin:0}
+.gtc-q{margin-top:6px;font:800 14px Inter;color:var(--c)}
+.gtc .key{font-size:13px!important}
+.roles{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:800 14px Inter;color:var(--ink2)}
+.roles span{background:#fff;border:2px solid #efdcb5;border-radius:20px;padding:4px 11px;color:var(--ink)}
+
+/* 3-тапсырма */
+.fixes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fx{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid #f3c2b5;border-radius:16px;padding:12px 14px;box-shadow:0 5px 0 #f3c2b5;cursor:pointer}
+.fx-n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 17px InterD;background:var(--terra)}
+.fx-s{margin:0;font-size:17.5px;line-height:1.4}
+.fx .key{display:none!important}
+body.teacher .fx.on .key{display:block!important}
+body.teacher .fx::after{content:"🔑";margin-left:auto;opacity:.5}
+
+/* Журналдағы есім ұяшығы */
+.jr-table td.nm .nmi{width:190px;font-size:15.5px;text-align:left;border:0;border-bottom:2px dashed #e1d3b2;border-radius:0;background:transparent;padding:4px 2px}
+.jr-table td.nm .nmi:focus{background:#eef8ff}
+@media print{.jr-table td.nm .nmi{border:0}}
+
+/* 4-тапсырма: үлгі */
+.ex-row{display:grid;grid-template-columns:150px 1fr;gap:20px;margin-top:16px;align-items:center}
+.ex-img{width:150px;height:200px;object-fit:cover;object-position:50% 20%;border-radius:18px;border:5px solid #fff;box-shadow:0 8px 0 #e3cf9f,0 16px 26px rgba(0,0,0,.18);transform:rotate(-3deg)}
+.ex-card p{margin:0 0 6px;font-size:16.5px}
+.ex-epi{text-align:right;font:italic 400 17px Hist!important;color:#4a3214}
+.ex-epi span{font:800 13px Inter;font-style:normal;color:var(--ink2)}

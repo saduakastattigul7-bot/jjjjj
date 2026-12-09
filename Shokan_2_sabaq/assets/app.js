@@ -1,4 +1,4 @@
-/* Шоқан Уәлиханов — интерактивті электронды оқулық. Интернетсіз, дискіден/флешкадан ашылады. */
+/* Ш. Уәлиханов «Ыстықкөл күнделігі» — 2-сабақ. Интерактивті электронды оқулық, интернетсіз ашылады. */
 (function () {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
@@ -12,27 +12,28 @@ const Store = {
   get(k, d) { try { const v = localStorage.getItem(k); if (v != null) return JSON.parse(v); } catch (e) {} return k in mem ? mem[k] : d; },
   set(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
-const K = { scores: 'shokan10_scores_v1', groups: 'shokan10_groups_v1', meta: 'shokan10_meta_v1', refl: 'shokan10_refl_v1', page: 'shokan10_page_v1' };
+const K = { scores: 'shokan9_scores_v1', names: 'shokan9_names_v1', meta: 'shokan9_meta_v1', mood: 'shokan9_mood_v1', page: 'shokan9_page_v1' };
 
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600); }
 
-/* ---------- Оқушылар (тек есімдері) ---------- */
-const STUDENTS = [
-  [1, 'Жанарыс', 'm'], [2, 'Жасмин', 'f'], [3, 'Анель', 'f'], [4, 'Нұрислам', 'm'], [5, 'Акерке', 'f'],
-  [6, 'Айару', 'f'], [7, 'Айару', 'f'], [8, 'Сабина', 'f'], [9, 'Ұлысұлтан', 'm'], [10, 'Жасмин', 'f'],
-  [11, 'Димаш', 'm'], [12, 'Омар', 'm'], [13, 'Нұраділ', 'm'], [14, 'Бейбарыс', 'm'], [15, 'Нұрхан', 'm'],
-  [16, 'Еркеназ', 'f'], [17, 'Көркем', 'f'], [18, 'Еркежан', 'f'], [19, 'Рамази', 'm'], [20, 'Айзереару', 'f']
-].map(([id, name, sex]) => ({ id, name, sex }));
+/* ---------- Оқушылар: 25 орын, есімдерді мұғалім өзі жазады ---------- */
+const N = 25;
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const Names = {
+  all() { const a = Store.get(K.names, []); return Array.from({ length: N }, (_, i) => (a[i] || '').trim()); },
+  set(i, v) { const a = Names.all(); a[i] = v.trim(); Store.set(K.names, a); },
+  label(i) { return Names.all()[i] || `${i + 1}-оқушы`; }
+};
+const STUDENTS = Array.from({ length: N }, (_, i) => ({ id: i + 1 }));
 const GROUPS = [
-  { n: '«Ыстықкөл»', emb: '🌊', sub: 'Табиғатты зерттеушілер', c: '#14b3a6' },
-  { n: '«Алатау»', emb: '🏔', sub: 'Ел салтын жазушылар', c: '#2b7fe0' },
-  { n: '«Жетісу»', emb: '🎻', sub: 'Жыр мен аңыз жинаушылар', c: '#4fae3f' },
-  { n: '«Қашғар»', emb: '📜', sub: 'Күнделік авторлары', c: '#e2843a' }
+  { n: '«Ыстықкөл»', emb: '🌊', img: 'kadr11', sub: 'Саяхатнама', c: '#14b3a6' },
+  { n: '«Алатау»', emb: '🏔', img: 'kadr14', sub: 'Виртуалды экскурсия', c: '#2b7fe0' },
+  { n: '«Жетісу»', emb: '🐎', img: 'kadr5', sub: 'Газет репортажы', c: '#4fae3f' },
+  { n: '«Манас»', emb: '🎻', img: 'kadr7', sub: 'Сұхбат', c: '#e2843a' },
+  { n: '«Күнделік»', emb: '📜', img: 'kadr8', sub: 'Кітап буклеті', c: '#8a5bd6' }
 ];
-const DEFAULT_GROUPS = [[1, 2, 5, 12, 18], [4, 3, 6, 14, 17], [9, 7, 8, 15, 16], [11, 10, 13, 19, 20]];
-const TWINS = [[2, 10], [6, 7]]; // аттас оқушылар әртүрлі топта болсын
-const stu = id => STUDENTS.find(s => s.id === id);
-function groupOf(id) { const g = Groups.get(); for (let i = 0; i < 4; i++) if (g[i].includes(id)) return i; return 0; }
+const groupOf = id => Math.floor((id - 1) / 5);
+const membersOf = g => [1, 2, 3, 4, 5].map(k => g * 5 + k);
 
 /* ---------- Масштаб ---------- */
 function fit() {
@@ -92,7 +93,7 @@ window.App = App;
 
 addEventListener('keydown', e => {
   if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { if (e.key === 'Enter' && $('#pin').classList.contains('open')) Teacher.submit(); return; }
-  if (e.key === 'Escape') { Journal.close(); Teacher.close(); App.toc(false); return; }
+  if (e.key === 'Escape') { Journal.close(); Teacher.close(); Bank.close(); App.toc(false); return; }
   if ($('.modal.open') || !$('#boot').classList.contains('hide')) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); App.next(); }
   if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); App.prev(); }
@@ -137,136 +138,96 @@ document.addEventListener('mouseout', e => {
   if (el && !el.contains(e.relatedTarget)) el.style.transform = el.dataset.base || '';
 });
 
-/* ---------- Психологиялық ахуал: компас ---------- */
-const DIRS = [
-  ['ШЫНДЫҚ', 'Шынымды айтсам, бүгінгі көңіл-күйім… , себебі…'],
-  ['БІЛІМ', 'Шоқан сияқты мен де … туралы көбірек білгім келеді.'],
-  ['ЫНТЫМАҚ', 'Жаныңдағы досыңа жылы сөз айт: «Сен … адамсың, себебі…»'],
-  ['ЖАУАПКЕРШІЛІК', 'Бүгінгі сабақта мен … үшін жауап беремін.']
-];
-let needleDeg = 0;
-const Climate = {
-  spin() {
-    const idx = Math.floor(Math.random() * 4);
-    const base = needleDeg - (needleDeg % 360);
-    needleDeg = base + 360 * 4 + idx * 90;
-    $('#needle').style.transform = `rotate(${needleDeg}deg)`;
-    $('#climateDir').textContent = 'Компас айналуда…'; $('#climateTxt').textContent = '…';
-    setTimeout(() => {
-      $('#climateDir').textContent = '🧭 ' + DIRS[idx][0]; $('#climateTxt').textContent = DIRS[idx][1];
-      const c = $('#climateOut'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
-    }, 3200);
-  }
+/* ---------- Көңіл-күй күнделігі ---------- */
+const MOODS = [['☀️', 'Шуақты', 'Көңілім көтеріңкі'], ['⛅', 'Бұлтты-шуақ', 'Жақсы, бірақ сәл алаңмын'], ['🌧', 'Жаңбырлы', 'Сәл мұңдымын'], ['🌈', 'Кемпірқосақ', 'Жаңалыққа дайынмын'], ['🌬', 'Желді', 'Ойым шашыраңқы']];
+const Mood = {
+  get() { const m = Store.get(K.mood, null); return m && m.a && m.b ? m : { a: [0, 0, 0, 0, 0], b: [0, 0, 0, 0, 0] }; },
+  build() {
+    [['#moods', 'a'], ['#moods2', 'b']].forEach(([sel, k]) => {
+      $(sel).innerHTML = MOODS.map((m, i) => `<button class="mood tilt m${i}" onclick="Mood.add('${k}',${i})"><span class="me">${m[0]}</span><b>${m[1]}</b><small>${m[2]}</small><i id="mc${k}${i}">0</i></button>`).join('');
+    });
+    Mood.draw();
+  },
+  add(k, i) { const m = Mood.get(); m[k][i]++; Store.set(K.mood, m); Mood.draw(k, i); },
+  reset() { Store.set(K.mood, { a: [0, 0, 0, 0, 0], b: [0, 0, 0, 0, 0] }); Mood.draw(); },
+  draw(k, b) { const m = Mood.get(); ['a', 'b'].forEach(kk => m[kk].forEach((v, i) => { const el = $('#mc' + kk + i); el.textContent = v; if (kk === k && i === b) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } })); }
 };
-window.Climate = Climate;
+window.Mood = Mood;
 
-/* ---------- Топтар ---------- */
+/* ---------- Топтар: 5 топ × 5 оқушы, кадр-пазл ---------- */
 const Groups = {
-  get() { const g = Store.get(K.groups, null); return Array.isArray(g) && g.length === 4 ? g : DEFAULT_GROUPS.map(a => a.slice()); },
-  set(g) { Store.set(K.groups, g); Groups.render(); Journal.render(); Bars.render(); },
   render() {
-    const g = Groups.get();
-    $('#groupsBox').innerHTML = g.map((ids, i) => `
-      <div class="grp g${i + 1}">
-        <div class="grp-h"><span class="emb">${GROUPS[i].emb}</span><div><b>${i + 1}-топ ${GROUPS[i].n}</b><small>${GROUPS[i].sub}</small></div></div>
-        ${ids.map((id, k) => { const s = stu(id); return `<div class="mem" style="animation-delay:${(i * 5 + k) * 0.05}s"><span class="av" style="background:${GROUPS[i].c}">${s.name[0]}</span>${s.name}</div>`; }).join('')}
+    const nm = Names.all();
+    $('#groupsBox').innerHTML = GROUPS.map((G, g) => `
+      <div class="grp g${g + 1}">
+        <div class="pz">${[0, 1, 2, 3, 4].map(k => `<i style="--k:${k};background-image:url(assets/img/${G.img}.jpg)"></i>`).join('')}</div>
+        <div class="grp-h"><span class="emb">${G.emb}</span><div><b>${g + 1}-топ ${G.n}</b><small>${G.sub}</small></div></div>
+        ${membersOf(g).map(id => `<label class="mem"><span class="av" style="background:${G.c}">${id}</span><input class="nmi" data-n="${id - 1}" value="${esc(nm[id - 1])}" placeholder="Есімін жазыңыз" maxlength="28"></label>`).join('')}
       </div>`).join('');
-  },
-  shuffle() {
-    let g;
-    for (let t = 0; t < 500; t++) {
-      const ids = STUDENTS.map(s => s.id).sort(() => Math.random() - .5);
-      g = [0, 1, 2, 3].map(i => ids.slice(i * 5, i * 5 + 5));
-      const ok = TWINS.every(([a, b]) => !g.some(gr => gr.includes(a) && gr.includes(b)));
-      if (ok) break;
-    }
-    Groups.set(g); toast('🔀 Топтар жаңадан құрылды');
-  },
-  reset() { Groups.set(DEFAULT_GROUPS.map(a => a.slice())); toast('↺ Бастапқы бөлу қалпына келді'); }
+  }
 };
 window.Groups = Groups;
+document.addEventListener('input', e => {
+  const t = e.target; if (!t.classList || !t.classList.contains('nmi')) return;
+  Names.set(+t.dataset.n, t.value);
+  $$(`.nmi[data-n="${t.dataset.n}"]`).forEach(x => { if (x !== t) x.value = t.value; });
+});
+document.addEventListener('click', e => { const p = e.target.closest && e.target.closest('.pz'); if (p) p.classList.toggle('done'); });
 
-/* ---------- Өмір жолы: 3D карусель ---------- */
-const LIFE = [
-  ['1835', '🏕', 'Дүниеге келуі', 'Қостанай өңіріндегі Құсмұрын бекінісінде туған. Шын есімі — Мұхаммед-Қанапия. Әкесі Шыңғыс — Абылай ханның немересі.'],
-  ['1847–1853', '🎓', 'Омбы кадет корпусы', 'Тарих, география, шығыстану, тілдерді терең меңгерді. Г. Н. Потанинмен достасты. Ұстаздары оның ерекше дарынын байқады.'],
-  ['1853', '🎖', 'Офицер', 'Корнет атағын алып, Батыс Сібір генерал-губернаторы Г. Х. Гасфордтың адъютанты болды.'],
-  ['1854–1856', '✉️', 'Достоевскиймен достық', 'Омбыда Ф. М. Достоевскиймен танысып, өмірлік дос болды. Жазушы хаттарында Шоқанның халқына қызмет етуін армандады.'],
-  ['1856', '🌊', 'Ыстықкөл сапары', '«Ыстықкөл сапарының күнделігін» жазды. «Манас» жырының «Көкетайдың асы» бөлімін алғаш қағазға түсірді. Құлжаға барды.'],
-  ['1857', '🧭', 'Ғалым', 'Орыс география қоғамының толық мүшесі болып сайланды. Ғылыми еңбектері Еуропаға танылды.'],
-  ['1858–1859', '🐫', 'Қашғар сапары', 'Әлімбай деген көпес кейпінде Қашғарияға барып, «Алтышаһардың жай-күйі туралы» еңбегін жазды.'],
-  ['1860–1865', '🕯', 'Соңғы жылдар', 'Петербургте ғылыммен айналысты, сот реформасы туралы жазба жазды. 1865 жылы Көшентоғанда 29 жасында дүниеден өтті.']
+/* ---------- Үзінділер банкі (оқулық, 109–121-беттер) ---------- */
+const BANK = [
+  ['Арман, сапар', 'Г. Потанин', '117', 'Оқып жүргенде Шоқан Орта Азияны кезуді арман етер еді. (…) Оны көргенде Орта Азияның мидай даласының, сыры ашылмаған жұмбақ даланың қақпасы алдында тұрған тәрізді болар едік.'],
+  ['Күнделік', 'Б. Кенжебаев', '117', 'Жүрген жері, жол-жөнекей көрген-білгені жөнінде көптеген көркем очерктер, қызықты жол көріністері, күнделік жазып жүрді.'],
+  ['Жетісу табиғаты', 'Б. Кенжебаев', '118', 'Онда жаз жайлау болатын оты, суы көп, шыбын-шіркейі жоқ, қоңырсалқын таулар, тау алаптары бар.'],
+  ['Ыстықкөл, тарих', 'Ш. Уәлиханов', '118–119', 'Бұлардың бірсыпырасы (үйсін, қаңлы, керей, найман) арғы заманнан моңғолдар жорығына дейін Жетісу өлкесін (әсіресе Ыстықкөл маңы, Іле, Шу, Талас өзендері бойларын) мекен еткен.'],
+  ['«Манас» жыры', 'Ш. Уәлиханов', '120', 'Бұл – өте көлемді жыр, өзі бір энциклопедия. (…) Бұл – дала халқының «Иллиадасы».'],
+  ['Ақындық өнер', 'Ш. Уәлиханов', '119', 'Көшпелі рулардың қай-қайсысының болсын бір өзгешелігі – олар өлең-жырға, суырыпсалма ақындыққа шебер келеді.'],
+  ['Отаншылдық', 'Ш. Уәлиханов', '121', 'Мен, алдымен, өзімнің қазақ халқымды, онан кейін бүкіл адам баласын сүйемін.'],
+  ['Ғалымға баға', 'Н. Веселовский', '109', 'Шоқан күншығысты зерттеу ғылымының жарық жұлдызы болып көрініп еді. Тек жарқ етті де сөнді.']
 ];
-let carI = 0;
-const Carousel = {
-  build() {
-    const c = $('#carousel'), n = LIFE.length, R = 470;
-    c.innerHTML = LIFE.map((d, i) => `<div class="cc" style="transform:rotateY(${i * 360 / n}deg) translateZ(${R}px)" onclick="Carousel.to(${i})"><span class="ic">${d[1]}</span><div class="yr">${d[0]}</div><h5>${d[2]}</h5><p>${d[3]}</p></div>`).join('');
-    c.style.transform = `translateZ(-${R}px) rotateY(0deg)`; Carousel.ui();
-  },
-  step(d) { carI += d; Carousel.apply(); },
-  to(i) { const n = LIFE.length; const curMod = ((carI % n) + n) % n; let diff = i - curMod; if (diff > n / 2) diff -= n; if (diff < -n / 2) diff += n; carI += diff; Carousel.apply(); },
-  apply() { $('#carousel').style.transform = `translateZ(-470px) rotateY(${-carI * 360 / LIFE.length}deg)`; Carousel.ui(); },
-  ui() { const n = LIFE.length, k = ((carI % n) + n) % n; $('#carYear').textContent = LIFE[k][0]; $$('#carousel .cc').forEach((el, i) => el.style.opacity = i === k ? 1 : .55); }
+const Bank = {
+  card(b, i) { return `<div class="bk-n">Ү${i + 1}</div><div class="bk-tag">${b[0]}</div><blockquote>«${b[3]}»</blockquote><cite>${b[1]} · оқулық, ${b[2]}-бет</cite>`; },
+  build() { $('#bank').innerHTML = BANK.map((b, i) => `<div class="bk tilt b${i % 4}" onclick="Bank.open(${i})">${Bank.card(b, i)}</div>`).join(''); },
+  open(i) { $('#zoomBox').innerHTML = `<div class="bk big b${i % 4}">${Bank.card(BANK[i], i)}</div><small class="zhint">Жабу үшін кез келген жерді басыңыз</small>`; $('#zoom').classList.add('open'); },
+  close() { $('#zoom').classList.remove('open'); }
 };
-window.Carousel = Carousel;
+window.Bank = Bank;
 
-/* ---------- Орбита ---------- */
-const SATS = [['Идея', 'не айтады?', '#e2643a'], ['Композиция', 'қалай құрылды?', '#2b7fe0'], ['Стиль, тіл', 'қалай айтады?', '#14b3a6'], ['Жанр', 'күнделік', '#8a5bd6'], ['Оқырман', 'кімге айтады?', '#4fae3f']];
-let orbitOn = false, orbitT = 0;
-function orbitBuild() { $('#orbitSats').innerHTML = SATS.map(s => `<div class="sat" style="background:radial-gradient(circle at 30% 25%,${s[2]}cc,${s[2]})">${s[0]}<small>${s[1]}</small></div>`).join(''); }
-function orbitLoop() {
-  if (!orbitOn) return;
-  orbitT += 0.004;
-  $$('#orbitSats .sat').forEach((el, i) => {
-    const a = orbitT + i * 2 * Math.PI / SATS.length, x = 340 * Math.cos(a), y = 120 * Math.sin(a), sc = .78 + .3 * (Math.sin(a) + 1) / 2;
-    el.style.transform = `translate(-50%,-50%) translate(${x}px,${y}px) scale(${sc})`;
-    el.style.zIndex = Math.sin(a) > 0 ? 60 : 10; el.style.opacity = .7 + .3 * (Math.sin(a) + 1) / 2;
-  });
-  requestAnimationFrame(orbitLoop);
+/* ---------- 2-тапсырма: топтық жұмыс ---------- */
+const GT = [
+  ['Саяхатнама «Ыстықкөл жағасында»', 'Шоқанның жолын қайталаған саяхатшы ретінде көл жағасындағы әсеріңді жаз.', 'Ү4 + Ү3', 'Енгізу: «Ыстықкөл маңы ерте заманнан ел қонысы болған. Шоқан былай дейді:» → Ү4 → түсініктеме: көл жағасы — тарихтың куәсі.'],
+  ['Виртуалды экскурсия «Арманнан — сапарға»', 'Гид ретінде сыныпты Омбыдан Алатауға дейін «саяхатқа» апар.', 'Ү1 + Ү2', 'Ү1 — сапардың басы (арман), Ү2 — сапардың нәтижесі (күнделік). Гид әр аялдамада үзіндіні енгізіп, түсіндіреді.'],
+  ['Газет репортажы «1856 жыл: экспедиция Жетісуда»', '«Дала хабаршысы» газетіне жаңалық жаз: кім, қайда, не көрді?', 'Ү3 + Ү6', 'Тақырып, лид (1 сөйлем), Ү3 — өлке табиғаты, Ү6 — ауылдағы ақындар; «Тілшіміз хабарлайды» стилі.'],
+  ['Сұхбат «Жыршының қасында»', 'Журналист пен Шоқанның сұхбаты: Шоқанның жауаптары — оқулықтағы өз сөздері.', 'Ү5 + Ү7', 'Сұрақ: «Манас» жыры туралы не айтасыз?» → Ү5. Сұрақ: «Кімді бәрінен бұрын сүйесіз?» → Ү7. Әр жауаптан кейін журналист түйін жасайды.'],
+  ['Кітап буклеті «Ыстықкөл күнделігін оқы!»', 'Оқырманды күнделікті оқуға шақыратын буклет жаса: эпиграф + 3–4 сөйлем.', 'Ү8 эпиграф + Ү2', 'Эпиграф Ү8 мәтіннің басында, авторымен. Ү2 — күнделіктің қалай жазылғанына дәлел. Соңында шақыру сөйлемі.']
+];
+const ROLES = ['🔎 Іріктеуші', '✍ Хатшы', '🧐 Редактор', '🎤 Спикер', '⏱ Уақыт сақшысы'];
+function gtBuild() {
+  $('#gt5').innerHTML = GT.map((t, g) => `<div class="gtc tilt" style="--c:${GROUPS[g].c}"><div class="gtc-img"><img src="assets/img/${GROUPS[g].img}.jpg" alt=""><span>${g + 1}-топ ${GROUPS[g].n}</span></div><b>${t[0]}</b><p>${t[1]}</p><div class="gtc-q">📌 ${t[2]}</div><div class="key">${t[3]}</div></div>`).join('')
+    + `<div class="roles">Рөлдер: ${ROLES.map(r => `<span>${r}</span>`).join('')}</div>`;
 }
 
-/* ---------- Венн (жұптық) ---------- */
-const VENN = [
-  ['Лирикалық қаһарман — күрескер батыр', 'm'], ['Өлең, толғау (поэзия)', 'm'], ['Ашу-ыза, намыс, қайрат үні', 'm'], ['«Мен» сөзінің анафоралық қайталануы', 'm'], ['Әсірелеу, теңеу, ұран сөздер', 'm'],
-  ['Күнделік — деректі проза', 's'], ['Ғалым-зерттеуші, бақылаушы', 's'], ['Нақты күн, ай, жер атаулары', 's'], ['Сабырлы, нақты баяндау', 's'], ['Табиғат пен салт туралы деректер', 's'],
-  ['Бірінші жақтан («мен») айтылады', 'c'], ['Автор бейнесі шығарманы біріктіреді', 'c'], ['Ел тағдырына алаңдау', 'c'], ['Халқына адалдық', 'c']
+/* ---------- 3-тапсырма: қатесін тап ---------- */
+const FIX = [
+  ['Н. Веселовский Шоқан күншығысты зерттеу ғылымының жарық жұлдызы болып көрініп еді деп жазады.', 'Тырнақша жоқ', 'Н. Веселовский: «Шоқан күншығысты зерттеу ғылымының жарық жұлдызы болып көрініп еді», – дейді (109-бет).'],
+  ['«Мен, алдымен, өзімнің қазақ халқымды, онан кейін бүкіл адам баласын сүйемін» дейді Шоқан.', 'Тыныс белгісі қате', '«Мен, алдымен, өзімнің қазақ халқымды, онан кейін бүкіл адам баласын сүйемін», – дейді Шоқан (121-бет).'],
+  ['Ф. Достоевский «Манас» жыры туралы: «Бұл – дала халқының «Иллиадасы», – дейді.', 'Автор қате көрсетілген', 'Бұл — Шоқанның өз сөзі: Ш. Уәлиханов «Манас» жырын «дала халқының «Иллиадасы» деп бағалайды (120-бет).'],
+  ['Г. Потанин: «Шоқан Африканы кезуді арман етер еді», – дейді.', 'Дәйексөз бұрмаланған', 'Г. Потанин: «Оқып жүргенде Шоқан Орта Азияны кезуді арман етер еді», – дейді (117-бет). Дәйексөзді өзгертпейміз.']
 ];
-const VENN_ORDER = [5, 0, 11, 7, 2, 13, 9, 3, 10, 6, 1, 12, 8, 4];
-let vSel = null;
-const Venn = {
-  reset() { $('#vennPool').innerHTML = VENN_ORDER.map(i => `<div class="chipv" draggable="true" data-ans="${VENN[i][1]}" id="vc${i}">${VENN[i][0]}</div>`).join(''); $$('.vz-body').forEach(b => b.innerHTML = ''); Venn.bind(); },
-  bind() {
-    $$('.chipv').forEach(ch => {
-      ch.ondragstart = e => { e.dataTransfer.setData('text/plain', ch.id); ch.classList.remove('ok', 'bad'); };
-      ch.onclick = e => { e.stopPropagation(); if (vSel) vSel.classList.remove('sel'); vSel = vSel === ch ? null : ch; if (vSel) vSel.classList.add('sel'); };
-    });
-  },
-  place(ch, zone) { ch.classList.remove('ok', 'bad', 'sel'); (zone.dataset.zone === 'pool' ? zone : $('.vz-body', zone)).appendChild(ch); vSel = null; },
-  check() {
-    let ok = 0;
-    $$('.vz .chipv').forEach(ch => { const z = ch.closest('.vz').dataset.zone, r = z === ch.dataset.ans; ch.classList.toggle('ok', r); ch.classList.toggle('bad', !r); if (r) ok++; });
-    toast(`✔ Дұрыс орналасқан: ${ok} / ${VENN.length}`);
-  }
-};
-window.Venn = Venn;
-$$('[data-zone]').forEach(z => {
-  z.addEventListener('dragover', e => { e.preventDefault(); z.classList.add('over'); });
-  z.addEventListener('dragleave', () => z.classList.remove('over'));
-  z.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); z.classList.remove('over'); const ch = document.getElementById(e.dataTransfer.getData('text/plain')); if (ch) Venn.place(ch, z); });
-  z.addEventListener('click', e => { if (vSel && !e.target.closest('.chipv')) Venn.place(vSel, z); });
-});
+function fixBuild() {
+  $('#fixes').innerHTML = FIX.map((f, i) => `<div class="fx" onclick="this.classList.toggle('on')"><span class="fx-n">${i + 1}</span><div><p class="fx-s">${f[0]}</p><div class="key"><b>${f[1]}.</b> ${f[2]}</div></div></div>`).join('');
+}
 
 /* ---------- Бекіту тесті ---------- */
 const QUIZ = [
-  ['Шоқан 1835 жылы Құсмұрын бекінісінде туған.', 'a'],
-  ['Шоқанның шын есімі — Мұхаммед-Қанапия.', 'a'],
-  ['Ыстықкөл сапары 1858 жылы болған.', 'j', '1856 жылы'],
-  ['Шоқан «Манас» жырының «Көкетайдың асы» бөлімін алғаш қағазға түсірді.', 'a'],
-  ['Күнделікте автор үшінші жақтан баяндайды.', 'j', 'бірінші жақтан'],
-  ['Автор бейнесі шығарманың идеясы мен стилін біріктіріп тұрады.', 'a'],
-  ['Махамбеттің «Мен, мен, мен едім» өлеңі — деректі проза.', 'j', 'лирика, толғау'],
-  ['Шоқан Ф. М. Достоевскиймен дос болған.', 'a']
+  ['Үзіндіні тырнақшаға алып жазамыз.', 'a'],
+  ['Дәйексөздің сөздерін өз қалауымызша өзгертуге болады.', 'j', 'өзгертпей аламыз'],
+  ['Үзіндінің алынбаған бөлігінің орнына көп нүкте қоямыз: (…)', 'a'],
+  ['Дәйексөздің авторын көрсету міндетті емес.', 'j', 'міндетті: авторға құрмет'],
+  ['Эпиграф мәтіннің соңына қойылады.', 'j', 'мәтіннің басына'],
+  ['Шоқан «Манас» жырын «дала халқының «Иллиадасы» деп бағалаған.', 'a'],
+  ['Автор сөзі дәйексөзден кейін келсе: «…», – дейді автор.', 'a'],
+  ['«Шоқан … жарық жұлдызы болып көрініп еді» деген сөз Г. Потаниндікі.', 'j', 'Н. Веселовскийдікі (109-бет)']
 ];
 const Quiz = {
   build() {
@@ -303,7 +264,7 @@ const Journal = {
     let h = `<tr><th>№</th><th>Оқушы</th><th>Топ</th>${TASKS.map((t, i) => `<th>${t}<small>${TASKN[i]} · ${MAX[i]} балл</small></th>`).join('')}<th>Барлығы<small>10 балл</small></th><th>Баға</th></tr>`;
     STUDENTS.forEach(s => {
       const r = rowOf(sc, s.id), g = groupOf(s.id), t = total(r);
-      h += `<tr data-id="${s.id}"><td>${s.id}</td><td class="nm">${s.name}</td><td><span class="gchip" style="background:${GROUPS[g].c}">${g + 1} ${GROUPS[g].n}</span></td>`
+      h += `<tr data-id="${s.id}"><td>${s.id}</td><td class="nm"><input class="nmi" data-n="${s.id - 1}" value="${esc(Names.all()[s.id - 1])}" placeholder="Есімі" maxlength="28"></td><td><span class="gchip" style="background:${GROUPS[g].c}">${g + 1} ${GROUPS[g].n}</span></td>`
         + r.map((v, i) => `<td><input type="number" min="0" max="${MAX[i]}" step="0.5" data-t="${i}" value="${v === '' || v == null ? '' : v}" class="${v !== '' && +v === MAX[i] ? 'full' : ''}"></td>`).join('')
         + `<td class="tot">${filled(r) ? numStr(t) : '—'}</td><td>${filled(r) ? `<span class="grade" style="background:${GCOL[grade(t)]}">${grade(t)}</span>` : '—'}</td></tr>`;
     });
@@ -317,15 +278,15 @@ const Journal = {
   },
   fillGroup(i) {
     const v = $('#gf' + i).value; if (v === '') return toast('Алдымен балды жазыңыз');
-    Groups.get()[i].forEach(id => Journal.save(id, 1, v.replace(',', '.')));
+    membersOf(i).forEach(id => Journal.save(id, 1, v.replace(',', '.')));
     Journal.render(); Bars.render(); toast(`${i + 1}-топ мүшелеріне 2-тапсырмаға балл қойылды`);
   },
   rows() {
     const sc = scores();
-    return STUDENTS.map(s => { const r = rowOf(sc, s.id), t = total(r), g = groupOf(s.id); return [s.id, s.name, `${g + 1}-топ ${GROUPS[g].n}`, ...r.map(v => v === '' ? '' : numStr(v)), filled(r) ? numStr(t) : '', filled(r) ? grade(t) : '']; });
+    return STUDENTS.map(s => { const r = rowOf(sc, s.id), t = total(r), g = groupOf(s.id); return [s.id, Names.all()[s.id - 1], `${g + 1}-топ ${GROUPS[g].n}`, ...r.map(v => v === '' ? '' : numStr(v)), filled(r) ? numStr(t) : '', filled(r) ? grade(t) : '']; });
   },
   header() { return ['№', 'Оқушы', 'Топ', ...TASKS.map((t, i) => `${t} ${TASKN[i]} (${MAX[i]} балл)`), 'Барлығы (10 балл)', 'Баға']; },
-  metaLine() { const m = Store.get(K.meta, {}); return `Шоқан Уәлиханов өмірі мен шығармашылығы · ${m.subj || 'Қазақ әдебиеті'} · Сынып: ${m.cls || '—'} · Күні: ${m.date || new Date().toISOString().slice(0, 10)}`; },
+  metaLine() { const m = Store.get(K.meta, {}); return `Ш. Уәлиханов «Ыстықкөл күнделігі» (2-сабақ) · ${m.subj || 'Қазақ әдебиеті'} · Сынып: ${m.cls || '—'} · Күні: ${m.date || new Date().toISOString().slice(0, 10)}`; },
   tsv() { return [Journal.metaLine(), Journal.header().join('\t'), ...Journal.rows().map(r => r.join('\t'))].join('\n'); },
   copy() {
     const txt = Journal.tsv();
@@ -337,7 +298,7 @@ const Journal = {
     const lines = [[Journal.metaLine()], Journal.header(), ...Journal.rows()].map(r => r.map(esc).join(';'));
     const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = `Shokan_sabak_bagalau_${(Store.get(K.meta, {}).date || new Date().toISOString().slice(0, 10))}.csv`;
+    a.download = `Ystyqkol_kundeligi_bagalau_${(Store.get(K.meta, {}).date || new Date().toISOString().slice(0, 10))}.csv`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     toast('⬇ CSV файлы жүктелді (Excel-де ашылады)');
   },
@@ -367,40 +328,30 @@ $('#journal').addEventListener('click', e => { if (e.target.id === 'journal') Jo
 /* ---------- Бағалау диаграммасы ---------- */
 const Bars = {
   render() {
-    const sc = scores(), g = Groups.get();
-    $('#bars').innerHTML = g.map((ids, i) => {
+    const sc = scores();
+    $('#bars').innerHTML = GROUPS.map((G, i) => { const ids = membersOf(i);
       const rs = ids.map(id => rowOf(sc, id)).filter(filled), avg = rs.length ? rs.reduce((a, r) => a + total(r), 0) / rs.length : 0;
       return `<div class="bar"><div class="bv" style="color:${GROUPS[i].c}">${rs.length ? avg.toFixed(1).replace('.', ',') : '—'}</div><div class="bb" style="height:${Math.max(6, avg * 36)}px;background:linear-gradient(180deg,${GROUPS[i].c}bb,${GROUPS[i].c})"></div><div class="bl">${GROUPS[i].emb} ${i + 1}-топ<br>${GROUPS[i].n}</div><div class="bs">бағаланғаны: ${rs.length}/5</div></div>`;
     }).join('');
   }
 };
 
-/* ---------- Рефлексия ---------- */
-const Refl = {
-  get() { return Store.get(K.refl, [0, 0, 0]); },
-  add(i) { const r = Refl.get(); r[i]++; Store.set(K.refl, r); Refl.draw(i); },
-  reset() { Store.set(K.refl, [0, 0, 0]); Refl.draw(); },
-  draw(b) { Refl.get().forEach((v, i) => { const el = $('#rc' + i); el.textContent = v; if (i === b) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } }); }
-};
-window.Refl = Refl;
-
 /* ---------- Бет ауысқандағы әрекеттер ---------- */
 const Hooks = {
   enter(n, prev) {
     const t = pages[n].dataset.title;
     const v = $('#vid'); if (v && !v.paused && !t.startsWith('Бейнежазба')) v.pause();
-    orbitOn = t.startsWith('Теориялық'); if (orbitOn) requestAnimationFrame(orbitLoop);
     if (t === 'Бағалау') Bars.render();
   }
 };
 
 /* ---------- Іске қосу ---------- */
 $$('.f-front').forEach(f => { const w = document.createElement('div'); w.className = 'f-txt'; Array.from(f.childNodes).filter(n => !(n.nodeType === 1 && n.tagName === 'SPAN')).forEach(n => w.appendChild(n)); f.appendChild(w); });
-App.build(); Groups.render(); Carousel.build(); orbitBuild(); Venn.reset(); Quiz.build(); Refl.draw(); Bars.render();
+App.build(); Groups.render(); Mood.build(); Bank.build(); gtBuild(); fixBuild(); Quiz.build(); Bars.render();
 pages[0].classList.add('active'); App.ui(); StageTimer.reset(); fit();
 
 // Диск жүктелу анимациясы + суреттерді алдын ала жүктеу
-const imgs = ['shokan_portret', 'shokan_multfilm', ...Array.from({ length: 12 }, (_, i) => 'kadr' + (i + 1))];
+const imgs = ['shokan_portret_tus', 'shokan_multfilm', 'oqulyq_121', 'kadr1', 'kadr5', 'kadr7', 'kadr8', 'kadr11', 'kadr12', 'kadr14'];
 const msgs = ['Диск оқылуда…', 'Беттер жүктелуде…', 'Суреттер мен бейнежазба дайындалуда…', '3D анимация қосылуда…', 'Электронды журнал дайын…'];
 let loaded = 0, prog = 0;
 imgs.forEach(n => { const im = new Image(); im.onload = im.onerror = () => loaded++; im.src = `assets/img/${n}.jpg`; });
