@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ш. Уәлиханов «Ыстықкөл күнделігі»: 2-сабақ, электронды оқулық</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/lesson2.css">
+</head>
+<body>
+
+<div id="boot">
+  <div class="boot-inner">
+    <div class="disc3d"><div class="disc"><div class="disc-label"><b>ШОҚАН</b><span>Электронды оқулық · Диск 2</span></div></div></div>
+    <div class="boot-title">Қазақ әдебиеті</div>
+    <div class="boot-sub">«Ыстықкөл күнделігі» · 2-сабақ · 45 минут</div>
+    <div class="boot-bar"><i id="bootFill"></i></div>
+    <div class="boot-status" id="bootStatus">Диск оқылуда…</div>
+    <button class="btn3d gold big" id="bootStart" hidden>▶ Сабақты бастау</button>
+  </div>
+</div>
+
+<div id="viewport">
+<div id="stage">
+  <div class="scenery" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+    <svg class="mount" viewBox="0 0 1600 300" preserveAspectRatio="none">
+      <path d="M0 300 L0 170 L140 90 L230 140 L360 40 L470 130 L560 80 L700 160 L820 60 L930 120 L1050 30 L1180 130 L1290 70 L1420 150 L1520 100 L1600 140 L1600 300Z" fill="#cfe9f5"/>
+      <path d="M360 40 L400 75 L380 72 L360 90 L340 70Z M1050 30 L1090 64 L1066 62 L1050 80 L1032 60Z M820 60 L850 86 L832 84 L820 98 L806 84Z" fill="#fff"/>
+      <path d="M0 300 L0 220 L180 150 L320 210 L480 140 L640 220 L800 160 L980 230 L1140 160 L1300 220 L1460 170 L1600 210 L1600 300Z" fill="#b6e0c4"/>
+      <path d="M0 300 L0 260 Q400 215 800 255 T1600 245 L1600 300Z" fill="#8fd0a5"/>
+    </svg>
+  </div>
+
+  <header id="top">
+    <div class="brand"><span class="mini-disc"></span><div><b>Қазақ әдебиеті</b><small>Электронды оқулық · «Ыстықкөл күнделігі» · 2-сабақ</small></div></div>
+    <div class="ptitle" id="ptitle">Мұқаба</div>
+    <div class="hud">
+      <button class="chip timer" id="stageTimer" title="Кезең таймері: басу — бастау/тоқтату">⏱ <span id="stageTime">00:00</span></button>
+      <div class="chip clock" title="Сабақтың жалпы уақыты">🕰 <span id="lessonClock">00:00</span></div>
+      <div class="chip teach-flag">🔑 Мұғалім режимі</div>
+    </div>
+  </header>
+
+  <main id="book">
+<!-- 0. МҰҚАБА -->
+<section class="page" data-title="Мұқаба" data-min="0" data-icon="📘">
+  <div class="cover">
+    <div class="cover-left">
+      <div class="badge-hist">Қазақ әдебиеті · 9-сынып · 2-сабақ</div>
+      <h1 class="h-hero">Ш. Уәлиханов<br><span>«Ыстықкөл күнделігі»</span></h1>
+      <p class="lead">Көркем шығармадан алынған үзінділерді шығармашылық жұмыстарда қолдану (9.1.4.1)</p>
+      <div class="cover-tags">
+        <span class="tag t1">⏳ 45 минут</span><span class="tag t2">👥 25 оқушы · 5 топ</span><span class="tag t3"><i class="kz"></i> «Адал азамат» құндылықтары</span>
+      </div>
+      <div class="cover-btns">
+        <button class="btn3d gold big" onclick="App.go(1)">▶ Сабақты бастау</button>
+        <button class="btn3d sky" onclick="App.toc(true)">☰ Мазмұны</button>
+      </div>
+    </div>
+    <div class="cover-right">
+      <div class="book3d">
+        <div class="b-front"><img src="assets/img/kadr11.jpg" alt="Ыстықкөл"><div class="b-front-t">ЫСТЫҚКӨЛ<br>КҮНДЕЛІГІ<small>Ш. Уәлиханов · 1856</small></div></div>
+        <div class="b-pages"></div>
+        <div class="b-spine">ЫСТЫҚКӨЛ КҮНДЕЛІГІ · 2-САБАҚ</div>
+        <div class="b-back"></div>
+      </div>
+      <div class="book-shadow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 1. АХУАЛ -->
+<section class="page" data-title="Ұйымдастыру. «Көңіл-күй күнделігі»" data-min="2" data-icon="🌤">
+  <div class="page-head">
+    <div><div class="kicker">I кезең · Ұйымдастыру · 2 минут</div><h2>«Көңіл-күй күнделігі»: бүгінгі ауа райың қандай?</h2></div>
+    <div class="value-badge"><i class="kz"></i> Адал азамат: <b>Бірлік және ынтымақ</b></div>
+  </div>
+  <p class="instr">Шоқан күнделігінде әр күннің ауа райын, жолдың жайын жазып отырған. Біз де сабақты «күнделік жазбасынан» бастаймыз. Әр оқушы өз көңіл-күйін таңдап, бір сөйлем айтады: <b>«9 желтоқсан. Көңілім … сияқты, себебі …»</b></p>
+  <div class="moods" id="moods"></div>
+  <div class="card pledge" style="margin-top:18px">
+    <h4>🤝 Бүгінгі адалдық уәдеміз</h4>
+    <ul class="ticks">
+      <li>Біреудің сөзін алсам, <b>кімдікі екенін</b> айтамын: дереккөзді көрсету авторға құрмет.</li>
+      <li>Топта әркімнің пікірін <b>тыңдаймын</b>.</li>
+      <li>Шығармашылық жұмысты <b>өзім</b> жазамын.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2. ТОПҚА БӨЛУ -->
+<section class="page" data-title="Топқа бөлу. «Кадр-пазл»" data-min="2" data-icon="🧩">
+  <div class="page-head">
+    <div><div class="kicker">I кезең · Топқа бөлу · 2 минут</div><h2>«Кадр-пазл»: суретіңді құрап, тобыңды тап</h2></div>
+    <div class="row-btns" style="align-items:center"><a class="btn3d ghost wsbtn" href="jumys_paraqtary/0_Topqa_bolu_pazl.pdf" target="_blank">🧩 Пазл карточкалары (PDF)</a></div>
+  </div>
+  <p class="instr">Әр оқушы бейнежазбадан алынған кадрдың бір бөлігін алады. Бөліктерін құрап, суретін тапқандар бір топ болады (5 топ × 5 оқушы). <b>Мұғалім есімдерді осы жерге немесе электронды журналға жазады.</b> Есімдер екі жерде де бірдей сақталады.</p>
+  <div class="groups5" id="groupsBox"></div>
+</section>
+
+<!-- 3. 1-ТАПСЫРМА -->
+<section class="page" data-title="1-тапсырма. Үй жұмысын өзектендіру" data-min="4" data-icon="📔">
+  <div class="page-head">
+    <div><div class="kicker">II кезең · 1-тапсырма · Үй жұмысын өзектендіру · 4 минут</div><h2>«Күнделік бетін аш»: өткен сабақты еске түсір</h2></div>
+    <div class="score-badge">1 балл</div>
+  </div>
+  <div class="grid-2" style="grid-template-columns: 1fr 380px">
+    <div>
+      <p class="instr">Картаны басып, сұрақты ашыңыз. Оқушы жауап береді. Мұғалім режимінде картаның артында жауап кілті шығады.</p>
+      <div class="flip-grid">
+        <div class="flip" onclick="this.classList.toggle('on')"><div class="f-in"><div class="f-front"><span>1</span>«Ыстықкөл күнделігі» <b>қашан</b>, қандай сапарда жазылды?</div><div class="f-back">Оқушылар жауабын тыңдаңыз.<div class="key">1856 жылы Ыстықкөлге барған әскери-ғылыми экспедиция кезінде.</div></div></div></div>
+        <div class="flip" onclick="this.classList.toggle('on')"><div class="f-in"><div class="f-front"><span>2</span>Күнделік жанрының <b>3 белгісін</b> ата.</div><div class="f-back">Оқушылар жауабын тыңдаңыз.<div class="key">Күні мен айы көрсетіледі; бірінші жақтан жазылады; деректі, нақты; автордың жеке әсері бар.</div></div></div></div>
+        <div class="flip" onclick="this.classList.toggle('on')"><div class="f-in"><div class="f-front"><span>3</span>Күнделіктегі автор бейнесінің <b>қырлары</b> қандай?</div><div class="f-back">Оқушылар жауабын тыңдаңыз.<div class="key">Табиғатты зерттеуші ғалым, ел салтын жазған этнограф, жыр мен аңыз жинаушы, күнделік авторы әрі азамат.</div></div></div></div>
+        <div class="flip" onclick="this.classList.toggle('on')"><div class="f-in"><div class="f-front"><span>4</span>Шоқан осы сапарда қандай жырды <b>алғаш</b> қағазға түсірді?</div><div class="f-back">Оқушылар жауабын тыңдаңыз.<div class="key">«Манас» жырының «Көкетайдың асы» бөлімін.</div></div></div></div>
+        <div class="flip wide" onclick="this.classList.toggle('on')"><div class="f-in"><div class="f-front"><span>5</span>Үй жұмысында қандай <b>эпизодты</b> талдадың? Оның қай жолы есіңде қалды?</div><div class="f-back">Бүгінгі тақырыпқа көпір.<div class="key">Оқушы эпизодты атап, одан бір жолды айтады. Мұғалім: «Сен қазір шығармадан үзінді келтірдің. Бүгін үзіндіні шығармашылық жұмыста дұрыс қолдануды үйренеміз».</div></div></div></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card descr"><h4>Дескриптор · 1 балл</h4><ul class="ticks"><li>Сұраққа шығарма мазмұнына сай дұрыс жауап береді.</li></ul></div>
+      <div class="card value-card"><div class="vc-top"><i class="kz"></i> Адал азамат</div><b>Еңбекқорлық</b><p>Үй жұмысын адал орындаған оқушы бүгін «үзінді банкін» толтыруға дайын.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. МАҚСАТ -->
+<section class="page" data-title="Тақырып, мақсат, бағалау критерийі" data-min="2" data-icon="🎯">
+  <div class="page-head"><div><div class="kicker">II кезең · Мақсат қою · 2 минут</div><h2>Сабақтың тақырыбы мен мақсаты</h2></div></div>
+  <div class="grid-2" style="grid-template-columns: 1fr 470px">
+    <div class="stack">
+      <div class="card topic-card">
+        <small>Тақырып</small>
+        <h3>Ш. Уәлиханов «Ыстықкөл күнделігі» шығармасы</h3>
+        <small>Оқу мақсаты</small>
+        <p class="goal"><b>9.1.4.1</b> көркем шығармалардан алған үзінділерді шығармашылық жұмыстарда қолдану.</p>
+      </div>
+      <div class="levels">
+        <div class="lvl l1 tilt"><div class="lvl-h">БАРЛЫҒЫ</div><p>Шығармадан мақсатқа сай үзінді таңдап, оны тырнақшаға алып, автор мен шығарманы көрсетіп жазады.</p></div>
+        <div class="lvl l2 tilt"><div class="lvl-h">КӨПШІЛІГІ</div><p>Үзіндіні «енгізу, дәйексөз, түсініктеме» үлгісімен өз мәтініне кіріктіріп, ойын дәлелдейді.</p></div>
+        <div class="lvl l3 tilt"><div class="lvl-h">КЕЙБІРІ</div><p>Үзіндіні эпиграф, дәлел, қорытынды ретінде шебер қолданып, күнделік стилін сақтаған шығармашылық мәтін жазады.</p></div>
+      </div>
+    </div>
+    <div class="portrait-pair">
+      <figure class="pp a tilt"><img src="assets/img/shokan_portret_tus.jpg" alt="Шоқан Уәлиханов" style="object-position:50% 10%"><figcaption>Шоқан Уәлиханов</figcaption></figure>
+      <figure class="pp b tilt"><img src="assets/img/kadr8.jpg" alt="Күнделік беті"><figcaption>Күнделік беті</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ТЕОРИЯ -->
+<section class="page" data-title="Жаңа сабақ. Үзінді қолдану ережесі" data-min="4" data-icon="💡">
+  <div class="page-head">
+    <div><div class="kicker">III кезең · Жаңа сабақ · 4 минут</div><h2>Үзіндіні шығармашылық жұмыста қалай қолданамыз?</h2></div>
+    <div class="value-badge"><i class="kz"></i> Адал азамат: <b>дереккөзді көрсету — авторға құрмет</b></div>
+  </div>
+  <div class="formula">
+    <div class="fs f1 tilt"><div class="fs-n">1</div><b>ЕНГІЗУ</b><p>Кімнің, қай шығармасынан, не туралы екенін айтамыз.</p></div>
+    <div class="fs-arrow">➜</div>
+    <div class="fs f2 tilt"><div class="fs-n">2</div><b>ДӘЙЕКСӨЗ</b><p>Үзіндіні өзгертпей, «тырнақшаға» аламыз.</p></div>
+    <div class="fs-arrow">➜</div>
+    <div class="fs f3 tilt"><div class="fs-n">3</div><b>ТҮСІНІКТЕМЕ</b><p>Үзінді нені дәлелдейтінін өз сөзімізбен түсіндіреміз.</p></div>
+  </div>
+  <div class="model">
+    <span class="m1">Шоқан күнделігін нақты күнмен бастайды:</span>
+    <span class="m2">«18 сәуір, 1856 жыл».</span>
+    <span class="m3">Бұл жазба шығарманың деректі екенін, автордың сапардың әр күнін мұқият тіркегенін көрсетеді.</span>
+    <small>Үлгі: күн-айы бейнежазбадағы күнделік бетінен алынды.</small>
+  </div>
+  <div class="grid-2" style="grid-template-columns: 1fr 1fr;margin-top:14px">
+    <div class="card">
+      <h4>✍ Тыныс белгілері: 3 үлгі</h4>
+      <div class="punct"><code>Автор: «Дәйексөз».</code><code>«Дәйексөз», — дейді автор.</code><code>Автор «дәйексөз» деп жазады.</code></div>
+      <p style="margin:8px 0 0;font-size:15.5px">Үзіндінің бір бөлігі алынбаса, орнына көп нүкте қоямыз: «… ».</p>
+    </div>
+    <div class="card">
+      <h4>🎨 Шығармашылық жұмыста үзінді қайда тұрады?</h4>
+      <div class="pills"><span>📌 Эпиграф: мәтіннің басында</span><span>🧱 Дәлел: ойды бекітеді</span><span>⚖ Салыстыру: екі көзқарас</span><span>🏁 Қорытынды: соңғы ой</span><span>🏷 Тақырып ретінде</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. ҮЗІНДІЛЕР БАНКІ -->
+<section class="page" data-title="Үзінділер банкі (оқулықтан)" data-min="0" data-icon="🗂">
+  <div class="page-head">
+    <div><div class="kicker">III кезең · Мәтінмен жұмыс · оқулық</div><h2>Үзінділер банкі: «Ыстықкөл күнделігінен»</h2></div>
+    <div class="row-btns"><button class="btn3d ghost" onclick="Bank.toggleEdit()" id="bankEditBtn">✏ Үзінділерді енгізу</button></div>
+  </div>
+  <p class="instr">Мұғалім сабаққа дейін оқулықтан 6 үзіндіні осында көшіріп қояды (✏ батырмасы). Үзінділер компьютерде сақталады. Топтар мен жұптар шығармашылық жұмыста осы үзінділерді және оқулықтың өзін пайдаланады.</p>
+  <div class="bank" id="bank"></div>
+</section>
+
+<!-- 7. БЕЙНЕ -->
+<section class="page" data-title="Бейнежазба: кадр мен үзінді" data-min="3" data-icon="🎬">
+  <div class="page-head">
+    <div><div class="kicker">III кезең · Көру және тыңдау · 3 минут</div><h2>«Кадр мен үзінді»: көрген сәтке сөз тап</h2></div>
+    <div class="value-badge"><i class="kz"></i> Адал азамат: <b>Жасампаздық және жаңашылдық</b></div>
+  </div>
+  <div class="grid-2" style="grid-template-columns: 860px 1fr">
+    <div class="video-frame"><video id="vid" controls preload="metadata" poster="assets/img/kadr12.jpg" src="assets/video/ystyqkol_kundelik.mp4"></video></div>
+    <div class="stack">
+      <div class="card">
+        <h4>👁 Тапсырма</h4>
+        <p style="margin:0 0 8px">Бейнені көріп, әр кадрға <b>үзінділер банкінен</b> (немесе оқулықтан) сәйкес үзіндінің нөмірін тап.</p>
+        <div class="scenes">
+          <figure><img src="assets/img/kadr1.jpg" alt=""><figcaption>А · күнделік беті</figcaption></figure>
+          <figure><img src="assets/img/kadr11.jpg" alt=""><figcaption>Ә · Ыстықкөл</figcaption></figure>
+          <figure><img src="assets/img/kadr7.jpg" alt=""><figcaption>Б · жыршы</figcaption></figure>
+          <figure><img src="assets/img/kadr5.jpg" alt=""><figcaption>В · ауыл</figcaption></figure>
+        </div>
+        <div class="key">Жауап мұғалім енгізген үзінділерге байланысты. Оқушы кадр мен үзіндінің мазмұны неге сәйкес келетінін түсіндіруі керек.</div>
+      </div>
+      <div class="card mini-note"><b>Ойлан:</b> бейнежазба мен күнделік мәтіні бір оқиғаны қалай береді? Сөз суреттен нешесі артық, нешесі кем?</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. 2-ТАПСЫРМА ТОПТЫҚ -->
+<section class="page" data-title="2-тапсырма. Топтық жұмыс" data-min="8" data-icon="🏔">
+  <div class="page-head">
+    <div><div class="kicker">IV кезең · 2-тапсырма · Топтық жұмыс · 8 минут</div><h2>«Үзінді — шығармашылыққа көпір»</h2></div>
+    <div class="row-btns" style="align-items:center"><a class="btn3d ghost wsbtn" href="jumys_paraqtary/2-tapsyrma_Toptyq_jumys.pdf" target="_blank"><img src="assets/img/ws2.jpg" alt="">📄 Топ парақтары (PDF)</a><div class="score-badge">3 балл</div></div>
+  </div>
+  <p class="instr">Әр топ өз кадры бойынша шағын шығармашылық мәтін жазады және оған шығармадан <b>кемінде 2 үзінді</b> кіріктіреді. Үзінділерді «енгізу, дәйексөз, түсініктеме» үлгісімен жазып, мәтінді қорғайды.</p>
+  <div class="gt5" id="gt5"></div>
+  <div class="descr-row">
+    <div class="d-item"><b>1 балл</b> Тақырыпқа сай 2 үзінді таңдайды</div>
+    <div class="d-item"><b>1 балл</b> Үзіндіні тырнақшамен, дереккөзімен дұрыс рәсімдейді</div>
+    <div class="d-item"><b>1 балл</b> Үзіндіні түсініктемемен мәтінге кіріктіріп, қорғайды</div>
+    <div class="d-item v"><i class="kz"></i> <b>Әділдік және жауапкершілік:</b> әркімнің рөлі бар</div>
+  </div>
+</section>
+
+<!-- 9. 3-ТАПСЫРМА ЖҰПТЫҚ -->
+<section class="page" data-title="3-тапсырма. Жұптық жұмыс" data-min="5" data-icon="🤝">
+  <div class="page-head">
+    <div><div class="kicker">IV кезең · 3-тапсырма · Жұптық жұмыс · 5 минут · жұмыс парағы (PDF)</div><h2>«Дәйексөз шеберханасы»: қатесін тап, түзет</h2></div>
+    <div class="row-btns" style="align-items:center"><a class="btn3d ghost wsbtn" href="jumys_paraqtary/3-tapsyrma_Juptyq_jumys.pdf" target="_blank"><img src="assets/img/ws3.jpg" alt="">📄 Жұмыс парағы (PDF)</a><div class="score-badge">2 балл</div></div>
+  </div>
+  <p class="instr"><b>1-бөлім.</b> Сөйлемдердегі үзінді қолдану қатесін тап. <b>2-бөлім (парақта).</b> Оқулықтан бір үзінді таңдап, оны 3 тәсілмен сөйлемге енгіз.</p>
+  <div class="fixes" id="fixes"></div>
+  <div class="descr-row">
+    <div class="d-item"><b>1 балл</b> 4 сөйлемнің кемі 3-еуіндегі қатені тауып, түзетеді</div>
+    <div class="d-item"><b>1 балл</b> Бір үзіндіні 3 тәсілмен дұрыс енгізеді</div>
+    <div class="d-item v"><i class="kz"></i> <b>Бірлік және ынтымақ:</b> жұпта бір-бірін тексереді</div>
+  </div>
+</section>
+
+<!-- 10. 4-ТАПСЫРМА ЖЕКЕ -->
+<section class="page" data-title="4-тапсырма. Жеке жұмыс" data-min="6" data-icon="✍️">
+  <div class="page-head">
+    <div><div class="kicker">IV кезең · 4-тапсырма · Жеке жұмыс · 6 минут · жұмыс парағы (PDF)</div><h2>«Шоқан ізімен»: үзіндімен жазылған менің мәтінім</h2></div>
+    <div class="row-btns" style="align-items:center"><a class="btn3d ghost wsbtn" href="jumys_paraqtary/4-tapsyrma_Jeke_jumys.pdf" target="_blank"><img src="assets/img/ws4.jpg" alt="">📄 Жұмыс парағы (PDF)</a><div class="score-badge">3 балл</div></div>
+  </div>
+  <div class="ind-grid">
+    <div class="it tilt"><div class="it-n">A</div><h4>Таңда</h4><p>Шығармадан 2 үзінді таңдап көшір: біреуі — <b>эпиграф</b>, екіншісі — <b>дәлел</b>. Неге таңдағаныңды бір сөйлеммен жаз.</p><div class="it-d">1 балл · үзінділер мақсатқа сай таңдалған</div></div>
+    <div class="it tilt"><div class="it-n">B</div><h4>Жаз</h4><p>Жанрды таңда: <b>күнделік жазбасы</b>, <b>саяхатнама</b> немесе <b>хат</b>. 7–8 сөйлемнен тұратын шығармашылық мәтін жаз.</p><div class="it-d">1 балл · жанр мен мазмұн сақталған</div></div>
+    <div class="it tilt"><div class="it-n">C</div><h4>Кіріктір</h4><p>Эпиграфты мәтін басына қой. Дәлел-үзіндіні «енгізу, дәйексөз, түсініктеме» үлгісімен мәтін ішіне енгіз.</p><div class="it-d">1 балл · рәсімдеу мен түсініктеме дұрыс</div></div>
+  </div>
+  <div class="honesty">
+    <div class="hn-icon">🛡</div>
+    <div><b><i class="kz"></i> Адал азамат: Заң және тәртіп · академиялық адалдық.</b> Бөтен сөзді өз сөзіңдей көрсету — плагиат. Үзіндіні әрдайым тырнақшаға алып, авторын көрсет.</div>
+  </div>
+</section>
+
+<!-- 11. 5-ТАПСЫРМА БЕКІТУ -->
+<section class="page" data-title="5-тапсырма. Бекіту" data-min="3" data-icon="✅">
+  <div class="page-head">
+    <div><div class="kicker">V кезең · 5-тапсырма · Бекіту · 3 минут</div><h2>«Ақиқат па, жалған ба?» — жедел тест</h2></div>
+    <div class="score-badge">1 балл</div>
+  </div>
+  <p class="instr">Әр оқушы дәптерге «А» (ақиқат) немесе «Ж» (жалған) деп жазады. <b>8 сұрақтың 6-уы дұрыс болса, 1 балл.</b></p>
+  <div class="quiz" id="quiz"></div>
+  <div class="row-btns end">
+    <button class="btn3d ghost" onclick="Quiz.reset()">↺ Тазалау</button>
+    <button class="btn3d green key-inline" onclick="Quiz.check()">🔑 Жауапты көрсету</button>
+  </div>
+</section>
+
+<!-- 12. БАҒАЛАУ -->
+<section class="page" data-title="Бағалау" data-min="2" data-icon="🏆">
+  <div class="page-head">
+    <div><div class="kicker">VI кезең · Бағалау · 2 минут</div><h2>Бағалау: топтардың «сапар ұпайлары»</h2></div>
+    <div class="row-btns"><button class="btn3d gold" onclick="Journal.open()">📒 Электронды журнал</button></div>
+  </div>
+  <div class="grid-2" style="grid-template-columns: 1fr 520px">
+    <div class="card"><h4>Топтардың орташа балы (журналдан автоматты)</h4><div class="bars" id="bars"></div></div>
+    <div class="stack">
+      <table class="crit">
+        <tr><th>Тапсырма</th><th>Түрі</th><th>Балл</th></tr>
+        <tr><td>1-тапсырма</td><td>Үй жұмысын өзектендіру</td><td>1</td></tr>
+        <tr><td>2-тапсырма</td><td>Топтық</td><td>3</td></tr>
+        <tr><td>3-тапсырма</td><td>Жұптық</td><td>2</td></tr>
+        <tr><td>4-тапсырма</td><td>Жеке</td><td>3</td></tr>
+        <tr><td>5-тапсырма</td><td>Бекіту</td><td>1</td></tr>
+        <tr class="tot"><td colspan="2">Барлығы</td><td>10</td></tr>
+      </table>
+      <div class="card scale"><b>Балдан бағаға:</b> 9–10 балл → «5» · 7–8 балл → «4» · 5–6 балл → «3» · 0–4 балл → «2»</div>
+      <div class="card value-card"><div class="vc-top"><i class="kz"></i> Адал азамат</div><b>Әділдік және жауапкершілік</b><p>Мұғалім бағалайды. Оқушы өз жұмысына шынайы көзбен қарап, қай жерде балл жоғалтқанын айта алады.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. РЕФЛЕКСИЯ -->
+<section class="page" data-title="Рефлексия" data-min="3" data-icon="💬">
+  <div class="page-head">
+    <div><div class="kicker">VII кезең · Рефлексия · 3 минут</div><h2>«Сыныптасымнан дәйексөз»</h2></div>
+    <div class="value-badge"><i class="kz"></i> Адал азамат: <b>өзгенің сөзін құрметте</b></div>
+  </div>
+  <p class="instr">Сабақ соңындағы көңіл-күйіңді қайта таңда. Сосын бүгін сыныптасыңның айтқан бір ойын <b>дәйексөз ретінде</b> келтір: <b>«…», — деді Әлия. Бұл ой маған ұнады, себебі …</b></p>
+  <div class="moods" id="moods2"></div>
+  <div class="refl-row" style="margin-top:18px">
+    <div class="card"><b>📝 Бүгін мен үйрендім…</b></div>
+    <div class="card"><b>🤔 Маған қиын болды…</b></div>
+    <div class="card"><b>💬 «…», — деді сыныптасым. Себебі…</b></div>
+    <div class="card tools"><button class="btn3d ghost sm" onclick="Mood.reset()">↺ Нөлдеу</button><small>Белгіні басу: +1</small></div>
+  </div>
+</section>
+
+<!-- 14. ҮЙ ЖҰМЫСЫ -->
+<section class="page" data-title="Үй жұмысы" data-min="1" data-icon="🏠">
+  <div class="page-head">
+    <div><div class="kicker">VIII кезең · Үй жұмысы · 1 минут</div><h2>Үй жұмысы: деңгейлеп таңда</h2></div>
+    <div class="value-badge"><i class="kz"></i> Адал азамат: <b>Еңбекқорлық</b></div>
+  </div>
+  <div class="hw">
+    <div class="hw-c a tilt"><div class="hw-l">A деңгей · барлығы</div><h4>«Дәйексөз дәптері»</h4><p>Шығармадан 3 үзінді көшіріп, әрқайсысының қай тақырыпқа (табиғат, ел, тарих) қатысты екенін жаз.</p></div>
+    <div class="hw-c b tilt"><div class="hw-l">B деңгей · көпшілігі</div><h4>Саяхатнама</h4><p>«Шоқан ізімен» тақырыбында 120–150 сөзден тұратын саяхатнама жаз. Ішінде шығармадан 2 үзінді болсын.</p></div>
+    <div class="hw-c c tilt"><div class="hw-l">C деңгей · кейбірі</div><h4>Эссе</h4><p>«Ұлы дала перзентінің күнделігі» эссесін жаз: эпиграф және 3 дәйексөз, әрқайсысына түсініктеме.</p></div>
+  </div>
+</section>
+
+<!-- 15. ҚОРЫТЫНДЫ -->
+<section class="page" data-title="Қорытынды" data-min="0" data-icon="🌟">
+  <div class="finale">
+    <img class="fin-img tilt" src="assets/img/kadr11.jpg" alt="Ыстықкөл">
+    <div class="fin-txt">
+      <h1 class="h-hero">Сабаққа белсене<br>қатысқандарыңызға<br><span>рақмет!</span></h1>
+      <p class="lead">Үзіндіні дұрыс келтіру — шығармаға да, авторға да құрмет. Адал азамат өзгенің сөзін өз сөзіндей көрсетпейді.</p>
+      <div class="cover-btns">
+        <button class="btn3d gold big" onclick="Journal.open()">📒 Журналды ашу</button>
+        <button class="btn3d sky big" onclick="Journal.copy()">📋 Нәтижелерді көшіру</button>
+        <button class="btn3d green big" onclick="Journal.csv()">⬇ Excel (CSV) жүктеу</button>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <footer id="bottom">
+    <div class="nav-left">
+      <button class="btn3d sky" onclick="App.toc()">☰ Мазмұны</button>
+      <button class="btn3d" id="btnBack" onclick="App.prev()">◀ Артқа</button>
+    </div>
+    <div class="pager"><div class="pdots" id="pdots"></div><span id="pnum">1 / 16</span></div>
+    <div class="nav-right">
+      <button class="btn3d" id="btnNext" onclick="App.next()">Келесі ▶</button>
+      <button class="btn3d gold" onclick="Journal.open()">📒 Электронды журнал</button>
+      <button class="btn3d ghost" onclick="App.fs()" title="Толық экран">⛶ Толық экран</button>
+      <button class="btn3d ghost keybtn" onclick="Teacher.toggle()" title="Мұғалім режимі (жауап кілті)">🔑</button>
+    </div>
+  </footer>
+
+  <aside id="toc"><div class="toc-head"><b>☰ Мазмұны</b><button class="x" onclick="App.toc(false)">✕</button></div><ol id="tocList"></ol><div class="toc-foot">Жалпы уақыт: 45 минут</div></aside>
+</div>
+</div>
+
+<div id="journal" class="modal">
+  <div class="modal-box jr">
+    <div class="jr-head">
+      <div><h3>📒 Электронды журнал · Бағалау парағы</h3><small>Есімдер мен балдар автоматты түрде сақталады: басқа беттерді ашқанда, браузерді жапқанда да өшпейді.</small></div>
+      <button class="x" onclick="Journal.close()">✕</button>
+    </div>
+    <div class="jr-meta">
+      <label>Сынып: <input id="jClass" placeholder="мысалы, 9 «А»"></label>
+      <label>Күні: <input id="jDate" type="date"></label>
+      <label>Пән: <input id="jSubj" value="Қазақ әдебиеті"></label>
+      <div class="jr-group-fill" id="jGroupFill"></div>
+    </div>
+    <div class="jr-table-wrap"><table class="jr-table" id="jTable"></table></div>
+    <div class="jr-foot">
+      <button class="btn3d sky" onclick="Journal.copy()">📋 Нәтижелерді көшіру</button>
+      <button class="btn3d green" onclick="Journal.csv()">⬇ Excel (CSV) жүктеу</button>
+      <button class="btn3d ghost" onclick="Journal.print()">🖨 Басып шығару</button>
+      <button class="btn3d ghost" onclick="Journal.text()">📄 Мәтін түрінде</button>
+      <span class="sp"></span>
+      <button class="btn3d red" onclick="Journal.clear()">🗑 Балдарды тазалау</button>
+    </div>
+    <textarea id="jText" readonly hidden></textarea>
+  </div>
+</div>
+
+<div id="pin" class="modal">
+  <div class="modal-box pinbox">
+    <h3>🔑 Мұғалім режимі</h3>
+    <p>Жауап кілттерін ашу үшін кодты енгізіңіз.</p>
+    <input id="pinIn" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
+    <div class="pin-err" id="pinErr"></div>
+    <div class="row-btns center"><button class="btn3d ghost" onclick="Teacher.close()">Болдырмау</button><button class="btn3d gold" onclick="Teacher.submit()">Ашу</button></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
