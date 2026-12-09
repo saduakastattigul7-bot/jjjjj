@@ -12,28 +12,40 @@ const Store = {
   get(k, d) { try { const v = localStorage.getItem(k); if (v != null) return JSON.parse(v); } catch (e) {} return k in mem ? mem[k] : d; },
   set(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
-const K = { scores: 'shokan9_scores_v1', names: 'shokan9_names_v1', meta: 'shokan9_meta_v1', mood: 'shokan9_mood_v1', page: 'shokan9_page_v1' };
+const K = { scores: 'shokan9_scores_v2', roster: 'shokan9_roster_v2', split: 'shokan9_split_v2', meta: 'shokan9_meta_v1', mood: 'shokan9_mood_v1', page: 'shokan9_page_v1' };
 
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600); }
 
-/* ---------- Оқушылар: 25 орын, есімдерді мұғалім өзі жазады ---------- */
-const N = 25;
+/* ---------- Оқушылар тізімі: есімдерді мұғалім өзі жазады ---------- */
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const Names = {
-  all() { const a = Store.get(K.names, []); return Array.from({ length: N }, (_, i) => (a[i] || '').trim()); },
-  set(i, v) { const a = Names.all(); a[i] = v.trim(); Store.set(K.names, a); },
-  label(i) { return Names.all()[i] || `${i + 1}-оқушы`; }
-};
-const STUDENTS = Array.from({ length: N }, (_, i) => ({ id: i + 1 }));
 const GROUPS = [
-  { n: '«Ыстықкөл»', emb: '🌊', img: 'kadr11', sub: 'Саяхатнама', c: '#14b3a6' },
-  { n: '«Алатау»', emb: '🏔', img: 'kadr14', sub: 'Виртуалды экскурсия', c: '#2b7fe0' },
-  { n: '«Жетісу»', emb: '🐎', img: 'kadr5', sub: 'Газет репортажы', c: '#4fae3f' },
-  { n: '«Манас»', emb: '🎻', img: 'kadr7', sub: 'Сұхбат', c: '#e2843a' },
-  { n: '«Күнделік»', emb: '📜', img: 'kadr8', sub: 'Кітап буклеті', c: '#8a5bd6' }
+  { n: '«Ыстықкөл»', emb: '🌊', img: 'kadr11', sub: 'Саяхатнама', c: '#14b3a6', pdf: '2-tapsyrma_1-top_Ystyqkol.pdf' },
+  { n: '«Алатау»', emb: '🏔', img: 'kadr14', sub: 'Виртуалды экскурсия', c: '#2b7fe0', pdf: '2-tapsyrma_2-top_Alatau.pdf' },
+  { n: '«Жетісу»', emb: '🐎', img: 'kadr5', sub: 'Газет репортажы', c: '#4fae3f', pdf: '2-tapsyrma_3-top_Jetisu.pdf' },
+  { n: '«Манас»', emb: '🎻', img: 'kadr7', sub: 'Сұхбат', c: '#e2843a', pdf: '2-tapsyrma_4-top_Manas.pdf' },
+  { n: '«Күнделік»', emb: '📜', img: 'kadr8', sub: 'Кітап буклеті', c: '#8a5bd6', pdf: '2-tapsyrma_5-top_Kundelik.pdf' },
+  { n: '«Көкшетау»', emb: '🏡', img: 'kadr16', sub: 'Шоқанға хат', c: '#d64f7a', pdf: '2-tapsyrma_6-top_Kokshetau.pdf' }
 ];
-const groupOf = id => Math.floor((id - 1) / 5);
-const membersOf = g => [1, 2, 3, 4, 5].map(k => g * 5 + k);
+const Roster = {
+  get() { const r = Store.get(K.roster, null); return r && Array.isArray(r.list) ? r : { list: [], next: 1 }; },
+  list() { return Roster.get().list; },
+  name(id) { const s = Roster.list().find(x => x.id === id); return s ? s.name : ''; },
+  // Тізім өзгерсе, бұрынғы оқушының id-і (демек балдары) сақталады
+  parse(text) {
+    const old = Roster.get(), pool = old.list.slice(); let next = old.next;
+    const list = text.split(/\r?\n/).map(t => t.trim().replace(/^\d+[.)]\s*/, '')).filter(Boolean).slice(0, 40).map(name => {
+      const k = pool.findIndex(x => x.name === name);
+      if (k >= 0) return pool.splice(k, 1)[0];
+      return { id: next++, name };
+    });
+    Store.set(K.roster, { list, next });
+  },
+  text() { return Roster.list().map(s => s.name).join('\n'); }
+};
+window.Roster = Roster;
+function split() { const s = Store.get(K.split, null); return s && Array.isArray(s.g) ? s : { k: 4, g: [] }; }
+function groupsNow() { const ids = new Set(Roster.list().map(s => s.id)); return split().g.map(g => g.filter(id => ids.has(id))); }
+function groupOf(id) { const g = groupsNow(); for (let i = 0; i < g.length; i++) if (g[i].includes(id)) return i; return -1; }
 
 /* ---------- Масштаб ---------- */
 function fit() {
@@ -154,25 +166,44 @@ const Mood = {
 };
 window.Mood = Mood;
 
-/* ---------- Топтар: 5 топ × 5 оқушы, кадр-пазл ---------- */
+/* ---------- Топқа бөлу генераторы ---------- */
 const Groups = {
-  render() {
-    const nm = Names.all();
-    $('#groupsBox').innerHTML = GROUPS.map((G, g) => `
-      <div class="grp g${g + 1}">
-        <div class="pz">${[0, 1, 2, 3, 4].map(k => `<i style="--k:${k};background-image:url(assets/img/${G.img}.jpg)"></i>`).join('')}</div>
-        <div class="grp-h"><span class="emb">${G.emb}</span><div><b>${g + 1}-топ ${G.n}</b><small>${G.sub}</small></div></div>
-        ${membersOf(g).map(id => `<label class="mem"><span class="av" style="background:${G.c}">${id}</span><input class="nmi" data-n="${id - 1}" value="${esc(nm[id - 1])}" placeholder="Есімін жазыңыз" maxlength="28"></label>`).join('')}
-      </div>`).join('');
+  setK(k) { const s = split(); s.k = k; Store.set(K.split, s); Groups.renderK(); },
+  renderK() { const k = split().k; $$('.kbtn').forEach(b => b.classList.toggle('on', +b.dataset.k === k)); },
+  generate() {
+    const list = Roster.list(), k = split().k;
+    if (list.length < k) return toast(list.length ? `Оқушы саны ${k} топқа бөлуге жетпейді` : '✏ Алдымен оқушылар тізімін жазыңыз');
+    const ids = list.map(s => s.id);
+    for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+    const g = Array.from({ length: k }, () => []);
+    ids.forEach((id, i) => g[i % k].push(id));
+    Store.set(K.split, { k, g });
+    Groups.render(true); gtBuild(); Bars.render();
+    toast(`🎲 ${list.length} оқушы ${k} топқа бөлінді`);
+  },
+  render(anim) {
+    const g = groupsNow(), k = g.length, all = Roster.list();
+    const unassigned = all.filter(s => groupOf(s.id) < 0);
+    $('#rosterN').textContent = all.length;
+    const box = $('#groupsBox');
+    if (!k) { box.className = 'gres empty'; box.innerHTML = '<div class="gempty">🎲 Тізімді жазып, топ санын таңдаңыз да, <b>«Топқа бөлу»</b> батырмасын басыңыз.</div>'; return; }
+    box.className = 'gres k' + k + (anim ? ' deal' : '');
+    box.innerHTML = g.map((ids, i) => `
+      <div class="gcard" style="--c:${GROUPS[i].c};--d:${i * 0.12}s">
+        <div class="gc-img"><img src="assets/img/${GROUPS[i].img}.jpg" alt=""><span>${GROUPS[i].emb} ${i + 1}-топ ${GROUPS[i].n}</span></div>
+        <div class="gc-sub">${GROUPS[i].sub} · ${ids.length} оқушы</div>
+        <div class="gc-mem">${ids.map((id, m) => `<span style="--m:${(i + m * k) * 0.04}s">${esc(Roster.name(id))}</span>`).join('')}</div>
+      </div>`).join('')
+      + (unassigned.length ? `<div class="gwarn">⚠ Тізімге жаңа есім қосылды (${unassigned.map(s => esc(s.name)).join(', ')}). Қайта <b>«Топқа бөлу»</b> батырмасын басыңыз.</div>` : '');
   }
 };
 window.Groups = Groups;
+let rosterT;
 document.addEventListener('input', e => {
-  const t = e.target; if (!t.classList || !t.classList.contains('nmi')) return;
-  Names.set(+t.dataset.n, t.value);
-  $$(`.nmi[data-n="${t.dataset.n}"]`).forEach(x => { if (x !== t) x.value = t.value; });
+  if (e.target.id !== 'roster') return;
+  clearTimeout(rosterT);
+  rosterT = setTimeout(() => { Roster.parse(e.target.value); Groups.render(); gtBuild(); Bars.render(); }, 250);
 });
-document.addEventListener('click', e => { const p = e.target.closest && e.target.closest('.pz'); if (p) p.classList.toggle('done'); });
 
 /* ---------- Үзінділер банкі (оқулық, 109–121-беттер) ---------- */
 const BANK = [
@@ -199,12 +230,15 @@ const GT = [
   ['Виртуалды экскурсия «Арманнан — сапарға»', 'Гид ретінде сыныпты Омбыдан Алатауға дейін «саяхатқа» апар.', 'Ү1 + Ү2', 'Ү1 — сапардың басы (арман), Ү2 — сапардың нәтижесі (күнделік). Гид әр аялдамада үзіндіні енгізіп, түсіндіреді.'],
   ['Газет репортажы «1856 жыл: экспедиция Жетісуда»', '«Дала хабаршысы» газетіне жаңалық жаз: кім, қайда, не көрді?', 'Ү3 + Ү6', 'Тақырып, лид (1 сөйлем), Ү3 — өлке табиғаты, Ү6 — ауылдағы ақындар; «Тілшіміз хабарлайды» стилі.'],
   ['Сұхбат «Жыршының қасында»', 'Журналист пен Шоқанның сұхбаты: Шоқанның жауаптары — оқулықтағы өз сөздері.', 'Ү5 + Ү7', 'Сұрақ: «Манас» жыры туралы не айтасыз?» → Ү5. Сұрақ: «Кімді бәрінен бұрын сүйесіз?» → Ү7. Әр жауаптан кейін журналист түйін жасайды.'],
-  ['Кітап буклеті «Ыстықкөл күнделігін оқы!»', 'Оқырманды күнделікті оқуға шақыратын буклет жаса: эпиграф + 3–4 сөйлем.', 'Ү8 эпиграф + Ү2', 'Эпиграф Ү8 мәтіннің басында, авторымен. Ү2 — күнделіктің қалай жазылғанына дәлел. Соңында шақыру сөйлемі.']
+  ['Кітап буклеті «Ыстықкөл күнделігін оқы!»', 'Оқырманды күнделікті оқуға шақыратын буклет жаса: эпиграф + 3–4 сөйлем.', 'Ү8 эпиграф + Ү2', 'Эпиграф Ү8 мәтіннің басында, авторымен. Ү2 — күнделіктің қалай жазылғанына дәлел. Соңында шақыру сөйлемі.'],
+  ['Шоқанға хат «Құрметті Шоқан аға!»', 'Бүгінгі 9-сынып оқушысы ретінде Шоқанға хат жаз: оның сөзіне жауап бер, ол туралы айтылған пікірді келтір.', 'Ү7 + Ү8', 'Қаратпа сөз → Ү7 («Сіз … дедіңіз») → өз ойың → Ү8 (Н. Веселовскийдің бағасы) → алғыс пен уәде. Хат жанрының белгілері: қаратпа, күні, қолтаңба.']
 ];
 const ROLES = ['🔎 Іріктеуші', '✍ Хатшы', '🧐 Редактор', '🎤 Спикер', '⏱ Уақыт сақшысы'];
 function gtBuild() {
-  $('#gt5').innerHTML = GT.map((t, g) => `<div class="gtc tilt" style="--c:${GROUPS[g].c}"><div class="gtc-img"><img src="assets/img/${GROUPS[g].img}.jpg" alt=""><span>${g + 1}-топ ${GROUPS[g].n}</span></div><b>${t[0]}</b><p>${t[1]}</p><div class="gtc-q">📌 ${t[2]}</div><div class="key">${t[3]}</div></div>`).join('')
-    + `<div class="roles">Рөлдер: ${ROLES.map(r => `<span>${r}</span>`).join('')}</div>`;
+  const g = groupsNow(), k = g.length || split().k;
+  $('#gt5').className = 'gt5 k' + k;
+  $('#gt5').innerHTML = GT.slice(0, k).map((t, i) => `<div class="gtc tilt" style="--c:${GROUPS[i].c}"><div class="gtc-img"><img src="assets/img/${GROUPS[i].img}.jpg" alt=""><span>${i + 1}-топ ${GROUPS[i].n}</span></div><b>${t[0]}</b><p>${t[1]}</p><div class="gtc-q">📌 ${t[2]}</div>${g[i] ? `<div class="gtc-m">👥 ${g[i].map(id => esc(Roster.name(id))).join(', ')}</div>` : ''}<a class="gtc-pdf" href="jumys_paraqtary/${GROUPS[i].pdf}" target="_blank" onclick="event.stopPropagation()">📄 ${i + 1}-топ парағы (PDF)</a><div class="key">${t[3]}</div></div>`).join('')
+    + `<div class="roles">Рөлдер: ${ROLES.map(r => `<span>${r}</span>`).join('')}<em>Топ саны: ${k} (оны «Топқа бөлу» бетінде өзгертуге болады)</em></div>`;
 }
 
 /* ---------- 3-тапсырма: қатесін тап ---------- */
@@ -262,14 +296,16 @@ const Journal = {
     const sc = scores(), meta = Store.get(K.meta, {});
     $('#jClass').value = meta.cls || ''; $('#jDate').value = meta.date || new Date().toISOString().slice(0, 10); $('#jSubj').value = meta.subj || 'Қазақ әдебиеті';
     let h = `<tr><th>№</th><th>Оқушы</th><th>Топ</th>${TASKS.map((t, i) => `<th>${t}<small>${TASKN[i]} · ${MAX[i]} балл</small></th>`).join('')}<th>Барлығы<small>10 балл</small></th><th>Баға</th></tr>`;
-    STUDENTS.forEach(s => {
+    const list = Roster.list();
+    if (!list.length) h += `<tr><td colspan="10" class="jempty">Оқушылар тізімі бос. Есімдерді <b>«Топқа бөлу»</b> бетінде жазыңыз.</td></tr>`;
+    list.forEach((s, n) => {
       const r = rowOf(sc, s.id), g = groupOf(s.id), t = total(r);
-      h += `<tr data-id="${s.id}"><td>${s.id}</td><td class="nm"><input class="nmi" data-n="${s.id - 1}" value="${esc(Names.all()[s.id - 1])}" placeholder="Есімі" maxlength="28"></td><td><span class="gchip" style="background:${GROUPS[g].c}">${g + 1} ${GROUPS[g].n}</span></td>`
+      h += `<tr data-id="${s.id}"><td>${n + 1}</td><td class="nm">${esc(s.name)}</td><td>${g < 0 ? '—' : `<span class="gchip" style="background:${GROUPS[g].c}">${g + 1} ${GROUPS[g].n}</span>`}</td>`
         + r.map((v, i) => `<td><input type="number" min="0" max="${MAX[i]}" step="0.5" data-t="${i}" value="${v === '' || v == null ? '' : v}" class="${v !== '' && +v === MAX[i] ? 'full' : ''}"></td>`).join('')
         + `<td class="tot">${filled(r) ? numStr(t) : '—'}</td><td>${filled(r) ? `<span class="grade" style="background:${GCOL[grade(t)]}">${grade(t)}</span>` : '—'}</td></tr>`;
     });
     $('#jTable').innerHTML = h;
-    $('#jGroupFill').innerHTML = '<b>2-тапсырма топқа:</b>' + GROUPS.map((G, i) => `<span class="gf" style="background:${G.c}">${i + 1}-топ <input type="number" min="0" max="3" step="0.5" id="gf${i}"><button onclick="Journal.fillGroup(${i})">Қою</button></span>`).join('');
+    $('#jGroupFill').innerHTML = '<b>2-тапсырма топқа:</b>' + GROUPS.slice(0, groupsNow().length).map((G, i) => `<span class="gf" style="background:${G.c}">${i + 1}-топ <input type="number" min="0" max="3" step="0.5" id="gf${i}"><button onclick="Journal.fillGroup(${i})">Қою</button></span>`).join('');
   },
   save(id, t, v) {
     const sc = scores(); const r = rowOf(sc, id);
@@ -278,12 +314,12 @@ const Journal = {
   },
   fillGroup(i) {
     const v = $('#gf' + i).value; if (v === '') return toast('Алдымен балды жазыңыз');
-    membersOf(i).forEach(id => Journal.save(id, 1, v.replace(',', '.')));
+    (groupsNow()[i] || []).forEach(id => Journal.save(id, 1, v.replace(',', '.')));
     Journal.render(); Bars.render(); toast(`${i + 1}-топ мүшелеріне 2-тапсырмаға балл қойылды`);
   },
   rows() {
     const sc = scores();
-    return STUDENTS.map(s => { const r = rowOf(sc, s.id), t = total(r), g = groupOf(s.id); return [s.id, Names.all()[s.id - 1], `${g + 1}-топ ${GROUPS[g].n}`, ...r.map(v => v === '' ? '' : numStr(v)), filled(r) ? numStr(t) : '', filled(r) ? grade(t) : '']; });
+    return Roster.list().map((s, n) => { const r = rowOf(sc, s.id), t = total(r), g = groupOf(s.id); return [n + 1, s.name, g < 0 ? '' : `${g + 1}-топ ${GROUPS[g].n}`, ...r.map(v => v === '' ? '' : numStr(v)), filled(r) ? numStr(t) : '', filled(r) ? grade(t) : '']; });
   },
   header() { return ['№', 'Оқушы', 'Топ', ...TASKS.map((t, i) => `${t} ${TASKN[i]} (${MAX[i]} балл)`), 'Барлығы (10 балл)', 'Баға']; },
   metaLine() { const m = Store.get(K.meta, {}); return `Ш. Уәлиханов «Ыстықкөл күнделігі» (2-сабақ) · ${m.subj || 'Қазақ әдебиеті'} · Сынып: ${m.cls || '—'} · Күні: ${m.date || new Date().toISOString().slice(0, 10)}`; },
@@ -329,9 +365,11 @@ $('#journal').addEventListener('click', e => { if (e.target.id === 'journal') Jo
 const Bars = {
   render() {
     const sc = scores();
-    $('#bars').innerHTML = GROUPS.map((G, i) => { const ids = membersOf(i);
+    const gs = groupsNow();
+    if (!gs.length) { $('#bars').innerHTML = '<div class="gempty">Топтар әлі құрылған жоқ.</div>'; return; }
+    $('#bars').innerHTML = gs.map((ids, i) => {
       const rs = ids.map(id => rowOf(sc, id)).filter(filled), avg = rs.length ? rs.reduce((a, r) => a + total(r), 0) / rs.length : 0;
-      return `<div class="bar"><div class="bv" style="color:${GROUPS[i].c}">${rs.length ? avg.toFixed(1).replace('.', ',') : '—'}</div><div class="bb" style="height:${Math.max(6, avg * 36)}px;background:linear-gradient(180deg,${GROUPS[i].c}bb,${GROUPS[i].c})"></div><div class="bl">${GROUPS[i].emb} ${i + 1}-топ<br>${GROUPS[i].n}</div><div class="bs">бағаланғаны: ${rs.length}/5</div></div>`;
+      return `<div class="bar"><div class="bv" style="color:${GROUPS[i].c}">${rs.length ? avg.toFixed(1).replace('.', ',') : '—'}</div><div class="bb" style="height:${Math.max(6, avg * 34)}px;background:linear-gradient(180deg,${GROUPS[i].c}bb,${GROUPS[i].c})"></div><div class="bl">${GROUPS[i].emb} ${i + 1}-топ<br>${GROUPS[i].n}</div><div class="bs">бағаланғаны: ${rs.length}/${ids.length}</div></div>`;
     }).join('');
   }
 };
@@ -347,11 +385,12 @@ const Hooks = {
 
 /* ---------- Іске қосу ---------- */
 $$('.f-front').forEach(f => { const w = document.createElement('div'); w.className = 'f-txt'; Array.from(f.childNodes).filter(n => !(n.nodeType === 1 && n.tagName === 'SPAN')).forEach(n => w.appendChild(n)); f.appendChild(w); });
+$('#roster').value = Roster.text(); Groups.renderK();
 App.build(); Groups.render(); Mood.build(); Bank.build(); gtBuild(); fixBuild(); Quiz.build(); Bars.render();
 pages[0].classList.add('active'); App.ui(); StageTimer.reset(); fit();
 
 // Диск жүктелу анимациясы + суреттерді алдын ала жүктеу
-const imgs = ['shokan_portret_tus', 'shokan_multfilm', 'oqulyq_121', 'kadr1', 'kadr5', 'kadr7', 'kadr8', 'kadr11', 'kadr12', 'kadr14'];
+const imgs = ['shokan_portret_tus', 'shokan_multfilm', 'kadr16', 'kadr1', 'kadr5', 'kadr7', 'kadr8', 'kadr11', 'kadr12', 'kadr14'];
 const msgs = ['Диск оқылуда…', 'Беттер жүктелуде…', 'Суреттер мен бейнежазба дайындалуда…', '3D анимация қосылуда…', 'Электронды журнал дайын…'];
 let loaded = 0, prog = 0;
 imgs.forEach(n => { const im = new Image(); im.onload = im.onerror = () => loaded++; im.src = `assets/img/${n}.jpg`; });

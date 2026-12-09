@@ -52,7 +52,7 @@
       <h1 class="h-hero">Ш. Уәлиханов<br><span>«Ыстықкөл күнделігі»</span></h1>
       <p class="lead">Көркем шығармадан алынған үзінділерді шығармашылық жұмыстарда қолдану (9.1.4.1)</p>
       <div class="cover-tags">
-        <span class="tag t1">⏳ 45 минут</span><span class="tag t2">👥 25 оқушы · 5 топ</span><span class="tag t3"><i class="kz"></i> «Адал азамат» құндылықтары</span>
+        <span class="tag t1">⏳ 45 минут</span><span class="tag t2">🎲 Топқа бөлу генераторы · 3–6 топ</span><span class="tag t3"><i class="kz"></i> «Адал азамат» құндылықтары</span>
       </div>
       <div class="cover-btns">
         <button class="btn3d gold big" onclick="App.go(1)">▶ Сабақты бастау</button>
@@ -90,13 +90,27 @@
 </section>
 
 <!-- 2. ТОПҚА БӨЛУ -->
-<section class="page" data-title="Топқа бөлу. «Кадр-пазл»" data-min="2" data-icon="🧩">
+<section class="page" data-title="Топқа бөлу. Генератор" data-min="2" data-icon="🎲">
   <div class="page-head">
-    <div><div class="kicker">I кезең · Топқа бөлу · 2 минут</div><h2>«Кадр-пазл»: суретіңді құрап, тобыңды тап</h2></div>
-    <div class="row-btns" style="align-items:center"><a class="btn3d ghost wsbtn" href="jumys_paraqtary/0_Topqa_bolu_pazl.pdf" target="_blank">🧩 Пазл карточкалары (PDF)</a></div>
+    <div><div class="kicker">I кезең · Топқа бөлу · 2 минут</div><h2>«Сапар топтары»: топқа бөлу генераторы</h2></div>
+    <div class="value-badge"><i class="kz"></i> Адал азамат: <b>Бірлік және ынтымақ</b></div>
   </div>
-  <p class="instr">Әр оқушы бейнежазбадан алынған кадрдың бір бөлігін алады. Бөліктерін құрап, суретін тапқандар бір топ болады (5 топ × 5 оқушы). <b>Мұғалім есімдерді осы жерге немесе электронды журналға жазады.</b> Есімдер екі жерде де бірдей сақталады.</p>
-  <div class="groups5" id="groupsBox"></div>
+  <div class="gen">
+    <div class="card gen-left">
+      <h4>📝 Оқушылар тізімі</h4>
+      <textarea id="roster" spellcheck="false" placeholder="Әр жолға бір есім жазыңыз:&#10;Әлия&#10;Димаш&#10;Айару&#10;…"></textarea>
+      <div class="gen-cnt">Оқушы саны: <b id="rosterN">0</b><small>Тізім осы компьютерде сақталады</small></div>
+    </div>
+    <div class="gen-right">
+      <div class="gen-bar">
+        <span>Топ саны:</span>
+        <button class="kbtn" data-k="3" onclick="Groups.setK(3)">3</button><button class="kbtn" data-k="4" onclick="Groups.setK(4)">4</button><button class="kbtn" data-k="5" onclick="Groups.setK(5)">5</button><button class="kbtn" data-k="6" onclick="Groups.setK(6)">6</button>
+        <button class="btn3d gold" onclick="Groups.generate()">🎲 Топқа бөлу</button>
+        <small>Топ санына қарай 2-тапсырмада сонша топтық тапсырма шығады.</small>
+      </div>
+      <div class="gres" id="groupsBox"></div>
+    </div>
+  </div>
 </section>
 
 <!-- 3. 1-ТАПСЫРМА -->
@@ -118,7 +132,7 @@
     </div>
     <div class="stack">
       <div class="card descr"><h4>Дескриптор · 1 балл</h4><ul class="ticks"><li>Сұраққа шығарма мазмұнына сай дұрыс жауап береді.</li></ul></div>
-      <figure class="tbook tilt"><img src="assets/img/oqulyq_121.jpg" alt="Оқулық, 121-бет"><figcaption>Оқулықтағы 1-тапсырма · 121-бет</figcaption></figure>
+      <div class="card value-card"><div class="vc-top"><i class="kz"></i> Адал азамат</div><b>Еңбекқорлық</b><p>Оқулықтағы мәтінді адал оқыған оқушы бүгін үзіндіні дұрыс таңдап, авторымен келтіре алады.</p></div>
     </div>
   </div>
 </section>
@@ -218,9 +232,9 @@
 <section class="page" data-title="2-тапсырма. Топтық жұмыс" data-min="8" data-icon="🏔">
   <div class="page-head">
     <div><div class="kicker">IV кезең · 2-тапсырма · Топтық жұмыс · 8 минут</div><h2>«Үзінді — шығармашылыққа көпір»</h2></div>
-    <div class="row-btns" style="align-items:center"><a class="btn3d ghost key-inline" href="jumys_paraqtary/Jauap_kilti_mugalimge.pdf" target="_blank">🔑 Жауап кілті (PDF)</a><a class="btn3d ghost wsbtn" href="jumys_paraqtary/2-tapsyrma_Toptyq_jumys.pdf" target="_blank"><img src="assets/img/ws2.jpg" alt="">📄 Топ парақтары (PDF)</a><div class="score-badge">3 балл</div></div>
+    <div class="row-btns" style="align-items:center"><a class="btn3d ghost key-inline" href="jumys_paraqtary/Jauap_kilti_mugalimge.pdf" target="_blank">🔑 Жауап кілті (PDF)</a><div class="score-badge">3 балл</div></div>
   </div>
-  <p class="instr">Әр топ өз кадры бойынша шағын шығармашылық мәтін жазады және оған оқулықтан <b>кемінде 2 үзінді</b> (Ү…) кіріктіреді. Үзінділерді «енгізу, дәйексөз, түсініктеме» үлгісімен жазып, мәтінді қорғайды.</p>
+  <p class="instr">Әр топ өз кадры бойынша шағын шығармашылық мәтін жазады және оған оқулықтан <b>кемінде 2 үзінді</b> (Ү…) кіріктіреді. Әр топтың парағы — карточкадағы <b>📄 PDF</b> сілтемесінде. Үзінділерді «енгізу, дәйексөз, түсініктеме» үлгісімен жазып, мәтінді қорғайды.</p>
   <div class="gt5" id="gt5"></div>
   <div class="descr-row">
     <div class="d-item"><b>1 балл</b> Тақырыпқа сай 2 үзінді таңдайды</div>

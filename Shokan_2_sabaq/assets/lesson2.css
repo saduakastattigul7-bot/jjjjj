@@ -112,3 +112,47 @@ body.teacher .fx::after{content:"🔑";margin-left:auto;opacity:.5}
 .ex-card p{margin:0 0 6px;font-size:16.5px}
 .ex-epi{text-align:right;font:italic 400 17px Hist!important;color:#4a3214}
 .ex-epi span{font:800 13px Inter;font-style:normal;color:var(--ink2)}
+
+/* ===== Топқа бөлу генераторы ===== */
+.gen{display:grid;grid-template-columns:330px 1fr;gap:20px;height:calc(100% - 92px)}
+.gen-left{display:flex;flex-direction:column;gap:8px;padding:14px 16px}
+.gen-left textarea{flex:1;min-height:420px;resize:none;border:2px solid #e8d6ac;border-radius:14px;padding:10px 12px;font:600 17px/1.5 Inter;color:var(--ink);
+  background:repeating-linear-gradient(180deg,#fffdf6 0 25px,#f1e6cb 25px 26px);background-attachment:local;outline:none}
+.gen-left textarea:focus{border-color:var(--sky);box-shadow:0 0 0 4px rgba(43,159,224,.15)}
+.gen-cnt{font:800 16px Inter}
+.gen-cnt b{font:900 22px InterD;color:var(--terra)}
+.gen-cnt small{display:block;font:600 12.5px Inter;color:var(--ink2)}
+.gen-right{display:flex;flex-direction:column;gap:12px;min-width:0}
+.gen-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:800 17px Inter}
+.gen-bar small{flex-basis:100%;font:600 13.5px Inter;color:var(--ink2)}
+.kbtn{width:54px;height:50px;border-radius:14px;border:2px solid #d9c9a0;background:#fffaf0;font:900 24px InterD;color:#7a5a20;cursor:pointer;box-shadow:0 5px 0 #d9c9a0;transition:.15s}
+.kbtn.on{background:linear-gradient(160deg,#5cc0f5,#1f7fc4);color:#fff;border-color:#1666a0;box-shadow:0 5px 0 #124f7c;transform:translateY(-2px)}
+.kbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #d9c9a0}
+.gres{flex:1;display:grid;gap:12px;align-content:start;perspective:1300px}
+.gres.k3{grid-template-columns:repeat(3,1fr)}.gres.k4{grid-template-columns:repeat(4,1fr)}.gres.k5{grid-template-columns:repeat(5,1fr)}.gres.k6{grid-template-columns:repeat(3,1fr)}
+.gres.empty{place-items:center;align-content:center}
+.gempty{font:600 19px Inter;color:var(--ink2);text-align:center;padding:40px;border:3px dashed #e3cf98;border-radius:22px;background:rgba(255,255,255,.6)}
+.gcard{background:#fff;border-radius:18px;border:3px solid var(--c);box-shadow:0 7px 0 rgba(0,0,0,.1),0 14px 22px rgba(0,0,0,.1);overflow:hidden}
+.gres.deal .gcard{animation:cardIn .6s cubic-bezier(.3,1.3,.5,1) both;animation-delay:var(--d)}
+@keyframes cardIn{0%{transform:rotateY(-80deg) translateZ(-80px);opacity:0}100%{transform:none;opacity:1}}
+.gc-img{position:relative}
+.gc-img img{width:100%;height:70px;object-fit:cover}
+.gres.k6 .gc-img img{height:52px}
+.gc-img span{position:absolute;left:8px;bottom:6px;background:var(--c);color:#fff;font:900 15px InterD;padding:3px 10px;border-radius:9px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.gc-sub{font:800 12.5px Inter;color:var(--c);padding:6px 10px 2px;text-transform:uppercase;letter-spacing:.03em}
+.gc-mem{display:flex;flex-wrap:wrap;gap:5px;padding:4px 10px 10px}
+.gc-mem span{font:800 15px Inter;background:#f7f3ea;border-radius:9px;padding:4px 9px;border-left:4px solid var(--c)}
+.gres.deal .gc-mem span{animation:memPop .45s ease both;animation-delay:calc(.35s + var(--m))}
+@keyframes memPop{0%{transform:scale(.3) translateY(-30px);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+.gwarn{grid-column:1/-1;font:600 14.5px Inter;background:#fff3d6;border:2px solid #f3cf74;border-radius:12px;padding:8px 12px}
+.jempty{padding:30px!important;font-size:17px;color:var(--ink2)}
+
+/* 2-тапсырма: топ саны бойынша */
+.gt5.k3{grid-template-columns:repeat(3,1fr)}.gt5.k4{grid-template-columns:repeat(4,1fr)}.gt5.k5{grid-template-columns:repeat(5,1fr)}.gt5.k6{grid-template-columns:repeat(6,1fr)}
+.gt5.k6 .gtc{font-size:13.5px}.gt5.k6 .gtc b{font-size:16px}.gt5.k6 .gtc-img img{height:72px}
+.gtc-m{margin-top:5px;font:600 12.5px Inter;color:var(--ink2);line-height:1.35}
+.gtc-pdf{display:inline-block;margin-top:6px;font:800 13px Inter;color:#fff;background:var(--c);border-radius:9px;padding:4px 10px;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.roles em{margin-left:auto;font:600 13px Inter;font-style:normal;color:var(--ink2)}
+.gres.k3 .gc-img img,.gres.k4 .gc-img img,.gres.k5 .gc-img img{height:104px}
+.gres.k3 .gc-mem span,.gres.k4 .gc-mem span{font-size:17.5px;padding:5px 11px}
+.gres.k6 .gc-img img{height:66px}
