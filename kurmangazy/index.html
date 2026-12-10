@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Күй атасы – Құрманғазы</title>
+<meta name="claude:search" content="Қазақ тілінен 6-сыныпқа арналған электронды сабақ: «Күй атасы – Құрманғазы». 3D кітап сияқты ашылатын беттер, психологиялық ахуал, топқа бөлу генераторы, кітаппен жұмыс, топтық, жұптық, жеке тапсырмалар, «Жамбы ату» ойыны, домбыра рефлексиясы және мұғалімге арналған электронды журнал. Interactive Kazakh-language lesson styled like an old CD e-textbook on a warm steppe background.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a warm classroom e-textbook for 12-year-olds, projected by the teacher
+   IDEA the old CD e-textbook: a leather-bound book that opens; chapters on the left page, a page turns for every step of the lesson
+   PICTURE a 3D book and dombyra on the steppe at sunset; inside, each step is its own working object (clouds, chest, cards, jamby targets, dombyra frets)
+   COLOUR sand ground, dombyra wood brown, gold, ornament red; no blue
+   TYPE Rubik 800 for titles, Nunito for text (both carry Kazakh letters)
+   LAYOUT laptop: book with a 270px chapter page and a wide task page; phone: chapter strip on top, task page below */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6e6c8,#1b130c);--sky:light-dark(#fde9c9,#24180f);--sky2:light-dark(#f4c58e,#3a2415);
+--paper:light-dark(#fffaf0,#281d14);--paper2:light-dark(#f8ecd6,#2f2318);--card:light-dark(#fff3dd,#35271b);
+--ink:light-dark(#2b190b,#f5e8d3);--muted:light-dark(#6c4f32,#cdb594);--line:light-dark(#e5cfa8,#4e3a29);
+--wood:light-dark(#8b4d1f,#d28a4b);--woodd:light-dark(#5a2f12,#a5622e);--gold:light-dark(#b9821c,#e3b552);--gold2:#e8b84d;
+--red:light-dark(#a8361f,#ec7a5f);--ok:light-dark(#4f6e1f,#a9cf66);--okbg:light-dark(#eef3da,#2e3518);--badbg:light-dark(#fbe2da,#3e2018);
+--h1:light-dark(#f0c690,#4a3020);--h2:light-dark(#dca062,#3a2617);--h3:light-dark(#bf7c3e,#2c1d12);--sun:light-dark(#ffd27c,#e9a94e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:linear-gradient(180deg,var(--sky) 0,var(--sky2) 55vh,var(--bg) 100vh) fixed,var(--bg);color:var(--ink);font:17px/1.55 Nunito,"Segoe UI",Arial,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Rubik,Nunito,Arial,sans-serif;line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,42px);font-weight:800;color:var(--woodd)}
+h3{font-size:21px;font-weight:700;margin-bottom:8px}
+p{margin:0 0 12px}
+button{font:inherit;color:inherit;cursor:pointer}
+.steppe{position:fixed;left:0;right:0;bottom:0;height:42vh;z-index:0;pointer-events:none}
+.steppe svg{width:100%;height:100%}
+.defs{position:absolute;width:0;height:0}
+/* top bar */
+.top{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px max(3vw,16px);max-width:1320px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;flex:1 1 320px}
+.brand svg{width:30px;height:60px;flex:none;transform:rotate(18deg)}
+.brand h1{font-size:clamp(22px,2.6vw,30px);font-weight:800;color:var(--woodd)}
+.brand small{display:block;font-size:14px;color:var(--muted);font-weight:700}
+.tbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--wood);background:var(--paper);font-weight:800;font-size:15px}
+.tbtn:hover{background:var(--card)}
+.tbtn.solid{background:var(--wood);color:#fff8ea;border-color:var(--wood)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+/* the open book */
+.stage{position:relative;z-index:1;padding:0 max(3vw,12px) 60px}
+.binding{max-width:1320px;margin:0 auto;padding:12px;border-radius:22px;background:linear-gradient(135deg,#9a5427,#6b3415 55%,#4c230c);box-shadow:0 2px 0 #3d1c09,0 26px 50px -18px rgba(60,25,5,.55);transform:perspective(2200px) rotateX(1.5deg)}
+.book{display:grid;grid-template-columns:270px minmax(0,1fr);border-radius:12px;background:var(--paper);box-shadow:0 3px 0 #e8d4ae,0 6px 0 #d9bf92,0 9px 0 #c8a877;overflow:hidden}
+.toc{background:linear-gradient(to left,rgba(90,45,15,.2),transparent 46px),var(--paper2);padding:22px 0 22px 14px;border-right:1px solid var(--line)}
+.toc h3{font-size:18px;color:var(--muted);padding:0 14px 10px 8px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.toc button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;min-height:44px;padding:8px 12px;border:0;background:none;border-radius:10px 0 0 10px;font-weight:700;font-size:15.5px;color:var(--ink);position:relative}
+.toc button::before{content:"";flex:none;width:9px;height:9px;transform:rotate(45deg);background:var(--gold2);border-radius:2px}
+.toc button:hover{background:color-mix(in srgb,var(--wood) 10%,transparent)}
+.toc button.on{background:var(--wood);color:#fff8ea}
+.toc button.on::before{background:#fff2c9}
+.toc .pp{margin-left:auto;font-size:12.5px;font-weight:800;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--gold2) 30%,transparent);white-space:nowrap}
+.toc button.on .pp{background:rgba(255,255,255,.2)}
+.pwrap{position:relative;perspective:2400px;background:linear-gradient(to right,rgba(90,45,15,.16),transparent 54px),var(--paper)}
+.page{padding:30px clamp(18px,3.4vw,46px) 26px;min-height:620px}
+.flip{position:absolute;inset:0;z-index:5;transform-origin:left center;background:var(--paper);overflow:hidden;pointer-events:none;box-shadow:inset -40px 0 60px -30px rgba(80,40,10,.25);backface-visibility:hidden}
+.flip.go{animation:turn .75s cubic-bezier(.45,.05,.4,1) forwards}
+@keyframes turn{0%{transform:rotateY(0);filter:brightness(1)}60%{filter:brightness(.82)}100%{transform:rotateY(-178deg);filter:brightness(.7)}}
+.sec[hidden]{display:none}
+.lead{font-size:18px;max-width:70ch;color:var(--muted);margin:10px 0 20px}
+.pfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(18px,3.4vw,46px) 18px;border-top:1px dashed var(--line)}
+.pfoot .pg{font-weight:800;color:var(--muted)}
+.oyu{display:block;width:100%;height:24px;color:var(--gold2);opacity:.8}
+/* shared bits */
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:12px;border:0;background:var(--wood);color:#fff8ea;font-weight:800;font-size:16px;box-shadow:0 4px 0 var(--woodd);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--woodd)}
+.btn.ghost{background:var(--paper);color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.btn.gold{background:var(--gold2);color:#3b2207;box-shadow:0 4px 0 #9b6c12}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.code{display:inline-block;font-weight:800;color:var(--red);margin-right:6px}
+.desc{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.desc li{display:flex;gap:10px;align-items:baseline;padding:8px 12px;border-radius:10px;background:var(--paper);border:1px solid var(--line)}
+.desc li b{margin-left:auto;white-space:nowrap;color:var(--wood)}
+.note{font-size:14.5px;color:var(--muted)}
+.value{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;margin-top:22px;padding:14px 18px;border-radius:16px;background:linear-gradient(120deg,color-mix(in srgb,var(--gold2) 26%,var(--paper)),var(--paper));border:2px solid color-mix(in srgb,var(--gold2) 55%,transparent)}
+.value svg{width:56px;height:56px}
+.value h3{font-size:18px;margin:0 0 2px;color:var(--wood)}
+.value p{margin:0;font-size:16px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--paper);margin-top:8px}
+summary{cursor:pointer;font-weight:800}
+.empty{padding:12px 14px;border-radius:12px;background:var(--paper);border:1px dashed var(--wood);font-size:15px}
+.empty a{color:var(--wood);font-weight:800}
+/* 1 sky */
+.sky{position:relative;height:380px;border-radius:18px;overflow:hidden;background:linear-gradient(#ffe6b8,#f7b878 70%,#d98d4a);border:1px solid var(--line)}
+.sky .fog{position:absolute;inset:0;background:linear-gradient(#8e8b8a,#b9b0a6);transition:opacity .6s}
+.sky .sunb{position:absolute;left:50%;top:58%;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;background:radial-gradient(circle,#fff3c4 0,#ffd27c 45%,rgba(255,190,90,0) 70%);transition:transform .8s,opacity .8s}
+.sky .hill{position:absolute;left:0;bottom:0;width:100%;height:90px}
+.cloud{position:absolute;width:170px;height:100px;border:0;background:none;padding:0;transition:transform .7s,opacity .7s;animation:drift 6s ease-in-out infinite alternate}
+.cloud svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 6px 6px rgba(40,30,30,.25))}
+.cloud span{position:relative;display:block;padding-top:40px;font-weight:800;font-size:18px;color:#3e3a3a}
+.cloud.gone{transform:scale(1.5) translateY(-40px);opacity:0;pointer-events:none}
+@keyframes drift{to{transform:translateX(14px)}}
+.good{position:absolute;font-family:Rubik,sans-serif;font-weight:800;font-size:22px;color:#7a3a0d;background:rgba(255,248,228,.85);padding:6px 14px;border-radius:99px;animation:pop .6s both;white-space:nowrap}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.skymsg{position:absolute;left:50%;top:22px;transform:translateX(-50%);width:min(92%,560px);text-align:center;background:rgba(255,250,238,.92);border-radius:16px;padding:12px 18px;font-weight:700;color:#4a2a0e;animation:pop .6s both}
+.meter{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0 4px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--wood));transition:width .4s}
+/* 2 groups */
+textarea,input[type=text]{width:100%;font:16px/1.5 Nunito,Arial,sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:190px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{min-height:40px;padding:6px 14px;border-radius:99px;border:2px solid var(--wood);background:var(--paper);font-weight:700;font-size:15px}
+.chip.off{opacity:.45;text-decoration:line-through;border-style:dashed}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px;perspective:900px}
+.gcard ul{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.gcard{border-radius:16px;padding:14px;color:#fff8ea;box-shadow:0 6px 0 rgba(0,0,0,.18);min-height:180px}
+.gcard h3{font-size:22px;margin:0}
+.gcard p{font-size:13.5px;opacity:.9;margin:2px 0 10px}
+.gcard ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.gcard li{background:rgba(255,250,235,.95);color:#3a220d;border-radius:10px;padding:6px 10px;font-weight:700;animation:drop .55s both;animation-delay:var(--d,0s)}
+@keyframes drop{from{transform:rotateX(-90deg) translateY(-20px);opacity:0}to{transform:none;opacity:1}}
+.g0{background:linear-gradient(150deg,#d08a33,#a7621c)}
+.g1{background:linear-gradient(150deg,#b4432c,#80281a)}
+.g2{background:linear-gradient(150deg,#8c6a24,#5e4414)}
+/* 3 aims */
+.aimhero{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:24px;align-items:center}
+.aimhero svg.big{width:100%;height:330px;filter:drop-shadow(10px 14px 10px rgba(80,40,10,.3));animation:sway 5s ease-in-out infinite;transform-origin:50% 85%}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.aims{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.aims li{padding:12px 14px;border-radius:12px;background:var(--paper);border-left:6px solid var(--gold2)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{padding:5px 12px;border-radius:99px;background:var(--paper);border:1px solid var(--line);font-weight:700;font-size:15px}
+/* 4 chest */
+.chestbox{display:grid;place-items:center;min-height:330px;perspective:900px;background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--gold2) 30%,transparent),transparent 60%);border-radius:18px}
+.chest{position:relative;width:240px;height:170px;border:0;background:none;padding:0;transform-style:preserve-3d;transform:rotateX(-12deg) rotateY(-18deg);margin-top:60px}
+.cb{position:absolute;inset:50px 0 0 0;border-radius:6px 6px 12px 12px;background:linear-gradient(#a65a26,#6e3512);box-shadow:inset 0 -10px 0 rgba(0,0,0,.18),0 18px 20px -10px rgba(50,20,5,.6)}
+.cb::before{content:"";position:absolute;inset:14px 18px;border:3px solid var(--gold2);border-radius:6px}
+.cb svg{position:absolute;inset:20px 26px;width:calc(100% - 52px);height:calc(100% - 40px);color:var(--gold2)}
+.lid{position:absolute;left:-4px;right:-4px;top:0;height:56px;border-radius:40px 40px 6px 6px;background:linear-gradient(#c06d31,#8a4419);transform-origin:50% 100%;transition:transform .55s cubic-bezier(.3,1.4,.5,1);box-shadow:inset 0 6px 0 rgba(255,255,255,.18)}
+.lid::after{content:"";position:absolute;left:50%;bottom:-8px;width:26px;height:22px;margin-left:-13px;border-radius:5px;background:var(--gold2);box-shadow:inset 0 -4px 0 #9b6c12}
+.chest.open .lid{transform:rotateX(115deg)}
+.wcard{position:absolute;left:50%;bottom:120px;width:200px;margin-left:-100px;padding:16px 10px;border-radius:14px;background:#fffaf0;color:#3a1f08;text-align:center;font-family:Rubik,sans-serif;font-weight:800;font-size:26px;box-shadow:0 10px 24px rgba(60,30,5,.35);opacity:0;transform:translateY(60px) scale(.4);transition:transform .6s .25s cubic-bezier(.3,1.5,.5,1),opacity .4s .25s;pointer-events:none}
+.chest.open .wcard{opacity:1;transform:translateY(-40px) scale(1) rotateY(360deg)}
+.pick{font-family:Rubik,sans-serif;font-size:30px;font-weight:800;color:var(--wood);min-height:40px}
+.mean{margin-top:12px;padding:14px;border-radius:12px;background:var(--paper);border:2px dashed var(--gold2)}
+.mean b{color:var(--red)}
+/* scorer */
+.scorer{display:grid;gap:6px;max-height:420px;overflow:auto;padding-right:4px}
+.srow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 10px;border-radius:10px;background:var(--paper);border:1px solid var(--line)}
+.sname{font-weight:700;flex:1 1 120px}
+.sg{font-size:12.5px;font-weight:800;color:#fff8ea;padding:1px 8px;border-radius:99px}
+.pts{display:flex;gap:4px}
+.pt{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);background:var(--paper);font-weight:800}
+.pt.on{background:var(--wood);border-color:var(--wood);color:#fff8ea}
+/* 5 textbook */
+.bookpage{position:relative;padding:22px 24px;border-radius:6px 16px 16px 6px;background:linear-gradient(to right,rgba(120,70,20,.12),transparent 30px),#fffdf6;color:#2b1a0b;box-shadow:6px 6px 0 #ead7b4,12px 12px 0 #dcc196;font-size:17px;line-height:1.7}
+.bookpage p{text-indent:1.6em;margin:0 0 8px}
+.bookpage cite{display:block;text-align:right;font-style:italic;color:#6c4f32}
+.kw{border:0;font:inherit;line-height:inherit;background:none;color:inherit;padding:0 2px;border-radius:4px;cursor:pointer}
+.hl .kw{background:#ffe08a;box-shadow:0 2px 0 #d8a136}
+.hl .kw[data-t="Тарихи сөз"]{background:#f4c9a8;box-shadow:0 2px 0 #b05a2a}
+.kpop{position:absolute;z-index:3;width:min(300px,80%);padding:12px 14px;border-radius:12px;background:#3a2210;color:#fff4dd;font-size:15px;line-height:1.45;box-shadow:0 10px 20px rgba(0,0,0,.3)}
+.kpop b{color:#ffd27c}
+.theory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.theory div{padding:14px;border-radius:14px;background:var(--paper);border-top:6px solid var(--gold2)}
+.theory div+div{border-top-color:var(--red)}
+/* 6 group tasks */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab{min-height:46px;padding:8px 18px;border-radius:12px 12px 4px 4px;border:0;color:#fff8ea;font-family:Rubik,sans-serif;font-weight:700;font-size:17px;opacity:.6}
+.tab.on{opacity:1;transform:translateY(-3px);box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.fcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;perspective:1000px}
+.fc{height:130px;border:0;padding:0;background:none}
+.fci{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s}
+.fc.on .fci{transform:rotateY(180deg)}
+.fcf,.fcb{position:absolute;inset:0;display:grid;place-items:center;padding:10px;border-radius:14px;backface-visibility:hidden;font-weight:800;font-size:15.5px;text-align:center}
+.fcf{background:linear-gradient(150deg,#d08a33,#a7621c);color:#fff8ea}
+.fcb{background:#fff8e6;color:#3a1f08;border:3px solid #d08a33;transform:rotateY(180deg);font-weight:700;font-size:15px}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:p}
+.plan li{counter-increment:p;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--paper);border:2px solid var(--line);font-weight:700;transition:transform .25s}
+.plan li::before{content:counter(p) ".";font-family:Rubik,sans-serif;color:var(--red);font-weight:800;width:1.6em}
+.plan li span{flex:1}
+.plan li.ok{border-color:var(--ok);background:var(--okbg)}
+.plan li.no{border-color:var(--red);background:var(--badbg)}
+.mv{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:800}
+.sortz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.col{min-height:170px;padding:12px;border-radius:14px;border:3px dashed var(--line);background:var(--paper);text-align:left}
+.col h4{margin:0 0 8px;font-family:Rubik,sans-serif;font-size:18px}
+.col.tgt{border-color:var(--gold2);background:color-mix(in srgb,var(--gold2) 14%,var(--paper))}
+.pool{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);min-height:60px}
+.w{display:inline-flex;min-height:40px;align-items:center;padding:6px 12px;margin:3px;border-radius:10px;border:2px solid #8a5a2b;background:#fff6e2;color:#3a1f08;font-weight:700;font-size:15.5px}
+.w.sel{background:var(--gold2);transform:translateY(-3px)}
+.w.ok{border-color:#4f6e1f;background:#e8f0cf}
+.w.no{border-color:#a8361f;background:#fbded5}
+/* 7 pairs */
+.abai{padding:16px 18px;border-radius:14px;border:2px solid var(--line);background:var(--paper);font-size:15.5px}
+.abai h4{margin:0 0 8px;font-family:Rubik,sans-serif;font-size:18px;text-align:center}
+.abai p{margin:0 0 6px}
+.tmpl{display:grid;gap:8px}
+.tmpl div{padding:10px 14px;border-radius:12px;background:var(--paper);border-left:6px solid var(--wood)}
+.pairs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pairs span{padding:6px 12px;border-radius:99px;background:var(--paper);border:2px solid var(--gold2);font-weight:700;font-size:15px}
+/* 8 individual */
+.mtext{padding:18px 20px;border-radius:14px;background:#fffdf6;color:#2b1a0b;font-size:18px;line-height:2.1;border:1px solid var(--line)}
+.tk{border:0;background:none;padding:2px 3px;border-radius:6px;font:inherit;color:inherit;cursor:pointer}
+.tk:hover{background:#f6e7c8}
+.tk.m1{background:#e3b08c;box-shadow:0 2px 0 #9a4a1c}
+.tk.m2{background:#ffe08a;box-shadow:0 2px 0 #c8901b}
+.tk.right{outline:3px solid #4f6e1f}
+.tk.wrong{outline:3px solid #a8361f}
+.tk.miss{outline:3px dashed #a8361f}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:15px;font-weight:700;margin:10px 0}
+.legend i{display:inline-block;width:18px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+/* 9 game */
+.arena{position:relative;height:460px;border-radius:18px;overflow:hidden;background:linear-gradient(#ffe2ad,#f3b374 62%,#c98a4e 62%,#a86c38);border:1px solid var(--line);user-select:none}
+.arena .q{position:absolute;left:12px;right:12px;top:12px;text-align:center;font-family:Rubik,sans-serif;font-weight:800;font-size:clamp(19px,2.4vw,26px);color:#3a1f08;background:rgba(255,250,236,.9);border-radius:14px;padding:10px 14px;z-index:2}
+.bar{position:absolute;left:6%;right:6%;top:102px;height:12px;border-radius:6px;background:linear-gradient(#8b4d1f,#5a2f12)}
+.post{position:absolute;top:96px;width:14px;height:300px;background:linear-gradient(90deg,#6b3816,#9a5728);border-radius:4px}
+.targets{position:absolute;left:6%;right:6%;top:108px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.jt{position:relative;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:swing 2.4s ease-in-out infinite alternate}
+.jt:nth-child(2){animation-delay:-.8s}
+.jt:nth-child(3){animation-delay:-1.6s}
+.jt .rope{width:2px;height:44px;background:#5a2f12}
+.jt svg{width:96px;height:58px;filter:drop-shadow(0 6px 4px rgba(60,30,5,.35))}
+.jt b{display:block;margin-top:6px;padding:6px 10px;border-radius:10px;background:#fffaf0;color:#3a1f08;font-size:16px;max-width:100%;box-shadow:0 3px 0 #b88a4c}
+@keyframes swing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.jt.hit{animation:fall .9s forwards}
+.jt.hit b{background:#e8f0cf;box-shadow:0 3px 0 #4f6e1f}
+.jt.miss{animation:shake .4s}
+.jt.miss b{background:#fbded5}
+.jt.show b{outline:3px solid #4f6e1f}
+@keyframes fall{0%{transform:rotate(0)}30%{transform:rotate(20deg) scale(1.1)}100%{transform:translateY(40px) rotate(-5deg)}}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.bow{position:absolute;left:50%;bottom:10px;width:90px;height:90px;margin-left:-45px}
+.arrow{position:absolute;left:0;top:0;width:70px;height:12px;pointer-events:none;opacity:0;z-index:3}
+.gscore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.gscore div{padding:10px 12px;border-radius:12px;color:#fff8ea;font-weight:800;display:flex;justify-content:space-between;gap:8px;opacity:.65;transition:transform .2s}
+.gscore div.on{opacity:1;transform:scale(1.04);box-shadow:0 0 0 3px var(--gold2)}
+.gscore em{font-style:normal;font-family:Rubik,sans-serif;font-size:22px}
+.gend[hidden]{display:none}
+.gend{position:absolute;inset:0;z-index:4;display:grid;place-items:center;text-align:center;background:rgba(255,243,220,.94);color:#3a1f08;padding:20px}
+.gend h3{font-size:34px}
+.plus{position:absolute;font-family:Rubik,sans-serif;font-weight:800;font-size:30px;color:#4f6e1f;animation:up 1s forwards;z-index:4}
+@keyframes up{to{transform:translateY(-60px);opacity:0}}
+/* 10 reflection */
+.domfig{position:relative;height:250px}
+.domfig svg{position:absolute;inset:0;width:100%;height:100%}
+.fret{cursor:pointer}
+.fret rect.hit{fill:transparent}
+.fret line{stroke:#e8b84d;stroke-width:5;stroke-linecap:round}
+.fret.on line{stroke:#fff3c4;stroke-width:8}
+.fret text{font:800 22px Rubik,sans-serif;fill:#5a2f12;paint-order:stroke;stroke:#fff5df;stroke-width:5px}
+.stems{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:8px}
+.stems button{min-height:52px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font-weight:700;font-size:15px;text-align:left}
+.stems button.on{border-color:var(--wood);background:var(--wood);color:#fff8ea}
+.stem{margin-top:14px;padding:16px 20px;border-radius:16px;background:linear-gradient(120deg,#fff1d2,#ffe0ad);color:#3a1f08;font-family:Rubik,sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:700;min-height:70px}
+.votes{display:grid;gap:8px;margin-top:12px}
+.vrow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3em;gap:10px;align-items:center}
+.vrow button{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font-weight:700;text-align:left;padding:6px 12px;font-size:15px}
+.vbar{height:18px;border-radius:99px;background:var(--line);overflow:hidden}
+.vbar i{display:block;height:100%;border-radius:99px;transition:width .3s}
+.vrow output{font-weight:800;text-align:right}
+/* 11 homework */
+.hw{position:relative;padding:26px 24px 22px;border-radius:6px;background:#fff8dd;color:#3a1f08;box-shadow:0 14px 24px -12px rgba(80,40,10,.45);transform:rotate(-1deg);max-width:760px}
+.hw::before{content:"";position:absolute;left:50%;top:-12px;width:120px;height:28px;margin-left:-60px;background:rgba(232,184,77,.7);transform:rotate(2deg)}
+.hw h3{font-size:24px}
+/* 12 journal */
+.jt-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:16px;background:var(--paper)}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{background:var(--wood);color:#fff8ea;font-weight:800;font-size:14.5px;white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+tr.abs td{opacity:.5}
+.copyout{margin-top:10px;min-height:120px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:50;transform:translate(-50%,120px);padding:12px 20px;border-radius:14px;background:#3a2210;color:#fff4dd;font-weight:700;transition:transform .3s,opacity .3s;opacity:0}
+.toast.show{transform:translate(-50%,0);opacity:1}
+/* cover */
+.cover{position:fixed;inset:0;z-index:30;display:grid;place-items:center;overflow:hidden;background:linear-gradient(180deg,#fde9c9,#f4c58e 60%,#e2a160);transition:opacity .7s}
+.cover.out{opacity:0;pointer-events:none}
+.cover .steppe{position:absolute;height:48%}
+.cstage{position:relative;z-index:1;display:grid;justify-items:center;gap:26px;perspective:1600px}
+.cbook{position:relative;width:min(330px,72vw);aspect-ratio:3/4;transform-style:preserve-3d;animation:bob 6s ease-in-out infinite;transition:transform 1s}
+@keyframes bob{0%,100%{transform:rotateY(-26deg) rotateX(9deg) translateY(0)}50%{transform:rotateY(-16deg) rotateX(7deg) translateY(-12px)}}
+.cbook.open{animation:none;transform:rotateY(0) rotateX(0) translateX(40%) scale(1.04)}
+.cf{position:absolute;inset:0;border-radius:4px 14px 14px 4px}
+.cpage{transform:translateZ(16px);background:repeating-linear-gradient(#fffaf0 0 29px,#ecd9b6 29px 30px);padding:40px 26px;color:#5a2f12;font-family:Rubik,sans-serif;font-weight:700}
+.cback{transform:translateZ(-18px) rotateY(180deg);background:#5c2a10}
+.cspine{position:absolute;top:0;bottom:0;left:-18px;width:36px;background:linear-gradient(90deg,#4a1f08,#7a3714,#4a1f08);transform:rotateY(-90deg)}
+.cedge{position:absolute;top:6px;bottom:6px;right:-16px;width:32px;background:repeating-linear-gradient(90deg,#fff6e3 0 2px,#e4cfa6 2px 3px);transform:rotateY(90deg)}
+.cfront{transform:translateZ(18px);transform-origin:left center;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.5,.05,.3,1)}
+.cbook.open .cfront{transform:translateZ(18px) rotateY(-165deg)}
+.cout,.cin{position:absolute;inset:0;border-radius:4px 14px 14px 4px;backface-visibility:hidden}
+.cin{transform:rotateY(180deg);background:#f3dfb8;background-image:radial-gradient(circle at 50% 50%,rgba(168,54,31,.12) 0 30%,transparent 31%)}
+.cout{display:grid;grid-template-rows:auto 1fr auto;justify-items:center;text-align:center;padding:20px 18px;color:#ffe7a8;background:linear-gradient(135deg,#a3532a,#6d2c10 60%,#4f1d07);box-shadow:inset 0 0 0 8px #6d2c10,inset 0 0 0 11px #e8b84d,inset 6px 0 14px rgba(0,0,0,.35)}
+.cout small{font-weight:800;font-size:13px;color:#ffd98a;padding-top:12px}
+.cout h1{font-size:clamp(28px,5vw,40px);font-weight:800;color:#ffe39c;text-shadow:0 2px 0 #7a3a12,0 3px 0 #5a2a0c,0 6px 10px rgba(0,0,0,.45)}
+.cout svg{height:100%;max-height:200px;width:60px}
+.cout .sub{font-weight:700;font-size:14px;color:#ffe7b8;padding-bottom:12px}
+.cdom{position:absolute;right:-150px;bottom:-20px;width:90px;height:340px;transform:rotate(16deg);filter:drop-shadow(12px 16px 10px rgba(80,40,10,.35));animation:sway 5s ease-in-out infinite}
+.cbtn{position:relative;z-index:2;font-size:20px;padding:14px 30px}
+.cover .note{color:#6c4f32;font-weight:700}
+@media (max-width:980px){.book{grid-template-columns:minmax(0,1fr)}.toc{padding:12px;border-right:0;border-bottom:1px solid var(--line);background:var(--paper2)}.toc h3{display:none}.toc ol{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}.toc li{flex:none}.toc button{border-radius:10px;white-space:nowrap}.pwrap{background:var(--paper)}.cdom{display:none}}
+@media (max-width:760px){.grid2,.aimhero,.theory,.sortz{grid-template-columns:minmax(0,1fr)}.aimhero svg.big{height:220px}.groups{grid-template-columns:minmax(0,1fr)}.page{min-height:0}.binding{padding:6px;transform:none}.vrow{grid-template-columns:minmax(0,1fr) 3em}.vrow .vbar{grid-column:1/-1;grid-row:2}.gscore{grid-template-columns:minmax(0,1fr)}.jt svg{width:70px;height:44px}.jt b{font-size:14px}.cbook.open{transform:rotateY(0) translateX(30%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.flip{display:none}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+ <defs>
+  <linearGradient id="wd" x1="0" x2="1"><stop offset="0" stop-color="#e0a565"/><stop offset=".45" stop-color="#a95f27"/><stop offset="1" stop-color="#5a2a0c"/></linearGradient>
+  <linearGradient id="nk" x1="0" x2="1"><stop offset="0" stop-color="#8a4a1c"/><stop offset="1" stop-color="#4a2309"/></linearGradient>
+  <linearGradient id="slv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9cdd3"/><stop offset="1" stop-color="#7d828a"/></linearGradient>
+  <pattern id="oyu" width="48" height="24" patternUnits="userSpaceOnUse"><path d="M24 23C24 13 16 6 10 9 5 11 7 18 12 16M24 23C24 13 32 6 38 9 43 11 41 18 36 16M0 23H48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></pattern>
+  <symbol id="dom" viewBox="0 0 100 400">
+   <path d="M42 10Q50 0 58 10L61 52H39Z" fill="url(#nk)"/>
+   <circle cx="36" cy="22" r="5" fill="#e8b84d"/><circle cx="64" cy="22" r="5" fill="#e8b84d"/><circle cx="36" cy="38" r="5" fill="#e8b84d"/><circle cx="64" cy="38" r="5" fill="#e8b84d"/>
+   <rect x="43" y="48" width="14" height="196" rx="3" fill="url(#nk)"/>
+   <g stroke="#e8b84d" stroke-width="2"><path d="M43 74h14M43 98h14M43 120h14M43 141h14M43 160h14M43 178h14M43 195h14M43 211h14M43 226h14"/></g>
+   <path d="M50 228C20 230 7 268 9 310 11 356 31 394 50 394 69 394 89 356 91 310 93 268 80 230 50 228Z" fill="url(#wd)"/>
+   <path d="M50 228C74 232 90 266 91 310 92 356 70 392 50 394 64 380 74 350 74 310 74 270 64 240 50 228Z" fill="#3e1a05" opacity=".25"/>
+   <path d="M22 262C16 284 17 320 26 346" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".28"/>
+   <circle cx="50" cy="300" r="13" fill="none" stroke="#e8b84d" stroke-width="2.5"/><path d="M50 290C44 296 44 304 50 310 56 304 56 296 50 290Z" fill="#e8b84d"/>
+   <rect x="38" y="352" width="24" height="6" rx="2" fill="#2d1404"/>
+   <path d="M48 14V374M52 14V374" stroke="#fff3d6" stroke-width=".9"/>
+  </symbol>
+  <symbol id="jam" viewBox="0 0 100 60"><ellipse cx="50" cy="50" rx="38" ry="7" fill="#000" opacity=".15"/><path d="M4 30Q10 6 24 18Q36 10 50 10Q64 10 76 18Q90 6 96 30Q50 58 4 30Z" fill="url(#slv)" stroke="#6f747c" stroke-width="2"/><ellipse cx="50" cy="22" rx="18" ry="8" fill="#e8ebef" stroke="#8a8f97" stroke-width="1.5"/><path d="M14 26Q20 18 26 24" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="shan" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#e8b84d"/><circle cx="32" cy="32" r="20" fill="none" stroke="#7a3a12" stroke-width="4"/><path d="M12 32H52M32 12V52M18 18L46 46M46 18L18 46" stroke="#7a3a12" stroke-width="3.5"/><circle cx="32" cy="32" r="6" fill="#a8361f"/></symbol>
+ </defs>
+</svg>
+
+<div class="steppe" aria-hidden="true"><svg viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice"><circle cx="1110" cy="190" r="96" fill="var(--sun)" opacity=".75"/><path d="M0 250Q200 170 420 220T860 200T1440 210V400H0Z" fill="var(--h1)"/><g fill="var(--h2)" opacity=".95"><path d="M0 300Q260 230 520 280T1040 270T1440 280V400H0Z"/></g><g fill="var(--h3)"><path d="M250 262Q275 236 300 262Z M250 262h50v18h-50Z M320 268Q340 248 360 268Z M320 268h40v14h-40Z"/></g><path d="M0 350Q300 300 700 340T1440 330V400H0Z" fill="var(--h3)"/></svg></div>
+
+<!-- cover -->
+<div class="cover" id="cover">
+ <div class="steppe" aria-hidden="true"><svg viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice"><circle cx="1110" cy="170" r="110" fill="#ffd27c" opacity=".85"/><path d="M0 250Q200 170 420 220T860 200T1440 210V400H0Z" fill="#f0c690"/><path d="M0 300Q260 230 520 280T1040 270T1440 280V400H0Z" fill="#dca062"/><g fill="#a5622e"><path d="M210 285Q240 252 270 285Z M210 285h60v22h-60Z M290 292Q314 266 338 292Z M290 292h48v18h-48Z"/></g><path d="M0 350Q300 300 700 340T1440 330V400H0Z" fill="#bf7c3e"/></svg></div>
+ <div class="cstage">
+  <div class="cbook" id="cbook">
+   <div class="cf cback"></div>
+   <div class="cspine"></div>
+   <div class="cedge"></div>
+   <div class="cf cpage">Мазмұны<br><span style="font-size:14px;font-weight:600">Психологиялық ахуал<br>Топқа бөлу<br>Тақырып пен мақсат<br>Үй жұмысы<br>Кітаппен жұмыс…</span></div>
+   <div class="cf cfront">
+    <div class="cout">
+     <small>Қазақ тілі · 6 сынып</small>
+     <div style="display:grid;align-content:center;gap:10px;justify-items:center;min-height:0">
+      <h1>Күй атасы – Құрманғазы</h1>
+      <svg viewBox="0 0 100 400" aria-hidden="true"><use href="#dom"/></svg>
+     </div>
+     <div class="sub">Электронды сабақ</div>
+    </div>
+    <div class="cin"></div>
+   </div>
+   <svg class="cdom" viewBox="0 0 100 400" aria-hidden="true"><use href="#dom"/></svg>
+  </div>
+  <button class="btn gold cbtn" id="openBook" type="button">Сабақты ашу</button>
+ </div>
+</div>
+
+<header class="top">
+ <div class="brand"><svg viewBox="0 0 100 400" aria-hidden="true"><use href="#dom"/></svg><div><h1>Күй атасы – Құрманғазы</h1><small>Қазақ тілі, 6 сынып · электронды сабақ</small></div></div>
+ <div class="row">
+  <button class="tbtn" type="button" id="playMotif">Домбыра үні</button>
+  <button class="tbtn" type="button" id="fs">Толық экран</button>
+  <button class="tbtn solid" type="button" data-go="jurnal">Электронды журнал</button>
+ </div>
+</header>
+
+<main class="stage">
+<div class="binding"><div class="book">
+ <nav class="toc" aria-label="Мазмұны"><h3>Мазмұны</h3><ol id="tocList"></ol></nav>
+ <div class="pwrap"><div class="flip" id="flip"></div><div class="page" id="page">
+
+<!-- 1 -->
+<section class="sec" id="s-ahual" hidden>
+ <h2>Көңіл аспанын тазартайық</h2>
+ <p class="lead">Сабақ алдында көңілді бұлттай басқан сезімдерді тазартамыз. Әр оқушы бір бұлтты басып, оны шуақты сөзге айналдырады. Бұлт кеткенде дала күні ашылады.</p>
+ <div class="sky" id="sky">
+  <div class="sunb" id="sunb"></div>
+  <div class="fog" id="fog"></div>
+  <svg class="hill" viewBox="0 0 800 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50Q200 10 400 45T800 35V90H0Z" fill="#c98a4e"/><path d="M0 70Q300 40 800 65V90H0Z" fill="#a86c38"/></svg>
+  <div id="clouds"></div>
+ </div>
+ <div class="meter"><i id="skyMeter" style="width:0"></i></div>
+ <div class="row" style="justify-content:space-between"><span class="note" id="skyCount">Тазартылды: 0 / 6</span><button class="btn ghost" type="button" id="skyReset">Қайтадан бастау</button></div>
+ <div class="value"><svg aria-hidden="true"><use href="#shan"/></svg><div><h3>Адал азамат</h3><p>Бір-бірімізге жылы сөз айтайық: «Мен сені тыңдаймын, қажет болса көмектесемін». Адал азамат — сөзіне берік, досына қамқор, ісіне жауапты адам.</p></div></div>
+</section>
+
+<!-- 2 -->
+<section class="sec" id="s-toptar" hidden>
+ <h2>Үш топқа бөлу</h2>
+ <p class="lead">Оқушылардың есімдерін өзіңіз енгізіңіз (әр жолға бір есім). Сабаққа келмеген оқушыны басып, тізімнен уақытша шығарыңыз. Топ атаулары — Құрманғазы күйлерінің аттары.</p>
+ <div class="grid2">
+  <div class="panel">
+   <label for="names"><h3>Оқушылар тізімі</h3></label>
+   <textarea id="names" placeholder="Әр жолға бір есім жазыңыз"></textarea>
+   <div class="row" style="margin-top:10px"><button class="btn" type="button" id="saveNames">Тізімді сақтау</button><span class="note" id="nCount"></span></div>
+  </div>
+  <div class="panel">
+   <h3>Сабақта отырғандар</h3>
+   <p class="note">Есімді басу — сабаққа келмеді деп белгілеу.</p>
+   <div class="chips" id="chips"></div>
+   <div class="row" style="margin-top:16px"><button class="btn gold" type="button" id="mkGroups" style="font-size:18px">Топқа бөлу</button><span class="note">Әр басқан сайын жаңа құрам шығады</span></div>
+  </div>
+ </div>
+ <div class="groups" id="groups"></div>
+</section>
+
+<!-- 3 -->
+<section class="sec" id="s-maqsat" hidden>
+ <div class="aimhero">
+  <div>
+   <p class="note" style="font-weight:800;margin-bottom:6px">Сабақ тақырыбы</p>
+   <h2 style="font-size:clamp(34px,4.6vw,54px)">Күй атасы – Құрманғазы</h2>
+   <h3 style="margin-top:22px">Оқу мақсаттары</h3>
+   <ul class="aims">
+    <li><span class="code">6.2.7.1</span>Энциклопедия, сөздік, балаларға арналған газет-журналдардан қажетті ақпараттарды алу, авторына сілтеме жасау.</li>
+    <li><span class="code">6.3.1.1</span>Әртүрлі жанрдағы мәтіндерді жазу үшін құрылымын ескере отырып, қарапайым жоспар құру.</li>
+    <li><span class="code">6.4.3.1</span>Көнерген сөз, эвфемизм, дисфемизм, табу сөздердің қолданыс аясын түсіну және ажырата білу.</li>
+   </ul>
+  </div>
+  <svg class="big" viewBox="0 0 100 400" aria-hidden="true"><use href="#dom"/></svg>
+ </div>
+ <div class="grid2" style="margin-top:20px">
+  <div class="panel"><h3>Сабақ мақсаты</h3><p style="margin:0">Энциклопедиялық мәтіннен Құрманғазы туралы қажетті деректерді алып, дереккөзге сілтеме жасайды; өмірбаян жазу үшін мәтін құрылымына сай қарапайым жоспар құрады; көнерген сөздерді мәтіннен тауып, архаизм мен тарихи сөзге ажыратып, қолданыс аясын түсіндіреді.</p></div>
+  <div class="panel"><h3>Тірек сөздер</h3><div class="tags"><span>күй</span><span>күйші</span><span>көнерген сөздер</span><span>архаизм</span><span>тарихи сөз</span><span>дереккөз</span><span>сілтеме</span><span>жоспар</span><span>өмірбаян</span></div>
+  <h3 style="margin-top:16px">Құндылық</h3><p style="margin:0">«Адал азамат»: әділдік, жауапкершілік, туған елге сүйіспеншілік.</p></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="sec" id="s-uy" hidden>
+ <h2>Үй жұмысын өзектендіру: «Сандық сыры»</h2>
+ <p class="lead">Өткен сабақтың үй жұмысы — оқулықтың 83-бетіндегі 5-тапсырма: ақын қыздар туралы ауыз әдебиеті үлгілерінен мысал жазу немесе Қ. Жұмаділов мәтінінен көнерген сөздерді тауып, түріне қарай ажырату.</p>
+ <div class="grid2">
+  <div>
+   <div class="chestbox"><button class="chest" id="chest" type="button" aria-label="Сандықты ашу"><span class="wcard" id="wcard">…</span><span class="cb"><svg aria-hidden="true"><rect width="100%" height="100%" fill="url(#oyu)"/></svg></span><span class="lid"></span></button></div>
+   <ol class="note" style="margin:12px 0 0;padding-left:20px"><li>Мұғалім кезекті оқушыны таңдайды.</li><li>Оқушы сандықты ашып, шыққан сөздің мағынасы мен түрін айтады.</li><li>Өз үй жұмысынан тағы бір көнерген сөз келтіреді.</li></ol>
+  </div>
+  <div>
+   <div class="panel">
+    <div class="row" style="justify-content:space-between"><button class="btn" type="button" id="pickBtn">Оқушыны таңдау</button><button class="btn gold" type="button" id="chestBtn">Сандықты ашу</button></div>
+    <div class="pick" id="pickName" style="margin-top:12px" aria-live="polite"></div>
+    <button class="btn ghost" type="button" id="meanBtn" style="margin-top:10px">Түсіндірмесін көрсету</button>
+    <div class="mean" id="mean" hidden></div>
+   </div>
+   <h3 style="margin-top:18px">Дескриптор</h3>
+   <ul class="desc"><li>Үй жұмысындағы көнерген сөзді атап, мағынасы мен түрін (архаизм / тарихи сөз) түсіндіреді <b>1 балл</b></li></ul>
+   <h3 style="margin-top:18px">Бағалау · 1 балл</h3>
+   <div class="scorer" data-task="t1"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="sec" id="s-kitap" hidden>
+ <h2>Кітаппен жұмыс: мәтінді түсініп оқу</h2>
+ <p class="lead">Оқулық, 83–84-беттер, 1-тапсырма. Мәтінді түсініп оқып, стилін анықтаңдар. Белгіленген көнерген сөздерді басып, мағынасын біліңдер.</p>
+ <div class="row" style="margin-bottom:14px"><button class="btn gold" type="button" id="hlBtn">Көнерген сөздерді белгілеу</button><span class="legend"><span><i style="background:#f4c9a8"></i>тарихи сөз</span><span><i style="background:#ffe08a"></i>архаизм / көнерген сөз</span></span></div>
+ <div class="grid2">
+  <div class="bookpage" id="bookText">
+   <p>Құрманғазының бала кезінен-ақ ең айтқыш тілі, ең сезімтал тілі қос ішекті домбыра көмегімен шығатын күй тілі еді. Сондықтан да ол <button class="kw" type="button" data-t="Архаизм" data-m="дала, шексіз кең жазира (қазір «дала» дейміз)">сахараның</button> <button class="kw" type="button" data-t="Көнерген сөз" data-m="өнерде аса шебер, дарынды">дәулескер</button> күйшісі Соқыр Есжанды алғаш көргенде, домбырасының тілі мен ділін түсініп, ұйып тыңдайды. Оның күйлерінен уақыттың ең шыншыл сырын ұғады. Ал Құрманғазыны күй өнеріне баулыған ұстазы Ұзақ болатын.</p>
+   <p>1830 жылы Исатай Тайманұлы және оның жан досы, дауылпаз ақын Махамбет Өтемісұлы бастаған Жәңгір <button class="kw" type="button" data-t="Тарихи сөз" data-m="бұрынғы мемлекет, ел билеушісі; қазір мұндай лауазым жоқ">ханға</button> қарсы шаруалар көтерілісіне Құрманғазы да қатысады. Сол жылдары «Кішкентай» деген күй шығарады. 1857 жылы оны түрмеге отырғызады. Сібірге айдатайын деп жатқан жерінен қашып құтылады. Екінші рет Құрманғазыны Орынбор түрмесіне қамайды, бірақ <button class="kw" type="button" data-t="Тарихи сөз" data-m="патшалық Ресейде үлкен өлкені басқарған әскери-әкімшілік лауазым">генерал-губернатор</button> Перовскийдің қолдауымен құтқарылады.</p>
+   <p>Құрманғазының ғұмыр кешкен уақыты, әсіресе оң-солын танып, тіршілікке белсене араласа бастаған кезі мейлінше күрделі еді. Бұл кезең <button class="kw" type="button" data-t="Тарихи сөз" data-m="патша билеген Ресей мемлекеті (1917 жылға дейін)">патшалық</button> Ресей жүргізген отаршыл саясаттың ең бір қарқын алған, әбден құныққан, шектен шыға басынған кезі болатын. Қашанда ел басына келген <button class="kw" type="button" data-t="Архаизм" data-m="апат, қасірет, ауыр кезең">нәубеттің</button> ауырлық тауқыметі, ең алдымен, еңсесі биік ерлердің иығына түсетін әдеті. Сұм тағдыр Құрманғазыны да от-жалынымен шарпымай өтпеді. Оның «Түрмеден қашқан», «Кісен ашқан», «Ертең кетем», «Пәбескі», «Терезеден-есіктен», «Бозшолақ», «Бұқтым-бұқтым», «Аман бол, шешем, аман бол», «Қайран шешем» сияқты күйлері заман басқа салған <button class="kw" type="button" data-t="Архаизм" data-m="бәле-жала, ауыр күн, қиын заман">зобалаңның</button> бір-бір бекеті сияқты. Ол қатал тағдырдың кез келген талқысына өнерімен жауап беріп, белгі қалдырып отырған.</p>
+   <cite>(«Қазақ мәдениеті» энциклопедиясынан)</cite>
+  </div>
+  <div>
+   <h3>Мәтін бойынша сұрақтар</h3>
+   <details><summary>1. Құрманғазы өмір сүрген кезең қандай кез еді?</summary><p style="margin:8px 0 0">Патшалық Ресейдің отаршыл саясаты күшейген, ел басына нәубет төнген ауыр кезең еді.</p></details>
+   <details><summary>2. Күйлерінің атауларынан не аңғардыңдар?</summary><p style="margin:8px 0 0">Күй аттары оның өз тағдырын баяндайды: түрме, қуғын, кісен, анасын сағыну. Әр күй — заман зобалаңының бір бекеті.</p></details>
+   <details><summary>3. Мәтіннің стилі қандай?</summary><p style="margin:8px 0 0">Ғылыми стиль (энциклопедиялық мәтін): нақты жылдар, есімдер, деректер берілген.</p></details>
+   <details><summary>4. Ақпарат қайдан алынған? Сілтеме қалай жасалады?</summary><p style="margin:8px 0 0">«Қазақ мәдениеті» энциклопедиясынан. Сілтеме — ақпараттың қай кітаптан, қай автордан алынғанын көрсету: (Дереккөз атауы, жылы, беті).</p></details>
+   <div class="theory">
+    <div><h3>Архаизмдер</h3><p style="margin:0">Заты, ұғымы қазір де бар, бірақ атауы басқа сөзбен ауысқан сөздер. <b>сахара → дала, сәйгүлік → жүйрік ат, жандарал → генерал</b></p></div>
+    <div><h3>Тарихи сөздер</h3><p style="margin:0">Заты да, атауы да тарихта қалған, қазір күнделікті қолданылмайтын сөздер. <b>хан, болыс, старшын, сауыт, жамбы</b></p></div>
+   </div>
+  </div>
+ </div>
+ <div class="value"><svg aria-hidden="true"><use href="#shan"/></svg><div><h3>Адал азамат · құндылық сәті</h3><p>Құрманғазы әділетсіздікке бас имей, халықтың мұңын күйге қосты. Адал азамат — әділдікті қорғайтын, сөзі мен ісі бір адам. Ойланайық: әділетсіздікті көрсең, қалай әрекет етесің?</p></div></div>
+</section>
+
+<!-- 6 -->
+<section class="sec" id="s-top" hidden>
+ <h2>Топтық жұмыс</h2>
+ <p class="lead">Әр топ өз тапсырмасын оқулықтағы мәтінмен жұмыс жасап орындайды. Дескриптор жұмыс барысын тексеру үшін берілген, балл қойылмайды. Жұмыс парағы — PDF.</p>
+ <div class="tabs" id="gtabs"><button class="tab g0 on" type="button" data-g="0">«Сарыарқа»</button><button class="tab g1" type="button" data-g="1">«Адай»</button><button class="tab g2" type="button" data-g="2">«Балбырауын»</button></div>
+ <div class="gpanel" data-g="0">
+  <div class="grid2">
+   <div><h3>«Сарыарқа»: Дерек іздеушілер</h3><p><span class="code">6.2.7.1</span>Энциклопедиялық мәтіннен Құрманғазы туралы деректерді тауып, «Дерек картасын» толтырыңдар. Соңында дереккөзге сілтеме жасаңдар. Карточканы басса, үлгі жауап ашылады.</p><p class="note" id="gm0"></p>
+    <div class="fcards" id="fcards"></div></div>
+   <div><h3>Дескриптор</h3><ul class="desc"><li>Мәтіннен Құрманғазы туралы кемінде 5 деректі табады</li><li>Деректерді «Дерек картасына» дұрыс орналастырады</li><li>Дереккөзге сілтеме жасайды</li><li>Жұмысты топ атынан таныстырады</li></ul></div>
+  </div>
+ </div>
+ <div class="gpanel" data-g="1" hidden>
+  <div class="grid2">
+   <div><h3>«Адай»: Жоспар шеберлері</h3><p><span class="code">6.3.1.1</span>Мәтінді мағыналық бөліктерге бөліп, Құрманғазының өмірбаянын жазуға арналған қарапайым жоспар құрыңдар. Төмендегі жоспар тармақтарын дұрыс ретке келтіріңдер.</p><p class="note" id="gm1"></p>
+    <ul class="plan" id="plan"></ul>
+    <div class="row" style="margin-top:12px"><button class="btn" type="button" id="planCheck">Тексеру</button><button class="btn ghost" type="button" id="planMix">Араластыру</button><span class="note" id="planRes"></span></div></div>
+   <div><h3>Дескриптор</h3><ul class="desc"><li>Мәтінді мағыналық бөліктерге бөледі</li><li>Әр бөлікке ат қояды</li><li>Жоспар тармақтарын оқиға ретімен орналастырады</li><li>Жоспар бойынша мәтінді қысқаша айтып береді</li></ul></div>
+  </div>
+ </div>
+ <div class="gpanel" data-g="2" hidden>
+  <h3>«Балбырауын»: Сөз зергерлері</h3>
+  <p><span class="code">6.4.3.1</span>Оқулық, 84-бет, 2-тапсырма. Берілген көнерген сөздерді екі топқа бөліп, кестеге жазыңдар. Сөзді басып, сосын бағанды басыңдар (немесе сүйреп апарыңдар).</p><p class="note" id="gm2"></p>
+  <div class="pool" id="pool"></div>
+  <div class="sortz"><div class="col" data-c="a" role="button" tabindex="0"><h4>Архаизмдер</h4><div class="cw"></div></div><div class="col" data-c="t" role="button" tabindex="0"><h4>Тарихи сөздер</h4><div class="cw"></div></div></div>
+  <div class="row" style="margin-top:12px"><button class="btn" type="button" id="sortCheck">Үлгі жауаппен салыстыру</button><button class="btn ghost" type="button" id="sortReset">Қайта бастау</button><span class="note" id="sortRes"></span></div>
+  <h3 style="margin-top:16px">Дескриптор</h3><ul class="desc"><li>Архаизмдерді табады</li><li>Тарихи сөздерді табады</li><li>Екі топтың айырмашылығын түсіндіреді</li><li>Бір сөздің мағынасын сөздіктен тауып, дереккөзге сілтеме жасайды</li></ul>
+ </div>
+ <div class="value"><svg aria-hidden="true"><use href="#shan"/></svg><div><h3>Адал азамат · бірлік пен еңбек</h3><p>Топта әркім өз үлесін адал қосады, біреудің еңбегін иемденбейді. Бағалау кезінде достарымызды әділ бағалаймыз: «Екі жұлдыз, бір тілек».</p></div></div>
+</section>
+
+<!-- 7 -->
+<section class="sec" id="s-jup" hidden>
+ <h2>Жұптық жұмыс: Құрманғазының өмірбаяны</h2>
+ <p class="lead">Оқулық, 84-бет, 3–4-тапсырмалар. Абайдың өмірбаянын үлгі ретінде алып, Құрманғазының өмірбаянын жоспар бойынша жазыңдар. Сосын өздерің жазған өмірбаяннан көнерген сөздерді анықтаңдар.</p>
+ <div class="row" style="margin-bottom:12px"><button class="btn gold" type="button" id="mkPairs">Жұпқа бөлу</button><span class="note">Жұптар топ ішінде құрылады</span></div>
+ <div class="pairs" id="pairs"></div>
+ <div class="grid2" style="margin-top:16px">
+  <div>
+   <div class="abai"><h4>Үлгі: Абай (Ибраһим) Құнанбайұлы</h4>
+    <p><b>Туған жері:</b> қазіргі Шығыс Қазақстан облысы Абай ауданы.</p>
+    <p><b>Тұлғалық даралығы:</b> қазақ халқының ұлы ақыны, кемеңгер ойшыл, жазба әдебиетінің негізін салушы, аудармашы, ағартушы ұстаз, әділ би, заңгер, қоғам қайраткері.</p>
+    <p><b>Өмір жолы:</b> Абай медреседе 3 жыл, Семейдегі «Приходская школада» 3 ай оқиды. 13 жасынан бастап әке ықпалымен оқудан қол үзіп, ел басқару ісіне араласады…</p>
+    <p><b>Шығармашылығы:</b> Абай қазақ өлеңі үлгісін жаңаша тұрғыдан байытты. Поэмалар мен қарасөздер жазды. Аудармамен айналысты. Абай поэзиясы өзінен кейінгі ақындарға жаңа серпін әкелді.</p>
+    <p>Ұлы ақын 1904 жылы қайтыс болды.</p></div>
+   <details><summary>Көмекші деректер</summary><p style="margin:8px 0 0">Құрманғазы Сағырбайұлы (1818–1889) — күйші, композитор. Туған жері: бұрынғы Бөкей ордасы, қазіргі Батыс Қазақстан облысы Жаңақала ауданы. Ұстазы — Ұзақ күйші. 1830 жылғы Исатай–Махамбет көтерілісіне қатысқан. Бірнеше рет түрмеге қамалған. 60-тан астам күй шығарған: «Сарыарқа», «Адай», «Балбырауын», «Кішкентай», «Түрмеден қашқан». Астрахан облысындағы Алтынжар деген жерде жерленген. Дереккөз: «Қазақ мәдениеті» энциклопедиясы.</p></details>
+  </div>
+  <div>
+   <h3>Өмірбаян жоспары</h3>
+   <div class="tmpl"><div><b>Туған жері, жылдары:</b> …</div><div><b>Тұлғалық даралығы:</b> …</div><div><b>Өмір жолы:</b> …</div><div><b>Шығармашылығы:</b> …</div></div>
+   <h3 style="margin-top:16px">Дескриптор</h3>
+   <ul class="desc"><li>Туған жерін, өмір сүрген жылдарын көрсетеді <b>1 балл</b></li><li>Тұлғалық даралығы мен өмір жолын жоспарға сай жазады <b>1 балл</b></li><li>Шығармашылығын (күйлерін) атап, дереккөзге сілтеме жасайды <b>1 балл</b></li><li>Жазған өмірбаянынан көнерген сөздерді анықтайды <b>1 балл</b></li></ul>
+  </div>
+ </div>
+ <h3 style="margin-top:18px">Бағалау · 4 балл</h3>
+ <div class="scorer" data-task="t3"></div>
+</section>
+
+<!-- 8 -->
+<section class="sec" id="s-jeke" hidden>
+ <h2>Жеке жұмыс: көнерген сөздерді ажырат</h2>
+ <p class="lead">Мәтінді оқып, көнерген сөздерді тап. Тарихи сөзді бір рет, архаизмді екі рет бас. Жазбаша тапсырмаларды жұмыс парағына орында.</p>
+ <div class="legend"><span><i style="background:#e3b08c"></i>1 рет басу — тарихи сөз</span><span><i style="background:#ffe08a"></i>2 рет басу — архаизм</span><span>3 рет басу — белгіні алу</span></div>
+ <div class="mtext" id="mtext"></div>
+ <div class="row" style="margin-top:12px"><button class="btn" type="button" id="mCheck">Тексеру</button><button class="btn ghost" type="button" id="mReset">Тазалау</button><span class="note" id="mRes"></span></div>
+ <div class="grid2" style="margin-top:18px">
+  <div><h3>Тапсырмалар</h3><ol style="margin:0;padding-left:22px;display:grid;gap:6px"><li>Мәтіннен тарихи сөздерді тап.</li><li>Мәтіннен архаизмдерді тап.</li><li>Архаизм мен тарихи сөздің айырмашылығын 1–2 сөйлеммен түсіндір.</li><li>Бір көнерген сөздің мағынасын сөздіктен тауып жаз, дереккөзін көрсет.</li><li>Бір көнерген сөзбен Құрманғазы туралы сөйлем құра.</li></ol></div>
+  <div><h3>Дескриптор</h3><ul class="desc"><li>Тарихи сөздерді табады <b>1 балл</b></li><li>Архаизмдерді табады <b>1 балл</b></li><li>Екеуінің айырмашылығын түсіндіреді <b>1 балл</b></li><li>Сөздіктен мағынасын алып, сілтеме жасайды <b>1 балл</b></li><li>Көнерген сөзбен сөйлем құрайды <b>1 балл</b></li></ul></div>
+ </div>
+ <h3 style="margin-top:18px">Бағалау · 5 балл</h3>
+ <div class="scorer" data-task="t4"></div>
+</section>
+
+<!-- 9 -->
+<section class="sec" id="s-bekitu" hidden>
+ <h2>Бекіту: «Жамбы ату» ойыны</h2>
+ <p class="lead">Ертеде мергендер ағашқа ілінген күміс жамбыны атып түсірген. Біз дұрыс жауап жазылған жамбыны «атамыз». Топтар кезекпен атады, әр дұрыс жауап — бір ұпай.</p>
+ <div class="arena" id="arena">
+  <div class="q" id="gq">Ойынды бастау үшін «Бастау» батырмасын басыңыз</div>
+  <div class="post" style="left:5%"></div><div class="post" style="right:5%"></div><div class="bar"></div>
+  <div class="targets" id="targets"></div>
+  <svg class="bow" viewBox="0 0 90 90" aria-hidden="true"><path d="M15 75Q45 -5 75 75" fill="none" stroke="#5a2f12" stroke-width="7" stroke-linecap="round"/><path d="M15 75L75 75" stroke="#fff3d6" stroke-width="2"/><path d="M45 90V40" stroke="#3a1f08" stroke-width="4"/><path d="M38 48L45 34 52 48Z" fill="#9aa0a8"/></svg>
+  <svg class="arrow" id="arrow" viewBox="0 0 70 12" aria-hidden="true"><path d="M0 6H58" stroke="#5a2f12" stroke-width="3"/><path d="M56 1L70 6 56 11Z" fill="#8a8f97"/><path d="M0 1L8 6 0 11M5 1L13 6 5 11" stroke="#a8361f" stroke-width="2" fill="none"/></svg>
+  <div class="gend" id="gend" hidden></div>
+ </div>
+ <div class="gscore" id="gscore"></div>
+ <div class="row" style="margin-top:12px;justify-content:space-between"><span class="note" id="gprog"></span><button class="btn gold" type="button" id="gstart">Бастау</button></div>
+</section>
+
+<!-- 10 -->
+<section class="sec" id="s-refl" hidden>
+ <h2>Рефлексия: «Домбыра пернелері»</h2>
+ <p class="lead">Домбыраның пернесін басыңдар: перне үн береді, ал сендер сөйлемді аяқтайсыңдар. Соңында көңіл күйіңді «шекпен» белгіле.</p>
+ <div class="domfig" id="domfig"></div>
+ <div class="stems" id="stems"></div>
+ <div class="stem" id="stem" aria-live="polite">Пернені таңда…</div>
+ <h3 style="margin-top:20px">Менің домбырам қалай үн берді?</h3>
+ <div class="votes" id="votes"></div>
+ <div class="row" style="margin-top:8px"><button class="btn ghost" type="button" id="vReset">Санауды тазалау</button></div>
+ <div class="value"><svg aria-hidden="true"><use href="#shan"/></svg><div><h3>Адал азамат</h3><p>Құрманғазы өнерін ешкімге сатпады, туған елін сүйді. Біз де білімімізді адал еңбекпен жинаймыз: көшірмейміз, өз ойымызды айтамыз.</p></div></div>
+</section>
+
+<!-- 11 -->
+<section class="sec" id="s-uyj" hidden>
+ <h2>Үй жұмысы</h2>
+ <p class="lead">Келесі сабаққа дайындық.</p>
+ <div class="hw">
+  <h3>Оқулық, 85-бет, 5-тапсырма</h3>
+  <p style="font-size:19px">Көркем әдебиеттен көнерген сөздерді теріп жазып, қолданыс аясын түсіндіріңдер.</p>
+  <ul style="margin:0;padding-left:20px"><li>Кемінде 5 көнерген сөз жаз.</li><li>Әр сөздің түрін (архаизм / тарихи сөз) белгіле.</li><li>Сөз алынған шығарманың авторы мен атауын көрсет (сілтеме).</li></ul>
+ </div>
+</section>
+
+<!-- 12 -->
+<section class="sec" id="s-jurnal" hidden>
+ <h2>Электронды журнал</h2>
+ <p class="lead">Тапсырма беттерінде қойылған баллдар осында жиналады және браузерде сақталады: басқа бетке өткенде, бетті жаңартқанда жоғалмайды. Сабақ соңында кестені көшіріп, Excel не Word-қа қойыңыз.</p>
+ <div class="jt-wrap"><table id="jtable"></table></div>
+ <div class="row" style="margin-top:14px"><button class="btn" type="button" id="cpTsv">Кестені көшіру (Excel)</button><button class="btn ghost" type="button" id="cpTxt">Мәтін түрінде көшіру</button><button class="btn ghost" type="button" id="clrScores">Баллдарды өшіру</button></div>
+ <textarea class="copyout" id="copyout" hidden readonly aria-label="Көшірілетін мәтін"></textarea>
+ <p class="note" style="margin-top:10px">Баға: 10 баллдан 9–10 → «5», 7–8 → «4», 4–6 → «3», 0–3 → «2». Баға үш тапсырма да бағаланғанда шығады.</p>
+</section>
+
+ </div>
+ <div class="pfoot"><button class="btn ghost" type="button" id="prev">‹ Артқа</button><span class="pg" id="pgno"></span><button class="btn" type="button" id="next">Алға ›</button></div>
+ </div>
+</div></div>
+<svg class="oyu" aria-hidden="true" style="max-width:1320px;margin:14px auto 0"><rect width="100%" height="100%" fill="url(#oyu)"/></svg>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const SECS=[['ahual','Психологиялық ахуал'],['toptar','Топқа бөлу'],['maqsat','Тақырып пен мақсат'],['uy','Үй жұмысын өзектендіру','1 балл'],['kitap','Кітаппен жұмыс'],['top','Топтық жұмыс'],['jup','Жұптық жұмыс','4 балл'],['jeke','Жеке жұмыс','5 балл'],['bekitu','Бекіту: «Жамбы ату»'],['refl','Рефлексия'],['uyj','Үй жұмысы'],['jurnal','Электронды журнал']];
+const TASKS={t1:{n:'Үй жұмысы',max:1},t3:{n:'Жұптық',max:4},t4:{n:'Жеке',max:5}};
+const G=[{n:'Сарыарқа',d:'Кең даланың тынысы — Құрманғазының атақты күйі'},{n:'Адай',d:'Екпінді, шапшаң күй — ел ерлігінің үні'},{n:'Балбырауын',d:'Ойнақы, көңілді күй — шабыттың белгісі'}];
+const GC=['#b8712a','#9a3522','#7a5a1e'];
+const KEY='kurmangazy-sabak-v1';
+let S={names:[],absent:[],groups:null,pairs:null,scores:{},votes:[0,0,0]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200)};
+const present=()=>S.names.filter(n=>!S.absent.includes(n));
+const groupOf=n=>S.groups?S.groups.findIndex(g=>g.includes(n)):-1;
+
+/* sound */
+let AC=null;
+function pluck(f,dur=1.1,vol=.22){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime,o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain(),g2=AC.createGain(),fl=AC.createBiquadFilter();o.type='triangle';o2.type='sawtooth';o.frequency.value=f;o2.frequency.value=f*2.003;g2.gain.value=.12;fl.type='lowpass';fl.frequency.setValueAtTime(f*9,t);fl.frequency.exponentialRampToValueAtTime(f*1.4,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(fl);o2.connect(g2);g2.connect(fl);fl.connect(g);g.connect(AC.destination);o.start(t);o2.start(t);o.stop(t+dur);o2.stop(t+dur)}catch(e){}}
+const MOTIF=[[294,0],[330,140],[392,280],[330,420],[294,560],[262,700],[294,840],[220,1120],[294,1260],[294,1400],[330,1540],[294,1680]];
+const motif=()=>MOTIF.forEach(([f,d])=>setTimeout(()=>pluck(f,.9,.2),d));
+
+/* navigation with page turn */
+let cur=null;
+$('#tocList').innerHTML=SECS.map(([id,t,p],i)=>`<li><button type="button" data-go="${id}">${t}${p?`<span class="pp">${p}</span>`:''}</button></li>`).join('');
+function go(id,anim=true){
+ if(!SECS.some(s=>s[0]===id))id='ahual';
+ if(id===cur)return;
+ const old=cur&&$('#s-'+cur), nw=$('#s-'+id), flip=$('#flip');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(old&&anim&&!reduce){const c=old.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.removeAttribute('id');c.hidden=false;flip.innerHTML='';const pg=document.createElement('div');pg.className='page';pg.appendChild(c);flip.appendChild(pg);flip.classList.remove('go');void flip.offsetWidth;flip.style.display='block';flip.classList.add('go');clearTimeout(go.t);go.t=setTimeout(()=>{flip.classList.remove('go');flip.style.display='none';flip.innerHTML=''},780)}
+ if(old)old.hidden=true;nw.hidden=false;cur=id;
+ $$('.toc button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+ const on=$('.toc button.on');if(on&&matchMedia('(max-width:980px)').matches)on.scrollIntoView({inline:'center',block:'nearest'});
+ const i=SECS.findIndex(s=>s[0]===id);$('#pgno').textContent=`${i+1}-бет / ${SECS.length}`;
+ $('#prev').disabled=i===0;$('#next').disabled=i===SECS.length-1;
+ if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+ const top=$('.binding').getBoundingClientRect().top;if(top<-40)$('.binding').scrollIntoView({behavior:reduce?'auto':'smooth'});
+ if(id==='jurnal')renderJournal();
+ if(id==='refl')drawDom();
+}
+$('#flip').style.display='none';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();go(a.getAttribute('href').slice(1))}});
+const step=d=>{const i=SECS.findIndex(s=>s[0]===cur)+d;if(i>=0&&i<SECS.length)go(SECS[i][0])};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(!$('#cover').classList.contains('out'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+$('#playMotif').onclick=motif;
+$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>toast('Толық экран бұл терезеде ашылмайды'))}catch(e){toast('Толық экран бұл терезеде ашылмайды')}};
+
+/* cover */
+function openCover(){const c=$('#cover');if(c.classList.contains('out'))return;$('#cbook').classList.add('open');pluck(294);setTimeout(()=>pluck(392),160);setTimeout(()=>c.classList.add('out'),1150);setTimeout(()=>c.style.display='none',1900)}
+$('#openBook').onclick=openCover;$('#cbook').onclick=openCover;
+
+/* 1 sky */
+const CL=[['Ашу','Мейірім',4,12],['Мұң','Қуаныш',38,4],['Қорқыныш','Батылдық',70,14],['Жалқаулық','Белсенділік',10,46],['Сенімсіздік','Сенім',44,40],['Шаршау','Шабыт',74,50]];
+let cleared=0;
+function renderSky(){cleared=0;$('#clouds').innerHTML=CL.map(([b,g,x,y],i)=>`<button type="button" class="cloud" data-i="${i}" style="left:${x}%;top:${y}%;animation-delay:${-i*.9}s"><svg viewBox="0 0 170 100" aria-hidden="true"><path d="M30 88C10 88 4 66 20 58 12 38 36 24 52 34 58 12 92 6 104 28 120 14 148 24 146 48 166 52 166 88 140 88Z" fill="#8f8a88"/><path d="M30 88C14 86 10 72 22 66 40 76 120 80 150 70 160 82 152 88 140 88Z" fill="#6f6a69"/></svg><span>${b}</span></button>`).join('');$$('.good').forEach(e=>e.remove());$('.skymsg')?.remove();updSky()}
+function updSky(){const c=cleared/CL.length;$('#fog').style.opacity=String(1-c*.95);$('#sunb').style.transform=`translateY(${(1-c)*60}px) scale(${.6+c*.6})`;$('#sunb').style.opacity=String(.3+c*.7);$('#skyMeter').style.width=c*100+'%';$('#skyCount').textContent=`Тазартылды: ${cleared} / ${CL.length}`}
+$('#clouds').addEventListener('click',e=>{const b=e.target.closest('.cloud');if(!b||b.classList.contains('gone'))return;const [,g,x,y]=CL[+b.dataset.i];b.classList.add('gone');cleared++;pluck([294,330,392,440,494,587][cleared-1]||392);const s=document.createElement('span');s.className='good';s.textContent=g;s.style.left=(x+3)+'%';s.style.top=(y+10)+'%';$('#sky').appendChild(s);updSky();if(cleared===CL.length){setTimeout(()=>{const m=document.createElement('div');m.className='skymsg';m.textContent='Көңіл аспаны ашық! Бүгін біз күй атасы Құрманғазының әлеміне саяхат жасаймыз. Сәттілік!';$('#sky').appendChild(m);motif()},500)}});
+$('#skyReset').onclick=renderSky;
+
+/* 2 names & groups */
+function renderNames(){const ta=$('#names');if(document.activeElement!==ta)ta.value=S.names.join('\n');$('#chips').innerHTML=S.names.map(n=>`<button type="button" class="chip${S.absent.includes(n)?' off':''}" data-n="${esc(n)}" aria-pressed="${!S.absent.includes(n)}">${esc(n)}</button>`).join('');$('#nCount').textContent=S.names.length?`Барлығы: ${S.names.length}, сабақта: ${present().length}`:'Тізім әлі бос';}
+function renderGroups(anim){const el=$('#groups');el.innerHTML=G.map((g,i)=>`<div class="gcard g${i}"><h3>«${g.n}»</h3><p>${g.d}</p><ul>${(S.groups?.[i]||[]).map((n,j)=>`<li style="--d:${anim?(j*3+i)*.09:0}s">${esc(n)}</li>`).join('')||'<li style="opacity:.7">—</li>'}</ul></div>`).join('');
+ G.forEach((g,i)=>{const m=$('#gm'+i);if(m)m.textContent=S.groups?.[i]?.length?'Топ мүшелері: '+S.groups[i].join(', '):''})}
+$('#saveNames').onclick=()=>{const list=[...new Set($('#names').value.split(/\n|,|;/).map(s=>s.trim()).filter(Boolean))];S.names=list;S.absent=S.absent.filter(n=>list.includes(n));if(S.groups)S.groups=S.groups.map(g=>g.filter(n=>list.includes(n)));save();renderNames();renderGroups();renderScorers();toast(`Сақталды: ${list.length} оқушы`)};
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const n=b.dataset.n;S.absent=S.absent.includes(n)?S.absent.filter(x=>x!==n):[...S.absent,n];if(S.groups)S.groups=S.groups.map(g=>g.filter(x=>x!==n));save();renderNames();renderGroups();renderScorers()});
+$('#mkGroups').onclick=()=>{const p=shuffle(present());if(!p.length){toast('Алдымен оқушылар тізімін енгізіңіз');$('#names').focus();return}S.groups=[[],[],[]];p.forEach((n,i)=>S.groups[i%3].push(n));S.pairs=null;save();renderGroups(true);renderPairs();renderScorers();p.forEach((_,i)=>setTimeout(()=>pluck(262+(i%6)*40,.5,.12),i*90))};
+
+/* scorers */
+function scorerHTML(k){const st=present();if(!st.length)return '<p class="empty">Оқушылар тізімі бос. Алдымен <a href="#toptar">«Топқа бөлу»</a> бетінде есімдерді енгізіңіз.</p>';const max=TASKS[k].max;const ord=S.groups?st.slice().sort((a,b)=>groupOf(a)-groupOf(b)):st;
+ return ord.map(n=>{const v=S.scores[n]?.[k],gi=groupOf(n);return `<div class="srow"><span class="sname">${esc(n)}</span>${gi>=0?`<span class="sg" style="background:${GC[gi]}">${G[gi].n}</span>`:''}<span class="pts">${Array.from({length:max+1},(_,i)=>`<button type="button" class="pt${v===i?' on':''}" data-k="${k}" data-n="${esc(n)}" data-v="${i}" aria-label="${esc(n)}: ${i} балл">${i}</button>`).join('')}</span></div>`}).join('')}
+function renderScorers(){$$('.scorer').forEach(s=>s.innerHTML=scorerHTML(s.dataset.task));if(cur==='jurnal')renderJournal()}
+document.addEventListener('click',e=>{const b=e.target.closest('.pt');if(!b)return;const {k,n}=b.dataset,v=+b.dataset.v;S.scores[n]=S.scores[n]||{};S.scores[n][k]=S.scores[n][k]===v?null:v;save();const row=b.closest('.pts');row.querySelectorAll('.pt').forEach(x=>x.classList.toggle('on',S.scores[n][k]===+x.dataset.v));pluck(330+v*30,.4,.12)});
+
+/* 4 chest */
+const WORDS=shuffle([{w:'үкірдай',t:'Тарихи сөз',m:'Бұрын Қытайдағы қазақтарда бірнеше зәңгіні басқарған ел билеушінің лауазымы.'},{w:'зәңгі',t:'Тарихи сөз',m:'Бірнеше ауылды басқарған әкім, ел басшысы.'},{w:'елубасы',t:'Тарихи сөз',m:'Елу үйдің (түтіннің) басшысы.'},{w:'жамбы',t:'Тарихи сөз',m:'Бұрын ақша, сыйлық ретінде қолданылған күміс құйма. «Жамбы ату» ойыны да осыдан.'},{w:'сәйгүлік',t:'Архаизм',m:'Жүйрік ат. Қазір көбіне «жүйрік ат» дейміз.'},{w:'саптама етік',t:'Тарихи сөз',m:'Қонышы тізеден асатын ұзын, кең етік; бұрынғы киім.'},{w:'Өз мысалың',t:'1-нұсқа',m:'Ақын қыздар туралы жазған мысалыңды оқы да, ондағы көнерген сөзді ата.'}]);
+let wi=-1,picked=[];
+function openChest(){const c=$('#chest');$('#mean').hidden=true;const doOpen=()=>{wi=(wi+1)%WORDS.length;$('#wcard').textContent=WORDS[wi].w;c.classList.add('open');pluck(392);setTimeout(()=>pluck(494),120)};if(c.classList.contains('open')){c.classList.remove('open');setTimeout(doOpen,450)}else doOpen()}
+$('#chest').onclick=openChest;$('#chestBtn').onclick=openChest;
+$('#meanBtn').onclick=()=>{if(wi<0){toast('Алдымен сандықты ашыңыз');return}const w=WORDS[wi];const m=$('#mean');m.innerHTML=`<b>${esc(w.w)}</b> — ${esc(w.t)}.<br>${esc(w.m)}`;m.hidden=false};
+$('#pickBtn').onclick=()=>{const p=present();if(!p.length){toast('Оқушылар тізімі бос');return}let pool=p.filter(n=>!picked.includes(n));if(!pool.length){picked=[];pool=p}const fin=pool[Math.floor(Math.random()*pool.length)];picked.push(fin);let k=0;const el=$('#pickName');const iv=setInterval(()=>{el.textContent=p[k++%p.length];pluck(500+(k%4)*40,.15,.06)},70);setTimeout(()=>{clearInterval(iv);el.textContent=fin;pluck(587,.8)},900)};
+
+/* 5 textbook */
+$('#hlBtn').onclick=()=>{const on=$('#bookText').classList.toggle('hl');$('#hlBtn').textContent=on?'Белгіні алып тастау':'Көнерген сөздерді белгілеу'};
+$('#bookText').addEventListener('click',e=>{const k=e.target.closest('.kw');$('.kpop')?.remove();if(!k)return;const bp=$('#bookText'),r=k.getBoundingClientRect(),br=bp.getBoundingClientRect();const p=document.createElement('div');p.className='kpop';p.innerHTML=`<b>${esc(k.textContent)}</b> · ${esc(k.dataset.t)}<br>${esc(k.dataset.m)}`;bp.appendChild(p);const w=p.offsetWidth;p.style.left=Math.max(8,Math.min(r.left-br.left,br.width-w-8))+'px';p.style.top=(r.bottom-br.top+6)+'px';e.stopPropagation()});
+document.addEventListener('click',e=>{if(!e.target.closest('#bookText'))$('.kpop')?.remove()});
+
+/* 6 group tasks */
+$('#gtabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;$$('.tab').forEach(t=>t.classList.toggle('on',t===b));$$('.gpanel').forEach(p=>p.hidden=p.dataset.g!==b.dataset.g)});
+const FACTS=[['Алғаш ұйып тыңдаған күйшісі?','Сахараның дәулескер күйшісі Соқыр Есжан'],['Күйге баулыған ұстазы?','Ұзақ күйші'],['1830 жылы не болды?','Исатай мен Махамбет бастаған көтеріліске қатысты'],['Сол жылдары шығарған күйі?','«Кішкентай»'],['1857 жылы не болды?','Түрмеге қамалды, Сібірге айдаудан қашып құтылды'],['Кемінде 3 күйінің аты?','«Түрмеден қашқан», «Кісен ашқан», «Аман бол, шешем, аман бол»'],['Дереккөзге сілтеме','(«Қазақ мәдениеті» энциклопедиясынан)']];
+$('#fcards').innerHTML=FACTS.map(([q,a])=>`<button type="button" class="fc"><span class="fci"><span class="fcf">${q}</span><span class="fcb">${a}</span></span></button>`).join('');
+$('#fcards').addEventListener('click',e=>{const c=e.target.closest('.fc');if(c){c.classList.toggle('on');pluck(440,.5,.12)}});
+const PLAN=['Күйге құштар бала және оның ұстаздары','Исатай–Махамбет көтерілісіне қатысуы','Түрме мен қуғын','Заманның ауыр кезеңі','Күйлері — тағдыр куәсі'];
+let plan=[];
+const renderPlan=()=>{$('#plan').innerHTML=plan.map((p,i)=>`<li data-i="${i}"><span>${p}</span><button type="button" class="mv" data-d="-1" aria-label="Жоғары">↑</button><button type="button" class="mv" data-d="1" aria-label="Төмен">↓</button></li>`).join('');$('#planRes').textContent=''};
+const mixPlan=()=>{do{plan=shuffle(PLAN)}while(plan.join()===PLAN.join());renderPlan()};
+$('#plan').addEventListener('click',e=>{const b=e.target.closest('.mv');if(!b)return;const i=+b.closest('li').dataset.i,j=i+ +b.dataset.d;if(j<0||j>=plan.length)return;[plan[i],plan[j]]=[plan[j],plan[i]];renderPlan()});
+$('#planCheck').onclick=()=>{let ok=0;$$('#plan li').forEach((li,i)=>{const r=plan[i]===PLAN[i];ok+=r;li.classList.toggle('ok',r);li.classList.toggle('no',!r)});$('#planRes').textContent=ok===PLAN.length?'Жарайсыңдар! Жоспар дұрыс.':`Дұрыс орында: ${ok} / ${PLAN.length}`;pluck(ok===PLAN.length?587:200,.6)};
+$('#planMix').onclick=mixPlan;mixPlan();
+const SW=['шұға','болыс','старшын','атшабар','би','қаһан','сауыт','уәзір','дурия','кебеже','бесік құда','ұрын бару','қынаменде','тоқымқағар','торқа','күпі','қылыш','аға сұлтан','шоқпар','хан'];
+const ARCH=['шұға','дурия','кебеже','бесік құда','ұрын бару','қынаменде','тоқымқағар','торқа','күпі'];
+let place={},sel=null,checked=false;
+function renderSort(){const chip=w=>{const p=place[w];let c='w';if(sel===w)c+=' sel';if(checked&&p)c+=((p==='a')===ARCH.includes(w))?' ok':' no';return `<button type="button" class="${c}" draggable="true" data-w="${w}">${w}</button>`};
+ $('#pool').innerHTML=SW.filter(w=>!place[w]).map(chip).join('')||'<span class="note">Барлық сөз орналастырылды</span>';
+ $$('.col').forEach(c=>{c.querySelector('.cw').innerHTML=SW.filter(w=>place[w]===c.dataset.c).map(chip).join('');c.classList.toggle('tgt',!!sel)})}
+function put(w,c){place[w]=c;sel=null;checked=false;$('#sortRes').textContent='';renderSort();pluck(c==='a'?392:330,.4,.12)}
+$('#s-top').addEventListener('click',e=>{const w=e.target.closest('.w');if(w){e.stopPropagation();const x=w.dataset.w;if(place[x]){delete place[x];checked=false;sel=null}else sel=sel===x?null:x;renderSort();return}const c=e.target.closest('.col');if(c&&sel)put(sel,c.dataset.c)});
+$$('.col').forEach(c=>{c.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&sel){e.preventDefault();put(sel,c.dataset.c)}});c.addEventListener('dragover',e=>e.preventDefault());c.addEventListener('drop',e=>{e.preventDefault();const w=e.dataTransfer.getData('text/plain');if(SW.includes(w))put(w,c.dataset.c)})});
+document.addEventListener('dragstart',e=>{const w=e.target.closest?.('.w');if(w)e.dataTransfer.setData('text/plain',w.dataset.w)});
+$('#sortCheck').onclick=()=>{checked=true;renderSort();const n=Object.keys(place).length,ok=Object.entries(place).filter(([w,p])=>(p==='a')===ARCH.includes(w)).length;$('#sortRes').textContent=`Үлгі жауаппен сәйкес: ${ok} / ${n}${n<SW.length?` (орналаспаған: ${SW.length-n})`:''}`};
+$('#sortReset').onclick=()=>{place={};sel=null;checked=false;$('#sortRes').textContent='';renderSort()};
+renderSort();
+
+/* 7 pairs */
+function renderPairs(){$('#pairs').innerHTML=S.pairs?.length?S.pairs.map(p=>`<span>${p.map(esc).join(' + ')}</span>`).join(''):'<span class="note" style="border:0;padding:0">Жұптар әлі құрылмаған</span>'}
+$('#mkPairs').onclick=()=>{const src=S.groups?S.groups:[present()];const out=[];src.forEach(g=>{const s=shuffle(g);for(let i=0;i<s.length;i+=2)out.push(s.slice(i,i+2));if(out.length&&out[out.length-1].length===1&&out.length>1&&s.length>1){const l=out.pop();out[out.length-1].push(l[0])}});S.pairs=out.filter(p=>p.length);if(!S.pairs.length){toast('Алдымен оқушылар тізімін енгізіңіз');return}save();renderPairs()};
+
+/* 8 individual text */
+const MT='Құрманғазы заманында қазақ даласын {хан|t} мен {сұлтандар|t} билеген. Ауыл-аймақтағы дауды {би|t} шешіп, {болыс|t} пен {старшын|t} салық жинаған. Ханның {әмірін|a} {атшабар|t} ел-елге жеткізген. Ауқатты адамдар {шұға|a} шапан, {торқа|a} көйлек киген. {Жандаралдың|a} бұйрығымен күйшіні кісендеп, түрмеге қамады. Бірақ {сәйгүлік|a} мінген өжет күйші кісенді де, тағдырды да жеңді.';
+const toks=[];MT.split(/(\{[^}]+\})/).forEach(p=>{const m=p.match(/^\{([^|]+)\|(t|a)\}$/);if(m)toks.push({w:m[1],k:m[2]==='t'?1:2});else p.split(/(\s+)/).forEach(x=>{if(!x)return;if(/^\s+$/.test(x))toks.push({s:x});else{const mm=x.match(/^(.*?)([.,!?]*)$/);toks.push({w:mm[1],k:0});if(mm[2])toks.push({s:mm[2]})}})});
+let marks={};
+function renderMT(chk){$('#mtext').innerHTML=toks.map((t,i)=>{if(t.s!==undefined)return esc(t.s);const m=marks[i]||0;let c='tk'+(m?' m'+m:'');if(chk){if(m&&m===t.k)c+=' right';else if(m&&m!==t.k)c+=' wrong';else if(!m&&t.k)c+=' miss'}return `<button type="button" class="${c}" data-i="${i}">${esc(t.w)}</button>`}).join('')}
+$('#mtext').addEventListener('click',e=>{const b=e.target.closest('.tk');if(!b)return;const i=+b.dataset.i;marks[i]=((marks[i]||0)+1)%3;renderMT(false);$('#mRes').textContent='';pluck(marks[i]===1?330:marks[i]===2?440:220,.35,.1)});
+$('#mCheck').onclick=()=>{renderMT(true);const need=toks.filter(t=>t.k).length;let ok=0,bad=0;toks.forEach((t,i)=>{const m=marks[i]||0;if(m&&m===t.k)ok++;else if(m)bad++});$('#mRes').textContent=`Дұрыс: ${ok} / ${need}${bad?`, қате: ${bad}`:''}. Үзік сызық — табылмаған сөз.`};
+$('#mReset').onclick=()=>{marks={};renderMT(false);$('#mRes').textContent=''};
+renderMT(false);
+
+/* 9 game */
+const QS=[['Тарихи сөзді ат!',['болыс','жүйрік','мектеп']],['Архаизмді ат!',['сәйгүлік','хан','домбыра']],['Құрманғазыны күйге баулыған ұстазы кім?',['Ұзақ','Махамбет','Перовский']],['Құрманғазы 1830 жылы қай көтеріліске қатысты?',['Исатай–Махамбет','Кенесары','Сырым Датұлы']],['«Генерал-губернатор» — қандай сөз?',['тарихи сөз','архаизм','жаңа сөз']],['«Шұға» — қандай сөз?',['архаизм','тарихи сөз','диалект сөз']],['Құрманғазының күйін тап!',['«Адай»','«Ақсақ құлан»','«Саржайлау»']],['Дереккөзге сілтеме жасау — бұл…',['ақпарат қайдан алынғанын көрсету','мәтінді түгел көшіру','сөзді қысқарту']],['Жоспар құрудың алғашқы қадамы?',['мәтінді бөліктерге бөлу','қорытынды жазу','тақырыпты өзгерту']],['Заты да, атауы да тарихта қалған сөз…',['тарихи сөз','архаизм','кірме сөз']],['Құрманғазыны Орынбор түрмесінен кімнің қолдауымен құтқарылды?',['Перовский','Жәңгір хан','Исатай']],['Құрманғазы туралы мәтін қайдан алынған?',['«Қазақ мәдениеті» энциклопедиясынан','ертегілер жинағынан','газеттен']]];
+let gq=[],gi=0,gsc=[0,0,0],busy=false,playing=false;
+function renderGS(){$('#gscore').innerHTML=G.map((g,i)=>`<div class="g${i}${playing&&gi%3===i?' on':''}"><span>«${g.n}»</span><em>${gsc[i]}</em></div>`).join('')}
+function showQ(){busy=false;const [q,o]=gq[gi];const opts=shuffle(o.map((t,i)=>({t,c:i===0})));$('#gq').textContent=q;$('#targets').innerHTML=opts.map(x=>`<button type="button" class="jt" data-c="${x.c?1:0}"><span class="rope"></span><svg viewBox="0 0 100 60" aria-hidden="true"><use href="#jam"/></svg><b>${esc(x.t)}</b></button>`).join('');$('#gprog').textContent=`Сұрақ ${gi+1} / ${gq.length} · Кезек: «${G[gi%3].n}» тобы`;renderGS()}
+function startGame(){gq=shuffle(QS);gi=0;gsc=[0,0,0];playing=true;$('#gend').hidden=true;$('#gstart').textContent='Қайта бастау';showQ()}
+function endGame(){playing=false;renderGS();const mx=Math.max(...gsc),win=G.filter((g,i)=>gsc[i]===mx).map(g=>'«'+g.n+'»').join(', ');const e=$('#gend');e.innerHTML=`<div><svg viewBox="0 0 100 60" width="140" height="84" aria-hidden="true"><use href="#jam"/></svg><h3>Нағыз мергендер!</h3><p style="font-size:20px;font-weight:700">Жеңімпаз: ${win} тобы (${mx} ұпай)</p><button class="btn gold" type="button" id="again">Қайта ойнау</button></div>`;e.hidden=false;$('#again').onclick=startGame;$('#gq').textContent='Ойын аяқталды';$('#gprog').textContent='';motif()}
+$('#gstart').onclick=startGame;
+$('#targets').addEventListener('click',e=>{const t=e.target.closest('.jt');if(!t||busy||!playing)return;busy=true;const ar=$('#arena').getBoundingClientRect(),tr=t.querySelector('svg').getBoundingClientRect();const x0=ar.width/2-35,y0=ar.height-70,x1=tr.left-ar.left+tr.width/2-35,y1=tr.top-ar.top+tr.height/2-6;const ang=Math.atan2(y1-y0,x1-x0)*180/Math.PI;const a=$('#arrow');a.style.opacity='1';pluck(180,.3,.15);
+ const fin=()=>{a.style.opacity='0';const ok=t.dataset.c==='1';if(ok){t.classList.add('hit');gsc[gi%3]++;pluck(523,.6);setTimeout(()=>pluck(784,.8),120);const p=document.createElement('span');p.className='plus';p.textContent='+1';p.style.left=(x1+20)+'px';p.style.top=y1+'px';$('#arena').appendChild(p);setTimeout(()=>p.remove(),1000)}else{t.classList.add('miss');$$('.jt').forEach(j=>{if(j.dataset.c==='1')j.classList.add('show')});pluck(140,.5)}renderGS();setTimeout(()=>{gi++;if(gi<gq.length)showQ();else endGame()},1500)};
+ if(a.animate){const an=a.animate([{transform:`translate(${x0}px,${y0}px) rotate(${ang}deg)`},{transform:`translate(${x1}px,${y1}px) rotate(${ang}deg)`}],{duration:420,easing:'cubic-bezier(.3,.6,.4,1)',fill:'forwards'});an.onfinish=fin}else fin()});
+renderGS();$('#gprog').textContent='12 сұрақ · үш топ кезекпен атады';
+$('#targets').innerHTML=['тарихи сөз','архаизм','күй'].map(t=>`<button type="button" class="jt" tabindex="-1"><span class="rope"></span><svg viewBox="0 0 100 60" aria-hidden="true"><use href="#jam"/></svg><b>${t}</b></button>`).join('');
+
+/* 10 reflection */
+const STEMS=['Бүгін мен Құрманғазы туралы … білдім.','Архаизм мен тарихи сөздің айырмашылығы — …','Маған ең қызықты болғаны …','Маған қиын болғаны …','Құрманғазыдан үйренерім: … Адал азамат ретінде мен …'];
+const FR=[392,440,494,523,587];let sf=-1;
+function drawDom(){const box=$('#domfig'),W=box.clientWidth||800,H=box.clientHeight||250;const neckL=W*.04,neckR=W*.6,cy=H*.52;const fx=STEMS.map((_,i)=>neckL+W*.08+i*(neckR-neckL-W*.12)/(STEMS.length-1));
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-label="Домбыра"><defs><linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0a565"/><stop offset=".5" stop-color="#a95f27"/><stop offset="1" stop-color="#5a2a0c"/></linearGradient></defs>
+ <ellipse cx="${W*.78}" cy="${H*.93}" rx="${W*.2}" ry="${H*.05}" fill="#5a2a0c" opacity=".2"/>
+ <path d="M${neckL-W*.03} ${cy-14}L${neckL} ${cy-10}V${cy+10}L${neckL-W*.03} ${cy+14}Z" fill="#4a2309"/>
+ <rect x="${neckL}" y="${cy-12}" width="${neckR-neckL+20}" height="24" rx="4" fill="#6b3414"/>
+ <path d="M${neckR} ${cy}C${neckR+W*.02} ${cy-H*.38} ${W*.95} ${cy-H*.42} ${W*.97} ${cy}C${W*.95} ${cy+H*.42} ${neckR+W*.02} ${cy+H*.38} ${neckR} ${cy}Z" fill="url(#bw)"/>
+ <path d="M${neckR+W*.06} ${cy-H*.24}C${W*.72} ${cy-H*.33} ${W*.84} ${cy-H*.33} ${W*.9} ${cy-H*.26}" stroke="#fff" stroke-width="6" fill="none" opacity=".25" stroke-linecap="round"/>
+ <circle cx="${W*.8}" cy="${cy}" r="${H*.09}" fill="none" stroke="#e8b84d" stroke-width="3"/>
+ <rect x="${W*.9}" y="${cy-16}" width="8" height="32" rx="2" fill="#2d1404"/>
+ ${STEMS.map((_,i)=>`<g class="fret${i===sf?' on':''}" data-i="${i}" role="button" tabindex="0" aria-label="${i+1}-перне"><rect class="hit" x="${fx[i]-22}" y="${cy-70}" width="44" height="140"/><line x1="${fx[i]}" y1="${cy-13}" x2="${fx[i]}" y2="${cy+13}"/><text x="${fx[i]}" y="${cy-30}" text-anchor="middle">${i+1}</text></g>`).join('')}
+ <path d="M${neckL} ${cy-4}H${W*.91}M${neckL} ${cy+4}H${W*.91}" stroke="#fff3d6" stroke-width="1.4"/></svg>`}
+function pickStem(i){sf=i;$('#stem').textContent=STEMS[i];$$('#stems button').forEach((b,j)=>b.classList.toggle('on',j===i));$$('.fret').forEach((f,j)=>f.classList.toggle('on',j===i));pluck(FR[i],1.2)}
+$('#stems').innerHTML=STEMS.map((s,i)=>`<button type="button" data-i="${i}">${i+1}-перне: ${s.split('…')[0]}…</button>`).join('');
+$('#stems').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickStem(+b.dataset.i)});
+$('#domfig').addEventListener('click',e=>{const f=e.target.closest('.fret');if(f)pickStem(+f.dataset.i)});
+$('#domfig').addEventListener('keydown',e=>{const f=e.target.closest('.fret');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickStem(+f.dataset.i)}});
+const VO=[['Күйім келді: бәрін түсіндім','#4f6e1f'],['Күйге келтіру керек: сұрағым бар','#d8a136'],['Ішегім босады: көмек керек','#a8361f']];
+function renderVotes(){const tot=S.votes.reduce((a,b)=>a+b,0)||1;$('#votes').innerHTML=VO.map(([t,c],i)=>`<div class="vrow"><button type="button" data-v="${i}">${t}</button><div class="vbar"><i style="width:${S.votes[i]/tot*100}%;background:${c}"></i></div><output>${S.votes[i]}</output></div>`).join('')}
+$('#votes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.votes[+b.dataset.v]++;save();renderVotes();pluck([523,392,262][+b.dataset.v],.6)});
+$('#vReset').onclick=()=>{S.votes=[0,0,0];save();renderVotes()};
+new ResizeObserver(()=>{if(cur==='refl')drawDom()}).observe($('#domfig'));
+
+/* 12 journal */
+const total=n=>{const s=S.scores[n]||{};return ['t1','t3','t4'].reduce((a,k)=>a+(s[k]??0),0)};
+const grade=n=>{const s=S.scores[n]||{};if(['t1','t3','t4'].some(k=>s[k]==null))return '—';const t=total(n);return t>=9?'5':t>=7?'4':t>=4?'3':'2'};
+const cell=(n,k)=>{const v=S.scores[n]?.[k];return v==null?'':String(v)};
+function renderJournal(){const head='<thead><tr><th>№</th><th>Оқушы</th><th>Топ</th><th>Үй жұмысы (1)</th><th>Жұптық (4)</th><th>Жеке (5)</th><th>Барлығы (10)</th><th>Баға</th></tr></thead>';
+ if(!S.names.length){$('#jtable').innerHTML=head+'<tbody><tr><td colspan="8"><span class="empty" style="display:block">Тізім бос. <a href="#toptar">«Топқа бөлу»</a> бетінде оқушыларды енгізіңіз.</span></td></tr></tbody>';return}
+ $('#jtable').innerHTML=head+'<tbody>'+S.names.map((n,i)=>{const ab=S.absent.includes(n),gi=groupOf(n);return `<tr class="${ab?'abs':''}"><td class="n">${i+1}</td><td>${esc(n)}${ab?' <span class="note">(келмеді)</span>':''}</td><td>${gi>=0?esc(G[gi].n):''}</td><td class="n">${cell(n,'t1')}</td><td class="n">${cell(n,'t3')}</td><td class="n">${cell(n,'t4')}</td><td class="n">${ab?'':total(n)}</td><td class="n">${ab?'':grade(n)}</td></tr>`}).join('')+'</tbody>'}
+async function copyText(t){const o=$('#copyout');o.value=t;o.hidden=false;try{await navigator.clipboard.writeText(t);toast('Көшірілді! Excel не Word-қа қойыңыз')}catch(e){o.focus();o.select();toast('Төмендегі мәтінді белгілеп, Ctrl+C басыңыз')}}
+$('#cpTsv').onclick=()=>{const rows=[['№','Оқушы','Топ','Үй жұмысы (1)','Жұптық (4)','Жеке (5)','Барлығы (10)','Баға']];S.names.forEach((n,i)=>{const ab=S.absent.includes(n),gi=groupOf(n);rows.push([i+1,n+(ab?' (келмеді)':''),gi>=0?G[gi].n:'',cell(n,'t1'),cell(n,'t3'),cell(n,'t4'),ab?'':total(n),ab?'':grade(n)])});copyText(rows.map(r=>r.join('\t')).join('\n'))};
+$('#cpTxt').onclick=()=>{const l=['«Күй атасы – Құрманғазы» сабағының нәтижесі'];S.names.forEach((n,i)=>{if(S.absent.includes(n)){l.push(`${i+1}. ${n} — келмеді`);return}l.push(`${i+1}. ${n} — үй ж.: ${cell(n,'t1')||'–'}, жұптық: ${cell(n,'t3')||'–'}, жеке: ${cell(n,'t4')||'–'}; барлығы ${total(n)}/10, баға: ${grade(n)}`)});copyText(l.join('\n'))};
+let clrArm=0;$('#clrScores').onclick=()=>{const b=$('#clrScores');if(!clrArm){clrArm=1;b.textContent='Растау: барлық балл өшсін бе?';setTimeout(()=>{clrArm=0;b.textContent='Баллдарды өшіру'},4000);return}clrArm=0;b.textContent='Баллдарды өшіру';S.scores={};save();renderScorers();renderJournal();toast('Баллдар өшірілді')};
+
+/* boot */
+function start(data){let d=data&&data.names?data:null;if(!d){try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}if(d)S=Object.assign(S,d);if(!Array.isArray(S.votes))S.votes=[0,0,0];
+ renderSky();renderNames();renderGroups();renderScorers();renderPairs();renderVotes();
+ const h=location.hash.slice(1);if(h&&SECS.some(s=>s[0]===h)){$('#cover').classList.add('out');$('#cover').style.display='none';go(h,false)}else go('ahual',false)}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

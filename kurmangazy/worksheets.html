@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Жұмыс парақтары – Құрманғазы</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Rubik:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 Nunito,Arial,sans-serif;color:#2b190b;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:210mm;height:297mm;padding:11mm 12mm;position:relative;overflow:hidden;page-break-after:always;background:radial-gradient(circle at 85% 8%,var(--l) 0 18%,transparent 19%),radial-gradient(circle at 8% 92%,var(--l) 0 14%,transparent 15%),linear-gradient(160deg,#fffdf7,var(--bg))}
+.pg:last-child{page-break-after:auto}
+.p1{--c:#e07a1f;--d:#a4520c;--l:#ffe1b8;--bg:#fff0d9}
+.p2{--c:#d6402b;--d:#8f2413;--l:#ffd2c7;--bg:#ffece6}
+.p3{--c:#9a8a14;--d:#5f5408;--l:#f1eab0;--bg:#fbf7dc}
+.p4{--c:#e2557f;--d:#a0294e;--l:#ffd1df;--bg:#ffeef3}
+.p5{--c:#8b55c9;--d:#5a2d91;--l:#e6d5fb;--bg:#f5eefe}
+.head{display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:center;padding:12px 16px;border-radius:24px;background:linear-gradient(160deg,var(--c),var(--d));color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.35),inset 0 -6px 0 rgba(0,0,0,.12)}
+.head small{font-weight:900;font-size:13px;opacity:.95;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:99px}
+.head h1{font:900 30px/1.05 Rubik,sans-serif;margin:8px 0 4px;text-shadow:0 1px 0 var(--d),0 2px 0 var(--d),0 3px 0 var(--d),0 4px 0 rgba(0,0,0,.25),0 8px 10px rgba(0,0,0,.25)}
+.head p{margin:0;font-weight:700;font-size:14px}
+.head svg{width:120px;height:130px;margin:-28px 0 -22px;filter:drop-shadow(0 8px 6px rgba(0,0,0,.25))}
+.who{display:flex;gap:12px;margin:12px 0 10px;font-weight:800}
+.who span{flex:1;border-bottom:2px dashed var(--c);padding-bottom:2px}
+.task{margin:0 0 10px;padding:10px 14px;border-radius:16px;background:#fff;border:3px solid var(--c);box-shadow:0 5px 0 var(--l),0 7px 0 rgba(0,0,0,.06)}
+.task b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,transparent 40%),var(--c);color:#fff;font:900 15px Rubik,sans-serif;margin-right:6px;box-shadow:0 3px 0 var(--d)}
+.lines{background:repeating-linear-gradient(transparent 0 25px,#c9b89a 25px 26px);min-height:52px;margin-top:4px}
+.l1{height:26px}.l2{height:52px}.l3{height:78px}.l4{height:104px}.l5{height:130px}.l6{height:156px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cards .task{margin:0}
+.cards h4,.task h4{margin:0 0 2px;font:800 15px Rubik,sans-serif;color:var(--d)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.bank span{padding:3px 10px;border-radius:10px;background:linear-gradient(#fff,var(--l));border:2px solid var(--c);font-weight:800;font-size:14px;box-shadow:0 3px 0 var(--d)}
+table{width:100%;border-collapse:separate;border-spacing:0;border-radius:14px;overflow:hidden;border:3px solid var(--c)}
+th{background:var(--c);color:#fff;font:800 15px Rubik,sans-serif;padding:6px}
+td{background:#fff;border-top:1px solid #e5d7c0;padding:5px 10px;height:30px}
+td.pt{width:70px;text-align:center;font-weight:900;color:var(--d)}
+td+td,th+th{border-left:2px solid var(--l)}
+.desc td:first-child{font-weight:700}
+.box{display:inline-block;width:26px;height:22px;border:2px solid var(--c);border-radius:6px;vertical-align:middle;background:#fff}
+.text{padding:10px 14px;border-radius:14px;background:#fffaf0;border:2px dashed var(--c);font-size:15.5px;line-height:1.75}
+.foot{position:absolute;left:12mm;right:12mm;bottom:7mm;display:flex;justify-content:space-between;font-weight:800;font-size:12px;color:var(--d)}
+.star{font:900 13px Rubik,sans-serif;color:var(--d)}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <radialGradient id="sk" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffe3c4"/><stop offset=".6" stop-color="#f3b88a"/><stop offset="1" stop-color="#d48b5c"/></radialGradient>
+  <linearGradient id="wd" x1="0" x2="1"><stop offset="0" stop-color="#f0b06a"/><stop offset=".5" stop-color="#b56726"/><stop offset="1" stop-color="#6a330e"/></linearGradient>
+  <radialGradient id="ey" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#7a4a22"/><stop offset="1" stop-color="#2a1305"/></radialGradient>
+  <linearGradient id="ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".45"/><stop offset=".4" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+  <symbol id="kid" viewBox="0 0 120 130">
+   <ellipse cx="60" cy="126" rx="34" ry="4" fill="#000" opacity=".18"/>
+   <path d="M28 128C28 98 40 86 60 86S92 98 92 128Z" fill="var(--c)"/>
+   <path d="M28 128C28 98 40 86 60 86S92 98 92 128Z" fill="url(#ch)"/>
+   <path d="M60 86V128" stroke="var(--d)" stroke-width="3"/>
+   <g transform="rotate(-38 86 96)"><rect x="83" y="40" width="7" height="62" rx="2" fill="#6a330e"/><ellipse cx="86" cy="106" rx="14" ry="20" fill="url(#wd)"/><ellipse cx="81" cy="100" rx="3" ry="8" fill="#fff" opacity=".35"/><path d="M85 40V120M87 40V120" stroke="#fff4d8" stroke-width=".7"/></g>
+   <circle cx="60" cy="54" r="32" fill="url(#sk)"/>
+   <circle cx="29" cy="56" r="6" fill="#eeaa7a"/><circle cx="91" cy="56" r="6" fill="#eeaa7a"/>
+   <path d="M28 46C28 24 42 14 60 14S92 24 92 46C84 34 74 30 60 30S36 34 28 46Z" fill="#3a1d0a"/>
+   <path d="M30 34C32 16 46 8 60 8S88 16 90 34C80 26 70 24 60 24S40 26 30 34Z" fill="var(--c)"/>
+   <path d="M30 34C40 26 80 26 90 34" stroke="#ffd56b" stroke-width="3" fill="none"/>
+   <path d="M50 16Q60 8 70 16" stroke="#ffd56b" stroke-width="2.5" fill="none"/>
+   <ellipse cx="47" cy="56" rx="8.5" ry="10" fill="#fff"/><ellipse cx="73" cy="56" rx="8.5" ry="10" fill="#fff"/>
+   <circle cx="48" cy="58" r="6" fill="url(#ey)"/><circle cx="74" cy="58" r="6" fill="url(#ey)"/>
+   <circle cx="50" cy="55" r="2.2" fill="#fff"/><circle cx="76" cy="55" r="2.2" fill="#fff"/>
+   <path d="M39 43Q47 39 54 43M66 43Q73 39 81 43" stroke="#3a1d0a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+   <ellipse cx="38" cy="70" rx="6" ry="3.5" fill="#ff8f8f" opacity=".55"/><ellipse cx="82" cy="70" rx="6" ry="3.5" fill="#ff8f8f" opacity=".55"/>
+   <path d="M50 72Q60 82 70 72Q60 76 50 72Z" fill="#a3322a"/>
+   <ellipse cx="60" cy="64" rx="3" ry="2" fill="#d48b5c"/>
+  </symbol>
+ </defs>
+</svg>
+
+<!-- 1 Сарыарқа -->
+<section class="pg p1">
+ <div class="head"><div><small>Топтық жұмыс · «Сарыарқа» тобы</small><h1>Дерек іздеушілер</h1><p>6.2.7.1 · Энциклопедиялық мәтіннен (оқулық, 83–84-бет) Құрманғазы туралы деректерді тауып, «Дерек картасын» толтырыңдар.</p></div><svg viewBox="0 0 120 130"><use href="#kid"/></svg></div>
+ <div class="who"><span>Топ мүшелері:</span></div>
+ <div class="cards">
+  <div class="task"><h4>Алғаш ұйып тыңдаған күйшісі</h4><div class="lines l2"></div></div>
+  <div class="task"><h4>Күйге баулыған ұстазы</h4><div class="lines l2"></div></div>
+  <div class="task"><h4>1830 жылы не болды?</h4><div class="lines l3"></div></div>
+  <div class="task"><h4>Сол жылдары шығарған күйі</h4><div class="lines l3"></div></div>
+  <div class="task"><h4>1857 жылы не болды?</h4><div class="lines l3"></div></div>
+  <div class="task"><h4>Кімнің қолдауымен құтқарылды?</h4><div class="lines l3"></div></div>
+ </div>
+ <div class="task" style="margin-top:10px"><h4>Кемінде 3 күйінің атауы және олардан не аңғардыңдар?</h4><div class="lines l3"></div></div>
+ <div class="task"><h4>Дереккөзге сілтеме (ақпарат қайдан алынды?)</h4><div class="lines l1"></div></div>
+ <table class="desc"><tr><th>Дескриптор (бағаланбайды)</th><th>Орындалды</th></tr>
+  <tr><td>Мәтіннен Құрманғазы туралы кемінде 5 деректі табады</td><td class="pt"><span class="box"></span></td></tr>
+  <tr><td>Деректерді «Дерек картасына» дұрыс орналастырады</td><td class="pt"><span class="box"></span></td></tr>
+  <tr><td>Дереккөзге сілтеме жасайды</td><td class="pt"><span class="box"></span></td></tr>
+  <tr><td>Жұмысты топ атынан таныстырады</td><td class="pt"><span class="box"></span></td></tr></table>
+ <div class="foot"><span>Күй атасы – Құрманғазы</span><span>Қазақ тілі · 6 сынып</span></div>
+</section>
+
+<!-- 2 Адай -->
+<section class="pg p2">
+ <div class="head"><div><small>Топтық жұмыс · «Адай» тобы</small><h1>Жоспар шеберлері</h1><p>6.3.1.1 · Мәтінді мағыналық бөліктерге бөліп, Құрманғазының өмірбаянын жазуға арналған қарапайым жоспар құрыңдар.</p></div><svg viewBox="0 0 120 130"><use href="#kid"/></svg></div>
+ <div class="who"><span>Топ мүшелері:</span></div>
+ <div class="task"><h4>Көмекші тармақтар (ретін тауып, нөмір қойыңдар)</h4>
+  <div class="bank"><span>Түрме мен қуғын</span><span>Күйлері — тағдыр куәсі</span><span>Күйге құштар бала және оның ұстаздары</span><span>Заманның ауыр кезеңі</span><span>Исатай–Махамбет көтерілісіне қатысуы</span></div></div>
+ <div class="task"><h4>Біздің жоспар</h4>
+  <div style="display:flex;align-items:flex-end;gap:6px;margin-top:6px"><b class="n">1</b><div class="lines l1" style="flex:1;min-height:0"></div></div>
+  <div style="display:flex;align-items:flex-end;gap:6px;margin-top:6px"><b class="n">2</b><div class="lines l1" style="flex:1;min-height:0"></div></div>
+  <div style="display:flex;align-items:flex-end;gap:6px;margin-top:6px"><b class="n">3</b><div class="lines l1" style="flex:1;min-height:0"></div></div>
+  <div style="display:flex;align-items:flex-end;gap:6px;margin-top:6px"><b class="n">4</b><div class="lines l1" style="flex:1;min-height:0"></div></div>
+  <div style="display:flex;align-items:flex-end;gap:6px;margin-top:6px"><b class="n">5</b><div class="lines l1" style="flex:1;min-height:0"></div></div></div>
+ <div class="task"><h4>Жоспар бойынша қысқаша мазмұны</h4><div class="lines l5"></div></div>
+ <table class="desc"><tr><th>Дескриптор (бағаланбайды)</th><th>Орындалды</th></tr>
+  <tr><td>Мәтінді мағыналық бөліктерге бөледі</td><td class="pt"><span class="box"></span></td></tr>
+  <tr><td>Әр бөлікке ат қояды</td><td class="pt"><span class="box"></span></td></tr>
+  <tr><td>Жоспар тармақтарын оқиға ретімен орналастырады</td><td class="pt"><span class="box"></span></td></tr>
+  <tr><td>Жоспар бойынша мәтінді қысқаша айтып береді</td><td class="pt"><span class="box"></span></td></tr></table>
+ <div class="foot"><span>Күй атасы – Құрманғазы</span><span>Қазақ тілі · 6 сынып</span></div>
+</section>
+
+<!-- 3 Балбырауын -->
+<section class="pg p3">
+ <div class="head"><div><small>Топтық жұмыс · «Балбырауын» тобы</small><h1>Сөз зергерлері</h1><p>6.4.3.1 · Оқулық, 84-бет, 2-тапсырма. Көнерген сөздерді екі топқа бөліп, кестеге жазыңдар.</p></div><svg viewBox="0 0 120 130"><use href="#kid"/></svg></div>
+ <div class="who"><span>Топ мүшелері:</span></div>
+ <div class="task"><h4>Сөздер</h4><div class="bank"><span>шұға</span><span>болыс</span><span>старшын</span><span>атшабар</span><span>би</span><span>қаһан</span><span>сауыт</span><span>уәзір</span><span>дурия</span><span>кебеже</span><span>бесік құда</span><span>ұрын бару</span><span>қынаменде</span><span>тоқымқағар</span><span>торқа</span><span>күпі</span><span>қылыш</span><span>аға сұлтан</span><span>шоқпар</span><span>хан</span></div></div>
+ <table><tr><th>Архаизмдер</th><th>Тарихи сөздер</th></tr>
+  <tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr></table>
+ <div class="task" style="margin-top:10px"><h4>Архаизм мен тарихи сөздің айырмашылығы</h4><div class="lines l2"></div></div>
+ <div class="task"><h4>Бір сөздің мағынасы сөздіктен + дереккөз</h4><div class="lines l2"></div></div>
+ <table class="desc"><tr><th>Дескриптор (бағаланбайды)</th><th>Орындалды</th></tr>
+  <tr><td>Архаизмдерді табады</td><td class="pt"><span class="box"></span></td></tr>
+  <tr><td>Тарихи сөздерді табады</td><td class="pt"><span class="box"></span></td></tr>
+  <tr><td>Екі топтың айырмашылығын түсіндіреді</td><td class="pt"><span class="box"></span></td></tr>
+  <tr><td>Бір сөздің мағынасын сөздіктен тауып, сілтеме жасайды</td><td class="pt"><span class="box"></span></td></tr></table>
+ <div class="foot"><span>Күй атасы – Құрманғазы</span><span>Қазақ тілі · 6 сынып</span></div>
+</section>
+
+<!-- 4 Жұптық -->
+<section class="pg p4">
+ <div class="head"><div><small>Жұптық жұмыс · 4 балл</small><h1>Құрманғазының өмірбаяны</h1><p>Оқулық, 84-бет, 3–4-тапсырма. Абайдың өмірбаянын үлгі етіп, Құрманғазының өмірбаянын жоспар бойынша жазыңдар.</p></div><svg viewBox="0 0 120 130"><use href="#kid"/></svg></div>
+ <div class="who"><span>1-оқушы:</span><span>2-оқушы:</span></div>
+ <div class="task"><h4><b class="n">1</b>Туған жері, өмір сүрген жылдары</h4><div class="lines l2"></div></div>
+ <div class="task"><h4><b class="n">2</b>Тұлғалық даралығы</h4><div class="lines l2"></div></div>
+ <div class="task"><h4><b class="n">3</b>Өмір жолы</h4><div class="lines l3"></div></div>
+ <div class="task"><h4><b class="n">4</b>Шығармашылығы (күйлері) және дереккөз</h4><div class="lines l3"></div></div>
+ <div class="task"><h4>Өмірбаяныңыздағы көнерген сөздер</h4><div class="lines l1"></div></div>
+ <table class="desc"><tr><th>Дескриптор</th><th>Балл</th></tr>
+  <tr><td>Туған жерін, өмір сүрген жылдарын көрсетеді</td><td class="pt">1 <span class="box"></span></td></tr>
+  <tr><td>Тұлғалық даралығы мен өмір жолын жоспарға сай жазады</td><td class="pt">1 <span class="box"></span></td></tr>
+  <tr><td>Шығармашылығын атап, дереккөзге сілтеме жасайды</td><td class="pt">1 <span class="box"></span></td></tr>
+  <tr><td>Жазған өмірбаянынан көнерген сөздерді анықтайды</td><td class="pt">1 <span class="box"></span></td></tr>
+  <tr><td style="text-align:right"><span class="star">Барлығы</span></td><td class="pt">4 <span class="box"></span></td></tr></table>
+ <div class="foot"><span>Күй атасы – Құрманғазы</span><span>Қазақ тілі · 6 сынып</span></div>
+</section>
+
+<!-- 5 Жеке -->
+<section class="pg p5">
+ <div class="head"><div><small>Жеке жұмыс · 5 балл</small><h1>Көнерген сөздерді ажырат</h1><p>Мәтінді оқы. Тарихи сөздердің астын бір сызықпен, архаизмдердің астын екі сызықпен сыз.</p></div><svg viewBox="0 0 120 130"><use href="#kid"/></svg></div>
+ <div class="who"><span>Аты-жөні:</span></div>
+ <div class="text">Құрманғазы заманында қазақ даласын хан мен сұлтандар билеген. Ауыл-аймақтағы дауды би шешіп, болыс пен старшын салық жинаған. Ханның әмірін атшабар ел-елге жеткізген. Ауқатты адамдар шұға шапан, торқа көйлек киген. Жандаралдың бұйрығымен күйшіні кісендеп, түрмеге қамады. Бірақ сәйгүлік мінген өжет күйші кісенді де, тағдырды да жеңді.</div>
+ <div class="two" style="margin-top:10px">
+  <div class="task"><h4><b class="n">1</b>Тарихи сөздер</h4><div class="lines l2"></div></div>
+  <div class="task"><h4><b class="n">2</b>Архаизмдер</h4><div class="lines l2"></div></div>
+ </div>
+ <div class="task"><h4><b class="n">3</b>Архаизм мен тарихи сөздің айырмашылығы</h4><div class="lines l2"></div></div>
+ <div class="task"><h4><b class="n">4</b>Бір көнерген сөздің мағынасы (сөздіктен) және дереккөзі</h4><div class="lines l2"></div></div>
+ <div class="task"><h4><b class="n">5</b>Көнерген сөзбен Құрманғазы туралы сөйлем құра</h4><div class="lines l2"></div></div>
+ <table class="desc"><tr><th>Дескриптор</th><th>Балл</th></tr>
+  <tr><td>Тарихи сөздерді табады</td><td class="pt">1 <span class="box"></span></td></tr>
+  <tr><td>Архаизмдерді табады</td><td class="pt">1 <span class="box"></span></td></tr>
+  <tr><td>Екеуінің айырмашылығын түсіндіреді</td><td class="pt">1 <span class="box"></span></td></tr>
+  <tr><td>Сөздіктен мағынасын алып, сілтеме жасайды</td><td class="pt">1 <span class="box"></span></td></tr>
+  <tr><td>Көнерген сөзбен сөйлем құрайды</td><td class="pt">1 <span class="box"></span></td></tr></table>
+ <div class="foot"><span>Күй атасы – Құрманғазы</span><span>Қазақ тілі · 6 сынып</span></div>
+</section>
+</body>
+</html>
