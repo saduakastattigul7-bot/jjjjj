@@ -156,3 +156,5 @@ body.teacher .fx::after{content:"🔑";margin-left:auto;opacity:.5}
 .gres.k3 .gc-img img,.gres.k4 .gc-img img,.gres.k5 .gc-img img{height:104px}
 .gres.k3 .gc-mem span,.gres.k4 .gc-mem span{font-size:17.5px;padding:5px 11px}
 .gres.k6 .gc-img img{height:66px}
+.mood-tools{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:14px}
+.mood-tools small{font-size:14px;color:var(--ink2)}

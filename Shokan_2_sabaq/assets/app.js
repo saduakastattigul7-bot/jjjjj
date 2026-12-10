@@ -156,12 +156,13 @@ const Mood = {
   get() { const m = Store.get(K.mood, null); return m && m.a && m.b ? m : { a: [0, 0, 0, 0, 0], b: [0, 0, 0, 0, 0] }; },
   build() {
     [['#moods', 'a'], ['#moods2', 'b']].forEach(([sel, k]) => {
-      $(sel).innerHTML = MOODS.map((m, i) => `<button class="mood tilt m${i}" onclick="Mood.add('${k}',${i})"><span class="me">${m[0]}</span><b>${m[1]}</b><small>${m[2]}</small><i id="mc${k}${i}">0</i></button>`).join('');
+      $(sel).innerHTML = MOODS.map((m, i) => `<button class="mood tilt m${i}" onclick="Mood.add('${k}',${i})" oncontextmenu="event.preventDefault();Mood.dec('${k}',${i})"><span class="me">${m[0]}</span><b>${m[1]}</b><small>${m[2]}</small><i id="mc${k}${i}">0</i></button>`).join('');
     });
     Mood.draw();
   },
   add(k, i) { const m = Mood.get(); m[k][i]++; Store.set(K.mood, m); Mood.draw(k, i); },
-  reset() { Store.set(K.mood, { a: [0, 0, 0, 0, 0], b: [0, 0, 0, 0, 0] }); Mood.draw(); },
+  dec(k, i) { const m = Mood.get(); if (m[k][i] > 0) { m[k][i]--; Store.set(K.mood, m); Mood.draw(k, i); } },
+  reset(k) { const m = Mood.get(); (k ? [k] : ['a', 'b']).forEach(kk => { m[kk] = [0, 0, 0, 0, 0]; }); Store.set(K.mood, m); Mood.draw(); toast('↺ Белгілер нөлге түсті'); },
   draw(k, b) { const m = Mood.get(); ['a', 'b'].forEach(kk => m[kk].forEach((v, i) => { const el = $('#mc' + kk + i); el.textContent = v; if (kk === k && i === b) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } })); }
 };
 window.Mood = Mood;
