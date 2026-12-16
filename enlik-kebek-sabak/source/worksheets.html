@@ -55,6 +55,10 @@ body{font-family:Inter,sans-serif;color:#2B2A33;-webkit-print-color-adjust:exact
 .adal .tag{flex:none;padding:1.5mm 2.5mm;border-radius:3mm;background:linear-gradient(180deg,#2E78A8,#1C4E6E);color:#fff;font-weight:800;font-size:8pt;text-align:center;line-height:1.15;box-shadow:0 1mm 0 #123A54}
 .ws>.hero{position:absolute;z-index:2}
 .hero svg{width:100%;height:auto;filter:drop-shadow(0 3mm 3mm rgba(0,0,0,.25))}
+.raft{display:grid;grid-template-columns:1fr 1fr;gap:2.8mm}
+.rf{display:flex;gap:2.6mm;align-items:center;background:#fff;border-radius:5mm;padding:2.2mm 3mm;border:.6mm solid var(--pc);box-shadow:0 1.6mm 0 var(--pc),0 4mm 6mm rgba(0,0,0,.08);font-size:9.5pt;line-height:1.25}
+.rf b{display:block;font-size:10.5pt}
+.rf .L{flex:none;width:11mm;height:11mm;border-radius:3.5mm;display:grid;place-items:center;color:#fff;font-family:BookSerif,serif;font-size:18pt;background:linear-gradient(180deg,var(--pl),var(--pc));box-shadow:inset 0 1.2mm 0 rgba(255,255,255,.35),0 1.2mm 0 rgba(0,0,0,.2)}
 .pops{display:grid;gap:2.8mm}
 .pop{display:flex;gap:3mm;align-items:stretch;background:#fff;border-radius:5mm;padding:2.6mm 3.4mm;border:.6mm solid var(--pc);box-shadow:0 1.6mm 0 var(--pc),0 4mm 6mm rgba(0,0,0,.08)}
 .pop .L{flex:none;width:14mm;border-radius:4mm;display:grid;place-items:center;color:#fff;font-family:BookSerif,serif;font-size:22pt;background:linear-gradient(180deg,var(--pl),var(--pc));box-shadow:inset 0 1.2mm 0 rgba(255,255,255,.35),0 1.2mm 0 rgba(0,0,0,.2)}
@@ -140,19 +144,23 @@ body{font-family:Inter,sans-serif;color:#2B2A33;-webkit-print-color-adjust:exact
   <div class="card" style="--cb:#C3E2C0;margin-right:46mm">
     <h3>📖 Оқулық, 104-бет, «Баға беру», 3-сұрақ</h3>
     <div class="p" style="font-family:BookSerif,serif;font-size:13pt">«Кеңгірбайдың орнында қандай шешім қабылдар едіңдер?»</div>
-    <div class="p" style="margin-top:1.4mm">ПОПС формуласы бойынша 6–7 сөйлем жаз. Дастаннан кемінде <b>бір дәйексөз</b> келтір. Соңында шешімді <b>бүгінгі заң</b> тұрғысынан бағала.</div>
+    <div class="p" style="margin-top:1.4mm"><b>РАФТ тәсілі.</b> Кеңгірбайдың орнына өз үкіміңді <b>би сөзі</b> түрінде жаз (6–7 сөйлем). Дастаннан кемінде <b>бір дәйексөз</b> келтір. Соңғы сөйлемде шешіміңді <b>бүгінгі заң</b> тұрғысынан бағала.</div>
   </div>
-  <div class="pops">
-    <div class="pop" style="--pc:#2A6F97;--pl:#6FC0E3"><div class="L">П</div><div class="R"><b>Позиция</b> <span class="hint">«Менің ойымша, …»</span><div class="lines"><i></i><i></i></div></div></div>
-    <div class="pop" style="--pc:#C9922A;--pl:#F6D77A"><div class="L">О</div><div class="R"><b>Негіздеме</b> <span class="hint">«Себебі, …»</span><div class="lines"><i></i><i></i></div></div></div>
-    <div class="pop" style="--pc:#4E8B5A;--pl:#A9D6A6"><div class="L">П</div><div class="R"><b>Мысал (дәйексөз)</b> <span class="hint">«Мәселен, дастанда: “…”»</span><div class="lines"><i></i><i></i></div></div></div>
-    <div class="pop" style="--pc:#A8334F;--pl:#F08AA0"><div class="L">С</div><div class="R"><b>Қорытынды</b> <span class="hint">«Сондықтан, бүгінгі заң мен адамгершілік тұрғысынан …»</span><div class="lines"><i></i><i></i></div></div></div>
+  <div class="raft">
+    <div class="rf" style="--pc:#2A6F97;--pl:#6FC0E3"><div class="L">Р</div><div><b>Рөл</b><span>Сен — Кеңгірбай бисің</span></div></div>
+    <div class="rf" style="--pc:#C9922A;--pl:#F6D77A"><div class="L">А</div><div><b>Аудитория</b><span>Тобықты мен Найман елі, жиналған жұрт</span></div></div>
+    <div class="rf" style="--pc:#4E8B5A;--pl:#A9D6A6"><div class="L">Ф</div><div><b>Формат</b><span>Би сөзі (үкім), 6–7 сөйлем</span></div></div>
+    <div class="rf" style="--pc:#A8334F;--pl:#F08AA0"><div class="L">Т</div><div><b>Тақырып</b><span>Еңлік пен Кебекке әділ шешім</span></div></div>
+  </div>
+  <div class="card" style="--cb:#E9C46A;margin-top:3.2mm">
+    <h3>🪶 Менің би сөзім <span class="hint" style="font-family:Inter;font-size:9pt;font-weight:400;color:#6B6680;font-style:italic">Бастама: «Әй, жиылған жұрт! Тыңдаңдар, үкімім мынау: …»</span></h3>
+    <div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
   <div style="height:3.4mm"></div>
   <table class="descr"><tr><th>Дескриптор</th><th class="c">Балл</th><th class="c">Өзімді тексеремін</th></tr>
-    <tr><td>Кеңгірбай бидің шешіміне өз көзқарасын нақты білдіреді</td><td class="c">1</td><td class="c"><span class="box"></span></td></tr>
-    <tr><td>Пікірін мәтіннен алынған дәйексөзбен негіздейді</td><td class="c">1</td><td class="c"><span class="box"></span></td></tr>
-    <tr><td>Шешімді бүгінгі заң мен адамгершілік құндылықтары тұрғысынан бағалап, қорытынды жасайды</td><td class="c">1</td><td class="c"><span class="box"></span></td></tr></table>
+    <tr><td>Би рөлінде жұртқа арнап, өз шешімін нақты білдіреді</td><td class="c">1</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>Шешімін дастаннан алынған дәйексөзбен негіздейді</td><td class="c">1</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>Шешімін бүгінгі заң мен адамгершілік құндылықтары тұрғысынан бағалап, қорытынды жасайды</td><td class="c">1</td><td class="c"><span class="box"></span></td></tr></table>
   <div class="foot"><span>Қазақ әдебиеті · 8-сынып · Ш. Құдайбердіұлы «Еңлік-Кебек»</span><span>Жұмыс парағы 2</span></div>
 </section>
 
