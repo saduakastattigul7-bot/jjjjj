@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Бала құқықтары — бейнеролик сахналары</title>
+<link rel="stylesheet" href="../../css/fonts.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#FBF3DF;font-family:Nunito,sans-serif;color:#2A2A3A}
+#stage{position:relative;width:1280px;height:720px;overflow:hidden;
+ background:linear-gradient(#BFE3F7 0%,#DDF0FA 45%,#FBF3DF 75%)}
+.abs{position:absolute}
+.sun{left:1010px;top:40px;width:210px}
+.sun .rays{animation:spin 30s linear infinite;transform-origin:0 0}
+.cloud{width:170px;height:56px;border-radius:40px;background:#fff;opacity:.9;box-shadow:inset -8px -8px 0 rgba(170,200,225,.35)}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:80px;height:80px;left:26px;top:-36px}.cloud::after{width:60px;height:60px;left:88px;top:-24px}
+.c1{left:-200px;top:90px;animation:drift 60s linear infinite}
+.c2{left:-200px;top:180px;transform:scale(.7);animation:drift 85s linear -40s infinite}
+.c3{left:-200px;top:60px;transform:scale(.55);animation:drift 70s linear -20s infinite}
+.hill{border-radius:50% 50% 0 0}
+.h1{left:-200px;top:520px;width:900px;height:400px;background:linear-gradient(#B9DDA0,#8FC27A)}
+.h2{left:560px;top:540px;width:1000px;height:400px;background:linear-gradient(#A8D490,#7DB46A)}
+.h3{left:-100px;top:600px;width:1500px;height:300px;background:linear-gradient(#9CCB86,#77AE63);border-radius:50% 50% 0 0/40% 40% 0 0}
+.orn-top{left:0;top:0;width:1280px;height:26px;background:#C9A227;opacity:.9}
+.orn-top svg{height:26px;width:1280px}
+
+.scene{position:absolute;inset:0;opacity:0;animation:show var(--d) linear var(--s) both}
+.kid{filter:drop-shadow(0 10px 12px rgba(60,40,10,.18))}
+.blink{animation:blink 3.6s linear infinite}
+.title{font-weight:900;color:#2F5F8A;text-align:center;line-height:1.1;
+ text-shadow:0 2px 0 #fff,0 4px 0 #E8D7A6,0 8px 14px rgba(120,90,20,.25)}
+.gold{color:#B8860B;text-shadow:0 2px 0 #FFF6D6,0 4px 0 #D8B04A,0 6px 0 #A97E15,0 12px 18px rgba(120,90,20,.35)}
+.chip{display:inline-block;padding:14px 26px;border-radius:999px;background:linear-gradient(#fff,#F7EFD9);
+ border:3px solid #E1C26A;font-weight:800;font-size:30px;color:#3A3A4A;box-shadow:0 8px 0 #D9C48C,0 14px 20px rgba(0,0,0,.12)}
+.card{background:linear-gradient(160deg,#FFFFFF,#FFF7E3);border:4px solid #E1C26A;border-radius:28px;
+ box-shadow:0 10px 0 #E2CF9A,0 20px 34px rgba(80,60,10,.18);padding:22px 30px}
+.sub{left:90px;right:90px;bottom:26px;padding:16px 30px;border-radius:22px;background:rgba(255,252,242,.94);
+ border:3px solid #E7CF86;font-size:31px;font-weight:700;line-height:1.3;text-align:center;color:#26324A;
+ box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.pop{animation:pop .7s cubic-bezier(.2,1.4,.4,1) calc(var(--s) + var(--t,0s)) both}
+.up{animation:up .8s ease-out calc(var(--s) + var(--t,0s)) both}
+.float{animation:float 3s ease-in-out infinite}
+.pulse{animation:pulse 1.2s ease-in-out infinite}
+.bounce{animation:bounce 1s cubic-bezier(.3,0,.7,1) infinite alternate}
+.sway{animation:sway 2.4s ease-in-out infinite;transform-origin:50% 100%}
+.glow{animation:glow 2s ease-in-out infinite}
+@keyframes show{0%{opacity:0}5%{opacity:1}95%{opacity:1}100%{opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{to{translate:1700px 0}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes pop{0%{transform:scale(0);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes up{0%{transform:translateY(60px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -14px}}
+@keyframes pulse{0%,100%{scale:1}50%{scale:1.1}}
+@keyframes bounce{0%{translate:0 -120px}100%{translate:0 0}}
+@keyframes sway{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 10px rgba(255,214,94,.6))}50%{filter:drop-shadow(0 0 34px rgba(255,214,94,1))}}
+.sand-top{animation:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="abs hill h1"></div><div class="abs hill h2"></div><div class="abs hill h3"></div>
+  <div class="abs sun" id="sun"></div>
+  <div class="abs cloud c1"></div><div class="abs cloud c2"></div><div class="abs cloud c3"></div>
+  <div class="abs orn-top" id="orn"></div>
+  <div id="scenes"></div>
+</div>
+<script src="../../js/art.js"></script>
+<script>
+{
+const A = Art, I = Art.icons;
+const kids = {
+  aru:  o => A.kid({girl:true, hair:'#3A2214', shirt:'#F47C9B', skin:'#F4C9A4', bow:'#FFD45E', ...o}),
+  ali:  o => A.kid({hair:'#2B1A10', shirt:'#4FA3DF', cap:'#F5C542', ...o}),
+  dana: o => A.kid({girl:true, hair:'#5A3520', shirt:'#8BC97F', skin:'#EDBB94', bow:'#5BA8E0', ...o}),
+  nur:  o => A.kid({hair:'#1F140C', shirt:'#F2A65A', skin:'#E8B58E', ...o}),
+  mum:  o => A.kid({girl:true, hair:'#2A1810', shirt:'#C86B9C', skin:'#F0C29E', bow:'#C9A227', ...o}),
+  dad:  o => A.kid({hair:'#1A120C', shirt:'#3E7CB1', skin:'#E6B48C', ...o})
+};
+const box = (x, y, w, html, cls = '', t = 0, extra = '') =>
+  `<div class="abs ${cls}" style="left:${x}px;top:${y}px;width:${w}px;--t:${t}s;${extra}">${html}</div>`;
+
+const scenes = [
+ /* 1 */ () => box(60,36,1160,'<div class="title gold" style="font-size:68px">Әр баланың құқығы бар!</div>','pop',.2)
+   + box(290,135,700,'<div class="title" style="font-size:34px">Бала құқықтарының қорғалуы</div>','up',.9)
+   + box(500,215,280,I.yurt(),'up',.5)
+   + box(250,300,190,kids.aru(),'up',1.2,'') + box(840,300,190,kids.ali(),'up',1.4),
+ /* 2 */ () => box(120,70,280,I.globe(),'pop',.2) + box(470,60,690,`<div class="card" style="font-size:38px;font-weight:800;color:#2F5F8A">1989 жыл<div style="font-size:30px;color:#3A3A4A;font-weight:700;margin-top:6px">БҰҰ Бала құқықтары туралы конвенциясын қабылдады</div></div>`,'up',.8)
+   + box(470,300,690,`<div class="card" style="font-size:38px;font-weight:800;color:#2E7D4F">1994 жыл<div style="font-size:30px;color:#3A3A4A;font-weight:700;margin-top:6px">Қазақстан конвенцияны бекітті</div></div>`,'up',4.2)
+   + box(150,380,180,kids.dana({mood:'wow'}),'up',1.5),
+ /* 3 */ () => box(120,70,230,I.scroll(),'pop',.2) + box(1010,250,200,I.scales(),'pop',2.5)
+   + box(390,80,600,`<div class="card"><div style="font-size:28px;color:#8A6A12;font-weight:800">2002 жылғы 8 тамыз</div><div style="font-size:38px;font-weight:900;color:#2F5F8A;line-height:1.2;margin-top:8px">«Қазақстан Республикасындағы баланың құқықтары туралы» Заң</div></div>`,'up',.8)
+   + box(560,370,170,kids.nur(),'up',1.8),
+ /* 4 */ () => box(200,50,880,'<div class="title" style="font-size:54px">Өмір сүру және денсаулық құқығы</div>','pop',.2)
+   + box(520,170,240,`<div class="pulse">${I.heart()}</div>`,'pop',.8)
+   + box(300,290,190,kids.aru(),'up',1.2) + box(800,290,190,kids.nur(),'up',1.5)
+   + box(860,170,90,`<svg viewBox="0 0 100 100"><rect x="35" y="8" width="30" height="84" rx="8" fill="#5DBB72"/><rect x="8" y="35" width="84" height="30" rx="8" fill="#5DBB72"/><rect x="38" y="11" width="10" height="40" rx="5" fill="#fff" opacity=".4"/></svg>`,'pop',2.2),
+ /* 5 */ () => box(260,50,760,'<div class="title" style="font-size:56px">Білім алу құқығы</div>','pop',.2)
+   + box(170,190,250,`<div class="float">${I.book()}</div>`,'pop',.9) + box(880,200,220,`<div class="float" style="animation-delay:-1.5s">${I.book()}</div>`,'pop',1.4)
+   + box(520,240,220,kids.ali({mood:'smile'}),'up',1)
+   + box(440,150,400,'<div class="chip" style="font-size:28px">Тегін орта білім</div>','pop',2.6),
+ /* 6 */ () => box(180,40,920,'<div class="title" style="font-size:50px">Отбасында тәрбиелену құқығы</div>','pop',.2)
+   + box(80,170,330,I.yurt(),'up',.6)
+   + box(420,170,205,kids.mum(),'up',1) + box(615,270,140,kids.dana(),'up',1.3) + box(745,165,210,kids.dad(),'up',1.6)
+   + box(930,150,320,`<div style="display:grid;gap:18px">${['Қорғаншылық','Патронаттық отбасы','Балалар ауылы'].map(c=>`<div class="chip" style="font-size:25px;text-align:center">${c}</div>`).join('')}</div>`,'up',5)
+   + box(130,450,260,'<div class="card" style="font-size:24px;font-weight:800;text-align:center;color:#2E7D4F;padding:14px">Мемлекет қамқорлығы</div>','pop',5.6),
+ /* 7 */ () => box(160,40,960,'<div class="title" style="font-size:48px">Пікір білдіру, демалу және ойын құқығы</div>','pop',.2)
+   + box(250,150,230,I.bubble(),'pop',.9) + box(300,280,190,kids.aru({mood:'wow'}),'up',.6)
+   + box(780,290,190,kids.ali(),'up',1) + box(620,320,110,`<div class="bounce">${I.ball()}</div>`,'pop',2),
+ /* 8 */ () => box(160,40,960,'<div class="title" style="font-size:48px">Зорлық-зомбылықтан қорғалу құқығы</div>','pop',.2)
+   + box(510,150,260,`<div class="glow">${I.shield()}</div>`,'pop',.8)
+   + box(300,300,180,kids.nur({mood:'sad'}),'up',.5) + box(800,300,180,kids.dana(),'up',1)
+   + box(930,140,280,`<div class="card" style="text-align:center"><div style="font-size:24px;font-weight:800">Сенім телефоны</div><div style="font-size:72px;font-weight:900;color:#C84B4B;line-height:1">111</div><div style="font-size:20px;font-weight:700;color:#555">тегін, тәулік бойы</div></div>`,'pop',5),
+ /* 9 */ () => box(200,40,880,'<div class="title gold" style="font-size:54px">Құқық пен міндет – егіз</div>','pop',.2)
+   + box(540,150,200,I.scales(),'pop',.7)
+   + ['Оқу, білім алу','Үлкенді құрметтеу','Заңды сақтау'].map((c,i)=>box(230+i*300,350,280,`<div class="chip" style="text-align:center;width:100%">${c}</div>`,'pop',1.8+i*1.6)).join('')
+   + box(40,200,150,kids.ali(),'up',1) + box(1100,200,150,kids.aru(),'up',1.2),
+ /* 10 */ () => box(120,40,1040,'<div class="title gold" style="font-size:50px">Құқығыңды біл, міндетіңді орында –<br>адал азамат бол!</div>','pop',.3)
+   + [kids.aru,kids.ali,kids.dana,kids.nur].map((k,i)=>box(260+i*200,270,170,`<div class="float" style="animation-delay:${-i*.7}s">${k()}</div>`,'up',1+i*.3)).join('')
+   + [80,1130,180,1030].map((x,i)=>box(x,200+(i%2)*130,90,`<div class="pulse">${I.star(['#F2C14E','#8EC5E8','#9CCB9A','#F47C9B'][i])}</div>`,'pop',2+i*.3)).join('')
+   + box(280,180,720,'<div class="chip" style="font-size:24px;text-align:center;width:100%">1 маусым – Халықаралық балаларды қорғау күні</div>','pop',3.5)
+];
+
+window.build = (data) => {
+  document.getElementById('sun').innerHTML = I.sun();
+  document.getElementById('orn').innerHTML = A.ornament('#FFF3C4', 32);
+  document.getElementById('scenes').innerHTML = data.map((d, i) =>
+    `<div class="scene" style="--s:${d.start}s;--d:${d.dur}s">${scenes[i]()}
+      <div class="abs sub up" style="--t:.4s">${d.text}</div></div>`).join('');
+  return document.fonts.ready.then(() => true);
+};
+window.seek = (t) => { for (const a of document.getAnimations()) { a.pause(); a.currentTime = t * 1000; } };
+}
+</script>
+</body>
+</html>

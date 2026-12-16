@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Жұмыс парақтары</title>
+<link rel="stylesheet" href="../../css/fonts.css">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,sans-serif;color:#24283A;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:210mm;height:297mm;padding:9mm 11mm;position:relative;overflow:hidden;page-break-after:always;
+  background:radial-gradient(circle at 92% 4%,#FFF1BF 0,transparent 32%),radial-gradient(circle at 0 100%,#DCEFFA 0,transparent 40%),#FFFCF3}
+.sheet:last-child{page-break-after:auto}
+.banner{position:relative;border-radius:22px;padding:12px 90px 12px 150px;min-height:104px;color:#fff;
+  box-shadow:0 6px 0 rgba(0,0,0,.18),0 12px 22px rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.45)}
+.banner .kidbox{position:absolute;left:14px;bottom:-14px;display:flex;align-items:flex-end}
+.banner .kidbox .kid{width:66px;margin-right:-14px}
+.banner small{display:inline-block;font-weight:900;font-size:12.5px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.28)}
+.banner h1{margin:4px 0 2px;font-size:27px;line-height:1.05;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.18),0 4px 0 rgba(0,0,0,.12)}
+.banner p{margin:0;font-size:13px;font-weight:700;opacity:.95}
+.banner .pts{position:absolute;right:16px;top:14px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle at 35% 30%,#FFF8D6,#F6C94F 55%,#C08A16);color:#5A4205;font-weight:900;font-size:20px;line-height:.9;
+  box-shadow:0 4px 0 #A97E15,0 8px 14px rgba(0,0,0,.2)}
+.banner .pts span{display:block;font-size:10px}
+.b-blue{background:linear-gradient(135deg,#7CC4EE,#3F8FCB 60%,#2C6EA6)}
+.b-green{background:linear-gradient(135deg,#9FD69A,#5DAA63 60%,#3E8A4B)}
+.b-gold{background:linear-gradient(135deg,#F8D36E,#E2A93A 60%,#C08A16)}
+.b-pink{background:linear-gradient(135deg,#F7A6BC,#E2708F 60%,#C24E70)}
+.who{display:flex;gap:10px;margin:16px 0 4px}
+.who div{flex:1;border-radius:14px;background:#fff;border:2.5px solid #E7D9B0;padding:6px 12px;font-size:12.5px;font-weight:800;color:#8A6A12;box-shadow:0 3px 0 #EADBB0}
+.who div i{display:block;border-bottom:2px dotted #CDBB8A;height:20px}
+.task{position:relative;margin-top:8px;border-radius:18px;background:#fff;border:2.5px solid #E7D9B0;padding:8px 14px 9px 54px;
+  box-shadow:0 5px 0 #EADBB0,0 9px 16px rgba(90,70,20,.08)}
+.task .n{position:absolute;left:10px;top:10px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:17px;color:#fff;
+  box-shadow:0 3px 0 rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.4)}
+.task h2{margin:0 0 4px;font-size:16px;font-weight:900}
+.task .q{font-size:13px;line-height:1.38;margin:0 0 4px}
+.hint{font-size:11.5px;color:#5B5F70;font-style:italic}
+.lines{margin-top:4px}
+.lines i{display:block;height:19px;border-bottom:1.6px solid #C9DDEB}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;margin-top:6px;border-radius:12px;overflow:hidden;border:2px solid #E7D9B0}
+th{background:linear-gradient(#FFF1C4,#F6DD8E);padding:5px 8px;text-align:left;font-weight:900}
+td{padding:3px 8px;border-top:1.5px solid #F1E7C9;vertical-align:top;background:#fff}
+td.w{height:26px}
+.sent td:first-child{width:22px;font-weight:900;color:#9C7A12}
+.sent td:last-child{width:120px;border-left:1.5px dashed #E3BE55}
+.desc td:nth-child(2),.desc td:nth-child(3),.desc td:nth-child(4),.desc th:nth-child(n+2){text-align:center;width:58px}
+.box{display:inline-block;width:16px;height:16px;border:2px solid #9C7A12;border-radius:4px;vertical-align:middle}
+.adal{display:flex;gap:10px;align-items:center;margin-top:10px;padding:8px 12px;border-radius:14px;background:linear-gradient(100deg,#EAF5FC,#FFF8E1);border:2px dashed #9CC9E6;font-size:12.5px}
+.adal svg{width:32px;flex:none}
+.adal b{color:#2F6E9E}
+.chain{display:flex;gap:6px;margin-top:6px}
+.chain div{flex:1;min-height:70px;border-radius:12px;background:#F5FAFE;border:2px solid #CFE6F5;padding:5px 7px;font-size:11.5px;font-weight:900;color:#2F6E9E}
+.venn{position:relative;height:150px;margin-top:4px}
+.venn div{position:absolute;top:0;width:340px;height:150px;border-radius:50%;border:3px solid;padding:16px 0;text-align:center;font-weight:900;font-size:12px}
+.venn .l{left:0;text-align:left;padding-left:40px!important;border-color:#5BA8E0;background:rgba(142,197,232,.18)}
+.venn .r{right:0;text-align:right;padding-right:40px!important;border-color:#E2A93A;background:rgba(246,201,79,.16)}
+.venn .c{position:absolute;left:50%;top:62px;translate:-50% 0;font-size:11px;font-weight:900;color:#3E8A4B;border:0;width:auto;height:auto;background:none;padding:0}
+.footer{position:absolute;left:11mm;right:11mm;bottom:6mm;display:flex;justify-content:space-between;font-size:10.5px;font-weight:800;color:#9C7A12}
+.stars{position:absolute;right:16mm;bottom:12mm;width:60px;opacity:.9}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script src="../../js/art.js"></script>
+<script>
+{
+const A = Art, I = Art.icons;
+const lines = n => `<div class="lines">${'<i></i>'.repeat(n)}</div>`;
+const adal = (t, x) => `<div class="adal">${I.shield()}<div><b>«Адал азамат» · ${t}.</b> ${x}</div></div>`;
+const banner = (cls, small, title, sub, pts, kids) => `<div class="banner ${cls}"><div class="kidbox">${kids}</div>
+  <small>${small}</small><h1>${title}</h1><p>${sub}</p><div class="pts">${pts}<span>балл</span></div></div>`;
+const descT = (rows) => `<table class="desc"><thead><tr><th>Дескриптор</th><th>Балл</th><th>Өзім</th><th>Мұғалім</th></tr></thead><tbody>
+  ${rows.map(r => `<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td><span class="box"></span></td><td></td></tr>`).join('')}
+  <tr><td><b>Барлығы</b></td><td><b>${rows.reduce((a, r) => a + r[1], 0)}</b></td><td></td><td></td></tr></tbody></table>`;
+const foot = p => `<div class="footer"><span>Қазақ тілі · 9-сынып · §6 Бала құқықтарының қорғалуы</span><span>${p}</span></div>`;
+const kidsA = () => A.kid({ girl: true, shirt: '#F47C9B', bow: '#FFD45E' }) + A.kid({ shirt: '#4FA3DF', cap: '#F5C542' });
+const kidB = () => A.kid({ girl: true, shirt: '#8BC97F', hair: '#5A3520', bow: '#5BA8E0' });
+const kidC = () => A.kid({ shirt: '#F2A65A' });
+
+const SORT = ['Қасымның әке-шешесі қайтыс болды, сондықтан оны ағайыны Иса бауырына алды.', 'Иса жетімнің малын алды, бірақ оған мейірім көрсетпеді.', 'Исаның балалары еркін ойнады, ал Қасым күні бойы қозы бақты.', 'Бірде Қадиша ұрсады, бірде Иса жазғырады.', 'Күн ұясына батты, әрі ауылды қою қараңғылық басты.', 'Жетім бала жылап отыр: оның көңілін аулайтын ешкім жоқ.', 'Не сенім телефонына қоңырау шал, не мұғаліміңе айт.'];
+
+const pair = () => `<section class="sheet">
+  ${banner('b-blue', '3-тапсырма · Жұптық жұмыс · «Ойлан – жұптас – бөліс»', 'Ажырат та, құрастыр!', 'Оқу мақсаты: 9.4.4.2 салалас құрмалас сөйлемдердің мағыналық түрлерін ажырату, түрлендіру', 2, kidsA())}
+  <div class="who"><div>1-оқушы<i></i></div><div>2-оқушы<i></i></div><div style="flex:.6">Күні<i></i></div></div>
+  <div class="task"><span class="n b-blue">А</span><h2>Сөйлемнің мағыналық түрін анықтаңдар</h2>
+    <p class="hint">Түрлері: ыңғайлас, қарсылықты, себеп-салдар, талғаулы, кезектес, түсіндірмелі, салыстырмалы. Жалғаулықтың астын сыз.</p>
+    <table class="sent"><tbody>${SORT.map((s, i) => `<tr><td>${i + 1}</td><td>${s}</td><td></td></tr>`).join('')}</tbody></table></div>
+  <div class="task"><span class="n b-gold">Ә</span><h2>Оқулық, 5-тапсырма</h2>
+    <p class="q">«Бала Қасымның тағдыры» мәтінін пайдаланып, жалғаулықты және жалғаулықсыз қарсылықты салалас сөйлем жазыңдар. Тыныс белгісін ұмытпаңдар!</p>
+    <table><thead><tr><th>Жалғаулықты қарсылықты салалас</th><th>Жалғаулықсыз қарсылықты салалас</th></tr></thead>
+    <tbody><tr><td>${lines(4)}</td><td>${lines(4)}</td></tr></tbody></table>
+    <p class="hint">Еске сал: жалғаулық түсірілсе, үтірден соң сызықша қойылады: <b>…өтті, – …алмадық.</b></p></div>
+  <div class="task"><span class="n b-green">✓</span><h2>Бағалау</h2>
+    ${descT([['Салалас құрмалас сөйлемнің мағыналық түрлерін ажыратады', 1], ['Мәтін бойынша жалғаулықты және жалғаулықсыз қарсылықты салалас құрастырып, тыныс белгісін дұрыс қояды', 1]])}</div>
+  ${adal('Құрмет', 'Серігіңнің пікірін соңына дейін тыңда, жауапты бірге шығар.')}
+  ${foot('Жұптық жұмыс парағы')}</section>`;
+
+const jeke = (name = '') => `<section class="sheet">
+  ${banner('b-green', '4-тапсырма · Жеке жұмыс', 'Сұрақ құрастыр, сөйлемді түрлендір!', 'Оқу мақсаттары: 9.2.5.1 талқылау сұрақтарын құрастыру · 9.4.4.2 салалас түрлерін түрлендіру', 3, kidB() + kidC())}
+  <div class="who"><div>Оқушының аты-жөні<i style="color:#24283A;font-size:15px;font-style:normal;font-weight:900">${name}</i></div><div style="flex:.45">Күні<i></i></div></div>
+  <div class="task"><span class="n b-blue">1</span><h2>Талқылау сұрақтары</h2>
+    <p class="q">«Бала Қасымның тағдыры» мәтінінде көтерілген мәселеге оқырманның қарым-қатынасын анықтайтын <b>2 талқылау сұрағын</b> құрастыр.</p>
+    <p class="hint">Сұрақ бастамалары: «Неліктен...?», «Сіздіңше...?», «Егер ... болса, ...?», «Автор оқырманды неге...?»</p>
+    <b style="font-size:13px">1)</b>${lines(2)}<b style="font-size:13px">2)</b>${lines(2)}</div>
+  <div class="task"><span class="n b-gold">2</span><h2>Жай сөйлемдерді қарсылықты салалас құрмалас сөйлемге айналдыр</h2>
+    <p class="q">а) Қасым ағасына көмектесті. Ағасы оған жылы сөз айтпады.</p>${lines(1)}
+    <p class="q" style="margin-top:6px">ә) Заң баланың құқығын қорғайды. Кейбір ересектер оны бұзады.</p>${lines(1)}
+    <p class="q" style="margin-top:6px">б) Қасым жетім қалды. Ол үмітін үзбеді. <i class="hint">(жалғаулықты және жалғаулықсыз нұсқасын жаз)</i></p>${lines(2)}</div>
+  <div class="task"><span class="n b-pink">3</span><h2>Салалас сөйлемді басқа мағыналық түрге түрлендір</h2>
+    <p class="q">а) Бала құқығын білді, сондықтан өзін қорғай алды. → <b>қарсылықты</b></p>${lines(1)}
+    <p class="q" style="margin-top:6px">ә) Аян кітап оқыды, Алуа сурет салды. → <b>салыстырмалы</b></p>${lines(1)}</div>
+  <div class="task"><span class="n b-green">✓</span><h2>Бағалау</h2>
+    ${descT([['Мәтіндегі мәселеге оқырманның қарым-қатынасын анықтайтын 2 талқылау сұрағын құрастырады', 1], ['Жай сөйлемдерді қарсылықты салалас құрмалас сөйлемге түрлендіреді', 1], ['Салалас сөйлемді басқа мағыналық түрге түрлендіреді', 1]])}</div>
+  ${foot('Жеке жұмыс парағы · «Адал азамат»: өз ойыңды жаз')}</section>`;
+
+const gdesc = () => descT([['Мәтіннің тақырыбы мен онда көтерілген мәселені анықтайды', 1], ['Топ тапсырмасына сай мәтінді талдап, мәтіннен дәлел келтіреді', 1], ['Нәтижені «Еркін микрофон» әдісімен топ атынан қорғап, сұраққа жауап береді', 1]]);
+const members = () => `<div class="who"><div>Топ мүшелері<i></i><i></i></div><div style="flex:.45">Спикер<i></i><i></i></div></div>`;
+const theme = () => `<div class="task"><span class="n b-gold">1</span><h2>Мәтіннің тақырыбы мен мәселесі</h2><p class="q">Тақырыбы:</p>${lines(1)}<p class="q" style="margin-top:4px">Көтерілген мәселе:</p>${lines(1)}</div>`;
+const group = (groups) => [
+ `<section class="sheet">
+  ${banner('b-blue', '2-тапсырма · Топтық жұмыс · 1-топ', '«Әділет» тобы', 'Мәтін: «Бала Қасымның тағдыры» (М. Әуезов «Жетім»). Уақыты: 8 минут', 3, kidsA())}
+  ${members(groups[0])}${theme()}
+  <div class="task"><span class="n b-blue">2</span><h2>Қасымның қандай құқықтары бұзылды?</h2>
+    <p class="q">Мәтіннен 3 дәлел тауып, Бала құқықтары туралы заңмен байланыстырыңдар.</p>
+    <table><thead><tr><th style="width:30%">Бұзылған құқық</th><th style="width:40%">Мәтіннен дәлел (дәйексөз)</th><th>Заң не дейді?</th></tr></thead>
+    <tbody>${'<tr><td class="w">' + lines(2) + '</td><td>' + lines(2) + '</td><td>' + lines(2) + '</td></tr>'.repeat(1)}${('<tr><td>' + lines(2) + '</td><td>' + lines(2) + '</td><td>' + lines(2) + '</td></tr>').repeat(2)}</tbody></table></div>
+  <div class="task"><span class="n b-pink">3</span><h2>Иса мен Қадишаның әрекетіне әділ баға беріңдер</h2>${lines(3)}</div>
+  <div class="task"><span class="n b-green">✓</span><h2>Бағалау</h2>${gdesc()}</div>
+  ${foot('Топтық жұмыс парағы · «Әділет»')}</section>`,
+ `<section class="sheet">
+  ${banner('b-gold', '2-тапсырма · Топтық жұмыс · 2-топ', '«Адалдық» тобы', 'Мәтін: «Бала Қасымның тағдыры» (М. Әуезов «Жетім»). Уақыты: 8 минут', 3, kidB() + kidC())}
+  ${members()}${theme()}
+  <div class="task"><span class="n b-blue">2</span><h2>Мәтіннің құрылымы</h2>
+    <div class="chain">${['Басталуы', 'Дамуы', 'Шарықтау шегі', 'Шешімі'].map(c => `<div>${c}</div>`).join('')}</div></div>
+  <div class="task"><span class="n b-pink">3</span><h2>Тілдік ерекшелігі</h2>
+    <table><thead><tr><th style="width:28%">Көркемдегіш құрал</th><th style="width:36%">Мәтіннен мысал</th><th>Қызметі</th></tr></thead>
+    <tbody><tr><td>Теңеу</td><td><i>зіл қара тастай</i></td><td></td></tr><tr><td>Эпитет</td><td class="w"></td><td></td></tr><tr><td>Тұрақты тіркес</td><td class="w"></td><td></td></tr></tbody></table></div>
+  <div class="task"><span class="n b-green">4</span><h2>Венн диаграммасы: көркем мәтін мен бейнеролик мәтіні</h2>
+    <div class="venn"><div class="l">Көркем мәтін<br>(«Жетім»)</div><div class="r">Бейнеролик мәтіні<br>(публицистикалық)</div><span class="c">Ортақ</span></div></div>
+  <div class="task" style="padding-top:8px"><span class="n b-green">✓</span><h2>Бағалау</h2>${gdesc()}</div>
+  ${foot('Топтық жұмыс парағы · «Адалдық»')}</section>`,
+ `<section class="sheet">
+  ${banner('b-green', '2-тапсырма · Топтық жұмыс · 3-топ', '«Жауапкершілік» тобы', 'Оқу мақсаты: 9.2.5.1 талқылау сұрақтарын құрастыру. Уақыты: 8 минут', 3, kidC() + kidB())}
+  ${members()}${theme()}
+  <div class="task"><span class="n b-blue">2</span><h2>Оқырманның көзқарасын анықтайтын 4 талқылау сұрағы</h2>
+    <p class="hint">Бастамалар: «Неліктен...?», «Егер ... болса, ...?», «Сіздіңше...?», «Автор не үшін...?»</p>
+    ${[1, 2, 3, 4].map(n => `<b style="font-size:13px">${n})</b>${lines(1)}`).join('')}</div>
+  <div class="task"><span class="n b-pink">3</span><h2>Басқа топтардың жауаптары</h2>${lines(2)}</div>
+  <div class="task"><span class="n b-gold">4</span><h2>Бүгін Қасымға кім көмектесер еді?</h2>
+    <p class="hint">Қорғаншылық органы, мектеп, патронаттық отбасы, 111 сенім телефоны...</p>${lines(2)}</div>
+  <div class="task"><span class="n b-green">✓</span><h2>Бағалау</h2>${gdesc()}</div>
+  ${foot('Топтық жұмыс парағы · «Жауапкершілік»')}</section>`
+].join('');
+
+window.build = (mode, names) => {
+  const o = document.getElementById('out');
+  o.innerHTML = mode === 'pair' ? pair() : mode === 'group' ? group([]) : mode === 'jeke-names' ? names.map(jeke).join('') : jeke();
+  return document.fonts.ready.then(() => true);
+};
+}
+</script>
+</body>
+</html>
