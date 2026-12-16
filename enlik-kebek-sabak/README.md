@@ -27,7 +27,7 @@
 
 ## Файлдар
 * `index.html`, `style.css`, `app.js`, `art.js`, `fonts/` — электронды оқулық-сабақ.
-* `video/enlik-kebek.mp4` — анимациялық видео (2 мин 26 с, қазақша дыбыс — ElevenLabs, субтитрмен).
+* `video/enlik-kebek.mp4` — анимациялық видео (2 мин 26 с, қазақша дыбыс — ElevenLabs, субтитрмен, фондық әуенсіз).
 * `pdf/KMZh_TOLYQ_konkurs_8-synyp_Enlik-Kebek.pdf` — конкурсқа жіберетін біріктірілген файл (ҚМЖ + түсіндірме + қосымшалар). Оқушылардың есімдері жоқ.
 * `pdf/KMZh_8G_Enlik-Kebek_tarihi_tulgalar.docx` — ҚМЖ-ның өңделетін нұсқасы (аты-жөніңізді, күнді, бөлімді толтырыңыз).
 * `pdf/Zhumys_paraqtary_8G_Enlik-Kebek.pdf` — жұмыс парақтары (жұптық, жеке, ЕББҚ), А4, түрлі түсті.
