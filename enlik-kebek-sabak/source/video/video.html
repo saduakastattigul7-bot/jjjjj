@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Еңлік-Кебек: тарихи тұлғалар — анимация</title>
+<style>
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Regular.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-SemiBold.woff2) format('woff2');font-weight:600}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-Bold.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Inter;src:url(../../fonts/Inter-ExtraBold.woff2) format('woff2');font-weight:800}
+@font-face{font-family:Serif;src:url(../../fonts/LiberationSerif-Bold.woff2) format('woff2');font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#000;font-family:Inter,sans-serif}
+#stage{position:relative;width:1280px;height:720px;overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0;overflow:hidden}
+.abs{position:absolute}
+.sky{position:absolute;inset:0}
+.char{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 18px rgba(0,0,0,.25))}
+.plate{position:absolute;padding:14px 30px;border-radius:22px;background:linear-gradient(180deg,#FFFDF6,#F7EBCB);border:3px solid #C9A227;box-shadow:0 10px 0 #B08A1E,0 18px 30px rgba(0,0,0,.25);font-family:Serif,serif;font-weight:700;color:#3B2A10;font-size:54px;white-space:nowrap}
+.chip{position:absolute;padding:10px 22px;border-radius:999px;background:#fff;color:#1F4E87;font-weight:700;font-size:28px;box-shadow:0 6px 0 rgba(0,0,0,.15),0 10px 20px rgba(0,0,0,.15);white-space:nowrap}
+.badge{position:absolute;padding:10px 24px;border-radius:14px;background:linear-gradient(180deg,#F6D77A,#C9A227);color:#3B2A10;font-weight:800;font-size:30px;box-shadow:0 6px 0 #9A7414,0 12px 20px rgba(0,0,0,.25)}
+#sub{position:absolute;left:90px;right:90px;bottom:26px;text-align:center;z-index:50}
+#sub span{display:inline-block;background:rgba(20,22,40,.72);color:#fff;font-size:29px;line-height:1.32;font-weight:600;padding:10px 22px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#brand{position:absolute;top:18px;right:24px;z-index:51;color:rgba(255,255,255,.9);font-size:18px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.title3d{font-family:Serif,serif;font-weight:700;color:#FFF7DF;text-shadow:0 1px 0 #E9C46A,0 2px 0 #D8AE45,0 3px 0 #C9A227,0 4px 0 #B08A1E,0 5px 0 #9A7414,0 8px 14px rgba(0,0,0,.45)}
+.heart{position:absolute;font-size:40px;color:#F06283}
+.star{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff}
+</style>
+<script src="../../art.js"></script>
+</head>
+<body>
+<div id="stage">
+  <div id="brand">8-сынып · Қазақ әдебиеті</div>
+  <div id="sub"><span></span></div>
+</div>
+<script>
+const W = 1280, H = 720;
+const TL = window.TIMELINE || [];
+const stage = document.getElementById('stage');
+const subEl = document.querySelector('#sub span');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = (x) => { x = clamp(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+const back = (x) => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const prog = (t, s, d) => clamp((t - s) / d);
+const el = (html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; };
+
+function mountains(c1, c2, c3) {
+  return `<svg class="abs" style="left:0;bottom:0;width:1600px;height:420px" viewBox="0 0 1600 420" preserveAspectRatio="none">
+    <path d="M0 420 L0 230 L140 140 L260 210 L420 90 L560 200 L700 120 L860 230 L1000 110 L1160 210 L1300 130 L1460 220 L1600 160 L1600 420 Z" fill="${c1}"/>
+    <path d="M420 90 L470 130 L440 128 L420 150 L398 124 L380 126 Z M1000 110 L1046 146 L1018 144 L1000 162 L982 140 L962 142 Z" fill="#fff" opacity=".85"/>
+    <path d="M0 420 L0 290 L200 220 L380 300 L560 240 L760 310 L960 250 L1160 320 L1360 260 L1600 300 L1600 420 Z" fill="${c2}"/>
+    <path d="M0 420 L0 350 Q400 300 800 350 T1600 340 L1600 420 Z" fill="${c3}"/></svg>`;
+}
+function cloud(x, y, s) { return `<svg class="abs cloud" style="left:${x}px;top:${y}px;width:${220 * s}px" viewBox="0 0 220 90"><path d="M30 80 Q0 80 6 58 Q10 38 40 42 Q48 10 90 14 Q120 0 146 26 Q186 18 194 50 Q220 56 210 76 Q204 84 186 82 Z" fill="#fff" opacity=".95"/></svg>`; }
+function sun(x, y, r, col) { return `<div class="abs sun" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#FFF6C8,${col || '#F6C945'} 60%,rgba(246,201,69,0) 72%)"></div>`; }
+function charBox(kind, x, y, w, extra) { const d = el(`<div class="abs" style="left:${x}px;top:${y}px;width:${w}px"></div>`); d.innerHTML = Art.character(kind, extra); return d; }
+
+/* ---------------- Сахналар ---------------- */
+const builders = {
+  s01(sc) {
+    sc.innerHTML = `<div class="sky" style="background:linear-gradient(180deg,#8FD3F4 0%,#CDEEFB 55%,#FFF4D6 100%)"></div>
+      ${sun(1150, 120, 100)}${cloud(120, 80, 1.1)}${cloud(700, 50, .8)}<div class="abs mt" style="left:-60px;bottom:0">${mountains('#9CC9A0', '#7DB386', '#CFE8B9')}</div>
+      <div class="abs title3d tt" style="left:0;right:0;top:110px;text-align:center;font-size:96px">«Еңлік-Кебек»</div>
+      <div class="abs sub2" style="left:0;right:0;top:232px;text-align:center;font-size:40px;font-weight:800;color:#1F4E87">дастанындағы тарихи тұлғалар</div>
+      <div class="abs orn" style="left:390px;top:292px;width:500px;height:22px">${Art.ornament('#C9A227', 500)}</div>
+      <div class="badge b1" style="left:470px;top:330px">Шәкәрім Құдайбердіұлы</div>`;
+    ['kebek', 'enlik', 'kengirbai', 'shakarim'].forEach((k, i) => { const c = charBox(k, 150 + i * 260, 410, 190); c.classList.add('pk'); sc.appendChild(c); });
+  },
+  s02(sc) {
+    sc.innerHTML = `<div class="sky" style="background:linear-gradient(180deg,#6CC3EA 0%,#BFE7F7 60%,#FFF1CF 100%)"></div>
+      ${sun(240, 140, 90)}${cloud(500, 70, 1)}${cloud(900, 120, .7)}${cloud(100, 200, .6)}
+      <div class="abs mt" style="left:0;bottom:0">${mountains('#8DB5C8', '#86B98A', '#D6EBB8')}</div>
+      <div class="abs y1" style="left:220px;top:420px;width:200px">${Art.yurt()}</div>
+      <div class="abs y2" style="left:470px;top:460px;width:150px">${Art.yurt('#F5E6C8')}</div>
+      <div class="abs y3" style="left:880px;top:440px;width:170px">${Art.yurt()}</div>
+      <div class="badge bd" style="left:80px;top:60px">XVIII ғасыр</div>
+      <div class="plate pl" style="left:690px;top:230px;font-size:44px">Шыңғыстау өңірі</div>`;
+  },
+  s03(sc) {
+    sc.innerHTML = `<div class="sky" style="background:linear-gradient(90deg,#BFE3F5 0%,#BFE3F5 49.6%,#F8D9C9 50.4%,#F8D9C9 100%)"></div>
+      <div class="abs" style="left:0;bottom:0;width:1280px;height:200px;background:linear-gradient(180deg,#CFE8B9,#A9D18E)"></div>
+      <div class="abs yl" style="left:110px;top:330px;width:230px">${Art.yurt()}</div>
+      <div class="abs yl2" style="left:330px;top:380px;width:170px">${Art.yurt()}</div>
+      <div class="abs yr" style="left:780px;top:380px;width:170px">${Art.yurt('#F5E6C8')}</div>
+      <div class="abs yr2" style="left:940px;top:330px;width:230px">${Art.yurt('#F5E6C8')}</div>
+      <div class="plate pa" style="left:150px;top:110px;color:#1F4E87">Тобықты</div>
+      <div class="plate pb" style="left:880px;top:110px;color:#A8334F">Найман</div>
+      <svg class="abs zz" style="left:590px;top:120px;width:100px;height:420px" viewBox="0 0 100 420"><path d="M60 0 L20 150 L64 150 L28 290 L70 290 L40 420" stroke="#C0392B" stroke-width="12" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <div class="chip cz" style="left:500px;top:560px;color:#C0392B">ескі араздық</div>`;
+  },
+  s04(sc) {
+    sc.innerHTML = `<div class="sky" style="background:radial-gradient(circle at 30% 50%,#DDF2FF,#7EC8E3 70%,#4FA3C7)"></div>
+      <div class="abs mt" style="left:-100px;bottom:-80px;opacity:.55">${mountains('#5E9EBF', '#6FB0A0', '#BFE0B0')}</div>
+      <div class="plate pn" style="left:640px;top:150px;font-size:80px;color:#1F4E87">Кебек</div>
+      <div class="chip c1" style="left:660px;top:330px">Тобықты елінен</div>
+      <div class="chip c2" style="left:660px;top:410px">өжет те өр</div>
+      <div class="chip c3" style="left:900px;top:410px">ер жүрек</div>`;
+    const c = charBox('kebek', 170, 90, 400); c.classList.add('hero'); sc.appendChild(c);
+  },
+  s05(sc) {
+    sc.innerHTML = `<div class="sky" style="background:radial-gradient(circle at 70% 50%,#FFE9EF,#F6B7C6 70%,#E58AA2)"></div>
+      <div class="abs mt" style="left:-100px;bottom:-80px;opacity:.5">${mountains('#C98FA6', '#D8A7A0', '#F4D7C2')}</div>
+      <div class="plate pn" style="left:120px;top:150px;font-size:80px;color:#A8334F">Еңлік</div>
+      <div class="chip c1" style="left:130px;top:330px;color:#A8334F">Найман елінен</div>
+      <div class="chip c2" style="left:130px;top:410px;color:#A8334F">ақылды, сұлу</div>
+      <div class="chip c3" style="left:130px;top:490px;color:#A8334F">ойын батыл айтады</div>`;
+    const c = charBox('enlik', 720, 70, 400); c.classList.add('hero'); sc.appendChild(c);
+  },
+  s06(sc) {
+    let stars = ''; for (let i = 0; i < 70; i++) stars += `<div class="star" style="left:${(i * 173) % 1280}px;top:${(i * 97) % 380}px;opacity:${.3 + (i % 5) / 7}"></div>`;
+    sc.innerHTML = `<div class="sky" style="background:linear-gradient(180deg,#1B2A55 0%,#3A4E8C 55%,#8C7BB8 100%)"></div>${stars}
+      <div class="abs moon" style="left:960px;top:70px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFFBE6,#F3E2A6);box-shadow:0 0 60px #F3E2A6"></div>
+      <div class="abs mt" style="left:0;bottom:0">${mountains('#2E3F6E', '#3F5A6A', '#5B7A5E')}</div>`;
+    const a = charBox('kebek', 330, 210, 280); a.classList.add('ca'); sc.appendChild(a);
+    const b = charBox('enlik', 640, 210, 280); b.classList.add('cb'); sc.appendChild(b);
+    for (let i = 0; i < 9; i++) { const h = el(`<div class="heart h${i}">❤</div>`); sc.appendChild(h); }
+    sc.appendChild(el(`<div class="chip cs" style="left:430px;top:60px;color:#3A4E8C">ру намысы · ескі салт</div>`));
+  },
+  s07(sc) {
+    sc.innerHTML = `<div class="sky" style="background:radial-gradient(circle at 35% 45%,#F2FBEF,#BFE0B5 65%,#86B98A)"></div>
+      <div class="abs" style="left:0;bottom:0;width:1280px;height:150px;background:linear-gradient(180deg,#B8D99A,#94C27C)"></div>
+      <div class="abs yt" style="left:990px;top:330px;width:240px;opacity:.9">${Art.yurt()}</div>
+      <div class="plate pn" style="left:600px;top:120px;font-size:70px;color:#2F5E3A">Кеңгірбай би</div>
+      <div class="chip c1" style="left:620px;top:290px;color:#2F5E3A">Тобықтының беделді биі</div>
+      <div class="chip c2" style="left:620px;top:370px;color:#2F5E3A">тарихта болған тұлға</div>
+      <div class="chip c3" style="left:620px;top:450px;color:#C0392B">ауыр шешім</div>`;
+    const c = charBox('kengirbai', 150, 80, 400); c.classList.add('hero'); sc.appendChild(c);
+  },
+  s08(sc) {
+    sc.innerHTML = `<div class="sky" style="background:linear-gradient(180deg,#3D3550 0%,#6B5B7B 60%,#A58E8E 100%)"></div>
+      <div class="abs mt" style="left:0;bottom:0;opacity:.8">${mountains('#4A4060', '#5A4E66', '#6E6070')}</div>
+      <div class="abs scale" style="left:440px;top:90px;width:400px">
+        <svg viewBox="0 0 400 300"><rect x="194" y="40" width="12" height="230" fill="#E0B84C"/><rect x="130" y="262" width="140" height="18" rx="8" fill="#C9A227"/>
+        <g class="beam"><rect x="40" y="52" width="320" height="10" rx="5" fill="#F6D77A"/>
+        <path d="M60 60 L20 160 L100 160 Z" fill="none" stroke="#F6D77A" stroke-width="3"/><path d="M10 160 Q60 200 110 160 Z" fill="#F6D77A"/>
+        <path d="M340 60 L300 160 L380 160 Z" fill="none" stroke="#F6D77A" stroke-width="3"/><path d="M290 160 Q340 200 390 160 Z" fill="#F6D77A"/></g>
+        <circle cx="200" cy="40" r="14" fill="#F6D77A"/></svg></div>
+      <div class="chip l1" style="left:170px;top:420px;color:#A8334F">махаббат · адамдық</div>
+      <div class="chip l2" style="left:760px;top:420px;color:#3D3550">ескі заң · ру намысы</div>
+      <div class="abs candle" style="left:615px;top:460px;width:50px;height:80px"><div style="position:absolute;left:15px;top:30px;width:20px;height:50px;background:#FFF6DC;border-radius:4px"></div><div class="flame" style="position:absolute;left:14px;top:0;width:22px;height:34px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#FFF6C8,#F6B53D 60%,rgba(246,181,61,0) 75%)"></div></div>`;
+  },
+  s09(sc) {
+    sc.innerHTML = `<div class="sky" style="background:radial-gradient(circle at 30% 30%,#FFF1C9,#E9CF93 60%,#B98E52)"></div>
+      <div class="abs" style="left:0;bottom:0;width:1280px;height:170px;background:linear-gradient(180deg,#8A5A35,#6A4226)"></div>
+      <div class="abs lamp" style="left:110px;top:60px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,#FFF6C8,rgba(255,226,140,.5) 40%,rgba(255,226,140,0) 70%)"></div>
+      <div class="abs scroll" style="left:610px;top:100px;width:560px;height:400px;background:linear-gradient(180deg,#FFFBEF,#F6E7C3);border-radius:18px;border:3px solid #C9A227;box-shadow:0 14px 30px rgba(0,0,0,.3);padding:36px 44px;font-family:Serif,serif;font-size:34px;color:#3B2A10;line-height:1.45">
+        <div class="ln l0" style="font-size:44px;text-align:center;margin-bottom:12px">«Еңлік-Кебек»</div>
+        <div class="ln l1">ел аузындағы әңгіме</div><div class="ln l2">↓</div><div class="ln l3">ақынның дастаны</div><div class="ln l4">жанашырлық · қатыгездікті айыптау</div></div>
+      <div class="badge bd" style="left:760px;top:540px">1912 · Семей</div>`;
+    const c = charBox('shakarim', 180, 110, 360); c.classList.add('hero'); sc.appendChild(c);
+  },
+  s10(sc) {
+    sc.innerHTML = `<div class="sky" style="background:radial-gradient(circle at 50% 40%,#FFF4D6,#F0C98A 60%,#B8803E)"></div>
+      <div class="abs" style="left:0;bottom:0;width:1280px;height:140px;background:linear-gradient(180deg,#8A5A35,#5E3A22)"></div>
+      <div class="abs spot" style="left:340px;top:0;width:600px;height:720px;background:radial-gradient(ellipse at 50% 70%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%)"></div>
+      <div class="abs curL" style="left:0;top:0;width:660px;height:720px;background:repeating-linear-gradient(90deg,#B3263C 0 40px,#8E1C2E 40px 80px);box-shadow:inset -20px 0 30px rgba(0,0,0,.3)"></div>
+      <div class="abs curR" style="left:620px;top:0;width:660px;height:720px;background:repeating-linear-gradient(90deg,#8E1C2E 0 40px,#B3263C 40px 80px);box-shadow:inset 20px 0 30px rgba(0,0,0,.3)"></div>
+      <div class="abs" style="left:0;top:0;width:1280px;height:60px;background:linear-gradient(180deg,#C9A227,#9A7414)"></div>
+      <div class="plate pn" style="left:330px;top:90px;font-size:56px">Мұхтар Әуезов</div>
+      <div class="chip c1" style="left:420px;top:210px;color:#8E1C2E">тұңғыш пьесасы — «Еңлік-Кебек»</div>`;
+    const c = charBox('auezov', 520, 290, 240); c.classList.add('hero'); sc.appendChild(c);
+  },
+  s11(sc) {
+    let city = ''; const hs = [220, 300, 260, 360, 240, 330, 280, 390, 250, 310, 230, 340];
+    hs.forEach((h, i) => { city += `<rect x="${i * 108}" y="${420 - h}" width="92" height="${h}" rx="8" fill="${i % 2 ? '#7FB6D6' : '#9CCBE3'}"/>`; for (let r = 0; r < h / 40 - 1; r++) city += `<rect x="${i * 108 + 18}" y="${440 - h + r * 40}" width="20" height="18" fill="#FFF4C2" opacity=".8"/><rect x="${i * 108 + 54}" y="${440 - h + r * 40}" width="20" height="18" fill="#FFF4C2" opacity=".8"/>`; });
+    sc.innerHTML = `<div class="sky" style="background:linear-gradient(180deg,#00AFCA 0%,#7FD3E6 55%,#FFF6D8 100%)"></div>
+      ${sun(1080, 130, 110, '#FEC50C')}
+      <svg class="abs city" style="left:0;bottom:120px;width:1300px;height:420px" viewBox="0 0 1300 420">${city}</svg>
+      <div class="abs" style="left:0;bottom:0;width:1280px;height:130px;background:linear-gradient(180deg,#BFE3A6,#94C27C)"></div>
+      <div class="abs book" style="left:470px;top:150px;width:340px;height:230px;background:linear-gradient(135deg,#1F4E87,#2A6F97);border-radius:14px;border:4px solid #F6D77A;box-shadow:0 16px 0 #14345C,0 26px 40px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;flex-direction:column">
+        <div class="title3d" style="font-size:52px">Ата Заң</div><div style="color:#F6D77A;font-weight:800;font-size:24px;margin-top:8px">өмір сүру құқығы</div></div>
+      <div class="chip c1" style="left:200px;top:430px;color:#1F4E87">Әділдік</div>
+      <div class="chip c2" style="left:880px;top:430px;color:#2F5E3A">Жауапкершілік</div>
+      <div class="chip c3" style="left:520px;top:470px;color:#9A7414">Заң және тәртіп</div>`;
+  },
+  s12(sc) {
+    sc.innerHTML = `<div class="sky" style="background:linear-gradient(180deg,#8FD3F4 0%,#DFF5FC 60%,#FFF4D6 100%)"></div>
+      ${sun(1130, 250, 120)}${cloud(80, 70, 1)}${cloud(980, 90, .9)}
+      <div class="abs mt" style="left:-160px;bottom:0">${mountains('#9CC9A0', '#7DB386', '#CFE8B9')}</div>
+      <div class="abs title3d tt" style="left:0;right:0;top:70px;text-align:center;font-size:84px">Кітапты ашайық!</div>`;
+    [['student', 210], ['kebek', 420], ['enlik', 650], ['student', 870]].forEach(([k, x], i) => {
+      const c = charBox(k, x, 300, 200, i === 3 ? { robe: '#E0607E', robeDark: '#A8334F', braids: true, lashes: true } : {}); c.classList.add('pk'); sc.appendChild(c);
+    });
+  }
+};
+
+/* ---------------- Анимация ---------------- */
+const anim = {
+  s01(sc, t, d) {
+    sc.querySelector('.tt').style.transform = `translateY(${(1 - back(prog(t, .2, 1))) * -200}px)`;
+    sc.querySelector('.sub2').style.opacity = prog(t, 1, .8);
+    sc.querySelector('.orn').style.transform = `scaleX(${ease(prog(t, 1.3, 1))})`;
+    sc.querySelector('.badge').style.transform = `scale(${back(prog(t, 1.8, .7))})`;
+    sc.querySelectorAll('.pk').forEach((c, i) => { const p = back(prog(t, 2.4 + i * .35, .8)); c.style.transform = `translateY(${(1 - p) * 360 + Math.sin(t * 2 + i) * 6}px)`; });
+    sc.querySelector('.mt').style.transform = `translateX(${-t * 3}px)`;
+    sc.querySelectorAll('.cloud').forEach((c, i) => c.style.transform = `translateX(${t * (10 + i * 6)}px)`);
+  },
+  s02(sc, t, d) {
+    sc.querySelector('.mt').style.transform = `translateX(${-t * 14}px)`;
+    sc.querySelectorAll('.cloud').forEach((c, i) => c.style.transform = `translateX(${t * (14 + i * 5)}px)`);
+    ['.y1', '.y2', '.y3'].forEach((s, i) => { const p = back(prog(t, .6 + i * .5, .7)); sc.querySelector(s).style.transform = `scale(${p})`; sc.querySelector(s).style.transformOrigin = '50% 100%'; });
+    sc.querySelector('.bd').style.transform = `translateX(${(1 - ease(prog(t, .3, .8))) * -400}px)`;
+    sc.querySelector('.pl').style.transform = `scale(${back(prog(t, 2.2, .8))})`;
+  },
+  s03(sc, t, d) {
+    sc.querySelector('.yl').style.transform = sc.querySelector('.yl2').style.transform = `translateX(${(1 - ease(prog(t, .2, 1))) * -600}px)`;
+    sc.querySelector('.yr').style.transform = sc.querySelector('.yr2').style.transform = `translateX(${(1 - ease(prog(t, .2, 1))) * 600}px)`;
+    sc.querySelector('.pa').style.transform = sc.querySelector('.pb').style.transform = `scale(${back(prog(t, 1, .7))})`;
+    const z = prog(t, 2.4, .5); sc.querySelector('.zz').style.opacity = z * (0.75 + 0.25 * Math.sin(t * 18));
+    sc.querySelector('.cz').style.transform = `scale(${back(prog(t, 3, .6))})`;
+  },
+  hero(sc, t, d, side) {
+    const h = sc.querySelector('.hero'); const p = ease(prog(t, 0, 1));
+    h.style.transform = `translateX(${(1 - p) * side * 500}px) translateY(${Math.sin(t * 2.2) * 8}px) rotate(${Math.sin(t * 1.6) * 1.5}deg)`;
+    const pn = sc.querySelector('.pn'); if (pn) pn.style.transform = `scale(${back(prog(t, .6, .7))})`;
+    ['.c1', '.c2', '.c3'].forEach((s, i) => { const c = sc.querySelector(s); if (c) c.style.transform = `scale(${back(prog(t, 1.2 + i * .45, .6))})`; });
+    const mt = sc.querySelector('.mt'); if (mt) mt.style.transform = `translateX(${-t * 8}px)`;
+  },
+  s04(sc, t, d) { anim.hero(sc, t, d, -1); },
+  s05(sc, t, d) { anim.hero(sc, t, d, 1); },
+  s06(sc, t, d) {
+    const p = ease(prog(t, .2, 2));
+    sc.querySelector('.ca').style.transform = `translateX(${(1 - p) * -300}px) translateY(${Math.sin(t * 2) * 5}px)`;
+    sc.querySelector('.cb').style.transform = `translateX(${(1 - p) * 300}px) translateY(${Math.sin(t * 2 + 1) * 5}px)`;
+    sc.querySelectorAll('.heart').forEach((h, i) => {
+      const lt = (t - 1.5 - i * .6); const q = ((lt % 4) + 4) % 4 / 4; const vis = lt > 0 ? 1 : 0;
+      h.style.left = (560 + Math.sin(i * 2.1 + q * 6) * 120) + 'px'; h.style.top = (330 - q * 300) + 'px'; h.style.opacity = vis * Math.sin(q * Math.PI); h.style.transform = `scale(${.6 + q * .8})`;
+    });
+    sc.querySelector('.cs').style.transform = `scale(${back(prog(t, d * .45, .6))})`;
+    sc.querySelector('.moon').style.transform = `translateY(${Math.sin(t) * 6}px)`;
+    sc.querySelector('.mt').style.transform = `translateX(${-t * 5}px)`;
+  },
+  s07(sc, t, d) { anim.hero(sc, t, d, -1); },
+  s08(sc, t, d) {
+    const tilt = Math.sin(clamp(t / 4) * Math.PI / 2) * 12;
+    const beam = sc.querySelector('.beam'); beam.setAttribute('transform', `rotate(${tilt} 200 57)`);
+    sc.querySelector('.l1').style.transform = `translateY(${-Math.sin(tilt * Math.PI / 180) * 140}px) scale(${back(prog(t, .8, .6))})`;
+    sc.querySelector('.l2').style.transform = `translateY(${Math.sin(tilt * Math.PI / 180) * 140}px) scale(${back(prog(t, 1.4, .6))})`;
+    sc.querySelector('.flame').style.transform = `scale(${1 + Math.sin(t * 9) * .06},${1 + Math.sin(t * 7) * .1})`;
+  },
+  s09(sc, t, d) {
+    anim.hero(sc, t, d, -1);
+    sc.querySelector('.scroll').style.transform = `scale(${back(prog(t, .4, .8))})`;
+    sc.querySelectorAll('.ln').forEach((l, i) => l.style.opacity = prog(t, 1.2 + i * 1.6, .6));
+    sc.querySelector('.bd').style.transform = `scale(${back(prog(t, 9, .6))})`;
+    sc.querySelector('.lamp').style.opacity = .8 + Math.sin(t * 5) * .15;
+  },
+  s10(sc, t, d) {
+    const p = ease(prog(t, .2, 1.6));
+    sc.querySelector('.curL').style.transform = `translateX(${-p * 620}px)`; sc.querySelector('.curR').style.transform = `translateX(${p * 620}px)`;
+    const h = sc.querySelector('.hero'); h.style.transform = `translateY(${Math.sin(t * 2) * 6}px) scale(${.8 + .2 * ease(prog(t, 1, 1))})`;
+    sc.querySelector('.pn').style.transform = `scale(${back(prog(t, 1.4, .6))})`;
+    sc.querySelector('.c1').style.transform = `scale(${back(prog(t, 2, .6))})`;
+  },
+  s11(sc, t, d) {
+    sc.querySelector('.city').style.transform = `translateY(${(1 - ease(prog(t, 0, 1.4))) * 300}px)`;
+    sc.querySelector('.book').style.transform = `perspective(800px) rotateX(${(1 - back(prog(t, 1, 1))) * 80}deg)`;
+    ['.c1', '.c2', '.c3'].forEach((s, i) => sc.querySelector(s).style.transform = `scale(${back(prog(t, 7 + i * 1.3, .6))})`);
+    sc.querySelector('.sun').style.transform = `scale(${1 + Math.sin(t * 2) * .03})`;
+  },
+  s12(sc, t, d) {
+    sc.querySelector('.tt').style.transform = `scale(${back(prog(t, .2, .9))})`;
+    sc.querySelectorAll('.pk').forEach((c, i) => { const p = back(prog(t, .6 + i * .25, .7)); c.style.transform = `translateY(${(1 - p) * 400 - Math.abs(Math.sin(t * 3 + i)) * 18}px)`; });
+    sc.querySelector('.sun').style.transform = `scale(${1 + Math.sin(t * 2) * .04})`;
+    sc.querySelectorAll('.cloud').forEach((c, i) => c.style.transform = `translateX(${t * (12 + i * 6)}px)`);
+  }
+};
+
+const scenes = TL.map((s) => {
+  const sc = document.createElement('div'); sc.className = 'scene'; sc.id = s.id; stage.insertBefore(sc, stage.firstChild.nextSibling);
+  builders[s.id](sc); return { ...s, el: sc };
+});
+const total = TL.length ? TL[TL.length - 1].start + TL[TL.length - 1].dur : 0;
+
+function subtitle(s, lt) {
+  const v = lt - (s.voice_at - s.start);
+  if (v < -0.2 || v > s.audio + 0.4) return '';
+  const parts = s.text.match(/[^.!?]+[.!?»]*\s*/g) || [s.text];
+  const lens = parts.map(p => p.length); const sum = lens.reduce((a, b) => a + b, 0);
+  let acc = 0; for (let i = 0; i < parts.length; i++) { acc += lens[i] / sum * s.audio; if (v <= acc) return parts[i].trim(); }
+  return parts[parts.length - 1].trim();
+}
+
+window.renderAt = function (t) {
+  const FADE = .5;
+  scenes.forEach((s, i) => {
+    const lt = t - s.start; const end = s.dur;
+    let op = 0;
+    if (lt >= -FADE && lt <= end) {
+      op = 1;
+      if (i > 0 && lt < 0) op = clamp(1 + lt / FADE);
+      if (i < scenes.length - 1 && lt > end - FADE) op = 1;
+    }
+    if (i > 0 && lt < 0 && lt > -FADE) op = clamp(1 + lt / FADE);
+    s.el.style.opacity = op; s.el.style.zIndex = i;
+    if (op > 0) anim[s.id](s.el, Math.max(0, lt), s.dur);
+  });
+  let cur = scenes.find(s => t >= s.start && t < s.start + s.dur) || scenes[scenes.length - 1];
+  const txt = subtitle(cur, t - cur.start);
+  subEl.textContent = txt; subEl.style.display = txt ? 'inline-block' : 'none';
+  // соңғы 1 секундта қараңғылану
+  stage.style.filter = t > total - 1 ? `brightness(${clamp(total - t)})` : '';
+};
+window.TOTAL = total;
+window.renderAt(0);
+</script>
+</body>
+</html>

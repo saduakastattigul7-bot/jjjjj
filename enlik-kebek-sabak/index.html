@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«Еңлік-Кебек» дастанындағы тарихи тұлғалар — электронды оқулық-сабақ</title>
+<link rel="stylesheet" href="style.css">
+<script src="art.js"></script>
+</head>
+<body>
+
+<!-- ============ ЖОҒАРҒЫ ПАНЕЛЬ ============ -->
+<header id="topbar" class="hidden-on-cover">
+  <button class="tb-btn" data-act="home" title="Басты бет (Home)"><span class="ic">⌂</span><span class="lbl">Басты бет</span></button>
+  <div class="tb-menu">
+    <button class="tb-btn" data-act="menu" title="Мазмұны (M)"><span class="ic">☰</span><span class="lbl">Мазмұны</span></button>
+    <nav id="menu" class="menu-pop" aria-label="Мазмұны"></nav>
+  </div>
+  <div class="tb-title"><span id="tb-stage"></span><b id="tb-page"></b></div>
+  <button class="tb-btn" data-act="prev" title="Артқа (←)"><span class="ic">◀</span><span class="lbl">Артқа</span></button>
+  <button class="tb-btn" data-act="next" title="Келесі (→)"><span class="lbl">Келесі</span><span class="ic">▶</span></button>
+  <button class="tb-btn gold" data-act="journal" title="Электронды журнал (J)"><span class="ic">✎</span><span class="lbl">Журнал</span></button>
+  <button class="tb-btn" data-act="fs" title="Толық экран (F)"><span class="ic">⛶</span><span class="lbl">Толық экран</span></button>
+</header>
+
+<main id="stage">
+
+<!-- ============ МҰҚАБА ============ -->
+<section class="page cover-page active" id="cover" data-title="Мұқаба" data-stage="Басты бет">
+  <div class="cover-bg"></div>
+  <div class="cover-tools">
+    <button class="tb-btn" data-act="journal"><span class="ic">✎</span><span class="lbl">Электронды журнал</span></button>
+    <button class="tb-btn" data-act="fs"><span class="ic">⛶</span><span class="lbl">Толық экран</span></button>
+  </div>
+  <div class="book3d-wrap">
+    <div class="book3d" id="book3d">
+      <div class="b-pages"></div>
+      <div class="b-back"></div>
+      <div class="b-spine"></div>
+      <div class="b-inner">
+        <div class="inner-orn" data-orn></div>
+        <p class="inner-hello">Қош келдіңдер,<br>8 «Г» сыныбы!</p>
+        <div class="inner-chars" data-chars="kebek,enlik,kengirbai,shakarim"></div>
+        <div class="inner-orn" data-orn></div>
+      </div>
+      <div class="b-cover" id="bcover">
+        <div class="bc-front">
+          <div class="bc-frame">
+            <div class="bc-top">ҚАЗАҚ ӘДЕБИЕТІ · 8-СЫНЫП</div>
+            <div class="bc-orn" data-orn></div>
+            <div class="bc-author">Шәкәрім Құдайбердіұлы</div>
+            <h1 class="bc-title">«Еңлік-Кебек»</h1>
+            <div class="bc-sub">дастанындағы тарихи тұлғалар</div>
+            <div class="bc-medal"><div data-char="kengirbai"></div></div>
+            <div class="bc-orn" data-orn></div>
+            <div class="bc-bottom">Электронды оқулық-сабақ</div>
+          </div>
+        </div>
+        <div class="bc-backside"></div>
+      </div>
+    </div>
+  </div>
+  <button id="openBook" class="big-btn">Кітапты ашу ▶</button>
+</section>
+
+<!-- ============ МАЗМҰНЫ ============ -->
+<section class="page theme-orn" id="toc" data-title="Мазмұны" data-stage="Мазмұны">
+  <div class="sheet">
+    <div class="page-head"><span class="ribbon">Мазмұны</span><h2>Сабақтың бөлімдері</h2></div>
+    <div id="tocList" class="toc-list"></div>
+  </div>
+</section>
+
+<!-- ============ САБАҚ ТӨЛҚҰЖАТЫ ============ -->
+<section class="page theme-orn" id="info" data-title="Сабақ төлқұжаты" data-stage="Сабақ туралы">
+  <div class="sheet">
+    <div class="page-head"><span class="ribbon">Сабақ төлқұжаты</span><h2>Ш. Құдайбердіұлының «Еңлік-Кебек» дастанындағы тарихи тұлғалар</h2></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Оқу мақсаттары</h3>
+        <p><b class="code">8.2.2.1</b> Автор бейнесі мен кейіпкерлер қарым-қатынасының тілдік көрінісін талдау.</p>
+        <p><b class="code">8.3.2.1</b> Шығармадағы материалдық және рухани құндылықтарды заманауи тұрғыда салыстырып, жаңашылдығына баға беру.</p>
+      </div>
+      <div class="card sky">
+        <h3>Сабақтың мақсаты</h3>
+        <ol>
+          <li>Дастандағы тарихи тұлғалардың (Кеңгірбай би, Кебек, Еңлік) сөзі мен іс-әрекетін мәтіннен кемінде екі дәйексөзбен көрсетіп, автор бейнесі мен кейіпкерлер қарым-қатынасының тілдік көрінісін талдайды.</li>
+          <li>Дастандағы материалдық және рухани құндылықтарды ажыратып, бүгінгі заманмен салыстырады және шығарманың жаңашылдығына дәлелді баға береді.</li>
+        </ol>
+      </div>
+      <div class="card sage">
+        <h3>Бағалау критерийлері</h3>
+        <ul class="ticks">
+          <li>Кейіпкерлер қарым-қатынасының тілдік көрінісін дәйексөз арқылы талдайды.</li>
+          <li>Автордың кейіпкерлерге көзқарасын анықтайды.</li>
+          <li>Материалдық және рухани құндылықтарды ажыратып, заманауи тұрғыда салыстырады.</li>
+          <li>Шығарманың жаңашылдығына дәлелді баға береді.</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <h3>«Адал азамат» құндылықтары</h3>
+        <div class="value-row"><span class="value-pill">⚖ Заң және тәртіп</span><span class="value-pill">🤝 Әділдік және жауапкершілік</span></div>
+        <p class="muted">Сабақ ішінде үш «Адал азамат сәті» бар: видеодан кейін, жұптық жұмыста және рефлексияда.</p>
+        <h3 style="margin-top:.6em">Пәндік лексика</h3>
+        <p>тарихи тұлға · би · үкім · дастан · авторлық баға · дәйексөз · материалдық / рухани құндылық</p>
+      </div>
+    </div>
+    <div class="card points-card">
+      <h3>Бағалау жүйесі — барлығы 10 балл</h3>
+      <div class="points-row">
+        <div><b>1</b><span>1-тапсырма<br>Үй жұмысы</span></div>
+        <div><b>3</b><span>2-тапсырма<br>Топтық</span></div>
+        <div><b>2</b><span>3-тапсырма<br>Жұптық</span></div>
+        <div><b>3</b><span>4-тапсырма<br>Жеке</span></div>
+        <div><b>1</b><span>5-тапсырма<br>Бекіту</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПСИХОЛОГИЯЛЫҚ АХУАЛ ============ -->
+<section class="page theme-sun" id="psy" data-title="Психологиялық ахуал: «Иә» ойыны" data-stage="Сабақтың басы · 2 мин">
+  <div class="sun-rays"></div>
+  <div class="sheet">
+    <div class="page-head"><span class="ribbon">Сабақтың басы · 2 мин</span><h2>Психологиялық ахуал: «Иә» ойыны</h2></div>
+    <div class="clock-row">
+      <div class="clock-widget"><svg viewBox="0 0 120 120" class="clock"><circle cx="60" cy="60" r="56" class="c-face"/><g class="c-ticks"></g><line class="c-h" x1="60" y1="60" x2="60" y2="32"/><line class="c-m" x1="60" y1="60" x2="60" y2="18"/><line class="c-s" x1="60" y1="66" x2="60" y2="14"/><circle cx="60" cy="60" r="4.5" fill="#9A7414"/></svg>
+        <div><div class="clock-digital">--:--</div><div class="clock-date"></div></div></div>
+      <p class="lead">Мұғалім сұрақты оқиды — сынып бірауыздан <b>«Иә!»</b> деп жауап беріп, бір рет қол шапалақтайды. Карточканы басыңыз.</p>
+    </div>
+    <div class="yes-grid" id="yesGrid"></div>
+    <div class="yes-done" id="yesDone">☀ Керемет! Көңіл-күйіміз көтеріңкі — сабағымызды бастайық!</div>
+  </div>
+</section>
+
+<!-- ============ ТОПҚА БӨЛУ ============ -->
+<section class="page theme-sun" id="groups" data-title="Топқа бөлу" data-stage="Сабақтың басы · 1 мин">
+  <div class="sun-rays"></div>
+  <div class="sheet">
+    <div class="page-head"><span class="ribbon">Сабақтың басы · 1 мин</span><h2>Топқа бөлу: 4 топ — 4 көзқарас</h2></div>
+    <p class="lead">Әр топ дастандағы бір тұлғаның «көзімен» жұмыс істейді. Топтағы рөлдер оқулықтағы «Әдеби шеңбер» тапсырмасынан алынды (104-б., 10-тапсырма).</p>
+    <div class="groups-grid" id="groupsGrid"></div>
+    <div class="roles">
+      <span><b>Талқы себепшісі</b> — сұрақ құрастырады</span>
+      <span><b>Белгілеуші</b> — маңызды үзіндіні белгілейді</span>
+      <span><b>Байланыстырушы</b> — оқиғаны өмірмен байланыстырады</span>
+      <span><b>Қорытындылаушы</b> — ойды түйіндейді</span>
+      <span><b>Хатшы · Уақыт сақшысы · Спикер</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 1-ТАПСЫРМА: ҮЙ ЖҰМЫСЫ ============ -->
+<section class="page theme-sun" id="hw" data-title="1-тапсырма. Үй жұмысын өзектендіру" data-stage="Сабақтың басы · 4 мин">
+  <div class="sun-rays"></div>
+  <div class="sheet">
+    <div class="page-head"><span class="ribbon">1-тапсырма · Үй жұмысын өзектендіру · 4 мин</span><h2>«Оқиғалар тізбегі» (хронологиялық таспа)</h2><span class="pts">1 балл</span></div>
+    <p class="lead">Алдыңғы сабақта оқыған «Еңлік-Кебек» дастанының оқиғаларын дұрыс ретпен орналастырыңдар. Әр топтан бір оқушы шығып, карточканы таспаға қояды. <span class="muted">(Карточканы бассаңыз — келесі бос орынға түседі; таспадағы карточканы бассаңыз — қайтып шығады.)</span></p>
+    <div class="seq-pool" id="seqPool"></div>
+    <div class="seq-track" id="seqTrack"></div>
+    <div class="btn-row"><button class="btn" id="seqCheck">✔ Тексеру</button><button class="btn ghost" id="seqReset">↺ Қайта бастау</button><span id="seqMsg" class="msg"></span></div>
+    <div class="grid2 tight">
+      <div class="card"><h3>Қосымша ауызша сұрақ</h3><p>Қай оқиға дастанның <b>шарықтау шегі</b> деп ойлайсыңдар? Неліктен?</p></div>
+      <div class="descr" data-descr='[["Дастан оқиғаларын хронологиялық ретпен дұрыс орналастырады",1]]'></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ЖАҢА БІЛІМ: ВИДЕО ============ -->
+<section class="page theme-video" id="video" data-title="Жаңа білім: анимациялық видео" data-stage="Сабақтың ортасы · 4 мин">
+  <div class="sheet">
+    <div class="page-head"><span class="ribbon">Жаңа білім · 4 мин</span><h2>Анимациялық видео: «Еңлік-Кебек» — аңыз емес, тарих</h2></div>
+    <div class="video-grid">
+      <div class="video-box">
+        <video id="lessonVideo" src="video/enlik-kebek.mp4" poster="video/poster.jpg" controls preload="metadata" playsinline></video>
+        <div class="video-missing" id="videoMissing">Видео файлы табылмады: <code>video/enlik-kebek.mp4</code></div>
+      </div>
+      <div class="video-side">
+        <div class="card"><h3>👀 Көру алдындағы тапсырма</h3><p>Видеодан дастандағы <b>тарихи тұлғалардың</b> есімдерін дәптерге жазып алыңдар.</p></div>
+        <div class="card sky"><h3>💬 Көргеннен кейін</h3><ol><li>Дастандағы қай тұлғалар тарихта шын болған?</li><li>Шәкәрім кейіпкерлеріне қалай қарайды? Қай сөздерден байқадыңдар?</li></ol></div>
+      </div>
+    </div>
+    <div class="adal">
+      <div class="adal-badge">Адал азамат сәті · 1</div>
+      <div><h3>⚖ Заң және тәртіп</h3>
+      <p>XVIII ғасырда дау-дамайды билер ел салты бойынша шешкен. Бүгін Қазақстан Республикасының Конституциясы әр адамның <b>өмір сүруге құқығын</b> қорғайды.</p>
+      <p class="q">Неліктен қоғамда заң бәрі үшін бірдей болуы керек?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2-ТАПСЫРМА: ТОПТЫҚ ЖҰМЫС ============ -->
+<section class="page theme-book" id="group" data-title="2-тапсырма. Топтық жұмыс (кітаппен жұмыс)" data-stage="Сабақтың ортасы · 9 мин">
+  <div class="book-deco"></div>
+  <div class="sheet">
+    <div class="page-head"><span class="ribbon">2-тапсырма · Топтық жұмыс · Кітаппен жұмыс · 9 мин</span><h2>«Тұлға және тіл»: кейіпкерді сөзі арқылы танимыз</h2><span class="pts">3 балл</span>
+      <div class="calendar"><div class="cal-top"></div><div class="cal-day"></div><div class="cal-month"></div><div class="cal-wd"></div></div></div>
+    <div class="steps">
+      <div class="step"><b>1</b><span>Оқулықтағы дастан мәтінінен тобыңа берілген тұлғаға қатысты үзінділерді табыңдар.</span></div>
+      <div class="step"><b>2</b><span>Кестені толтырыңдар (оқулық, <b>103-б., 4-тапсырма</b>). Кестеге екі баған қосамыз: <i>тілдік көрінісі</i> және <i>автордың көзқарасы</i>.</span></div>
+      <div class="step"><b>3</b><span>Рөлдер бойынша жұмыс істеп (104-б., 10-тапсырма), постерді 1 минутта қорғаңдар.</span></div>
+    </div>
+    <div class="table-wrap"><table class="lit-table"><thead><tr><th>Дастан кейіпкері</th><th>Портреті</th><th>Мінезі</th><th>Іс-әрекеті</th><th class="new">Тілдік көрінісі (дәйексөз)</th><th class="new">Автордың көзқарасы</th></tr></thead>
+      <tbody><tr><td>…</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+    <div class="gtask-grid" id="gtaskGrid"></div>
+    <div class="grid2 tight">
+      <div>
+        <div class="timer" data-timer="420"></div>
+        <details class="teacher"><summary>Мұғалімге: күтілетін жауап бағыттары</summary>
+          <ul>
+            <li><b>Кеңгірбай би:</b> беделді, салмақты, ел тыныштығын бәрінен жоғары қояды; сөзі — кесімді, үкім түрінде; ру мен ел алдындағы жауапкершілікті сезінеді, бірақ шешімі қатыгез.</li>
+            <li><b>Кебек:</b> ер жүрек, өр, сүйгеніне адал; іс-әрекеті батыл; ел ақсақалдарымен қарым-қатынасында тайсалмайды.</li>
+            <li><b>Еңлік:</b> ақылды, сұлу, өз таңдауын батыл қорғайды; сөзі — шешімді, намысты; Кебекке адал.</li>
+            <li><b>Автор:</b> кіріспеде оқиғаның тарихи негізін көрсетеді; кейіпкерлерге жанашыр, қатыгездікті айыптайды; лирикалық шегіністер арқылы өз бағасын береді.</li>
+          </ul>
+        </details>
+      </div>
+      <div class="descr" data-descr='[["Тұлғаның портреті мен мінезін мәтінге сүйеніп сипаттайды",1],["Кейіпкерлер қарым-қатынасының тілдік көрінісін кемінде 2 дәйексөзбен көрсетеді",1],["Автордың кейіпкерге көзқарасын анықтап, топ жұмысын қорғайды",1]]' data-assess="Өзара бағалау: «Екі жұлдыз, бір тілек»"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3-ТАПСЫРМА: ЖҰПТЫҚ ЖҰМЫС ============ -->
+<section class="page theme-contrast" id="pair" data-title="3-тапсырма. Жұптық жұмыс" data-stage="Сабақтың ортасы · 6 мин">
+  <div class="contrast-deco"><div class="cd-left"></div><div class="cd-right"></div></div>
+  <div class="sheet">
+    <div class="page-head"><span class="ribbon">3-тапсырма · Жұптық жұмыс · 6 мин</span><h2>«Екі заман — екі таразы»</h2><span class="pts">2 балл</span></div>
+    <p class="lead"><b>1-қадам.</b> Карточкаларды екі себетке бөліңдер: <span class="tag-gold">материалдық</span> және <span class="tag-sky">рухани</span> құндылықтар. <span class="muted">(Карточканы, сосын себетті басыңыз.)</span></p>
+    <div class="sort-pool" id="sortPool"></div>
+    <div class="sort-bins">
+      <div class="bin gold" data-bin="m"><h3>💰 Материалдық құндылықтар</h3><div class="bin-body"></div></div>
+      <div class="bin sky" data-bin="r"><h3>💎 Рухани құндылықтар</h3><div class="bin-body"></div></div>
+    </div>
+    <div class="btn-row"><button class="btn" id="sortCheck">✔ Тексеру</button><button class="btn ghost" id="sortReset">↺ Қайта бастау</button><span id="sortMsg" class="msg"></span></div>
+    <p class="lead"><b>2-қадам.</b> Жұмыс парағындағы кестені толтырыңдар: <i>«Сол заманда не басым болды?»</i> және <i>«Бүгін біз үшін не маңызды?»</i> Соңында сөйлемді аяқтаңдар: <b>«Дастанның жаңашылдығы — …»</b></p>
+    <div class="grid2 tight">
+      <div class="adal small">
+        <div class="adal-badge">Адал азамат сәті · 2</div>
+        <div><h3>🤝 Әділдік және жауапкершілік</h3><p>Кеңгірбай би ел тыныштығы үшін жауапкершілікті өз мойнына алды. Бірақ оның шешімі <b>әділ</b> ме?</p><p class="q">Әділдік пен жауапкершілік қашан бірге жүреді?</p></div>
+      </div>
+      <div><div class="timer" data-timer="300"></div>
+      <div class="descr" data-descr='[["Материалдық және рухани құндылықтарды дұрыс ажыратады",1],["Құндылықтарды бүгінгі заманмен салыстырып, дастанның жаңашылдығына дәлел келтіреді",1]]' data-assess="Жұптар өзара тексереді: «Бағдаршам»"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4-ТАПСЫРМА: ЖЕКЕ ЖҰМЫС ============ -->
+<section class="page theme-quill" id="solo" data-title="4-тапсырма. Жеке жұмыс" data-stage="Сабақтың ортасы · 7 мин">
+  <div class="sheet">
+    <div class="page-head"><span class="ribbon">4-тапсырма · Жеке жұмыс · 7 мин</span><h2>«Би орнында болсам…»</h2><span class="pts">3 балл</span></div>
+    <div class="grid2">
+      <div class="card parchment">
+        <h3>📖 Кітаппен жұмыс</h3>
+        <p>Оқулық, <b>104-бет, «Баға беру», 3-сұрақ</b>:</p>
+        <blockquote>«Кеңгірбайдың орнында қандай шешім қабылдар едіңдер?»</blockquote>
+        <p>ПОПС формуласы бойынша 6–7 сөйлемнен тұратын пікір жазыңдар. Мәтіннен кемінде бір дәйексөз келтіріңдер.</p>
+      </div>
+      <div class="pops">
+        <div class="pop p1"><b>П</b><span><i>Позиция:</i> «Менің ойымша, …»</span></div>
+        <div class="pop p2"><b>О</b><span><i>Негіздеме:</i> «Себебі, …»</span></div>
+        <div class="pop p3"><b>П</b><span><i>Мысал (дәйексөз):</i> «Мәселен, дастанда …»</span></div>
+        <div class="pop p4"><b>С</b><span><i>Қорытынды:</i> «Сондықтан, бүгінгі заң тұрғысынан …»</span></div>
+      </div>
+    </div>
+    <div class="grid2 tight">
+      <div><div class="timer" data-timer="360"></div>
+        <button class="btn sen-btn" id="senBtn">♥ ЕББҚ оқушысына арналған жеке тапсырма</button></div>
+      <div class="descr" data-descr='[["Кеңгірбай бидің шешіміне өз көзқарасын нақты білдіреді",1],["Пікірін мәтіннен алынған дәйексөзбен негіздейді",1],["Шешімді бүгінгі заң мен адамгершілік құндылықтары тұрғысынан бағалап, қорытынды жасайды",1]]' data-assess="Мұғалім бағалайды · оқушы дескриптор бойынша өзін тексереді"></div>
+    </div>
+    <div class="sen-panel" id="senPanel">
+      <div class="sen-head"><h3>♥ Жеке тапсырма (ЕББҚ) — 3 балл</h3><span class="muted">Тірек: суреттер, сөздік, +2 минут, мұғалімнің/тьютордың қолдауы</span></div>
+      <div class="sen-step"><b>1.</b> Кейіпкерді атымен сәйкестендір: алдымен суретті, сосын есімді бас.</div>
+      <div class="sen-match" id="senMatch"></div>
+      <div class="sen-step"><b>2.</b> Еңлікке сай сөздерді таңда: <span class="word-cloud"><span>батыл</span><span>ақылды</span><span>сұлу</span><span>қатал</span><span>адал</span><span>қорқақ</span></span></div>
+      <div class="sen-step"><b>3.</b> Сөйлемді аяқта: <i>«Мен Кеңгірбайдың орнында болсам, … едім, себебі …»</i></div>
+      <div class="descr" data-descr='[["Суреттегі кейіпкерді атымен дұрыс сәйкестендіреді",1],["Кейіпкерге сай мінез сөзін таңдайды",1],["Сөйлем үлгісін толықтырып, өз ойын айтады",1]]'></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5-ТАПСЫРМА: БЕКІТУ ОЙЫНЫ ============ -->
+<section class="page theme-hourglass" id="game" data-title="5-тапсырма. Бекіту: «Алтын құмсағат»" data-stage="Сабақтың соңы · 4 мин">
+  <div class="sheet">
+    <div class="page-head"><span class="ribbon">5-тапсырма · Бекіту · 4 мин</span><h2>Ойын «Алтын құмсағат»: Кім? Не? Қайда?</h2><span class="pts">1 балл</span></div>
+    <p class="lead">Топтар кезекпен карточка ашады. Құм ағып біткенше (20 секунд) белгі бойынша тарихи тұлғаны не ұғымды табыңдар!</p>
+    <div class="game-grid">
+      <div class="hg-col"><div id="hgBox"></div><div class="hg-time" id="hgTime">20</div>
+        <div class="btn-row center"><button class="btn" id="hgStart">⏳ Бастау</button><button class="btn ghost" id="hgShow">Жауабы</button></div></div>
+      <div class="clue-col">
+        <div class="clue-card" id="clueCard"><div class="clue-num" id="clueNum"></div><div class="clue-text" id="clueText"></div><div class="clue-ans" id="clueAns"></div></div>
+        <div class="btn-row center"><button class="btn ghost" id="cluePrev">◀</button><button class="btn" id="clueNext">Келесі карточка ▶</button></div>
+      </div>
+      <div class="score-col"><h3>Топтар ұпайы</h3><div id="scoreBoard"></div><button class="btn ghost small" id="scoreReset">↺ Нөлдеу</button></div>
+    </div>
+    <div class="descr" data-descr='[["Белгісі бойынша тарихи тұлғаны не ұғымды дұрыс анықтайды",1]]'></div>
+  </div>
+</section>
+
+<!-- ============ РЕФЛЕКСИЯ ============ -->
+<section class="page theme-mountain" id="refl" data-title="Рефлексия: «Шыңғыстау шыңы»" data-stage="Сабақтың соңы · 2 мин">
+  <div class="sheet">
+    <div class="page-head"><span class="ribbon">Рефлексия · 2 мин</span><h2>«Шыңғыстау шыңына шығу»</h2></div>
+    <p class="lead">Еңлік пен Кебектің оқиғасы болған Шыңғыстау тауына «шығайық». Әр оқушы өз деңгейін таңдап, стикерін тауға жапсырады.</p>
+    <div class="refl-grid">
+      <div class="mountain" id="mountain">
+        <svg viewBox="0 0 600 420" class="mt-svg"><defs><linearGradient id="mtg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB6D6"/><stop offset="1" stop-color="#4E8B5A"/></linearGradient></defs>
+          <path d="M20 410 L300 30 L580 410 Z" fill="url(#mtg)"/><path d="M300 30 L355 104 L330 98 L300 124 L272 96 L246 104 Z" fill="#fff"/>
+          <path d="M150 300 Q300 270 450 300" stroke="#fff" stroke-width="3" stroke-dasharray="8 8" fill="none" opacity=".7"/><path d="M225 190 Q300 170 375 190" stroke="#fff" stroke-width="3" stroke-dasharray="8 8" fill="none" opacity=".7"/></svg>
+        <button class="lvl lvl3" data-lvl="3"><b>Шың</b> Бәрін түсіндім, басқаға түсіндіре аламын <em>0</em></button>
+        <button class="lvl lvl2" data-lvl="2"><b>Беткей</b> Түсіндім, бірақ сұрағым бар <em>0</em></button>
+        <button class="lvl lvl1" data-lvl="1"><b>Етек</b> Әлі де көмек керек <em>0</em></button>
+      </div>
+      <div>
+        <div class="card"><h3>Сөйлемді аяқта</h3><ul class="ticks"><li>Бүгін мен … білдім.</li><li>Маған ең көп ой салған тұлға — …, себебі …</li><li>Дастанның бүгінгі күнге берер сабағы — …</li></ul></div>
+        <div class="adal small"><div class="adal-badge">Адал азамат сәті · 3</div><div><p>«Адал азамат ретінде мен заңды құрметтеймін, әділ болуға және өз шешімім үшін жауап беруге тырысамын».</p></div></div>
+        <button class="btn ghost small" id="reflReset">↺ Нөлдеу</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ҮЙ ТАПСЫРМАСЫ ============ -->
+<section class="page theme-letter" id="home" data-title="Үй тапсырмасы" data-stage="Сабақтың соңы · 1 мин">
+  <div class="sheet">
+    <div class="page-head"><span class="ribbon">Үй тапсырмасы · 1 мин</span><h2>«Саған айтар сырым бар»</h2></div>
+    <div class="grid2">
+      <div class="envelope"><div class="env-flap"></div><div class="env-body">
+        <h3>✉ Негізгі тапсырма</h3>
+        <p>Еңліктің немесе Кебектің атынан досына хат жазыңдар (оқулық, <b>104-б., 11-тапсырма</b>).</p>
+        <ul class="ticks"><li>10–12 сөйлем;</li><li>дастаннан кемінде 2 дәйексөз;</li><li>кейіпкердің сезімі мен ел алдындағы жағдайы көрінсін.</li></ul></div></div>
+      <div>
+        <div class="card sky"><h3>★ Шығармашылық (қалауы бойынша)</h3><p>Шәкәрімнің дастаны мен М. Әуезовтің «Еңлік-Кебек» пьесасын Венн диаграммасы арқылы салыстырыңдар.</p></div>
+        <div class="card sage"><h3>♥ ЕББҚ оқушысына</h3><p>Хат үлгісін және тірек сөздерді пайдаланып, 5–6 сөйлем жаз: <i>«Қымбатты досым! Мен саған … туралы айтқым келеді…»</i></p></div>
+      </div>
+    </div>
+    <div class="home-chars" data-chars="enlik,kebek,student"></div>
+    <div class="finale">Сабаққа белсене қатысқандарыңа рақмет! <span>Бағаларыңыз электронды журналда.</span></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ ЭЛЕКТРОНДЫ ЖУРНАЛ ============ -->
+<div id="journal" class="journal" aria-hidden="true">
+  <div class="j-panel">
+    <div class="j-head">
+      <div><h2>Электронды журнал · 8 «Г» сыныбы</h2><div class="muted" id="jMeta"></div></div>
+      <div class="j-actions">
+        <select id="jFilter"><option value="0">Барлық топтар</option></select>
+        <button class="btn small" id="jCopy">⧉ Көшіру</button>
+        <button class="btn small" id="jCsv">⬇ Excel (CSV)</button>
+        <button class="btn small ghost" id="jPrint">⎙ Басып шығару</button>
+        <button class="btn small ghost danger" id="jReset">✖ Тазалау</button>
+        <button class="j-close" id="jClose" title="Жабу (Esc)">✕</button>
+      </div>
+    </div>
+    <div class="j-hint">Балды басу арқылы қойыңыз (қайта басса — өшеді). Мәліметтер осы компьютерде автоматты сақталады: бетті ауыстырсаңыз да, браузерді жапсаңыз да жоғалмайды.</div>
+    <div class="j-table-wrap"><table class="j-table" id="jTable"></table></div>
+    <div class="j-foot" id="jFoot"></div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Жұмыс парақтары — «Еңлік-Кебек» дастанындағы тарихи тұлғалар</title>
+<style>
+@font-face{font-family:Inter;src:url(../fonts/Inter-Regular.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Inter;src:url(../fonts/Inter-SemiBold.woff2) format('woff2');font-weight:600}
+@font-face{font-family:Inter;src:url(../fonts/Inter-Bold.woff2) format('woff2');font-weight:700}
+@font-face{font-family:Inter;src:url(../fonts/Inter-ExtraBold.woff2) format('woff2');font-weight:800}
+@font-face{font-family:BookSerif;src:url(../fonts/LiberationSerif-Bold.woff2) format('woff2');font-weight:700}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;color:#2B2A33;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ws{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;padding:11mm 12mm 10mm}
+.ws:last-child{page-break-after:auto}
+.bg{position:absolute;inset:0;z-index:0}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55}
+.ws>*:not(.bg){position:relative;z-index:1}
+.top{display:flex;align-items:center;gap:4mm;margin-bottom:3mm}
+.badge3d{flex:none;width:23mm;height:23mm;border-radius:7mm;display:grid;place-items:center;text-align:center;color:#fff;font-weight:800;font-size:9pt;line-height:1.1;box-shadow:0 2.2mm 0 rgba(0,0,0,.22),0 4mm 6mm rgba(0,0,0,.18),inset 0 1.4mm 0 rgba(255,255,255,.35)}
+.badge3d b{display:block;font-family:BookSerif,serif;font-size:21pt}
+.ttl{flex:1}
+.kicker{font-size:8.5pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.h3d{font-family:BookSerif,serif;font-size:25pt;line-height:1.05;color:#FFF9E8;
+  color:#fff;text-shadow:0 .35mm 0 var(--s1),0 .7mm 0 var(--s1),0 1.05mm 0 var(--s2),0 1.4mm 0 var(--s2),0 1.75mm 0 var(--s3),0 2.1mm 0 var(--s3),0 3.5mm 3mm rgba(0,0,0,.35),-.25mm -.25mm 0 var(--s3),.25mm -.25mm 0 var(--s3),-.25mm .25mm 0 var(--s3),.25mm .25mm 0 var(--s3)}
+.sub{font-size:9.5pt;font-weight:600;margin-top:1.2mm}
+.pts{flex:none;padding:2mm 4.5mm;border-radius:99px;background:linear-gradient(180deg,#FFE9A0,#E8B93A);font-weight:800;font-size:11pt;color:#4A3608;box-shadow:0 1.3mm 0 #9A7414,0 3mm 4mm rgba(0,0,0,.2)}
+.namebar{display:flex;gap:4mm;margin:2mm 0 3.5mm}
+.namebar div{flex:1;background:rgba(255,255,255,.92);border-radius:4mm;padding:2mm 3.5mm;font-size:9.5pt;font-weight:700;box-shadow:0 1mm 0 rgba(0,0,0,.1);border:.5mm solid rgba(0,0,0,.06)}
+.namebar span{display:inline-block;border-bottom:.35mm dotted #9A93AA;min-width:44mm;margin-left:2mm}
+.card{background:rgba(255,255,255,.95);border-radius:5mm;padding:3.4mm 4.2mm;margin-bottom:3.4mm;border:.6mm solid var(--cb,#EADFC4);box-shadow:0 1.6mm 0 var(--cb,#EADFC4),0 4mm 7mm rgba(60,40,0,.10)}
+.card h3{font-family:BookSerif,serif;font-size:13pt;margin-bottom:1.6mm;display:flex;align-items:center;gap:2.4mm;color:#2B2A33}
+.num{flex:none;width:7.5mm;height:7.5mm;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:Inter;font-weight:800;font-size:10.5pt;box-shadow:0 .9mm 0 rgba(0,0,0,.25),inset 0 .8mm 0 rgba(255,255,255,.35)}
+.p{font-size:10pt;line-height:1.38}
+.lines{margin-top:1.5mm}
+.lines i{display:block;height:6.8mm;border-bottom:.35mm solid #C9C2D6}
+.lines.big i{height:10.5mm;border-bottom-width:.5mm}
+.words{display:flex;flex-wrap:wrap;gap:1.8mm;margin:1.4mm 0}
+.words span{padding:1mm 3mm;border-radius:99px;background:#fff;border:.45mm solid #E2CD94;font-weight:700;font-size:9.5pt;box-shadow:0 .8mm 0 #E2CD94}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}
+.col{border-radius:4mm;padding:2.5mm 3mm;box-shadow:inset 0 -1.2mm 0 rgba(0,0,0,.08)}
+.col h4{font-size:10.5pt;font-weight:800;margin-bottom:1mm;display:flex;gap:1.5mm;align-items:center}
+.col.gold{background:linear-gradient(180deg,#FFF6D6,#FBE2A0);border:.5mm solid #E2B640}
+.col.sky{background:linear-gradient(180deg,#EEF8FD,#C6E6F6);border:.5mm solid #5DB3DA}
+.col.rose{background:linear-gradient(180deg,#FFF3F6,#FBD3DD);border:.5mm solid #E0607E}
+.col.sage{background:linear-gradient(180deg,#F1FAEF,#CFE8C9);border:.5mm solid #7DBB7A}
+.col .lines i{border-bottom-color:rgba(0,0,0,.18)}
+.descr{width:100%;border-collapse:separate;border-spacing:0;font-size:9pt;border-radius:4mm;overflow:hidden;border:.5mm solid #7DBB7A;background:#fff}
+.descr th{background:linear-gradient(180deg,#A9D6A6,#7DBB7A);color:#173D1F;padding:1.6mm 2.5mm;text-align:left}
+.descr td{padding:1.5mm 2.5mm;border-top:.3mm solid #E1F0DE}
+.descr td.c,.descr th.c{text-align:center;width:17mm;white-space:nowrap}
+.box{display:inline-block;width:5mm;height:5mm;border:.45mm solid #4E8B5A;border-radius:1.2mm;vertical-align:middle;background:#fff}
+.adal{display:flex;gap:3mm;align-items:flex-start;border-radius:5mm;padding:3mm 4mm;margin-bottom:3.4mm;background:linear-gradient(120deg,#FFF3CF,#DFF2FB);border:.6mm solid #E9C46A;box-shadow:0 1.6mm 0 #E9C46A}
+.adal .tag{flex:none;padding:1.5mm 2.5mm;border-radius:3mm;background:linear-gradient(180deg,#2E78A8,#1C4E6E);color:#fff;font-weight:800;font-size:8pt;text-align:center;line-height:1.15;box-shadow:0 1mm 0 #123A54}
+.ws>.hero{position:absolute;z-index:2}
+.hero svg{width:100%;height:auto;filter:drop-shadow(0 3mm 3mm rgba(0,0,0,.25))}
+.pops{display:grid;gap:2.8mm}
+.pop{display:flex;gap:3mm;align-items:stretch;background:#fff;border-radius:5mm;padding:2.6mm 3.4mm;border:.6mm solid var(--pc);box-shadow:0 1.6mm 0 var(--pc),0 4mm 6mm rgba(0,0,0,.08)}
+.pop .L{flex:none;width:14mm;border-radius:4mm;display:grid;place-items:center;color:#fff;font-family:BookSerif,serif;font-size:22pt;background:linear-gradient(180deg,var(--pl),var(--pc));box-shadow:inset 0 1.2mm 0 rgba(255,255,255,.35),0 1.2mm 0 rgba(0,0,0,.2)}
+.pop .R{flex:1}
+.pop .R b{font-size:10pt}
+.pop .R .hint{font-size:9pt;color:#6B6680;font-style:italic}
+.ws>.foot{position:absolute;left:12mm;right:12mm;bottom:5mm;display:flex;justify-content:space-between;font-size:7.5pt;color:#6B6680;z-index:1}
+.match{display:grid;grid-template-columns:1fr 26mm 1fr;align-items:center;row-gap:3mm}
+.mpic{display:flex;align-items:center;gap:2mm}
+.mpic .fr{width:30mm;height:30mm;border-radius:6mm;background:radial-gradient(circle at 40% 30%,#fff,#FCE4EC);border:.6mm solid #F2A7B8;box-shadow:0 1.5mm 0 #F2A7B8;overflow:hidden;display:grid;place-items:end center}
+.mpic .fr svg{width:92%;margin-bottom:-4mm}
+.dot{width:5mm;height:5mm;border-radius:50%;background:#A8334F;box-shadow:0 .6mm 0 #6E1F33}
+.mname{display:flex;align-items:center;gap:2mm}
+.mname span{flex:1;padding:3mm 4mm;border-radius:4mm;background:#fff;border:.6mm solid #5DB3DA;font-weight:800;font-size:13pt;text-align:center;box-shadow:0 1.4mm 0 #5DB3DA}
+.circles{display:flex;flex-wrap:wrap;gap:3mm;margin-top:2mm}
+.circles span{padding:2.4mm 5mm;border-radius:99px;background:#fff;border:.6mm dashed #A8334F;font-weight:800;font-size:12pt}
+.smile{display:inline-flex;gap:1.5mm;font-size:13pt;white-space:nowrap}
+.big .p{font-size:12pt}
+</style>
+<script src="../art.js"></script>
+</head>
+<body>
+
+<!-- ===================== 3-ТАПСЫРМА: ЖҰПТЫҚ ===================== -->
+<section class="ws" style="--s1:#E9B949;--s2:#C9922A;--s3:#8A5A10">
+  <div class="bg" style="background:linear-gradient(160deg,#FFF3D2 0%,#FFF9EC 46%,#E4F4FC 54%,#CDEBF8 100%)">
+    <div class="blob" style="left:-20mm;top:-20mm;width:80mm;height:80mm;background:#FFE08A"></div>
+    <div class="blob" style="right:-25mm;top:60mm;width:70mm;height:70mm;background:#A9DDF3"></div>
+    <div class="blob" style="left:40mm;bottom:-30mm;width:90mm;height:60mm;background:#CFEBC9"></div>
+  </div>
+  <div class="top">
+    <div class="badge3d" style="background:linear-gradient(180deg,#F6C445,#D19A1C)"><div>Тапсырма<b>3</b></div></div>
+    <div class="ttl"><div class="kicker" style="color:#8A5A10">Жұптық жұмыс · «Еңлік-Кебек»</div><div class="h3d">Екі заман — екі таразы</div>
+      <div class="sub">Оқу мақсаты: 8.3.2.1 · материалдық және рухани құндылықтарды заманауи тұрғыда салыстыру</div></div>
+    <div class="pts">2 балл</div>
+  </div>
+  <div class="namebar"><div>1-оқушы:<span></span></div><div>2-оқушы:<span></span></div></div>
+  <div class="hero" style="right:6mm;top:44mm;width:30mm" data-char="kebek"></div>
+  <div class="hero" style="right:30mm;top:47mm;width:27mm" data-char="enlik"></div>
+
+  <div class="card" style="--cb:#F0D58A;margin-right:58mm">
+    <h3><span class="num" style="background:#D19A1C">1</span>Сөздерді екі бағанға бөліп жазыңдар</h3>
+    <div class="words"><span>мал-мүлік</span><span>махаббат</span><span>жер мен жайылым</span><span>адалдық</span><span>қалың мал</span><span>ар-ождан</span><span>құн (айып) төлеу</span><span>серт, уәде</span><span>жасау, киіз үй</span><span>ел бірлігі</span><span>сәйгүлік ат</span><span>еркіндік</span></div>
+  </div>
+  <div class="two" style="margin-bottom:3.4mm">
+    <div class="col gold"><h4>💰 Материалдық құндылықтар</h4><div class="lines"><i></i><i></i><i></i><i></i></div></div>
+    <div class="col sky"><h4>💎 Рухани құндылықтар</h4><div class="lines"><i></i><i></i><i></i><i></i></div></div>
+  </div>
+  <div class="card" style="--cb:#B9E0F0">
+    <h3><span class="num" style="background:#2A6F97">2</span>Екі заманды салыстырыңдар</h3>
+    <div class="two">
+      <div class="col gold" style="min-height:0"><h4>⏳ Сол заманда (XVIII ғ.) не басым болды?</h4><div class="lines"><i></i><i></i><i></i></div></div>
+      <div class="col sky" style="min-height:0"><h4>🏙 Бүгін біз үшін не маңызды?</h4><div class="lines"><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+  <div class="card" style="--cb:#C3E2C0">
+    <h3><span class="num" style="background:#4E8B5A">3</span>Сөйлемді аяқтаңдар</h3>
+    <div class="p"><b>Дастанның жаңашылдығы — </b>………………………………………………………………………………</div>
+    <div class="lines"><i></i></div>
+  </div>
+  <div class="adal"><div class="tag">Адал<br>азамат<br>сәті</div><div class="p"><b>Әділдік және жауапкершілік.</b> Кеңгірбай бидің шешімі әділ ме? Әділдік пен жауапкершілік қашан бірге жүреді?<div class="lines"><i></i></div></div></div>
+  <table class="descr"><tr><th>Дескриптор</th><th class="c">Балл</th><th class="c">Өзара тексеру</th></tr>
+    <tr><td>Материалдық және рухани құндылықтарды дұрыс ажыратады</td><td class="c">1</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>Құндылықтарды бүгінгі заманмен салыстырып, дастанның жаңашылдығына дәлел келтіреді</td><td class="c">1</td><td class="c"><span class="box"></span></td></tr></table>
+  <div class="foot"><span>Қазақ әдебиеті · 8-сынып · Ш. Құдайбердіұлы «Еңлік-Кебек»</span><span>Жұмыс парағы 1</span></div>
+</section>
+
+<!-- ===================== 4-ТАПСЫРМА: ЖЕКЕ ===================== -->
+<section class="ws" style="--s1:#7FBF7C;--s2:#4E8B5A;--s3:#24502E">
+  <div class="bg" style="background:linear-gradient(170deg,#E8F6E5 0%,#FFFBEF 50%,#FFF1D0 100%)">
+    <div class="blob" style="right:-20mm;top:-20mm;width:80mm;height:80mm;background:#BFE3B8"></div>
+    <div class="blob" style="left:-25mm;top:110mm;width:60mm;height:60mm;background:#FFE7A6"></div>
+    <div class="blob" style="right:10mm;bottom:-20mm;width:90mm;height:60mm;background:#CDEBF8"></div>
+  </div>
+  <div class="top">
+    <div class="badge3d" style="background:linear-gradient(180deg,#7FBF7C,#3F7A4C)"><div>Тапсырма<b>4</b></div></div>
+    <div class="ttl"><div class="kicker" style="color:#24502E">Жеке жұмыс · Кітаппен жұмыс</div><div class="h3d">Би орнында болсам…</div>
+      <div class="sub">Оқу мақсаттары: 8.2.2.1; 8.3.2.1</div></div>
+    <div class="pts">3 балл</div>
+  </div>
+  <div class="namebar"><div>Оқушы:<span style="min-width:90mm"></span></div><div style="flex:.5">Күні:<span style="min-width:22mm"></span></div></div>
+  <div class="hero" style="right:9mm;top:41mm;width:31mm" data-char="kengirbai"></div>
+  <div class="card" style="--cb:#C3E2C0;margin-right:46mm">
+    <h3>📖 Оқулық, 104-бет, «Баға беру», 3-сұрақ</h3>
+    <div class="p" style="font-family:BookSerif,serif;font-size:13pt">«Кеңгірбайдың орнында қандай шешім қабылдар едіңдер?»</div>
+    <div class="p" style="margin-top:1.4mm">ПОПС формуласы бойынша 6–7 сөйлем жаз. Дастаннан кемінде <b>бір дәйексөз</b> келтір. Соңында шешімді <b>бүгінгі заң</b> тұрғысынан бағала.</div>
+  </div>
+  <div class="pops">
+    <div class="pop" style="--pc:#2A6F97;--pl:#6FC0E3"><div class="L">П</div><div class="R"><b>Позиция</b> <span class="hint">«Менің ойымша, …»</span><div class="lines"><i></i><i></i></div></div></div>
+    <div class="pop" style="--pc:#C9922A;--pl:#F6D77A"><div class="L">О</div><div class="R"><b>Негіздеме</b> <span class="hint">«Себебі, …»</span><div class="lines"><i></i><i></i></div></div></div>
+    <div class="pop" style="--pc:#4E8B5A;--pl:#A9D6A6"><div class="L">П</div><div class="R"><b>Мысал (дәйексөз)</b> <span class="hint">«Мәселен, дастанда: “…”»</span><div class="lines"><i></i><i></i></div></div></div>
+    <div class="pop" style="--pc:#A8334F;--pl:#F08AA0"><div class="L">С</div><div class="R"><b>Қорытынды</b> <span class="hint">«Сондықтан, бүгінгі заң мен адамгершілік тұрғысынан …»</span><div class="lines"><i></i><i></i></div></div></div>
+  </div>
+  <div style="height:3.4mm"></div>
+  <table class="descr"><tr><th>Дескриптор</th><th class="c">Балл</th><th class="c">Өзімді тексеремін</th></tr>
+    <tr><td>Кеңгірбай бидің шешіміне өз көзқарасын нақты білдіреді</td><td class="c">1</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>Пікірін мәтіннен алынған дәйексөзбен негіздейді</td><td class="c">1</td><td class="c"><span class="box"></span></td></tr>
+    <tr><td>Шешімді бүгінгі заң мен адамгершілік құндылықтары тұрғысынан бағалап, қорытынды жасайды</td><td class="c">1</td><td class="c"><span class="box"></span></td></tr></table>
+  <div class="foot"><span>Қазақ әдебиеті · 8-сынып · Ш. Құдайбердіұлы «Еңлік-Кебек»</span><span>Жұмыс парағы 2</span></div>
+</section>
+
+<!-- ===================== 4-ТАПСЫРМА: ЕББҚ ===================== -->
+<section class="ws big" style="--s1:#F59AB0;--s2:#D9607E;--s3:#8E2440">
+  <div class="bg" style="background:linear-gradient(165deg,#FFEFF3 0%,#FFFBF4 55%,#E6F5FB 100%)">
+    <div class="blob" style="left:-20mm;top:-25mm;width:80mm;height:80mm;background:#FBC9D6"></div>
+    <div class="blob" style="right:-25mm;top:120mm;width:70mm;height:70mm;background:#CDEBF8"></div>
+    <div class="blob" style="left:30mm;bottom:-30mm;width:90mm;height:60mm;background:#FFE7A6"></div>
+  </div>
+  <div class="top">
+    <div class="badge3d" style="background:linear-gradient(180deg,#F59AB0,#B8405F)"><div>Тапсырма<b>4</b></div></div>
+    <div class="ttl"><div class="kicker" style="color:#8E2440">Жеке тапсырма · ЕББҚ</div><div class="h3d">Кейіпкерлермен танысамын</div>
+      <div class="sub">Тірек: суреттер, сөздік, қосымша уақыт, мұғалімнің көмегі</div></div>
+    <div class="pts">3 балл</div>
+  </div>
+  <div class="namebar"><div>Оқушы:<span style="min-width:110mm"></span></div></div>
+  <div class="card" style="--cb:#F2A7B8">
+    <h3><span class="num" style="background:#B8405F">1</span>Суретті кейіпкердің есімімен сызықпен қос</h3>
+    <div class="match">
+      <div class="mpic"><div class="fr" data-char="enlik"></div><div class="dot"></div></div><div></div><div class="mname"><div class="dot"></div><span>Кебек</span></div>
+      <div class="mpic"><div class="fr" data-char="kengirbai"></div><div class="dot"></div></div><div></div><div class="mname"><div class="dot"></div><span>Еңлік</span></div>
+      <div class="mpic"><div class="fr" data-char="kebek"></div><div class="dot"></div></div><div></div><div class="mname"><div class="dot"></div><span>Кеңгірбай би</span></div>
+    </div>
+  </div>
+  <div class="card" style="--cb:#B9E0F0">
+    <h3><span class="num" style="background:#2A6F97">2</span>Еңлікке сай сөздерді дөңгелекке ал</h3>
+    <div class="circles"><span>батыл</span><span>ақылды</span><span>сұлу</span><span>қатал</span><span>адал</span><span>қорқақ</span></div>
+  </div>
+  <div class="card" style="--cb:#C3E2C0">
+    <h3><span class="num" style="background:#4E8B5A">3</span>Сөйлемді аяқта</h3>
+    <div class="p">Мен Кеңгірбайдың орнында болсам, ……………………………………………… едім,</div>
+    <div class="p" style="margin-top:3mm">себебі ………………………………………………………………………………………</div>
+    <div class="lines big"><i></i></div>
+  </div>
+  <table class="descr"><tr><th>Дескриптор</th><th class="c">Балл</th><th class="c">Қалай болды?</th></tr>
+    <tr><td>Суреттегі кейіпкерді атымен дұрыс сәйкестендіреді</td><td class="c">1</td><td class="c"><span class="smile">🙂 😐</span></td></tr>
+    <tr><td>Кейіпкерге сай мінез сөзін таңдайды</td><td class="c">1</td><td class="c"><span class="smile">🙂 😐</span></td></tr>
+    <tr><td>Сөйлем үлгісін толықтырып, өз ойын айтады</td><td class="c">1</td><td class="c"><span class="smile">🙂 😐</span></td></tr></table>
+  <div class="foot"><span>Қазақ әдебиеті · 8-сынып · Ш. Құдайбердіұлы «Еңлік-Кебек»</span><span>Жұмыс парағы 3 (ЕББҚ)</span></div>
+</section>
+
+<script>
+document.querySelectorAll('[data-char]').forEach(e => e.innerHTML = Art.character(e.dataset.char));
+</script>
+</body>
+</html>
