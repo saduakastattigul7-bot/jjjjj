@@ -411,7 +411,13 @@
     document.body.appendChild(a); a.click(); a.remove(); toast('CSV файлы жүктелді — Excel-де ашылады');
   });
   $('#jPrint').addEventListener('click', () => { document.body.classList.add('printing-journal'); window.print(); setTimeout(() => document.body.classList.remove('printing-journal'), 500); });
-  $('#jReset').addEventListener('click', () => { if (confirm('Журналдағы барлық балды өшіреміз бе? Бұл әрекетті қайтару мүмкін емес.')) { J = { scores: {}, sen: J.sen }; save(); renderJournal(); toast('Журнал тазаланды'); } });
+  let resetArm = null;
+  $('#jReset').addEventListener('click', () => {
+    const b = $('#jReset');
+    if (!resetArm) { b.textContent = '⚠ Растау: тағы басыңыз'; toast('Барлық балды өшіру үшін «Тазалау» батырмасын тағы бір рет басыңыз'); resetArm = setTimeout(() => { resetArm = null; b.textContent = '✖ Тазалау'; }, 4000); return; }
+    clearTimeout(resetArm); resetArm = null; b.textContent = '✖ Тазалау';
+    J = { scores: {}, sen: J.sen }; save(); renderJournal(); toast('Журнал тазаланды');
+  });
   function openJournal() { closeMenu(); renderJournal(); $('#journal').classList.add('open'); $('#journal').setAttribute('aria-hidden', 'false'); }
   function closeJournal() { $('#journal').classList.remove('open'); $('#journal').setAttribute('aria-hidden', 'true'); }
   $('#jClose').addEventListener('click', closeJournal);
