@@ -209,7 +209,10 @@ const PAGES = [
  { id: 'beine', t: 'Бейнеролик: «Әр баланың құқығы бар»', st: 'a', th: 'sky', html: () => `
    ${head('Тақырыпқа шығу · тыңдалым', 'Бейнеролик: «Әр баланың құқығы бар»', '<span class="badge blue">1,5 минут</span>')}
    <div class="row">
-     <div style="flex:1.55"><div class="video-wrap"><video id="vid" controls preload="metadata" poster="assets/video/poster.jpg" src="assets/video/bala_quqygy.mp4"></video></div></div>
+     <div style="flex:1.55"><div class="video-wrap" style="position:relative"><video id="vid" controls preload="metadata" poster="assets/video/poster.jpg" src="assets/video/bala_quqygy.mp4"></video>
+       <div id="vidErr" class="vid-err" hidden><b>Бейнеролик табылмады</b><p>Сайтты архивтің ішінен емес, архивті толық шығарып алып (<i>Извлечь все / Extract</i>), сол қалтадағы <b>index.html</b> файлынан ашыңыз.</p>
+       <label class="bigbtn">${ic.play} Бейнеролик файлын таңдау<input type="file" accept="video/mp4,video/*" id="vidPick" hidden></label>
+       <p class="muted" style="font-size:17px">Файл: assets/video/bala_quqygy.mp4</p></div></div></div>
      <div class="col">
        <div class="card blue"><h3>Көргеннен кейін</h3><ul class="clean">
          <li>Бейнеролик не туралы?</li><li>Қазақстанда бала құқығын қандай құжаттар қорғайды?</li><li>Сен үшін қай құқық ең маңызды? Неліктен?</li><li>Бүгінгі сабақтың тақырыбын болжаңдар.</li></ul></div>
@@ -531,6 +534,13 @@ function init(el, id) {
       box.classList.add('spin'); let n = 0;
       const h = setInterval(() => { box.textContent = ppl[Math.floor(Math.random() * ppl.length)]; if (++n > 18) { clearInterval(h); box.classList.remove('spin'); } }, 90);
     };
+  }
+  if (id === 'beine') {
+    const v = $('#vid', el), err = $('#vidErr', el);
+    const fail = () => { err.hidden = false; };
+    v.addEventListener('error', fail);
+    v.querySelector && setTimeout(() => { if (v.error || v.networkState === 3) fail(); }, 1500);
+    $('#vidPick', el).onchange = e => { const f = e.target.files[0]; if (!f) return; v.src = URL.createObjectURL(f); v.removeAttribute('poster'); err.hidden = true; v.play().catch(() => {}); };
   }
   if (id === 'erezhe') {
     $$('[data-ty]', el).forEach(b => b.onclick = () => { $$('[data-ty]', el).forEach(x => x.classList.remove('on')); b.classList.add('on'); const t = TYPES[+b.dataset.ty]; $('#exbox', el).innerHTML = `<b style="color:var(--blue-d)">${t.n}:</b> ${t.ex}`; });
