@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Жұмыс парақтары — «Жылдың төрт мезгілі»</title>
+<link rel="stylesheet" href="../site/fonts.css">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Nunito,sans-serif;color:#3a2c25;-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#ddd}
+.pg{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;break-after:page;padding:11mm 12mm 10mm;margin:0 auto 8px;background:var(--bg)}
+.pg:last-child{page-break-after:auto;break-after:auto}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55}
+.deco{position:absolute;pointer-events:none}
+.top{position:relative;display:flex;align-items:center;gap:5mm;padding:3.2mm 6mm;border-radius:7mm;background:linear-gradient(180deg,var(--h1),var(--h2));box-shadow:0 2.2mm 0 var(--h3),0 4mm 7mm rgba(60,30,10,.25),inset 0 1.4mm 0 rgba(255,255,255,.45);color:#fff}
+.top:after{content:"";position:absolute;left:7mm;right:40%;top:1.6mm;height:3mm;border-radius:3mm;background:rgba(255,255,255,.35)}
+.top .ico{width:19mm;height:19mm;flex:none;filter:drop-shadow(0 1.4mm 1mm rgba(0,0,0,.25))}
+.top small{display:block;font-weight:800;font-size:11pt;opacity:.95;letter-spacing:.2px}
+.top h1{margin:0;font-weight:900;font-size:23pt;line-height:1.05;text-shadow:0 .6mm 0 var(--h3),0 1.2mm 0 var(--h3),0 2mm 2mm rgba(0,0,0,.25)}
+.top .meta{margin-left:auto;text-align:right;font-weight:800;font-size:10pt;line-height:1.35;position:relative;z-index:1}
+.names{display:flex;flex-wrap:wrap;gap:2mm;margin:4mm 0 0}
+.nm{display:inline-flex;align-items:center;gap:1.6mm;padding:1.2mm 3.6mm 1.2mm 1.6mm;border-radius:20mm;background:#fff;font-weight:900;font-size:12pt;box-shadow:0 1mm 0 rgba(0,0,0,.12),0 2mm 4mm rgba(0,0,0,.08)}
+.nm i{width:7mm;height:7mm;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--c,#ffc58a) 60%,var(--c2,#e88a3a));box-shadow:inset 0 -.6mm 0 rgba(0,0,0,.12)}
+.card{position:relative;background:#fffdf8;border-radius:6mm;padding:3.6mm 5mm;margin-top:4mm;box-shadow:0 1.6mm 0 rgba(120,80,40,.14),0 3mm 7mm rgba(80,40,10,.12);border:.5mm solid rgba(255,255,255,.9)}
+.card h2{margin:0 0 2mm;font-weight:900;font-size:14.5pt;display:flex;align-items:center;gap:2.5mm}
+.card h2 .n{display:inline-grid;place-items:center;width:8.5mm;height:8.5mm;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffb52e 60%,#e07a00);color:#5a2c00;font-size:12pt;box-shadow:0 .8mm 0 #c66a00}
+.task{font-weight:800;font-size:12.5pt;line-height:1.4;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:2.2mm;margin-top:2mm}
+.chip{padding:1.1mm 3.6mm;border-radius:3.5mm;background:linear-gradient(180deg,#fff,#f4ede4);font-weight:900;font-size:13pt;box-shadow:0 1.1mm 0 #d8c6b2,0 2mm 3mm rgba(0,0,0,.08)}
+.bks{display:grid;grid-template-columns:1fr 1fr;gap:3.4mm;margin-top:3mm}
+.bk{border-radius:5mm;padding:2.5mm 4mm 3mm;background:var(--bc);box-shadow:inset 0 -1.6mm 0 rgba(0,0,0,.12),0 1.6mm 3mm rgba(0,0,0,.12);color:#fff}
+.bk b{font-size:14pt;font-weight:900;text-shadow:0 .5mm 0 rgba(0,0,0,.2)}
+.bk small{font-weight:800;font-size:9.5pt;opacity:.95;margin-left:1.5mm}
+.wl{height:8.5mm;border-bottom:.6mm dashed rgba(255,255,255,.9);margin:0 1mm}
+.ln{height:11mm;border-bottom:.55mm dashed #c9b29a}
+.ln.s{height:9mm}
+.ne{--bc:linear-gradient(180deg,#45c07a,#2a9d5c)}.qa{--bc:linear-gradient(180deg,#ffa54a,#ee8420)}.sa{--bc:linear-gradient(180deg,#f2709f,#e0447a)}.is{--bc:linear-gradient(180deg,#a17ff0,#7f52e0)}.ko{--bc:linear-gradient(180deg,#4fc0b9,#2f9e98)}
+table.ds{width:100%;border-collapse:separate;border-spacing:0 1.2mm;font-size:10.5pt;font-weight:800}
+table.ds td{background:#fff6e8;padding:1.3mm 2.6mm;line-height:1.2}
+table.ds td:first-child{border-radius:3mm 0 0 3mm}
+table.ds td:last-child{border-radius:0 3mm 3mm 0;text-align:center;width:24mm;white-space:nowrap}
+.box{display:inline-block;width:11mm;height:8mm;border:.6mm solid #c9b29a;border-radius:2mm;background:#fff;vertical-align:middle}
+.chk{display:inline-block;width:6.5mm;height:6.5mm;border:.6mm solid #c9b29a;border-radius:1.6mm;background:#fff;vertical-align:middle}
+.tot{display:flex;justify-content:flex-end;align-items:center;gap:3mm;margin-top:1.4mm;font-weight:900;font-size:13pt}
+.badge{display:inline-block;padding:1mm 3.5mm;border-radius:10mm;font-weight:900;font-size:10pt;color:#fff;background:linear-gradient(180deg,#ff7a5c,#e8553e);box-shadow:0 .8mm 0 #b83a26}
+.badge.g{background:linear-gradient(180deg,#a8988c,#8a7a6e);box-shadow:0 .8mm 0 #6c5d52}
+.adal{display:flex;align-items:center;gap:3mm;margin-top:3mm;padding:2.2mm 4mm;border-radius:5mm;background:linear-gradient(180deg,#fff2cc,#ffe2a1);font-weight:900;font-size:11.5pt;box-shadow:0 1.2mm 0 #e6bd63}
+.adal svg{width:11mm;height:11mm;flex:none}
+.robo{width:28mm;margin:2mm auto 0;display:block;filter:drop-shadow(0 2mm 2mm rgba(0,0,0,.18))}
+.bub{position:relative;background:#fff;border-radius:5mm;padding:2.6mm 4mm;font-weight:900;font-size:11pt;line-height:1.3;box-shadow:0 1.2mm 0 rgba(0,0,0,.1),0 2mm 5mm rgba(0,0,0,.1)}
+.bub:after{content:"";position:absolute;left:50%;margin-left:-2.4mm;bottom:-4.6mm;border:2.4mm solid transparent;border-top-color:#fff}
+.end{display:flex;gap:5mm;align-items:flex-end}.end>.card{flex:1}.end .side{width:52mm;flex:none;padding-bottom:2mm}
+.text{font-size:15.5pt;font-weight:900;line-height:1.6;padding:2.4mm 5mm;border-radius:5mm;background:#fff;box-shadow:inset 0 0 0 .6mm #f0e2cf}
+.qrow{display:grid;grid-template-columns:44mm 1fr 10mm;gap:3mm;align-items:end;margin-top:2mm}
+.qtag{border-radius:4mm;padding:1.4mm 3mm;color:#fff;background:var(--bc);box-shadow:inset 0 -1.2mm 0 rgba(0,0,0,.15);line-height:1.1}
+.qtag b{font-size:12.5pt;font-weight:900;display:block}
+.qtag small{font-size:9pt;font-weight:800}
+.prow{display:grid;grid-template-columns:15mm 1fr;gap:3mm;align-items:start;margin-top:2.6mm}
+.prow svg{width:14mm;height:14mm;filter:drop-shadow(0 1mm .8mm rgba(0,0,0,.2))}
+.thumbs{display:flex;gap:4mm;align-items:center;margin-top:2mm;font-weight:800;font-size:11pt}
+.thumbs svg{width:10mm;height:10mm}
+.foot{position:absolute;left:12mm;bottom:3.5mm;font-size:8.5pt;font-weight:800;color:rgba(58,44,37,.55)}
+.mezg{display:flex;gap:3mm;margin-top:2.5mm}
+.mezg span{flex:1;text-align:center;padding:2mm 0;border-radius:4mm;font-weight:900;font-size:11pt;background:#fff;box-shadow:0 1mm 0 rgba(0,0,0,.1)}
+.mezg svg{width:8mm;height:8mm;vertical-align:middle;margin-right:1mm}
+@media print{body{background:none}.pg{margin:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" id="sprite"></svg>
+<div id="scenes" style="display:none"></div>
+<div id="out"></div>
+<script src="../site/art.js"></script>
+<script>
+const {ic, ROBOT} = window.ART;
+const I = (id, st = '') => `<svg viewBox="0 0 100 100" style="${st}"><use href="#i-${id}"/></svg>`;
+const META = `Қазақ тілі · 3-сынып<br>«Жылдың төрт мезгілі»<br>13.11.2026`;
+const QT = {ne: ['Не?', 'заттың аты'], qa: ['Қандай?', 'заттың сыны'], sa: ['Неше?', 'заттың саны'], is: ['Не істейді?', 'іс-қимыл'], ko: ['Көмекші сөз', 'байланыстырады']};
+const PAL = ['#ffc58a,#e88a3a', '#ffb3cd,#e0447a', '#c9f08a,#3fa04a', '#d9c9ff,#7f52e0', '#9fe3dc,#2f9e98', '#ffe27a,#e0a400'];
+const nm = (n, k) => { const [a, b] = PAL[k % PAL.length].split(','); return `<span class="nm"><i style="--c:${a};--c2:${b}"></i>${n}</span>`; };
+const robot = (say) => `<div class="side"><div class="bub">${say}</div><div class="robo">${ROBOT.replace(/ id="[^"]+"/g, '')}</div></div>`;
+const decoLeaves = (ic1, n, seed) => { let s = '', r = seed; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < n; i++) s += `<div class="deco" style="left:${(rnd() * 196).toFixed(0)}mm;top:${(rnd() * 280).toFixed(0)}mm;width:${(7 + rnd() * 8).toFixed(0)}mm;opacity:.16;transform:rotate(${(rnd() * 360).toFixed(0)}deg)">${I(ic1, 'width:100%;height:auto;display:block')}</div>`; return s; };
+const page = (bg, h, inner, deco = '') => `<section class="pg" style="--bg:${bg};--h1:${h[0]};--h2:${h[1]};--h3:${h[2]}">
+  <div class="blob" style="width:120mm;height:120mm;left:-40mm;top:-30mm;background:radial-gradient(circle,rgba(255,255,255,.9),transparent 70%)"></div>
+  <div class="blob" style="width:140mm;height:140mm;right:-60mm;bottom:-50mm;background:radial-gradient(circle,rgba(255,255,255,.75),transparent 70%)"></div>
+  ${deco}<div style="position:relative">${inner}</div><div class="foot">Робот Мезгілбектің жұмыс парағы</div></section>`;
+
+/* ---------- ТОПТЫҚ ---------- */
+const GROUPS = [
+  {n: 'Күншуақ', icon: 'sun', seasons: 'Көктем мен жаз', words: ['гүл', 'жылы', 'шомылады', 'күн', 'үш', 'жасыл', 'гүлдейді'],
+   kids: ['Родион', 'Джонатан', 'Аделина', 'София', 'Алиса', 'Артём', 'Амир'],
+   bg: 'linear-gradient(160deg,#fff4c9,#ffd9a8 55%,#ffc9d6)', h: ['#ffb63d', '#f08a1c', '#c66200'], deco: 'flower'},
+  {n: 'Ақшақар', icon: 'snow', seasons: 'Күз бен қыс', words: ['қар', 'суық', 'түседі', 'жапырақ', 'үш', 'сары', 'жауады'],
+   kids: ['Ульяна', 'Вера', 'Константин', 'Сергей', 'Вероника', 'Кира'],
+   bg: 'linear-gradient(160deg,#f3ecff,#ffe3c4 60%,#ffd1a6)', h: ['#a17ff0', '#7f52e0', '#5a33b8'], deco: 'leaf'}
+];
+const groupSheet = g => page(g.bg, g.h, `
+  <div class="top">${I(g.icon, '').replace('<svg', '<svg class="ico"')}<div><small>2-тапсырма · Топтық жұмыс</small><h1>«${g.n}» тобы</h1></div><div class="meta">${META}</div></div>
+  <div class="names">${g.kids.map(nm).join('')}</div>
+  <div class="card"><h2><span class="n">1</span>${g.seasons} туралы сөздерді сұрақтарына қарай себеттерге жаз</h2>
+    <div class="chips">${g.words.map(w => `<span class="chip">${w}</span>`).join('')}</div>
+    <div class="bks">${['ne', 'qa', 'sa', 'is'].map(c => `<div class="bk ${c}" style="background:var(--bc)"><b>${QT[c][0]}</b><small>${QT[c][1]}</small><div class="wl"></div><div class="wl"></div></div>`).join('')}</div></div>
+  <div class="card"><h2><span class="n">2</span>Өз мезгілің туралы 2 сөйлем құра</h2>
+    <div class="ln"></div><div class="ln"></div></div>
+  <div class="end" style="align-items:flex-start"><div class="card"><h2>${I('thumb', 'width:9mm;height:9mm')}Дескриптор <span class="badge g">бағаланбайды</span></h2>
+    <table class="ds">${['заттың атын білдіретін сөздерді табады', 'заттың сынын білдіретін сөзді табады', 'заттың санын білдіретін сөзді табады', 'іс-қимылды білдіретін сөздерді табады', '2 сөйлем құрап, топ атынан айтады'].map(d => `<tr><td>${d}</td><td><span class="chk"></span></td></tr>`).join('')}</table>
+    </div>
+  <div class="side" style="padding-top:4mm"><div class="card" style="margin:0 0 4mm;padding:2.6mm 3.4mm;font-weight:900;font-size:10.5pt;text-align:center">Екінші топтың бағасы<div class="thumbs" style="justify-content:center">${I('thumb')} ${I('thumb', 'transform:rotate(90deg)')} ${I('thumb', 'transform:rotate(180deg)')}</div></div>${robot('Бірге ойлаймыз, бір-бірімізді тыңдаймыз!').replace('<div class="side">', '<div>')}</div></div>`, decoLeaves(g.deco, 14, g.n.length * 7));
+
+/* ---------- ЖҰПТЫҚ ---------- */
+const PAIRS = [['Амир', 'Вера'], ['Родион', 'Вероника'], ['Артём', 'Джонатан'], ['Сергей', 'София'], ['Аделина', 'Константин'], ['Кира', 'Алиса', 'Ульяна']];
+const PUZ = [['snow', 'Қыс', ['қар', 'Қыста', 'жауады', 'ақ']], ['flower', 'Көктем', ['гүлдер', 'ашылады', 'Көктемде', 'әдемі']], ['sun', 'Жаз', ['ыстық', 'Жазда', 'болады', 'күн']], ['leaf', 'Күз', ['түседі', 'сары', 'Күзде', 'жапырақтар']]];
+const pairSheet = (p, k) => page('linear-gradient(160deg,#e9fbd9,#fff1c2 50%,#ffd6e6)', ['#5ccf7e', '#2a9d5c', '#1d7342'], `
+  <div class="top">${I('flower', '').replace('<svg', '<svg class="ico"')}<div><small>3-тапсырма · Жұптық жұмыс · 4 балл</small><h1>Сөйлем құрастыр</h1></div><div class="meta">${META}</div></div>
+  <div class="names">${p.map((n, j) => nm(n, k + j)).join('')}<span class="nm" style="padding-left:4mm;background:#fff8d6">${p.length > 2 ? 'Үштік' : 'Жұп'} № ${k + 1}</span></div>
+  <div class="card"><p class="task">Шашыраңқы сөздерден сөйлем құрастырып жаз. Іс-қимылды білдіретін сөздің астын сыз.</p>
+    <p class="task" style="margin-top:2mm;color:#2a9d5c">Үлгі: <span class="chip" style="font-size:12pt">күн</span> <span class="chip" style="font-size:12pt">бүгін</span> <span class="chip" style="font-size:12pt">жылы</span> → Бүгін күн жылы.</p>
+    ${PUZ.map(([icn, s, ws]) => `<div class="prow">${I(icn)}<div><div class="chips" style="margin-top:0">${ws.map(w => `<span class="chip">${w}</span>`).join('')}</div><div class="ln"></div></div></div>`).join('')}</div>
+  <div class="end"><div class="card"><h2>Дескриптор</h2>
+    <table class="ds">${['Қыс туралы сөйлемді дұрыс құрастырады', 'Көктем туралы сөйлемді дұрыс құрастырады', 'Жаз туралы сөйлемді дұрыс құрастырады', 'Күз туралы сөйлемді дұрыс құрастырады'].map(d => `<tr><td>${d}</td><td>1 балл <span class="chk"></span></td></tr>`).join('')}</table>
+    <div class="tot">Жиыны: <span class="box"></span> / 4 балл</div></div>
+  ${robot('Кезекпен айтамыз, бір-бірімізге көмектесеміз!')}</div>`, decoLeaves('leafg', 12, k * 31 + 5));
+
+/* ---------- ЖЕКЕ ---------- */
+const KIDS = ['Амир', 'Вера', 'Родион', 'Вероника', 'Артём', 'Джонатан', 'Сергей', 'София', 'Аделина', 'Константин', 'Кира', 'Алиса', 'Ульяна'];
+const VAR = {
+  'А': {t: 'Қыс келді. Ақ қар жауады. Бір жылда төрт мезгіл бар. Қыстан кейін көктем келеді.', icon: 'snow', bg: 'linear-gradient(160deg,#eef2ff,#f3e8ff 50%,#ffe6f0)', h: ['#8f9cf5', '#6a6fe0', '#4a4cb8'], d: 'snow'},
+  'Ә': {t: 'Күз келді. Сары жапырақтар түседі. Бір жылда он екі ай бар. Күзден кейін қыс келеді.', icon: 'leaf', bg: 'linear-gradient(160deg,#fff3d6,#ffd9b0 55%,#ffc6a8)', h: ['#ffa54a', '#ee8420', '#c25f0a'], d: 'leaf'}
+};
+const indSheet = (n, k) => { const v = k % 2 ? 'Ә' : 'А', V = VAR[v];
+  return page(V.bg, V.h, `
+  <div class="top">${I(V.icon, '').replace('<svg', '<svg class="ico"')}<div><small>4-тапсырма · Жеке жұмыс · 5 балл</small><h1>Сөзді тап</h1></div><div class="meta">${META}</div></div>
+  <div class="names">${nm(n, k)}<span class="nm" style="padding-left:4mm;background:#fff8d6">${v} нұсқасы</span></div>
+  <div class="card"><h2><span class="n">1</span>Мәтінді оқы</h2><div class="text">${V.t}</div></div>
+  <div class="card"><h2><span class="n">2</span>Әр сұраққа жауап беретін бір сөзді тауып жаз</h2>
+    ${['ne', 'qa', 'sa', 'is', 'ko'].map(c => `<div class="qrow ${c}"><div class="qtag" style="background:var(--bc)"><b>${QT[c][0]}</b><small>${QT[c][1]}</small></div><div class="ln s"></div><div style="text-align:center"><span class="chk"></span></div></div>`).join('')}</div>
+  <div class="end"><div style="flex:1"><div class="card"><h2>Дескриптор</h2>
+    <table class="ds"><tr><td>Заттың атын білдіретін сөзді табады</td><td>1 балл</td></tr><tr><td>Заттың сынын білдіретін сөзді табады</td><td>1 балл</td></tr><tr><td>Заттың санын білдіретін сөзді табады</td><td>1 балл</td></tr><tr><td>Іс-қимылды білдіретін сөзді табады</td><td>1 балл</td></tr><tr><td>Көмекші сөзді табады</td><td>1 балл</td></tr></table>
+    <div class="tot">Жиыны: <span class="box"></span> / 5 балл</div></div>
+  <div class="adal">${I('adal')}<div>Өз бетіммен, адал орындадым <span class="chk" style="margin-left:2mm"></span></div></div></div>
+  ${robot('Асықпа, мұқият оқы. Сен міндетті түрде табасың!')}</div>`, decoLeaves(V.d, 12, k * 17 + 3)); };
+
+const which = new URLSearchParams(location.search).get('s') || 'all';
+let html = '';
+if (which === 'all' || which === 'group') html += GROUPS.map(groupSheet).join('');
+if (which === 'all' || which === 'pair') html += PAIRS.map(pairSheet).join('');
+if (which === 'all' || which === 'ind') html += KIDS.map(indSheet).join('');
+document.getElementById('out').innerHTML = html;
+</script>
+</body>
+</html>
