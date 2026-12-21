@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шыңыраудың түбіндегі су</title>
+<meta name="claude:search" content="Ә. Кекілбаевтың «Шыңырау» повесі бойынша зерделеу жобасын қорғауға арналған анимациялы сайт. Оқушы бөлімдерді айналдырып немесе қорғау режимінде пернетақтамен ауыстырып көрсетеді, оқушы мен жетекші туралы мәліметті жазып сақтайды. Шөл дала мен құдық түбінің майлы бояу суреттері, су тамшылары, жүрек соғысы мен тұяқ дүбірінің дыбысы бар әдеби хикая-сайт.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,400;1,500&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#0d1a27;--deep:#142636;--deep2:#1b3346;--sand:#f2e2c2;--sand2:#e7cd97;--clay:#2b2016;--chalk:#f7efe1;--muted:#b9c6cf;--water:#43cdc6;--water2:#1f8f8c;--coral:#ff7a59;--line:rgba(247,239,225,.16)}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--chalk);font:17px/1.6 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Nunito,system-ui,sans-serif;font-weight:900;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.6vw,52px)}
+h3{font-size:22px;font-weight:800;line-height:1.2}
+p{margin:0}
+q,.q{font-family:Lora,Georgia,serif;font-style:italic;quotes:none}
+.ref{font-size:14px;color:var(--muted);font-style:normal;font-family:Nunito,sans-serif}
+.band{position:relative;padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(18px,2vw,21px);max-width:62ch;color:var(--muted)}
+.sand{background:var(--sand);color:var(--clay)}
+.sand .lead,.sand .ref{color:#6b5a43}
+.deep{background:var(--deep)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--water);outline-offset:3px}
+.btn{min-height:44px;padding:10px 20px;border-radius:999px;border:0;background:var(--water);color:#062320;font-weight:800;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;color:var(--chalk);box-shadow:inset 0 0 0 2px var(--line)}
+.sand .btn.ghost{color:var(--clay);box-shadow:inset 0 0 0 2px rgba(43,32,22,.25)}
+.btn.coral{background:var(--coral);color:#2a0d05}
+
+/* nav */
+nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);background:rgba(13,26,39,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;color:var(--chalk);text-decoration:none;flex:none}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;color:var(--muted);text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap}
+.links a:hover,.links a.on{color:var(--chalk);background:rgba(67,205,198,.14)}
+#present{flex:none}
+
+/* depth rail */
+#rail{position:fixed;right:max(1.2vw,8px);top:50%;transform:translateY(-50%);z-index:30;height:min(56vh,440px);width:14px;display:flex;justify-content:center}
+#rail .shaft{position:absolute;inset:0 5px;border-radius:4px;background:linear-gradient(var(--sand2),#6c5a3a 40%,#1d3242 85%,var(--water2))}
+#rail .drop{position:absolute;left:50%;width:18px;height:24px;margin-left:-9px;top:0;transition:top .25s ease-out}
+#rail .drop svg{display:block;filter:drop-shadow(0 0 6px rgba(67,205,198,.8))}
+#rail .tip{position:absolute;right:22px;white-space:nowrap;font-size:13px;font-weight:800;color:var(--water);background:rgba(13,26,39,.85);padding:3px 9px;border-radius:999px;transform:translateY(-4px);transition:top .25s ease-out}
+@media(max-width:700px){#rail{display:none}}
+
+/* hero */
+#top{position:relative;min-height:min(92vh,900px);display:grid;align-items:end;overflow:hidden;padding:0}
+#top .bg{position:absolute;inset:0;background:url(img/first-water.webp) center/cover;animation:kb 26s ease-in-out infinite alternate;transform-origin:70% 40%}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translate(-2%,1%)}}
+#top::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,26,39,.95) 0%,rgba(13,26,39,.72) 38%,rgba(13,26,39,.05) 70%),linear-gradient(0deg,var(--night) 0%,transparent 35%)}
+.hero{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:end;padding:clamp(80px,12vh,140px) max(5vw,16px) 56px}
+.kick{display:inline-flex;align-items:center;gap:8px;background:rgba(67,205,198,.16);color:var(--water);font-weight:800;padding:6px 14px;border-radius:999px;font-size:15px}
+.hero h1{font-size:clamp(44px,7vw,92px);margin:18px 0 10px;letter-spacing:-.01em;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.hero h1 span{display:inline-block;animation:bob 4.5s ease-in-out infinite}
+.hero h1 span:nth-child(2){animation-delay:.4s}.hero h1 span:nth-child(3){animation-delay:.8s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.sub{font-family:Lora,serif;font-style:italic;font-size:clamp(22px,2.8vw,32px);color:var(--water)}
+.meta{margin-top:14px;color:var(--muted);max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.drops{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.drops i{position:absolute;top:-30px;width:4px;height:14px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:linear-gradient(#bff6f2,var(--water));opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+.motes i{position:absolute;width:5px;height:5px;border-radius:50%;background:#f7e8c4;opacity:.0;animation:mote ease-in-out infinite}
+@keyframes mote{0%{opacity:0;transform:translate(0,0)}30%{opacity:.7}100%{opacity:0;transform:translate(40px,-120px)}}
+
+/* info card */
+.card{background:rgba(20,38,54,.9);border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+.card h3{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:18px}
+.who{display:grid;gap:14px;margin-top:14px}
+.who dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;font-size:15px}
+.who dt{color:var(--muted)}
+.who dd{margin:0;font-weight:700}
+.who dd.empty{color:#ffcf8a;font-weight:600;font-style:italic}
+.who .role{font-weight:900;color:var(--water);font-size:14px;margin-bottom:6px}
+#infoNote{font-size:13px;color:var(--muted);margin-top:12px}
+dialog{border:0;border-radius:22px;padding:0;background:var(--deep);color:var(--chalk);width:min(560px,calc(100vw - 32px));box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(5,10,16,.7)}
+form.f{padding:24px;display:grid;gap:12px}
+.f fieldset{border:1px solid var(--line);border-radius:14px;padding:12px 14px 14px;display:grid;gap:10px;margin:0}
+.f legend{font-weight:900;color:var(--water);padding:0 6px}
+.f label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.f input{font:16px Nunito,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--night);color:var(--chalk)}
+.f .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.f .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+
+/* chapter header */
+.ch{display:flex;align-items:center;gap:12px;color:var(--water);font-weight:800;margin-bottom:14px}
+.sand .ch{color:var(--water2)}
+.ch svg{flex:none}
+
+/* structure */
+.shaftwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:40px;align-items:center}
+.levels{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(#e9cf98 0%,#b98d55 22%,#7a5634 48%,#3c2c22 74%,#102131 100%);padding:26px 22px 22px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.lv{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:16px 0;border-bottom:1px dashed rgba(255,255,255,.25);color:#fff}
+.lv:last-child{border-bottom:0}
+.lv b{font-size:26px;font-weight:900;text-align:center;background:rgba(0,0,0,.25);border-radius:14px;padding:6px 0}
+.lv small{display:block;font-size:14px;opacity:.85;font-weight:700}
+.lv.mem{padding-left:34px}
+.lv.water b{background:var(--water);color:#062320}
+.bigq{font-size:clamp(22px,2.6vw,30px);line-height:1.35}
+.eq{margin-top:28px;display:inline-flex;gap:14px;align-items:center;font-weight:900;font-size:clamp(20px,2.4vw,26px);background:var(--clay);color:var(--sand);padding:12px 20px;border-radius:16px}
+
+/* picture + text split */
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;margin-top:36px}
+.split.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.split.rev .pic{order:2}
+.pic{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45);aspect-ratio:3/2;transform:rotate(-1deg);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.split.rev .pic{transform:rotate(1deg)}
+.pic:hover{transform:rotate(0) scale(1.015)}
+.pic img{width:100%;height:100%;object-fit:cover;animation:breathe 14s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.07)}}
+.pic figcaption{position:absolute;left:14px;bottom:14px;right:14px;font-size:14px;font-weight:700;color:#fff;background:rgba(13,26,39,.72);padding:8px 12px;border-radius:12px;width:fit-content;max-width:calc(100% - 28px)}
+.quotes{display:grid;gap:18px}
+.qc{position:relative;padding:18px 20px 18px 24px;border-radius:18px;background:#fff7e6;box-shadow:0 10px 26px rgba(43,32,22,.12)}
+.qc::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:5px;border-radius:5px;background:var(--water2)}
+.qc .q{font-size:19px;line-height:1.45;display:block}
+.qc p{margin-top:8px;font-size:16px}
+.deep .qc,.night .qc{background:var(--deep2);box-shadow:none}
+.deep .qc::before{background:var(--water)}
+.punch{margin-top:40px;font-size:clamp(24px,3vw,36px);font-weight:900;line-height:1.2;max-width:24ch}
+.punch em{font-style:normal;color:var(--water2)}
+.deep .punch em,.night .punch em{color:var(--water)}
+
+/* listen */
+.listen{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:18px}
+.wave{display:flex;gap:4px;align-items:center;height:34px}
+.wave i{width:5px;height:8px;border-radius:3px;background:var(--water);transition:height .1s}
+.playing .wave i{animation:eq .5s ease-in-out infinite alternate}
+.wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.2s}.wave i:nth-child(4){animation-delay:.3s}.wave i:nth-child(5){animation-delay:.15s}
+@keyframes eq{from{height:6px}to{height:30px}}
+
+/* two hearts */
+.toggle{display:inline-flex;background:var(--night);border-radius:999px;padding:5px;gap:4px;margin-top:28px;border:1px solid var(--line)}
+.toggle button{min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:transparent;color:var(--muted);font-weight:800}
+.toggle button[aria-pressed=true]{background:var(--water);color:#062320}
+.ecg{margin-top:22px;background:var(--night);border-radius:22px;padding:18px;border:1px solid var(--line)}
+.ecg svg{width:100%;height:auto;display:block}
+.ecg .lg{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;font-weight:800;margin-top:8px}
+.ecg .lg span::before{content:"";display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:8px;vertical-align:middle;background:currentColor}
+.cmp{display:grid;gap:10px;margin-top:20px}
+.cmp div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:12px 16px;background:var(--deep2);border-radius:14px}
+.cmp b{color:var(--water);font-weight:800}
+.flow{animation:slide 3s linear infinite}
+@keyframes slide{to{transform:translateX(-175px)}}
+.beat{animation:slide 3s linear infinite}
+.off .beat{animation-duration:2.2s}
+
+/* finale carousel */
+.reel{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:34px;padding-bottom:12px;scrollbar-width:thin}
+.reel article{flex:0 0 min(88%,940px);scroll-snap-align:center;position:relative;border-radius:28px;overflow:hidden;aspect-ratio:3/2;background:#000}
+.reel img{width:100%;height:100%;object-fit:cover}
+.reel .cap{position:absolute;inset:auto 0 0 0;padding:70px 26px 24px;background:linear-gradient(transparent,rgba(8,15,22,.92))}
+.reel .cap h3{font-size:clamp(20px,2.4vw,28px)}
+.reel .cap .q{display:block;margin-top:8px;font-size:clamp(16px,1.8vw,20px);color:#e6f4f3}
+.reelnav{display:flex;gap:10px;align-items:center;margin-top:10px}
+.dots{display:flex;gap:8px;margin-left:8px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line);transition:background .2s,transform .2s}
+.dots i.on{background:var(--water);transform:scale(1.3)}
+.verdict{margin-top:56px;text-align:center}
+.verdict .a{font-size:clamp(28px,5vw,60px);font-weight:900;line-height:1.08}
+.verdict .a s{color:var(--muted);text-decoration-thickness:4px;text-decoration-color:var(--coral)}
+.verdict .a span{color:var(--water)}
+.facets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.facet{background:var(--deep2);border-radius:22px;padding:24px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.facet:hover{transform:translateY(-6px) rotate(-.6deg)}
+.facet svg{margin-bottom:12px}
+.facet p{color:var(--muted);margin-top:8px;font-size:16px}
+
+/* syndrome game */
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:center}
+.well{position:relative;height:340px;border-radius:26px;background:linear-gradient(#e9cf98,#8b6a43 35%,#3e2d22 70%,#17283a);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.well .tube{position:absolute;left:50%;top:0;bottom:0;width:120px;margin-left:-60px;background:linear-gradient(90deg,#2a1e16,#4a3626 50%,#2a1e16);box-shadow:inset 0 0 18px rgba(0,0,0,.6)}
+.well .wat{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#61e0d8,var(--water2));transition:height .6s cubic-bezier(.3,1.4,.5,1)}
+.well .wat::before{content:"";position:absolute;left:-10%;right:-10%;top:-8px;height:16px;background:radial-gradient(ellipse at 50% 100%,#8af0ea 60%,transparent 62%) 0 0/40px 16px repeat-x;animation:ripple 2.4s linear infinite}
+@keyframes ripple{to{background-position:40px 0}}
+.well .lvl{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;font-weight:900;color:#2b2016;font-size:15px}
+.likes{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:6px;font-weight:900;color:#fff;background:rgba(255,122,89,.9);padding:6px 12px;border-radius:999px}
+.pop{position:absolute;pointer-events:none;font-weight:900;color:var(--coral);animation:up 1s ease-out forwards}
+.pop.w{color:#bff6f2}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+.acts2{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#gmsg{margin-top:16px;min-height:3.2em;font-weight:700}
+.signs{display:grid;gap:12px;margin-top:22px}
+.signs div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.signs b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--clay);color:var(--sand);font-weight:900}
+
+/* survey */
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:34px}
+.qcard{background:#fff7e6;border-radius:20px;padding:20px;box-shadow:0 10px 26px rgba(43,32,22,.12)}
+.qcard .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--water2);color:#fff;font-weight:900;margin-bottom:10px}
+.qcard p{font-weight:800;line-height:1.35}
+.qcard small{display:block;margin-top:8px;color:#6b5a43;font-size:14px}
+.hyp{margin-top:30px;padding:22px 24px;border-radius:20px;background:var(--clay);color:var(--sand);font-size:18px}
+
+/* finale */
+#end{position:relative;overflow:hidden;min-height:80vh;display:grid;align-items:center}
+#end .bg{position:absolute;inset:0;background:url(img/sea.webp) center/cover;animation:kb 30s ease-in-out infinite alternate}
+#end::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,26,39,.96) 0%,rgba(13,26,39,.55) 55%,rgba(13,26,39,.25))}
+#end .wrap{position:relative;z-index:2;width:100%}
+.thesis{font-size:clamp(32px,5.6vw,68px);font-weight:900;line-height:1.06;max-width:18ch;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.thesis span{color:var(--water)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.res div{background:rgba(13,26,39,.78);border:1px solid var(--line);border-radius:18px;padding:18px}
+.res b{color:var(--water);display:block;margin-bottom:6px}
+.last{margin-top:36px;font-family:Lora,serif;font-style:italic;font-size:clamp(20px,2.4vw,28px)}
+.thanks{margin-top:26px;font-size:clamp(26px,3.6vw,40px);font-weight:900;color:var(--water)}
+footer{background:#08121b;padding:40px max(5vw,16px);color:var(--muted);font-size:15px}
+footer ol{padding-left:20px;margin:10px 0 0;display:grid;gap:6px}
+footer a{color:var(--water);overflow-wrap:anywhere}
+footer .by{margin-top:18px}
+
+/* presenter mode */
+body.present nav .links{display:none}
+body.present section.band,body.present #top,body.present #end{min-height:100vh}
+#hint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;background:rgba(13,26,39,.92);border:1px solid var(--line);color:var(--chalk);padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700;display:none}
+body.present #hint{display:block}
+
+@media(max-width:860px){
+ .hero,.shaftwrap,.split,.split.rev,.game{grid-template-columns:minmax(0,1fr)}
+ .split.rev .pic{order:0}
+ .facets,.res{grid-template-columns:minmax(0,1fr)}
+ #top::after{background:linear-gradient(0deg,var(--night) 0%,rgba(13,26,39,.86) 55%,rgba(13,26,39,.3))}
+}
+@media(max-width:520px){.who dl,.cmp div{grid-template-columns:minmax(0,1fr)}.f .row{grid-template-columns:minmax(0,1fr)}#present{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.drops,.motes{display:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Бөлімдер">
+  <a class="logo" href="#top"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 1C13 1 2 14 2 20a11 11 0 0 0 22 0C24 14 13 1 13 1Z" fill="#43cdc6"/><path d="M8 20a5 5 0 0 0 5 5" stroke="#e8fbf9" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Шыңырау</a>
+  <div class="links" id="links">
+    <a href="#structure">Құрылым</a><a href="#milk">Жер-Ана</a><a href="#listen">Ата аманаты</a><a href="#hearts">Екі жүрек</a><a href="#finale">Финал</a><a href="#syndrome">Еңсеп синдромы</a><a href="#survey">Сауалнама</a><a href="#end">Қорытынды</a>
+  </div>
+  <button class="btn ghost" id="present" type="button">Қорғау режимі</button>
+</nav>
+
+<div id="rail" aria-hidden="true"><div class="shaft"></div><div class="drop" id="dropmark"><svg width="18" height="24" viewBox="0 0 26 30"><path d="M13 1C13 1 2 14 2 20a11 11 0 0 0 22 0C24 14 13 1 13 1Z" fill="#43cdc6"/></svg></div><div class="tip" id="railtip">Жер беті</div></div>
+
+<header id="top" data-depth="Жер беті">
+  <div class="bg" role="img" aria-label="Шыңыраудың түбінде жас құдықшы тастан шыққан суды алақанымен ұстап, күліп отыр"></div>
+  <div class="drops" id="drops"></div>
+  <div class="hero">
+    <div>
+      <span class="kick">«Әбіш оқулары» · зерделеу жоба · туған ел, жер</span>
+      <h1><span>Шыңыраудың</span> <span>түбіндегі</span> <span>су</span></h1>
+      <p class="sub">туған жерге адалдықтың символы</p>
+      <p class="meta">Әбіш Кекілбаевтың «Шыңырау» повесі бойынша. Шөл даланың ортасында, жердің жеті қат қойнауында бір тамшы су жатыр. Оны іздеп түскен адам не табады: атақ па, әлде өз жүрегінің түбін бе?</p>
+      <div class="cta"><a class="btn" href="#structure" style="text-decoration:none;display:inline-flex;align-items:center">Шыңырауға түсу ↓</a></div>
+    </div>
+    <aside class="card" aria-labelledby="infoT">
+      <h3 id="infoT">Жобаны қорғайды <button class="btn ghost" id="editInfo" type="button" style="min-height:40px;padding:6px 14px;font-size:14px">Өзгерту</button></h3>
+      <div class="who">
+        <div><p class="role">Оқушы</p>
+          <dl><dt>Аты-жөні</dt><dd data-k="sName"></dd><dt>Сыныбы</dt><dd data-k="sGrade"></dd><dt>Мектебі</dt><dd data-k="sSchool"></dd><dt>Қаласы</dt><dd data-k="sCity"></dd></dl></div>
+        <div><p class="role">Жетекшісі</p>
+          <dl><dt>Аты-жөні</dt><dd data-k="tName"></dd><dt>Дәрежесі</dt><dd data-k="tDegree"></dd><dt>Қызметі</dt><dd data-k="tPos"></dd><dt>Жұмыс орны</dt><dd data-k="tWork"></dd></dl></div>
+      </div>
+      <p id="infoNote">«Өзгерту» батырмасын басып, мәліметті толтырыңыз.</p>
+    </aside>
+  </div>
+</header>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <form class="f" id="infoForm" method="dialog">
+    <h3 id="dlgT">Оқушы мен жетекші туралы мәлімет</h3>
+    <fieldset><legend>Оқушы</legend>
+      <label>Тегі, аты<input id="sName" name="sName" autocomplete="off"></label>
+      <div class="row"><label>Сыныбы<input id="sGrade" name="sGrade" autocomplete="off"></label><label>Қаласы / ауданы<input id="sCity" name="sCity" autocomplete="off"></label></div>
+      <label>Мектебі<input id="sSchool" name="sSchool" autocomplete="off"></label>
+    </fieldset>
+    <fieldset><legend>Жетекшісі</legend>
+      <label>Аты-жөні<input id="tName" name="tName" autocomplete="off"></label>
+      <div class="row"><label>Оқу дәрежесі<input id="tDegree" name="tDegree" autocomplete="off"></label><label>Қызметі<input id="tPos" name="tPos" autocomplete="off"></label></div>
+      <label>Жұмыс орны<input id="tWork" name="tWork" autocomplete="off"></label>
+    </fieldset>
+    <div class="acts"><button class="btn ghost" type="button" id="cancelInfo">Болдырмау</button><button class="btn" type="submit" id="saveInfo">Сақтау</button></div>
+  </form>
+</dialog>
+
+<!-- 1. structure -->
+<section class="band sand" id="structure" data-depth="I бөлім">
+  <div class="wrap">
+    <p class="ch"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 2v18M19 2v18M3 7h4M15 11h4M3 15h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Повестің «тік» құрылымы</p>
+    <h2>Жерге бір саты – өткенге бір саты</h2>
+    <p class="lead" style="margin-top:14px">Повесть 1969 жылдың жазында туған (Ялта – Алматы). Ол құдықтың өзі сияқты тік құрылған: Еңсеп жерді бір құлаш тереңдеткен сайын өмірін де бір қабат ақтарады.</p>
+    <div class="shaftwrap">
+      <div class="levels" role="list" aria-label="Повестің бес бөлімі жер қабаттары ретінде">
+        <div class="lv" role="listitem"><b>I</b><p>Байсал байдың шыңырауының түбінде<small>бүгін · жалғыз</small></p></div>
+        <div class="lv mem" role="listitem"><b>II</b><p>Балалық шақ, жетімдік<small>естелік</small></p></div>
+        <div class="lv mem" role="listitem"><b>III</b><p>Құдықшылыққа келуі, алғашқы су<small>естелік</small></p></div>
+        <div class="lv mem" role="listitem"><b>IV</b><p>Табыс пен даңқ, Қалпақпен бәсеке<small>естелік</small></p></div>
+        <div class="lv water" role="listitem"><b>V</b><p>Сол шыңырау: су мен тағдыр<small>финал</small></p></div>
+      </div>
+      <div>
+        <p class="bigq q">«Көзін құдықта ашса да, жер астына әр түскен сайын бір жас қартайғандай болады»</p>
+        <p class="ref" style="margin-top:10px">[1, 334-б.]</p>
+        <p class="bigq q" style="margin-top:22px;font-size:clamp(19px,2vw,23px)">«...көңілі өз өмірінің азын-аулақ қалқа-қалтарыстарын тінткілей жөнеледі»</p>
+        <p class="ref" style="margin-top:10px">[1, 336-б.]</p>
+        <p class="eq">Жер қабаттары = жад қабаттары</p>
+        <p style="margin-top:20px">Шыңыраудың түбінде су жатқандай, адам жүрегінің түбінде де бір мөлдір бастау – туған жерге, ата кәсібіне деген адалдық жатады. Повестің бар тартысы: Еңсеп сол бастауға жете ме, әлде одан айырыла ма?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. milk -->
+<section class="band sand" id="milk" data-depth="II бөлім" style="background:#ecd6ab">
+  <div class="wrap">
+    <p class="ch"><svg width="22" height="22" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 1C13 1 2 14 2 20a11 11 0 0 0 22 0C24 14 13 1 13 1Z" fill="currentColor"/></svg>Су бейнесі</p>
+    <h2>Жер-Ананың суалмаған емшегі</h2>
+    <div class="split">
+      <figure class="pic" style="margin:0"><img src="img/trough.webp" alt="Жас жігіт тас астауға еңкейіп отыр, астаудағы суды торғайлар ішіп жатыр, артта құдық пен інген мен бота"><figcaption>Жаңа құдықтың суын алғаш ішкендер – інген мен бота</figcaption></figure>
+      <div class="quotes">
+        <div class="qc"><span class="q">«...жеті қат жер астынан тіршілік дабылын қағып жатқандай»</span><span class="ref">[1, 353-б.]</span><p>Су – жер қойнында «қамалып тұрған» тірі күш, құдықшы – оны жарыққа шығарушы.</p></div>
+        <div class="qc"><span class="q">«...ажал аузында сұлқ жатқан шала-жансар дененің төсіндегі әлі суала қоймаған сыңар емшек сияқты»</span><span class="ref">[1, 351-б.]</span><p>Дала – ана, құдық – оның емшегі, су – Жер-Ананың сүті.</p></div>
+        <div class="qc"><span class="q">«...қараша інгеннің жаңа суалтқан ботасына»</span><span class="ref">[1, 347-б.]</span><p>Ана мейірімін ерте сағынған бала енді Жер-Ананың сүтін іздейді.</p></div>
+      </div>
+    </div>
+    <p class="punch">Адам туған жерден нәр алады – <em>сондықтан оған мәңгі қарыздар.</em></p>
+  </div>
+</section>
+
+<!-- 3. listen -->
+<section class="band deep" id="listen" data-depth="III бөлім">
+  <div class="wrap">
+    <p class="ch"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M6 9a5 5 0 1 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Ата аманаты</p>
+    <h2>Жерді тыңдай білу</h2>
+    <div class="split rev">
+      <figure class="pic" style="margin:0"><img src="img/listening.webp" alt="Ақсақал құлағын жерге тосып жатыр, қасында тағы бір қария мен жас жігіт тыңдап отыр, алыста жылқы үйірі шауып барады"><figcaption>Қараш шалдары жерді тыңдап, құдықтың орнын таңдайды</figcaption></figure>
+      <div>
+        <div class="quotes">
+          <div class="qc"><span class="q">«Кеуек жоқ...», «Сазы алыс білем, тұяқтың үні тұншығып шығады екен»</span><span class="ref">[1, 352-б.]</span><p>Ақсақалдар бес күн жер шарлап, орынды тыңдап табады да, Еңсепке бата береді.</p></div>
+        </div>
+        <div class="listen" id="hoofBox">
+          <button class="btn" type="button" id="hoof">Құлақ түр: тұяқ дүбірі</button>
+          <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="quotes" style="margin-top:26px">
+          <div class="qc"><span class="q">«Қара жер орнында тұрса тышқан мен Қараш аштан өлмес, тіпті болмаса жер шұқырсыңдар»</span><span class="ref">Құлжан, Еңсептің әкесі [1, 338-б.]</span></div>
+          <div class="qc"><span class="q">«Сен де әкеңшілеп, ата-баба ырзығын аяққа баспа»</span><span class="ref">Ақсақалдың жетім Еңсепке айтқаны [1, 339-б.]</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="punch">Құдық қазу – жай кәсіп емес, <em>атадан балаға жалғасқан аманат.</em></p>
+  </div>
+</section>
+
+<!-- 4. hearts -->
+<section class="band" id="hearts" data-depth="IV бөлім">
+  <div class="wrap">
+    <p class="ch"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M1 12h5l2-5 3 10 2-6 2 1h6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>Адалдық пен даңқ</p>
+    <h2>Екі құдық, екі жүрек</h2>
+    <div class="split">
+      <div>
+        <p class="lead">Алғашқы құдықта жүрек сумен бір ырғақпен соғады. Соңғы шыңырауда атақ қуған жүрек судан «бөгде» болады. Ауыстырып көріңіз.</p>
+        <div class="toggle" role="group" aria-label="Құдықты таңдау">
+          <button type="button" id="tFirst" aria-pressed="true">Алғашқы құдық</button>
+          <button type="button" id="tLast" aria-pressed="false">Соңғы шыңырау</button>
+        </div>
+        <div class="ecg" id="ecg">
+          <svg viewBox="0 0 700 180" role="img" aria-label="Су толқыны мен жүрек соғысының сызығы" id="ecgSvg">
+            <defs><clipPath id="clip"><rect width="700" height="180"/></clipPath></defs>
+            <g clip-path="url(#clip)">
+              <path class="flow" id="waterPath" stroke="#43cdc6" stroke-width="5" fill="none"/>
+              <path class="beat" id="heartPath" stroke="#ff7a59" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+            </g>
+          </svg>
+          <div class="lg"><span style="color:#43cdc6">су сылдыры</span><span style="color:#ff7a59">жүрек дүрсілі</span></div>
+        </div>
+        <p class="q" id="ecgQ" style="margin-top:16px;font-size:19px">«Жүрегінің дүрсілі де сол дыбыспен бірге шығып тұрғандай» <span class="ref">[1, 353-б.]</span></p>
+        <div class="listen" id="beatBox"><button class="btn coral" type="button" id="beatBtn">Жүрек соғысын тыңда</button><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div>
+      <figure class="pic" style="margin:0"><img src="img/two-paths.webp" alt="Құдық басында екі адам: бірі қатаң кейіппен тұр, екіншісі құдықтың ернеуінде күлімдеп отыр, артта ер-тоқымды ат"><figcaption>Құдық басындағы екі жол: даңқ па, қанағат па?</figcaption></figure>
+    </div>
+    <div class="cmp" id="cmp" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 5. finale -->
+<section class="band deep" id="finale" data-depth="V бөлім">
+  <div class="wrap">
+    <p class="ch"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2v12M6 9l5 5 5-5M3 19h16" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Финалдың мәні</p>
+    <h2>Соңғы тас, соңғы сөз</h2>
+    <div class="reel" id="reel" tabindex="0" aria-label="Финал оқиғалары, көлденең айналдырыңыз">
+      <article><img src="img/last-stone.webp" alt="Құдықшы шыңыраудың түбінде сүйменмен тасты тесіп жатыр, тастың астынан ағын көрінеді"><div class="cap"><h3>Сүймен соңғы тасты тескенде</h3><span class="q">Еңсеп «ақ түтек боп сарқырап жатқан» ағынның ішінде қалады. <span class="ref">[1, 366-б.]</span></span></div></article>
+      <article><img src="img/bucket.webp" alt="Жігіттер құдық басында ағаш қауғаны көтеріп, оған үңіліп тұр, алыста түйе"><div class="cap"><h3>Арада жылдар өткенде</h3><span class="q">Құдықтан «мөп-мөлдір тұщы су шықты»: «Жаңбырсыз жылдары қанша шыңыраудағы суы тартылғанмен, ол лықылдайды да жатады». <span class="ref">[1, 366-б.]</span></span></div></article>
+      <article><img src="img/sea.webp" alt="Таяқ ұстаған адам ақ жартастың басынан көкшіл теңізге қарап тұр"><div class="cap"><h3>Ұлы арна</h3><span class="q">Жұрт: «бұл құдықтың суы сонау ұлы теңізге барып құяды екен» десті. <span class="ref">[1, 366-б.]</span></span></div></article>
+    </div>
+    <div class="reelnav"><button class="btn ghost" type="button" id="prev" aria-label="Алдыңғы">←</button><button class="btn ghost" type="button" id="next" aria-label="Келесі">→</button><div class="dots" id="dots"><i class="on"></i><i></i><i></i></div></div>
+    <div class="verdict">
+      <p class="ref" style="font-size:16px">Повестің соңғы сөйлемі</p>
+      <p class="a"><s>«Еңсеп қазған»</s> емес – <span>«Еңсеп өлген»</span></p>
+    </div>
+    <div class="facets">
+      <div class="facet"><svg width="36" height="40" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 1C13 1 2 14 2 20a11 11 0 0 0 22 0C24 14 13 1 13 1Z" fill="#43cdc6"/></svg><h3>Су даңқтан ұзақ жасайды</h3><p>Ол ешкімнің атын сұрамайды, бай мен кедейді, адам мен малды бірдей суарады – повестегі ең адал «кейіпкер» де осы су.</p></div>
+      <div class="facet"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 26c6-6 10 6 18 0s12 6 18 0M2 34c6-6 10 6 18 0s12 6 18 0" stroke="#43cdc6" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="20" cy="9" r="5" fill="#43cdc6"/></svg><h3>«Ұлы арна» – ел жады</h3><p>Тамшы теңізге құйғандай, адал еңбек те ел жадына құяды. Бірақ Еңсеп оған даңқпен емес, өмірімен жетті.</p></div>
+      <div class="facet"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 4h20l6 6v26H8z" fill="none" stroke="#43cdc6" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 18h14M14 25h14" stroke="#43cdc6" stroke-width="3.5" stroke-linecap="round"/></svg><h3>Атау – халық үкімі</h3><p>«Төкен қаздырған», «Қалпақ қазған», «Еңсеп өлген» – халықтың жазылмаған шежіресі.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. syndrome -->
+<section class="band sand" id="syndrome" data-depth="Бүгін">
+  <div class="wrap">
+    <p class="ch"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="5" y="2" width="12" height="18" rx="3" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M9 16h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Бүгінгі күн</p>
+    <h2>«Еңсеп синдромы»</h2>
+    <p class="lead" style="margin-top:14px">Жазушы: «Қошамет-қолпаш атты аяр Еңсепті қара жердің астына талай рет тірілей түсірді» дейді <span class="ref">[1, 355-б.]</span>. Бүгінгі жасөспірімді де өз «қошамет-қолпашы» экранға байлап қояды: лайк, қаралым, жазылушылар саны.</p>
+    <div class="game">
+      <div>
+        <div class="well" id="well" aria-hidden="true">
+          <div class="tube"></div>
+          <div class="wat" id="wat" style="height:40%"></div>
+          <div class="lvl"><span>Құдықтағы су</span><span id="pct">40%</span></div>
+          <div class="likes"><svg width="18" height="16" viewBox="0 0 24 22"><path d="M12 21S2 14.5 2 7.8A5.3 5.3 0 0 1 12 5a5.3 5.3 0 0 1 10 2.8C22 14.5 12 21 12 21Z" fill="#fff"/></svg><span id="likeN">0</span></div>
+        </div>
+        <p class="ref" style="margin-top:8px">Ойын – жобаның ойын бейнелейтін метафора, дерек емес.</p>
+      </div>
+      <div>
+        <h3>Сен не жинайсың: лайк па, су ма?</h3>
+        <div class="acts2">
+          <button class="btn coral" type="button" id="like">Лайк жинау</button>
+          <button class="btn" type="button" data-good="Ағаш отырғыздың">Ағаш отырғызу</button>
+          <button class="btn" type="button" data-good="Ауыл кітапханасына көмектестің">Кітапханаға көмек</button>
+          <button class="btn" type="button" data-good="Бауырыңа сабақ үйреттің">Бауырыма сабақ үйрету</button>
+          <button class="btn ghost" type="button" id="reset">Қайта бастау</button>
+        </div>
+        <p id="gmsg" aria-live="polite">Әр батырма – бір таңдау. Лайк көбейген сайын құдық суалады; атсыз пайдалы іс оны толтырады.</p>
+        <div class="signs">
+          <div><b>1</b><p><strong>Мақсат ауысады.</strong> «Әр шыңырау біткен сайын алдына мал түссе, артына сөз еретінді шығарды» <span class="ref">[1, 355-б.]</span></p></div>
+          <div><b>2</b><p><strong>Бәсекелес ішке кіреді.</strong> Жер астында да «Қалпақтың көк орамалы» елестейді <span class="ref">[1, 364–365-б.]</span></p></div>
+          <div><b>3</b><p><strong>Құлақ тұйықталады.</strong> Ақсақалдардың «еш сөзіне мән берген жоқ» <span class="ref">[1, 360-б.]</span></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. survey -->
+<section class="band sand" id="survey" data-depth="Бүгін" style="background:#ecd6ab">
+  <div class="wrap">
+    <p class="ch"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 3h14v16H4zM8 8h6M8 12h6M8 16h3" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Сауалнама</p>
+    <h2>Бүгінгі жүрек не таңдайды?</h2>
+    <p class="lead" style="margin-top:14px">8–11-сынып оқушыларына арналған жасырын сауалнама әзірленді: бес сұрақ, бір сабақта 5–7 минут. Сауалнаманы жүргізу – жобаның келесі кезеңі.</p>
+    <div class="qs" id="qs"></div>
+    <p class="hyp"><strong>Тексерілетін болжам:</strong> сөз жүзінде Дәржанның жолын таңдап, іс жүзінде лайкке тәуелді болу – «Еңсеп синдромының» жасырын белгісі емес пе?</p>
+  </div>
+</section>
+
+<!-- conclusion -->
+<section id="end" class="band" data-depth="Ұлы арна">
+  <div class="bg" role="img" aria-label="Ақ жартастың басынан көкшіл теңізге қарап тұрған адам"></div>
+  <div class="wrap">
+    <p class="ch">Қорытынды</p>
+    <p class="thesis">Туған жерге адалдықтың өлшемі – атақ емес, <span>артыңда қалған тұщы су.</span></p>
+    <div class="res">
+      <div><b>Болжам расталды</b>Шыңыраудың түбіндегі су адамның маңдай терін қабылдайды, бірақ атаққұмарлығын қабылдамайды.</div>
+      <div><b>Жаңалығы</b>Повестің «тік» құрылымы, жүрек пен су дыбысы мотиві, «Еңсеп синдромы» ұғымы.</div>
+      <div><b>Ұсыныс</b>Повесті «туған жер» сабақтарында оқу; Маңғыстаудағы құдық атауларын жинап, тарихын зерттеу.</div>
+    </div>
+    <p class="last">Әр адам өз шыңырауын қазады. Сұрақ біреу: артында тұщы су қала ма?</p>
+    <p class="thanks">Назар аударғандарыңызға рақмет!</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong style="color:var(--chalk)">Пайдаланылған әдебиеттер</strong>
+    <ol>
+      <li>Кекілбаев Ә. Шыңырау: роман және повестер. – Алматы: Жазушы, 1982. – 456 б. – <a href="https://kazneb.kz/kk/catalogue/view/1155770">kazneb.kz</a></li>
+      <li>Кекілбаев Ә. Бір уыс топырақ: роман және повестер. – Алматы: Жазушы, 1974. – 296 б.</li>
+      <li>Кекілбаев Ә. Ұйқыдағы арудың оянуы. – Алматы: Қазақстан, 1979. – 168 б.</li>
+      <li>Кекілбаев Ә. Шыңырау. – Үрімші: Шыңжаң халық баспасы, 2009. – 321 б.</li>
+      <li>Қазақстандық ұлттық электрондық кітапхана (Kazneb) – <a href="https://kazneb.kz">kazneb.kz</a></li>
+    </ol>
+    <p class="by">Жоба авторы: <span data-k="sName"></span> · Жетекшісі: <span data-k="tName"></span></p>
+  </div>
+</footer>
+
+<div id="hint">← → немесе бос орын: бөлім ауыстыру · Esc: шығу</div>
+
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- info (student & teacher) ---------- */
+const KEYS = ['sName','sGrade','sSchool','sCity','tName','tDegree','tPos','tWork'];
+const LS = 'shynyrau-info';
+let info = {};
+try { info = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { info = {}; }
+let db = null, ref = null;
+const note = $('#infoNote');
+function render() {
+  $$('[data-k]').forEach(el => {
+    const v = (info[el.dataset.k] || '').trim();
+    el.textContent = v || (el.tagName === 'DD' ? 'толтырылмаған' : '—');
+    el.classList.toggle('empty', !v);
+  });
+}
+render();
+const dlg = $('#dlg');
+$('#editInfo').addEventListener('click', () => {
+  KEYS.forEach(k => { $('#' + k).value = info[k] || ''; });
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  $('#sName').focus();
+});
+$('#cancelInfo').addEventListener('click', () => dlg.close());
+$('#infoForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const next = {};
+  KEYS.forEach(k => { next[k] = $('#' + k).value.trim().slice(0, 160); });
+  info = next; render(); dlg.close();
+  try { localStorage.setItem(LS, JSON.stringify(info)); } catch (err) {}
+  if (ref) {
+    note.textContent = 'Сақталып жатыр…';
+    try { await ref.set(info); note.textContent = 'Сақталды: сайтты ашқандардың бәрі көреді.'; }
+    catch (err) { note.textContent = 'Тек осы браузерде сақталды: сайтқа жазуға рұқсатыңыз жоқ.'; }
+  } else {
+    note.textContent = 'Осы браузерде сақталды.';
+  }
+});
+(async () => {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    db = await window.claude.use('db');
+    if (!db) return;
+    ref = db.doc('info/main');
+    const apply = snap => {
+      if (snap && snap.exists) {
+        const d = snap.data() || {};
+        const clean = {};
+        KEYS.forEach(k => { clean[k] = typeof d[k] === 'string' ? d[k] : ''; });
+        info = clean; render();
+        note.textContent = 'Мәлімет сайтта сақталған.';
+      }
+    };
+    if (typeof ref.onSnapshot === 'function') ref.onSnapshot(apply, () => {});
+    else apply(await ref.get());
+  } catch (e) { /* page works without db */ }
+})();
+
+/* ---------- hero drops & motes ---------- */
+if (!reduce) {
+  const box = $('#drops');
+  let html = '';
+  for (let i = 0; i < 22; i++) {
+    const left = 45 + Math.random() * 50, dur = 2.2 + Math.random() * 2.8, del = -Math.random() * 5;
+    html += `<i style="left:${left}%;animation-duration:${dur}s;animation-delay:${del}s"></i>`;
+  }
+  html += '<div class="motes">';
+  for (let i = 0; i < 18; i++) {
+    html += `<i style="left:${Math.random() * 100}%;top:${20 + Math.random() * 70}%;animation-duration:${5 + Math.random() * 6}s;animation-delay:${-Math.random() * 8}s"></i>`;
+  }
+  box.innerHTML = html + '</div>';
+}
+
+/* ---------- depth rail & nav highlight ---------- */
+const secs = $$('[data-depth]');
+const drop = $('#dropmark'), tip = $('#railtip');
+function onScroll() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const p = max > 0 ? Math.min(1, scrollY / max) : 0;
+  const h = $('#rail').clientHeight;
+  drop.style.top = (p * (h - 24)) + 'px';
+  tip.style.top = (p * (h - 24)) + 'px';
+  let cur = secs[0];
+  secs.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .45) cur = s; });
+  tip.textContent = cur.dataset.depth;
+  $$('#links a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur.id));
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+onScroll();
+
+/* ---------- sound (Web Audio, starts only on click) ---------- */
+let ac = null;
+function ctx() { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; }
+function thump(t, f, vol, len) {
+  const a = ctx(), o = a.createOscillator(), g = a.createGain(), lp = a.createBiquadFilter();
+  o.type = 'sine'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * .5, t + len);
+  lp.type = 'lowpass'; lp.frequency.value = 260;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  o.connect(lp).connect(g).connect(a.destination); o.start(t); o.stop(t + len + .05);
+}
+function noise(t, len, freq, vol) {
+  const a = ctx(), n = a.sampleRate * len, buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (0.6 + 0.4 * Math.sin(i / 900));
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  s.buffer = buf; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 1.2;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .3); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+  s.connect(f).connect(g).connect(a.destination); s.start(t);
+}
+function playing(box, ms) { box.classList.add('playing'); setTimeout(() => box.classList.remove('playing'), ms); }
+$('#hoof').addEventListener('click', () => {
+  try {
+    const a = ctx(), t0 = a.currentTime + .05;
+    for (let i = 0; i < 16; i++) { const t = t0 + i * .19 + (i % 4 === 3 ? .12 : 0); thump(t, 75 + (i % 2) * 10, .5, .16); }
+    playing($('#hoofBox'), 3400);
+  } catch (e) {}
+});
+let mode = 'first';
+$('#beatBtn').addEventListener('click', () => {
+  try {
+    const a = ctx(), t0 = a.currentTime + .05;
+    noise(t0, 4.2, mode === 'first' ? 900 : 1400, .08);
+    const beats = mode === 'first' ? [0, 1, 2, 3, 4].map(i => i * .86) : [0, .62, 1.05, 2.1, 2.5, 3.6];
+    beats.forEach(b => { thump(t0 + b, 62, .9, .14); thump(t0 + b + .2, 52, .6, .16); });
+    playing($('#beatBox'), 4300);
+  } catch (e) {}
+});
+
+/* ---------- ECG / water ---------- */
+let wp = 'M0 95';
+for (let x = 5; x <= 875; x += 5) wp += ` L${x} ${(95 - 32 * Math.sin(2 * Math.PI * x / 175)).toFixed(1)}`;
+$('#waterPath').setAttribute('d', wp);
+const beatSync = x => `L${x + 22} 95 L${x + 32} 105 L${x + 40} 33 L${x + 50} 129 L${x + 58} 95`;
+function heart(sync) {
+  let d = 'M0 95';
+  if (sync) { for (let x = 0; x < 875; x += 175) d += ' ' + beatSync(x) + ` L${x + 175} 95`; }
+  else {
+    const pts = [[38, 25, 134], [183, 55, 117], [278, 17, 138], [498, 43, 124], [606, 22, 136], [740, 60, 112]];
+    pts.forEach(([x, hi, lo]) => { d += ` L${x} 95 L${x + 10} 105 L${x + 18} ${hi} L${x + 28} ${lo} L${x + 36} 95`; });
+    d += ' L875 95';
+  }
+  return d;
+}
+const rows = {
+  first: [['Мақсаты', 'Ата кәсібін жалғау, ел мен малды суару'], ['Ақсақалдар', 'Жерді бірге тыңдап, бата берді [352-б.]'], ['Жүрек пен су', 'Жүрек дүрсілі су дыбысымен бірге шығады [353-б.]'], ['Нәтижесі', 'Тұщы су шықты, құдық байдың атымен аталды']],
+  last: [['Мақсаты', 'Атақ алу, Қалпақтан озу [361-б.]'], ['Ақсақалдар', 'Сөзіне «мән берген жоқ» [360-б.]'], ['Жүрек пен су', 'Жүрек дүрсілі судан «бөгде» дыбыс [365-б.]'], ['Нәтижесі', 'Су шықты, бірақ құдық «Еңсеп өлген» атанды [366-б.]']]
+};
+const quotes = {
+  first: '«Жүрегінің дүрсілі де сол дыбыспен бірге шығып тұрғандай» <span class="ref">[1, 353-б.]</span>',
+  last: '«Оның құлағы судың сылдырынан бөгде бір дыбысты байқады. ... алқына соққан өз жүрегінің дүрсілі екен» <span class="ref">[1, 365-б.]</span>'
+};
+function setMode(m) {
+  mode = m;
+  $('#heartPath').setAttribute('d', heart(m === 'first'));
+  $('#ecg').classList.toggle('off', m !== 'first');
+  $('#tFirst').setAttribute('aria-pressed', m === 'first');
+  $('#tLast').setAttribute('aria-pressed', m !== 'first');
+  $('#ecgQ').innerHTML = quotes[m];
+  $('#cmp').innerHTML = rows[m].map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('');
+}
+$('#tFirst').addEventListener('click', () => setMode('first'));
+$('#tLast').addEventListener('click', () => setMode('last'));
+setMode('first');
+
+/* ---------- finale reel ---------- */
+const reel = $('#reel'), cards = $$('#reel article'), dots = $$('#dots i');
+let idx = 0;
+function go(i) { idx = Math.max(0, Math.min(cards.length - 1, i)); cards[idx].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest', inline: 'center' }); }
+$('#prev').addEventListener('click', () => go(idx - 1));
+$('#next').addEventListener('click', () => go(idx + 1));
+reel.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); go(idx + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); go(idx - 1); } });
+reel.addEventListener('scroll', () => {
+  const c = reel.scrollLeft + reel.clientWidth / 2;
+  let best = 0, bd = 1e9;
+  cards.forEach((a, i) => { const m = a.offsetLeft + a.clientWidth / 2; if (Math.abs(m - c) < bd) { bd = Math.abs(m - c); best = i; } });
+  idx = best; dots.forEach((d, i) => d.classList.toggle('on', i === best));
+}, { passive: true });
+
+/* ---------- syndrome game ---------- */
+let water = 40, likes = 0;
+const wat = $('#wat'), msg = $('#gmsg'), well = $('#well');
+function pop(txt, cls) {
+  const s = document.createElement('span');
+  s.className = 'pop ' + (cls || ''); s.textContent = txt;
+  s.style.left = (30 + Math.random() * 40) + '%'; s.style.top = (40 + Math.random() * 30) + '%';
+  well.appendChild(s); setTimeout(() => s.remove(), 1000);
+}
+function upd() {
+  wat.style.height = water + '%'; $('#pct').textContent = water + '%'; $('#likeN').textContent = likes;
+}
+$('#like').addEventListener('click', () => {
+  likes += 1; water = Math.max(0, water - 8); pop('+1', ''); upd();
+  msg.textContent = water === 0 ? 'Құдық құрғады. Атақ көп, бірақ артыңда тамшы су қалмады – Еңсептің жолы осы.' : `Лайк: ${likes}. Даңқ өсті, құдықтағы су азайды.`;
+});
+$$('[data-good]').forEach(b => b.addEventListener('click', () => {
+  water = Math.min(100, water + 12); pop('+ су', 'w'); upd();
+  msg.textContent = water === 100 ? 'Құдық толды! Атың аталмаса да, суыңнан шөлдегендер қанады – Дәржанның жолы осы.' : `${b.dataset.good}. Ешкім лайк баспады, бірақ құдыққа су құйылды.`;
+}));
+$('#reset').addEventListener('click', () => { water = 40; likes = 0; upd(); msg.textContent = 'Әр батырма – бір таңдау. Лайк көбейген сайын құдық суалады; атсыз пайдалы іс оны толтырады.'; });
+upd();
+
+/* ---------- survey ---------- */
+const qs = [
+  ['Ә. Кекілбаевтың «Шыңырау» повесін оқыдыңыз ба?', 'иә / үзіндісін ғана / жоқ'],
+  ['Сіз үшін қайсысы маңыздырақ?', 'атақты болу / атың аталмаса да пайдалы іс / екеуі де'],
+  ['Лайк пен қаралым көңіл күйіңізге әсер ете ме?', 'иә / кейде / жоқ'],
+  ['Еңсеп пен Дәржанның қайсысының жолын таңдар едіңіз?', 'Еңсеп / Дәржан / басқа жол'],
+  ['«Туған жерге адал болу» дегенді қалай түсінесіз?', 'ашық сұрақ']
+];
+$('#qs').innerHTML = qs.map(([q, a], i) => `<div class="qcard"><span class="n">${i + 1}</span><p>${q}</p><small>${a}</small></div>`).join('');
+
+/* ---------- presenter mode ---------- */
+const order = ['top', 'structure', 'milk', 'listen', 'hearts', 'finale', 'syndrome', 'survey', 'end'].map(id => document.getElementById(id));
+function curIdx() { let c = 0; order.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) c = i; }); return c; }
+function jump(d) { const i = Math.max(0, Math.min(order.length - 1, curIdx() + d)); order[i].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
+$('#present').addEventListener('click', async () => {
+  const on = !document.body.classList.contains('present');
+  document.body.classList.toggle('present', on);
+  $('#present').textContent = on ? 'Режимнен шығу' : 'Қорғау режимі';
+  try { if (on && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); else if (!on && document.fullscreenElement) await document.exitFullscreen(); } catch (e) {}
+  if (on) order[curIdx()].scrollIntoView();
+});
+addEventListener('keydown', e => {
+  if (!document.body.classList.contains('present') || dlg.open) return;
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); jump(1); }
+  if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); jump(-1); }
+  if (e.key === 'Escape') { document.body.classList.remove('present'); $('#present').textContent = 'Қорғау режимі'; }
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
